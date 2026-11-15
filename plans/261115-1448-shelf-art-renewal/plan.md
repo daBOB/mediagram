@@ -1,6 +1,6 @@
 # Shelf art renewal: posters and backdrops from each game's own rules
 
-Status: built and installed (Spieltisch 0.192.3); branch `feat/shelf-art`, not merged; boot picture not yet on the funstation.
+Status: built and installed (Spieltisch 0.192.4); branch `feat/shelf-art`, not merged; boot picture not yet on the funstation.
 
 ## Why
 User, 2026-11-15, after Spruchreif's art was redone: "what about the other poster ? renew them with skill
@@ -52,8 +52,8 @@ picture's dark sky could not work on a lit wall. The script now rebuilds the ini
 - [x] Shelf WebPs; backdrops cropped to 16:9 per image (offset 80–160 px of 1024) so the characters sit above
       the poster row; sheets in `visuals/`
 - [x] Boot picture, logo, script
-- [x] Versions (Spieltisch 0.192.3, media 0.180.6), changelog
-- [x] Spieltisch 0.192.3 installed on the funstation; shelf `visuals/funstation-shelf-new-art.jpg`
+- [x] Versions (Spieltisch 0.192.4, media 0.180.7), changelog
+- [x] Spieltisch 0.192.4 installed on the funstation; shelf `visuals/funstation-shelf-new-art.jpg`
 - [ ] Commit; merge on the user's go; the boot picture reaches the funstation with its next setup run
 
 Credits: 30 × 120 + 120 (redo) + 56 (edit) + 120 (boot) + 30 (upscale) + 70 (logo) = 3,996.
