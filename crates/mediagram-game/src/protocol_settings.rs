@@ -37,6 +37,8 @@ pub enum GameKind {
     Spruchreif,
     /// Letztes Wort: buzz, answer out loud, the host judges; the stick's holder at the hidden end wins.
     LetztesWort,
+    /// Spielwiese: minigames with the phone as a motion controller.
+    Spielwiese,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]

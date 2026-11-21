@@ -41,6 +41,7 @@ const PLAYABLE: Record<GameKind, { blurb: string; group: ShelfGroup }> = {
   mau_mau: { group: "full", blurb: "Farbe oder Wert bedienen: Sieben zieht zwei, Acht setzt aus, der Bube wünscht – und wer die vorletzte Karte legt, ruft „Mau!“." },
   schwimmen: { group: "full", blurb: "Drei Karten auf der Hand, drei in der Mitte: tauschen, klopfen, 31 sammeln. Wer am schwächsten bleibt, verliert ein Leben." },
   durak: { group: "full", blurb: "Angreifen, verteidigen, dazulegen. Wer am Ende noch Karten hält, ist der Durak." },
+  spielwiese: { group: "full", blurb: "Vier Minispiele mit dem Handy als Controller: laufen, zielen, werfen, lenken. Die meisten Punkte gewinnen." },
 };
 
 /** The games in the works and the ones planned, in the order the shelf shows them within their half. */
@@ -49,7 +50,6 @@ export const UPCOMING: readonly ShelfItem[] = [
   { key: "lebensweg", name: "Lebensweg", min: 2, max: 6, group: "full", badge: "wip", blurb: "Mit dem Auto den Lebensberg hinauf: Ausbildung, Beruf, Familie und Haus. Wer oben am meisten erreicht hat, gewinnt." },
   { key: "wissensreise", name: "Wissensreise", min: 2, max: 6, group: "full", badge: "soon", blurb: "Würfeln, ziehen, Frage beantworten: In sechs Kategorien je einen Stein sammeln – wer zuerst alle hat, gewinnt die Reise." },
   { key: "grundstueck", name: "Grundstück", min: 2, max: 6, group: "full", badge: "soon", blurb: "Grundstücke in einer erfundenen Stadt kaufen, Häuser bauen und Miete kassieren, wenn die anderen bei dir landen." },
-  { key: "spielwiese", name: "Spielwiese", min: 2, max: 8, group: "full", badge: "soon", blurb: "Über die Wiese würfeln und auf jedem Feld ein schnelles Minispiel am Handy. Die meisten Punkte nach einer Runde gewinnen." },
   { key: "wortwerk", name: "Wortwerk", min: 2, max: 4, group: "full", badge: "soon", blurb: "Buchstabensteine legen, Wörter kreuzen, Bonusfelder nutzen. Die höchste Punktzahl gewinnt, wenn die Steine ausgehen." },
   { key: "neuland", name: "Neuland", min: 3, max: 4, group: "full", badge: "soon", blurb: "Eine neue Insel: Rohstoffe sammeln, tauschen, Straßen und Siedlungen bauen. Wer zuerst sein Bauziel erreicht, gewinnt." },
   { key: "feldzug", name: "Feldzug", min: 2, max: 6, group: "full", badge: "soon", blurb: "Gebiete auf einer erfundenen Karte erobern: Armeen setzen, mit Würfeln angreifen, Grenzen halten." },

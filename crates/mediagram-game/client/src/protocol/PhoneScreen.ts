@@ -10,6 +10,7 @@ import type { HotelCard } from "./HotelCard";
 import type { LetztesWortPhone } from "./LetztesWortPhone";
 import type { LobbySettings } from "./LobbySettings";
 import type { OutcomeKey } from "./OutcomeKey";
+import type { PadKind } from "./PadKind";
 import type { PriceKeypad } from "./PriceKeypad";
 import type { SheetLine } from "./SheetLine";
 import type { Tone } from "./Tone";
@@ -27,7 +28,11 @@ avatars: Array<AvatarSlot>,
 /**
  * The game catalogue, in lobby order.
  */
-games: Array<GameEntry>, } | { "kind": "wait", title: string, text: string | null, } | { "kind": "choice", prompt: string | null, options: Array<ChoiceOption>, opens_at: number, closes_at: number | null, picked: number | null, 
+games: Array<GameEntry>, } | { "kind": "pad", pad: PadKind, 
+/**
+ * Ask for a calibration before the first frame.
+ */
+calibrate: boolean, title: string, } | { "kind": "wait", title: string, text: string | null, } | { "kind": "choice", prompt: string | null, options: Array<ChoiceOption>, opens_at: number, closes_at: number | null, picked: number | null, 
 /**
  * Kopfnuss nuisances drawn over the buttons; empty in every other game.
  */

@@ -33,6 +33,7 @@ pub use crate::protocol_dreifelder::{DreifelderScene, DreifelderStage, FieldPick
 pub use crate::protocol_choice::{AnswerColor, BidRange, ChoiceOption, ChoiceStatus, HotelCard, OutcomeKey, SheetLine, Tone};
 pub use crate::protocol_pad::PadThrow;
 pub use crate::protocol_poster::{PosterScene, PosterStage};
+pub use crate::protocol_spielwiese::{PadKind, SpielwieseScene, SpielwieseStage};
 pub use crate::protocol_zuendstoff::{ZuendstoffScene, ZuendstoffSeat, ZuendstoffStage};
 pub use crate::protocol_letztes_wort::{HostAnswer, LetztesWortPhone, LetztesWortScene, LetztesWortStage};
 pub use crate::protocol_preisfrage::{ArticleView, PreisfrageScene, PreisfrageStage, PriceKeypad, PriceRow, PriceStanding};
@@ -119,6 +120,13 @@ pub enum PhoneScreen {
         avatars: Vec<AvatarSlot>,
         /// The game catalogue, in lobby order.
         games: Vec<GameEntry>,
+    },
+    /// A motion pad: the phone streams its sensors to the TV and shows only `title`.
+    Pad {
+        pad: PadKind,
+        /// Ask for a calibration before the first frame.
+        calibrate: bool,
+        title: String,
     },
     Wait {
         title: String,

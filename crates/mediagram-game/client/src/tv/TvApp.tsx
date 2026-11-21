@@ -17,6 +17,7 @@ import { TvCards } from "./TvCards";
 import { TvPreisfrage } from "./TvPreisfrage";
 import { TvQuiz } from "./TvQuiz";
 import { TvRace } from "./TvRace";
+import { TvSpielwiese } from "./TvSpielwiese";
 
 type Kind = TvScene["kind"];
 type SceneOf<K extends Kind> = Extract<TvScene, { kind: K }>;
@@ -58,6 +59,7 @@ const SCREENS: { [K in Kind]: Draw<K> } = {
     <TvGrandAllee key={scene.seats.map((s) => s.player).join()} scene={scene} players={view.players} ranking={view.ranking} conn={conn} />
   ),
   preisfrage: ending(({ scene }, view, conn) => <TvPreisfrage scene={scene} players={view.players} conn={conn} />),
+  spielwiese: ending(({ scene }, view, conn) => <TvSpielwiese scene={scene} players={view.players} conn={conn} />),
   kritzelei: ending(({ scene }, view, conn, ink) => <TvKritzelei scene={scene} players={view.players} conn={conn} ink={ink} />),
 };
 
