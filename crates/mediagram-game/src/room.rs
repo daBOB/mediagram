@@ -11,6 +11,13 @@ pub type ConnId = u64;
 /// Serialized messages to send, addressed by connection.
 pub type Outbox = Vec<(ConnId, String)>;
 
+/// What a frame produced. A relay goes straight to other connections and
+/// changes no view, so the caller must not re-render every screen for it.
+pub enum Handled {
+    Reply(Outbox),
+    Relay(Outbox),
+}
+
 #[derive(Debug, Clone)]
 pub struct RoomConfig {
     /// URL phones open to join, shown as QR code on the TV.
@@ -78,11 +85,19 @@ impl Room {
     /// Handles one raw text frame. Returns direct replies (welcome, pong,
     /// errors). Views go out through [`Room::flush`].
     pub fn handle(&mut self, conn: ConnId, text: &str, now: ServerTime) -> Outbox {
+        match self.handle_frame(conn, text, now) {
+            Handled::Reply(out) | Handled::Relay(out) => out,
+        }
+    }
+
+    /// Like [`Room::handle`], but says whether views may have changed.
+    pub fn handle_frame(&mut self, conn: ConnId, text: &str, now: ServerTime) -> Handled {
         let reply = match serde_json::from_str::<ClientMsg>(text) {
+            Ok(pad @ ClientMsg::Pad { .. }) => return Handled::Relay(self.relay_pad(conn, &pad)),
             Ok(msg) => self.handle_msg(conn, msg, now),
             Err(_) => Some(error(ErrorCode::BadMessage, "Nachricht nicht lesbar.".into())),
         };
-        reply.map(|m| vec![(conn, encode(&m))]).unwrap_or_default()
+        Handled::Reply(reply.map(|m| vec![(conn, encode(&m))]).unwrap_or_default())
     }
 
     pub fn tick(&mut self, now: ServerTime) {
@@ -121,7 +136,8 @@ impl Room {
                 })
             }
             ClientMsg::Action { action } => self.handle_action(conn, action, now).err(),
-            // Relayed to the TV by a later change; dropped until then.
+            // `handle_frame` relays pads before they get here: they change no
+            // view, so they must not trigger a flush.
             ClientMsg::Pad { .. } => None,
         }
     }
@@ -199,3 +215,7 @@ mod kritzelei_tests;
 #[cfg(test)]
 #[path = "room_avatar_tests.rs"]
 mod avatar_tests;
+
+#[cfg(test)]
+#[path = "room_pad_tests.rs"]
+mod pad_tests;

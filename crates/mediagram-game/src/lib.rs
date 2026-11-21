@@ -106,6 +106,7 @@ mod race_views;
 pub mod room;
 mod room_board;
 mod room_loop;
+mod room_pad;
 mod room_seats;
 mod room_settings;
 mod room_views;
