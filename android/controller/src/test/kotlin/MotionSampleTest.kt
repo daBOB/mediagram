@@ -46,4 +46,13 @@ class MotionSampleTest {
     fun batch_json_escapes_nothing_a_single_quote_could_break() {
         assertFalse(batchJson(listOf(sample, sample)).contains('\''))
     }
+
+    @Test
+    fun a_sample_with_a_non_finite_value_is_dropped() {
+        val bad = sample.copy(q = floatArrayOf(Float.NaN, 0f, 0f, 1f))
+        val badTime = sample.copy(t = Double.POSITIVE_INFINITY)
+
+        assertEquals(1, JSONObject(batchJson(listOf(sample, bad, badTime))).getJSONArray("s").length())
+        assertEquals("""{"s":[]}""", batchJson(listOf(bad)))
+    }
 }

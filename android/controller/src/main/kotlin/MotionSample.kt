@@ -21,13 +21,18 @@ data class MotionSample(
 /** Android's `TYPE_GRAVITY` points away from the ground; the page expects where gravity points (`0f -` keeps zero as +0). */
 fun gravityFromSensor(v: FloatArray): FloatArray = FloatArray(v.size) { 0f - v[it] }
 
-/** Pure numbers only, so the result can sit inside a single-quoted JS string without escaping. */
+/**
+ * Pure numbers only, so the result can sit inside a single-quoted JS string without escaping.
+ * Never throws on sensor values: a sample with a NaN or infinite component (a zero-norm
+ * quaternion, an uninitialised event) is dropped, so a glitch costs one sample, not the batch;
+ * a batch with nothing left encodes as `{"s":[]}`.
+ */
 fun batchJson(samples: List<MotionSample>): String =
     JSONObject()
         .put(
             "s",
             JSONArray(
-                samples.map {
+                samples.filter { it.isFinite() }.map {
                     JSONObject()
                         .put("t", it.t)
                         .put("rot", it.rot)
@@ -40,3 +45,6 @@ fun batchJson(samples: List<MotionSample>): String =
         ).toString()
 
 private fun FloatArray.toJson() = JSONArray(map { it.toDouble() })
+
+private fun MotionSample.isFinite() =
+    t.isFinite() && listOf(q, g, a, r).all { arr -> arr.all { it.isFinite() } }
