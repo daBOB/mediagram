@@ -4,7 +4,7 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::protocol::{BoardAct, GameKind, GameLength, GameSpeed, QuizMode, ServerTime};
+use crate::protocol::{PadThrow, BoardAct, GameKind, GameLength, GameSpeed, QuizMode, ServerTime};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "snake_case")]
@@ -36,6 +36,18 @@ pub enum ClientMsg {
     },
     Action {
         action: Action,
+    },
+    /// A motion-controller frame: stick, buttons and, once, a finished throw.
+    /// `buttons` is a bit set whose meaning only the TV page knows.
+    Pad {
+        seq: u32,
+        at: ServerTime,
+        x: f32,
+        y: f32,
+        buttons: u8,
+        #[serde(default)]
+        #[ts(optional)]
+        throw: Option<PadThrow>,
     },
 }
 

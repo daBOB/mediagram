@@ -44,6 +44,9 @@ mod protocol_choice;
 mod protocol_dreifelder;
 mod protocol_client;
 mod protocol_kopfnuss;
+mod protocol_pad;
+#[cfg(test)]
+mod protocol_pad_tests;
 mod protocol_kritzelei;
 mod protocol_fluechtig;
 mod protocol_fluechtig_phone;

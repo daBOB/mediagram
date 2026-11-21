@@ -121,6 +121,8 @@ impl Room {
                 })
             }
             ClientMsg::Action { action } => self.handle_action(conn, action, now).err(),
+            // Relayed to the TV by a later change; dropped until then.
+            ClientMsg::Pad { .. } => None,
         }
     }
 

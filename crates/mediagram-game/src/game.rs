@@ -73,6 +73,11 @@ pub trait Game: Send {
     /// seated when it ended, absent players too: the final screen's "of" counts them.
     fn ranking(&self, players: &[Player]) -> Option<Ranking>;
 
+    /// Pad frames are relayed to the TV only while this is true.
+    fn takes_pads(&self) -> bool {
+        false
+    }
+
     /// An act from the drawing board.
     fn on_board(&mut self, _ctx: &mut GameCtx, _act: &BoardAct) -> Result<(), ActionError> {
         Err(ActionError::Ignored)
