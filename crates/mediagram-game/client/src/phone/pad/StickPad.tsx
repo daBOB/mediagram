@@ -17,10 +17,7 @@ export function StickPad({ sender }: { sender: PadSender }) {
       sender.tick();
       raf = requestAnimationFrame(loop);
     });
-    return () => {
-      cancelAnimationFrame(raf);
-      sender.stop();
-    };
+    return () => cancelAnimationFrame(raf);
   }, [sender]);
 
   const push = () => {
