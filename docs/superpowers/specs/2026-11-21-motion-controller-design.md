@@ -150,7 +150,9 @@ Rumble goes with all of them.
 
 New on `window.mediagramApp` (both apps, same names):
 
-- `motion: true` — the app can do this. The page uses it to tell the host (see *Who may play*).
+- `motionSupport()` → `"ok"` or `"no_gyro"` — whether the app can do this on this phone. A method,
+  not a property, because Android's bridge offers only methods. The page uses it to tell the host
+  (see *Who may play*).
 - `startMotion(json)` — `{ orientation: "landscape" | "portrait", rate: 60 | 100 }`. Locks the
   screen to that orientation and starts samples.
 - `stopMotion()` — stops samples, unlocks orientation. Also stopped by the app when the page
@@ -225,9 +227,8 @@ relayed straight to that player's phone as `ServerMsg::Rumble { kind }` — same
 
 ### Who may play
 
-The page adds `pad` to its `hello`: `"ok"` when `mediagramApp.motion` is there and the phone has a
-gyroscope, `"no_gyro"` when the app is there but the phone has none (`motion` is then `false` and
-the bridge offers `hasGyro: false`), absent in a browser or an older client. With Spielwiese chosen,
+The page adds `pad` to its `hello`: what `mediagramApp.motionSupport()` answers (`"ok"` or
+`"no_gyro"`), absent in a browser or an older app. With Spielwiese chosen,
 the lobby blocks the start while any seated phone is not `"ok"`, naming the phone and the reason
 through the lobby's existing `blocked` (my call; no fallback controls):
 
