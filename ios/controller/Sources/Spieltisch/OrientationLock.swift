@@ -11,6 +11,9 @@ enum OrientationLock {
 
     /// Narrow (or widen) the allowed set and turn the screen to fit it now.
     static func apply(_ next: UIInterfaceOrientationMask) {
+        // a mask outside Info.plist's set is refused by UIKit (iPad asked for portrait stays landscape)
+        let allowed = next.intersection(idle)
+        let next = allowed.isEmpty ? idle : allowed
         mask = next
         guard let scene = scene else { return }
         scene.windows.first?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
