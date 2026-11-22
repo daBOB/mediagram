@@ -178,6 +178,6 @@ fn app_phones_with_gyro_do_not_block() {
 #[test]
 fn other_games_ignore_pad_support() {
     let mut r = two_phones(None, "Lena");
-    choose(&mut r, GameKind::Kritzelei);
-    assert!(!r.blocked().unwrap().contains("Browser"));
+    choose(&mut r, GameKind::MauMau);
+    assert_eq!(r.blocked(), None, "a browser phone may play a game that needs no pad");
 }
