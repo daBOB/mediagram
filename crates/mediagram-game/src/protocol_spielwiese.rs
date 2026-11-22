@@ -56,11 +56,9 @@ pub struct SpielwieseScene {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
-#[serde(tag = "t", rename_all = "snake_case")]
+#[serde(tag = "stage", rename_all = "snake_case")]
 #[ts(export)]
 pub enum SpielwieseStage {
-    /// Every phone shows its stick so the pad relay can be watched end to end.
-    Probe,
     Intro { until: ServerTime },
     /// Phones hold still while their gyroscope is zeroed; `ready` have finished.
     Calibrate { round: u32, until: ServerTime, ready: Vec<PlayerId> },

@@ -53,6 +53,11 @@ pub enum ActionError {
 pub trait Game: Send {
     fn on_action(&mut self, ctx: &mut GameCtx, player: PlayerId, action: &Action) -> Result<(), ActionError>;
 
+    /// An act only the TV may send; anything else is ignored.
+    fn on_tv(&mut self, _ctx: &mut GameCtx, _action: &Action) -> Result<(), ActionError> {
+        Err(ActionError::Ignored)
+    }
+
     /// Called roughly every 50 ms. Drive timers from `ctx.now`, never from a
     /// wall clock, so games stay deterministic and testable.
     fn on_tick(&mut self, ctx: &mut GameCtx);

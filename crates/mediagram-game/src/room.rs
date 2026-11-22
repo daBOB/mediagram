@@ -122,7 +122,6 @@ impl Room {
     fn handle_action(&mut self, conn: ConnId, action: Action, now: ServerTime) -> Result<(), ServerMsg> {
         let c = self.conns.get(&conn).ok_or_else(not_allowed)?;
         let is_tv = c.role == Some(Role::Tv);
-        let is_board = c.role == Some(Role::Board);
         let player = c.player;
         let is_leader = player.is_some() && player == self.leader();
         match action {
@@ -143,8 +142,12 @@ impl Room {
                 self.back_to_lobby();
                 Ok(())
             }
-            Action::Board { act } if is_board => self.board_act(&act, now),
+            Action::Board { act } if c.role == Some(Role::Board) => self.board_act(&act, now),
             Action::Board { .. } => Err(not_allowed()),
+            Action::MinigameResult { .. } => {
+                let game = self.game.as_mut().filter(|_| is_tv).ok_or_else(not_allowed)?;
+                action_reply(game.on_tv(&mut GameCtx { now, players: &mut self.players }, &action))
+            }
             other => {
                 let (Some(player), Some(game)) = (player, self.game.as_mut()) else {
                     return Err(not_allowed());

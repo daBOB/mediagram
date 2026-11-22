@@ -60,7 +60,7 @@ const SCREENS: { [K in Kind]: Draw<K> } = {
     <TvGrandAllee key={scene.seats.map((s) => s.player).join()} scene={scene} players={view.players} ranking={view.ranking} conn={conn} />
   ),
   preisfrage: ending(({ scene }, view, conn) => <TvPreisfrage scene={scene} players={view.players} conn={conn} />),
-  spielwiese: ending(({ scene }, view, conn, _ink, pad) => <TvSpielwiese scene={scene} players={view.players} conn={conn} pad={pad} />),
+  spielwiese: ending(({ scene }, _view, _conn, _ink, pad) => <TvSpielwiese scene={scene} pad={pad} />),
   kritzelei: ending(({ scene }, view, conn, ink) => <TvKritzelei scene={scene} players={view.players} conn={conn} ink={ink} />),
 };
 

@@ -210,3 +210,12 @@ fn rumble_is_a_relay() {
     let mut r = running();
     assert!(matches!(r.handle_frame(11, &rumble_frame(1), 1.0), Handled::Relay(_)));
 }
+
+#[test]
+fn a_phone_cannot_send_a_result() {
+    let mut r = running();
+    let result = || Action::MinigameResult { round: 0, order: vec![vec![0]] };
+    let out = action(&mut r, 10, result());
+    assert!(matches!(decode(&out[0].1), ServerMsg::Error { code: ErrorCode::NotAllowed, .. }));
+    assert!(action(&mut r, 11, result()).is_empty(), "the TV may, and the game ignores it out of turn");
+}

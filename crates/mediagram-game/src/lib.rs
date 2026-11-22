@@ -120,6 +120,8 @@ mod schwimmen_views;
 mod server;
 mod spielwiese;
 mod spielwiese_config;
+mod spielwiese_flow;
+mod spielwiese_views;
 mod titles;
 mod zuendstoff;
 mod zuendstoff_config;
