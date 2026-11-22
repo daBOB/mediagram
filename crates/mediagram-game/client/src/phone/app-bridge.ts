@@ -17,6 +17,10 @@ type NativeBridge = {
   board?: boolean;
   showBoard?(json: string): void;
   hideBoard?(): void;
+  // Spieltisch apps only: the sensors the pads read; see phone/pad/motion.ts.
+  motionSupport?(): string;
+  startMotion?(json: string): void;
+  stopMotion?(): void;
 };
 
 // Android Chrome over plain http still vibrates after a tap; iPhones ignore it.
@@ -27,7 +31,7 @@ const BROWSER_PATTERN: Record<BuzzKind, number | number[]> = {
   won: [80, 60, 80, 60, 250],
 };
 
-function bridge(): NativeBridge | null {
+export function bridge(): NativeBridge | null {
   return ((globalThis as Record<string, unknown>).mediagramApp as NativeBridge | undefined) ?? null;
 }
 
