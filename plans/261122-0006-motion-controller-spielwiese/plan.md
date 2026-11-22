@@ -42,7 +42,7 @@ Worktree `/home/andre/Workspace/mediagram-controller`, branch `feat/controller`.
 | 02 | [Android sensor bridge and rumble](phase-02-android-sensor-bridge-and-rumble.md) | 01 | code done; hardware check owed |
 | 03 | [iOS sensor bridge and rumble](phase-03-ios-sensor-bridge-and-rumble.md) | 01 | code done; hardware check owed |
 | 04 | [Page pads: aim, throw, wheel](phase-04-page-pads-aim-throw-wheel.md) | 01 | done |
-| 05 | [Look and avatar clips (user gates)](phase-05-look-and-avatar-clips.md) | — | waiting on the user |
+| 05 | [Look and avatar clips (user gates)](phase-05-look-and-avatar-clips.md) | — | clips done; look pictures made, user's pick owed |
 | 06 | [Spielwiese game flow in the host](phase-06-spielwiese-game-flow.md) | 01 | done |
 | 07 | [TV minigames](phase-07-tv-minigames.md) | 04, 05, 06 | loop + four rules done; scenes and fps wait on 05 |
 | 08 | [Device walk, version, merge](phase-08-device-walk-version-merge.md) | all | todo |
