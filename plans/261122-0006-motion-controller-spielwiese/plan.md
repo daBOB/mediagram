@@ -38,13 +38,13 @@ Worktree `/home/andre/Workspace/mediagram-controller`, branch `feat/controller`.
 
 | # | Phase | Depends on | Status |
 |---|---|---|---|
-| 01 | [Pad fast lane and delay gate](phase-01-pad-fast-lane-and-delay-gate.md) — **gate** | — | todo |
-| 02 | [Android sensor bridge and rumble](phase-02-android-sensor-bridge-and-rumble.md) | 01 | todo |
-| 03 | [iOS sensor bridge and rumble](phase-03-ios-sensor-bridge-and-rumble.md) | 01 | todo |
-| 04 | [Page pads: aim, throw, wheel](phase-04-page-pads-aim-throw-wheel.md) | 01 | todo |
-| 05 | [Look and avatar clips (user gates)](phase-05-look-and-avatar-clips.md) | — | todo |
-| 06 | [Spielwiese game flow in the host](phase-06-spielwiese-game-flow.md) | 01 | todo |
-| 07 | [TV minigames](phase-07-tv-minigames.md) | 04, 05, 06 | todo |
+| 01 | [Pad fast lane and delay gate](phase-01-pad-fast-lane-and-delay-gate.md) — **gate** | — | code done; delay measurement owed (funstation + phone) |
+| 02 | [Android sensor bridge and rumble](phase-02-android-sensor-bridge-and-rumble.md) | 01 | code done; hardware check owed |
+| 03 | [iOS sensor bridge and rumble](phase-03-ios-sensor-bridge-and-rumble.md) | 01 | code done; hardware check owed |
+| 04 | [Page pads: aim, throw, wheel](phase-04-page-pads-aim-throw-wheel.md) | 01 | done |
+| 05 | [Look and avatar clips (user gates)](phase-05-look-and-avatar-clips.md) | — | waiting on the user |
+| 06 | [Spielwiese game flow in the host](phase-06-spielwiese-game-flow.md) | 01 | done |
+| 07 | [TV minigames](phase-07-tv-minigames.md) | 04, 05, 06 | loop + four rules done; scenes and fps wait on 05 |
 | 08 | [Device walk, version, merge](phase-08-device-walk-version-merge.md) | all | todo |
 
 02, 03, 04, 05 and 06 can run side by side once 01 has passed its gate.
