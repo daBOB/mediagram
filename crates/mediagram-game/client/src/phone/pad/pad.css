@@ -47,3 +47,36 @@
 .pad-btn-held {
   background: rgba(255, 255, 255, 0.5);
 }
+.pad-wheel,
+.pad-throw,
+.pad-aim,
+.pad-calibration {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pad-wheel {
+  gap: 6vh;
+}
+.pad-hint {
+  margin: 0;
+  padding: 0 8vw;
+  text-align: center;
+  font-size: 5vw;
+  color: rgba(255, 255, 255, 0.8);
+}
+.pad-reset {
+  position: absolute;
+  bottom: 6vh;
+  font: inherit;
+  padding: 1.2em 2em;
+  border: 0;
+  border-radius: 2em;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+}

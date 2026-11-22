@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
+import { useMotion } from "./motion";
 import { PAD } from "./pad-buttons";
 import type { PadSender } from "./pad-sender";
+import { usePadTick } from "./use-pad-tick";
 import "./pad.css";
 
 type Stick = { id: number; cx: number; cy: number; x: number; y: number };
@@ -12,13 +14,8 @@ export function StickPad({ sender }: { sender: PadSender }) {
   const stickRef = useRef<Stick | null>(null);
   const heldRef = useRef(0);
 
-  useEffect(() => {
-    let raf = requestAnimationFrame(function loop() {
-      sender.tick();
-      raf = requestAnimationFrame(loop);
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [sender]);
+  usePadTick(sender);
+  useMotion("landscape", 0, () => {}); // lock only, so the screen holds still under the thumbs
 
   const push = () => {
     const s = stickRef.current;
