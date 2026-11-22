@@ -38,7 +38,8 @@ impl SpielwieseGame {
                 };
                 let place = 1 + order[..place].iter().map(Vec::len).sum::<usize>();
                 let pts = gained.iter().find(|(id, _)| *id == player).map_or(0, |&(_, p)| p);
-                wait(&format!("Platz {place} · +{pts} Punkte"), Some(name(*minigame)))
+                let unit = if pts == 1 { "Punkt" } else { "Punkte" };
+                wait(&format!("Platz {place} · +{pts} {unit}"), Some(name(*minigame)))
             }
         }
     }

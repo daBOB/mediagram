@@ -132,7 +132,18 @@ fn a_shared_first_place_gets_3_each_and_the_next_is_third() {
     tick(&mut g, &mut ps, 5_000.0);
     result(&mut g, &mut ps, 53_000.0, 0, vec![vec![0, 1], vec![2]]).unwrap();
     assert_eq!(ps.iter().map(|p| p.score).collect::<Vec<_>>(), [3, 3, 1]);
-    assert_eq!(screen(&g, &ps, 2), PhoneScreen::Wait { title: "Platz 3 · +1 Punkte".into(), text: Some("Wiesenlauf".into()) });
+    assert_eq!(screen(&g, &ps, 2), PhoneScreen::Wait { title: "Platz 3 · +1 Punkt".into(), text: Some("Wiesenlauf".into()) });
+}
+
+#[test]
+fn a_result_names_each_player_once() {
+    let mut ps = players(2);
+    let mut g = game(&ps);
+    tick(&mut g, &mut ps, 5_000.0);
+    result(&mut g, &mut ps, 53_000.0, 0, vec![vec![0], vec![0, 99], vec![1]]).unwrap();
+    assert_eq!(ps.iter().map(|p| p.score).collect::<Vec<_>>(), [3, 2]);
+    assert!(matches!(stage(&g, &ps), SpielwieseStage::Result { order, .. } if order == vec![vec![0], vec![1]]));
+    assert_eq!(screen(&g, &ps, 1), PhoneScreen::Wait { title: "Platz 2 · +2 Punkte".into(), text: Some("Wiesenlauf".into()) });
 }
 
 #[test]
@@ -179,6 +190,7 @@ fn the_stage_travels_as_tagged_json() {
         serde_json::to_string(&play).unwrap(),
         r#"{"stage":"play","round":1,"minigame":"kraehenschreck","seed":9,"starts_at":1.0,"ends_at":2.0}"#
     );
+    assert_eq!(serde_json::from_str::<SpielwieseStage>(&serde_json::to_string(&play).unwrap()).unwrap(), play);
     let done = SpielwieseStage::Result { round: 0, minigame: Minigame::Wiesenlauf, order: vec![vec![1, 2]], gained: vec![(1, 3), (2, 3)], until: 8.0 };
     let json = serde_json::to_string(&done).unwrap();
     assert_eq!(json, r#"{"stage":"result","round":0,"minigame":"wiesenlauf","order":[[1,2]],"gained":[[1,3],[2,3]],"until":8.0}"#);

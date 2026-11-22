@@ -88,12 +88,21 @@ impl SpielwieseGame {
     }
 
     fn show_result(&mut self, ctx: &mut GameCtx, round: u32, order: &[Vec<PlayerId>]) {
+        // Each seated player counts once, so a repeated or unknown id can neither score twice nor push others down.
+        let mut seen = Vec::new();
+        let order: Vec<Vec<PlayerId>> = order
+            .iter()
+            .map(|group| {
+                let fresh: Vec<_> = group.iter().copied().filter(|id| self.seats.contains(id) && !seen.contains(id)).collect();
+                seen.extend(&fresh);
+                fresh
+            })
+            .filter(|group| !group.is_empty())
+            .collect();
         let mut gained = Vec::new();
         let mut better = 0;
-        for group in order {
-            for &id in group.iter().filter(|id| self.seats.contains(id)) {
-                gained.push((id, points(better + 1)));
-            }
+        for group in &order {
+            gained.extend(group.iter().map(|&id| (id, points(better + 1))));
             better += group.len();
         }
         for &(id, pts) in &gained {
@@ -104,7 +113,7 @@ impl SpielwieseGame {
         self.stage = SpielwieseStage::Result {
             round,
             minigame: ORDER[round as usize],
-            order: order.to_vec(),
+            order,
             gained,
             until: ctx.now + RESULT_MS,
         };
