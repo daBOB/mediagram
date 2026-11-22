@@ -25,6 +25,7 @@ fun GameWebView(
     onFailed: (String) -> Unit,
     onWebView: (WebView) -> Unit,
     onPageStarted: () -> Unit,
+    onReleased: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val box by rememberUpdatedState(url)
@@ -77,6 +78,10 @@ fun GameWebView(
                 view.loadUrl(url)
             }
         },
-        onRelease = { it.destroy() },
+        onRelease = {
+            // leaving the page for any reason must let go of the sensors and the screen lock
+            onReleased()
+            it.destroy()
+        },
     )
 }

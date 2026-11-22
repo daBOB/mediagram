@@ -90,6 +90,10 @@ class ControllerActivity : ComponentActivity() {
                         onFailed = { on(ControllerEvent.PageFailed(it)) },
                         onWebView = { webView = it },
                         onPageStarted = motion::stop,
+                        onReleased = {
+                            webView = null
+                            motion.stop()
+                        },
                         modifier = Modifier.fillMaxSize(),
                     )
                 is ControllerScreen.Searching -> Waiting(s.notice, onScan = ::scan)
