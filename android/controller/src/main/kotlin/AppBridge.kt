@@ -13,6 +13,7 @@ import org.json.JSONObject
 class AppBridge(
     private val prefs: SharedPreferences,
     private val buzz: (String) -> Unit,
+    private val motion: MotionControl,
 ) {
     @JavascriptInterface
     fun vibrate(kind: String) = buzz(kind)
@@ -33,6 +34,20 @@ class AppBridge(
     ) {
         prefs.edit { if (value == null) remove(PAGE + key) else putString(PAGE + key, value) }
     }
+
+    @JavascriptInterface
+    fun motionSupport(): String = motion.support()
+
+    @JavascriptInterface
+    fun startMotion(json: String) {
+        val request = runCatching { JSONObject(json) }.getOrNull() ?: return
+        val orientation = request.optString("orientation")
+        if (orientation != "landscape" && orientation != "portrait") return
+        motion.start(orientation, request.optInt("rate", 0))
+    }
+
+    @JavascriptInterface
+    fun stopMotion() = motion.stop()
 
     private companion object {
         // keeps the page's keys apart from the app's own (box.url)

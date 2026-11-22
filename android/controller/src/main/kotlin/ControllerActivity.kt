@@ -2,6 +2,7 @@ package com.mediagram.controller
 
 import android.content.Context
 import android.os.Bundle
+import android.webkit.WebView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -52,7 +53,13 @@ private val Yellow = Color(0xFFF6C731)
 
 class ControllerActivity : ComponentActivity() {
     private val prefs by lazy { getSharedPreferences("controller", Context.MODE_PRIVATE) }
-    private val bridge by lazy { AppBridge(prefs, Buzzer(applicationContext)::buzz) }
+    private var webView: WebView? = null
+    private val motion by lazy {
+        MotionSource(this) { json ->
+            webView?.evaluateJavascript("globalThis.mediagramMotion&&globalThis.mediagramMotion.receive('$json')", null)
+        }
+    }
+    private val bridge by lazy { AppBridge(prefs, Buzzer(applicationContext)::buzz, motion) }
     private var screen by mutableStateOf<ControllerScreen>(ControllerScreen.Searching())
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -77,10 +84,22 @@ class ControllerActivity : ComponentActivity() {
             LaunchedEffect(playing) { playingChrome(playing) }
             when (s) {
                 is ControllerScreen.Playing ->
-                    GameWebView(s.url, bridge, onFailed = { on(ControllerEvent.PageFailed(it)) }, Modifier.fillMaxSize())
+                    GameWebView(
+                        s.url,
+                        bridge,
+                        onFailed = { on(ControllerEvent.PageFailed(it)) },
+                        onWebView = { webView = it },
+                        onPageStarted = motion::stop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
                 is ControllerScreen.Searching -> Waiting(s.notice, onScan = ::scan)
             }
         }
+    }
+
+    override fun onPause() {
+        motion.stop()
+        super.onPause()
     }
 
     private fun on(event: ControllerEvent) {
