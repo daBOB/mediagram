@@ -83,3 +83,34 @@ test("finishers_first_then_by_distance", () => {
   expect(r.places().length).toBe(3);
   expect(r.places()[2].sort()).toEqual([3, 4]);
 });
+
+/** Put carts just short of the line at given speeds and let one step carry them over. */
+const cross = (r: SeifenkisteRules, ...c: [id: number, back: number, v: number][]) => {
+  for (const [id, back, v] of c) {
+    r.cart(id).s = TRACK_LENGTH - back;
+    r.cart(id).v = v;
+  }
+  r.step(0.1, pads(), 0);
+};
+
+test("within_one_step_the_cart_first_across_wins_not_the_one_furthest_past", () => {
+  const r = clear([1, 2]);
+  // 2 crosses earlier but slowly, so 1 ends the step further past the line.
+  cross(r, [1, 1.5, 30], [2, 0.1, 10]);
+  expect(r.cart(1).s).toBeGreaterThan(r.cart(2).s);
+  expect(r.cart(2).finishedAt!).toBeLessThan(r.cart(1).finishedAt!);
+  expect(r.places()).toEqual([[2], [1]]);
+});
+
+test("an_earlier_step_finisher_beats_a_later_one", () => {
+  const r = clear([1, 2]);
+  cross(r, [2, 0.1, 10]);
+  cross(r, [1, 0.1, 30]);
+  expect(r.places()).toEqual([[2], [1]]);
+});
+
+test("exact_ties_share_a_place", () => {
+  const r = clear([1, 2, 3]);
+  cross(r, [1, 0.5, 15], [2, 0.5, 15], [3, 5, 15]);
+  expect(r.places()).toEqual([[1, 2], [3]]);
+});

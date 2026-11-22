@@ -37,10 +37,8 @@ export type Cart = {
   /** Seconds of standing still left after a bale. */
   stopped: number;
   off: boolean;
-  /** Round time at the line, or null while still on the hill. */
+  /** Round time at the line, or null while still on the hill. Interpolated inside the step. */
   finishedAt: number | null;
-  /** Metres past the line at that step: how far ahead of a same-step finisher. */
-  over: number;
 };
 
 /**
@@ -61,7 +59,7 @@ export class SeifenkisteRules implements MinigameRules {
     for (let i = 0; i < BALES; i++) {
       this.bales.push({ s: BALE_FROM + rnd() * (BALE_TO - BALE_FROM), d: (rnd() * 2 - 1) * (HALF_WIDTH - 1) });
     }
-    this.carts = playerIds.map((id) => ({ id, s: 0, d: 0, v: 0, stopped: 0, off: false, finishedAt: null, over: 0 }));
+    this.carts = playerIds.map((id) => ({ id, s: 0, d: 0, v: 0, stopped: 0, off: false, finishedAt: null }));
   }
 
   /** Where the centreline lies sideways at distance `s`, for drawing; the same for every cart. */
@@ -104,21 +102,21 @@ export class SeifenkisteRules implements MinigameRules {
         out.push({ player: c.id, kind: "crash" });
       }
       if (c.s >= TRACK_LENGTH) {
-        c.finishedAt = this.time;
-        c.over = c.s - TRACK_LENGTH;
+        // Back-dated by the time spent past the line, so the cart first across wins even within one frame.
+        c.finishedAt = this.time - (c.v > 0 ? (c.s - TRACK_LENGTH) / c.v : 0);
       }
     }
     return out;
   }
 
-  /** Finishers in finishing order (earlier step, then further past the line), then everyone else by distance. */
+  /** Finishers by who was first across the line (exact crossing time), then everyone else by distance. */
   places(): Places {
-    const done = this.carts.filter((c) => c.finishedAt !== null).sort((a, b) => a.finishedAt! - b.finishedAt! || b.over - a.over);
+    const done = this.carts.filter((c) => c.finishedAt !== null).sort((a, b) => a.finishedAt! - b.finishedAt!);
     const rest = this.carts.filter((c) => c.finishedAt === null).sort((a, b) => b.s - a.s);
     const groups: Places = [];
     let prev: Cart | undefined;
     for (const c of [...done, ...rest]) {
-      const tie = prev && prev.finishedAt === c.finishedAt && (c.finishedAt === null ? prev.s === c.s : prev.over === c.over);
+      const tie = prev && prev.finishedAt === c.finishedAt && (c.finishedAt !== null || prev.s === c.s);
       if (tie) groups[groups.length - 1].push(c.id);
       else groups.push([c.id]);
       prev = c;
