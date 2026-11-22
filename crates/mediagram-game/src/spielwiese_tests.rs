@@ -147,6 +147,16 @@ fn a_result_names_each_player_once() {
 }
 
 #[test]
+fn a_player_named_twice_in_one_group_counts_once() {
+    let mut ps = players(2);
+    let mut g = game(&ps);
+    tick(&mut g, &mut ps, 5_000.0);
+    result(&mut g, &mut ps, 53_000.0, 0, vec![vec![0, 0], vec![1]]).unwrap();
+    assert_eq!(ps.iter().map(|p| p.score).collect::<Vec<_>>(), [3, 2]);
+    assert!(matches!(stage(&g, &ps), SpielwieseStage::Result { order, .. } if order == vec![vec![0], vec![1]]));
+}
+
+#[test]
 fn a_late_or_wrong_round_result_is_ignored() {
     let mut ps = players(2);
     let mut g = game(&ps);

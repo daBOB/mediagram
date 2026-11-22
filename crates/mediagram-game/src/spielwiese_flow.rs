@@ -93,8 +93,13 @@ impl SpielwieseGame {
         let order: Vec<Vec<PlayerId>> = order
             .iter()
             .map(|group| {
-                let fresh: Vec<_> = group.iter().copied().filter(|id| self.seats.contains(id) && !seen.contains(id)).collect();
-                seen.extend(&fresh);
+                let mut fresh = Vec::new();
+                for &id in group {
+                    if self.seats.contains(&id) && !seen.contains(&id) {
+                        seen.push(id);
+                        fresh.push(id);
+                    }
+                }
                 fresh
             })
             .filter(|group| !group.is_empty())
