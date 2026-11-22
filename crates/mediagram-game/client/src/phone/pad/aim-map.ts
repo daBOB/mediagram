@@ -8,7 +8,7 @@ export type AimMap = { yaw0: number; pitch0: number; yawSpan: number; pitchSpan:
 export const DEFAULT_MAP: AimMap = { yaw0: 0, pitch0: 0, yawSpan: 0.5, pitchSpan: 0.28 };
 
 /** Yaw is circular: without wrapping, a screen straddling +-180 degrees would jump across its width. */
-function wrap(d: number): number {
+export function wrap(d: number): number {
   const w = d - 2 * Math.PI * Math.floor((d + Math.PI) / (2 * Math.PI));
   return w === -Math.PI ? Math.PI : w;
 }
