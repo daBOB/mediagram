@@ -35,7 +35,7 @@ impl Default for MauMauConfig {
 pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // 32 cards deal five to five players, the 52-card deck to eight.
     name: "Mau-Mau", seats: Seats::Range(2, 8), timed: false, sized: false,
-    kids: Kids::Plays, board: false, needs: Need::Nothing,
+    kids: Kids::Plays, board: false, pads: false, needs: Need::Nothing,
     start: |_, ctx, _| Box::new(MauMauGame::new(MauMauConfig::default(), ctx.players, ctx.now)),
 };
 

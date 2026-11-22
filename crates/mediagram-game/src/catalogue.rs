@@ -63,6 +63,8 @@ pub(crate) struct CatalogueEntry {
     pub kids: Kids,
     /// One draws on the drawing board, so the game waits for it.
     pub board: bool,
+    /// Every seated phone must be an app phone with a gyroscope.
+    pub pads: bool,
     pub needs: Need,
     /// Builds the game from the lobby settings and the night's material.
     pub start: fn(&mut Night, &mut GameCtx, &LobbySettings) -> Box<dyn Game>,

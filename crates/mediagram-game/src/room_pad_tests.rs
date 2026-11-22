@@ -1,8 +1,8 @@
 use super::sketch::{flushed, start, tv_hello};
-use super::tests::{decode, hello};
+use super::tests::{action, decode, hello, hello_with_pad};
 use super::*;
 use crate::game::{ActionError, ViewCtx};
-use crate::protocol::{PhoneScreen, TvScene};
+use crate::protocol::{GameKind, GameLength, GameSpeed, PadSupport, PhoneScreen, QuizMode, TvScene};
 use crate::room_loop::{Event, room_loop};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -132,4 +132,52 @@ async fn the_loop_sends_a_pad_without_a_view_flush() {
     assert!(phone.recv().await.is_some());
     drop(tx);
     task.await.unwrap();
+}
+
+fn choose(r: &mut Room, game: GameKind) {
+    let configure = Action::Configure { game, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only: false };
+    action(r, 1, configure);
+}
+
+fn two_phones(second: Option<PadSupport>, name: &str) -> Room {
+    let mut r = super::tests::room(8);
+    hello_with_pad(&mut r, 1, "Ben", None, Some(PadSupport::Ok));
+    hello_with_pad(&mut r, 2, name, None, second);
+    r
+}
+
+#[test]
+fn a_browser_phone_blocks_spielwiese() {
+    let mut r = two_phones(None, "Lena");
+    choose(&mut r, GameKind::Spielwiese);
+    assert_eq!(r.blocked().as_deref(), Some("Lena spielt im Browser – Spielwiese braucht die Spieltisch-App."));
+}
+
+#[test]
+fn a_phone_without_gyro_blocks_with_its_name() {
+    let mut r = two_phones(Some(PadSupport::NoGyro), "Lena");
+    choose(&mut r, GameKind::Spielwiese);
+    assert_eq!(r.blocked().as_deref(), Some("Lenas Handy hat keinen Lagesensor – Spielwiese braucht ein Handy mit Gyroskop."));
+}
+
+#[test]
+fn genitive_of_klaus_is_klaus_apostrophe() {
+    use crate::room_settings::genitive;
+    assert_eq!(genitive("Klaus"), "Klaus'");
+    assert_eq!(genitive("Max"), "Max'");
+    assert_eq!(genitive("Lena"), "Lenas");
+}
+
+#[test]
+fn app_phones_with_gyro_do_not_block() {
+    let mut r = two_phones(Some(PadSupport::Ok), "Lena");
+    choose(&mut r, GameKind::Spielwiese);
+    assert_eq!(r.blocked(), None);
+}
+
+#[test]
+fn other_games_ignore_pad_support() {
+    let mut r = two_phones(None, "Lena");
+    choose(&mut r, GameKind::Kritzelei);
+    assert!(!r.blocked().unwrap().contains("Browser"));
 }

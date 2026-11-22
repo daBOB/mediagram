@@ -20,7 +20,7 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // A host who judges and two who can take the stick from each other.
     name: "Letztes Wort", seats: Seats::Range(3, ROOM_CAP), timed: true, sized: true,
     // Its own pack, written for every age.
-    kids: Kids::Plays, board: false, needs: Need::Nothing, start,
+    kids: Kids::Plays, board: false, pads: false, needs: Need::Nothing, start,
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {

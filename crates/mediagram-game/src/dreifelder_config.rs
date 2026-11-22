@@ -62,7 +62,7 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // Dreifelder needs someone to outlast.
     name: "Dreifelder", seats: Seats::Range(2, ROOM_CAP), timed: true, sized: true,
     // It asks the general pack too, which is not checked for children.
-    kids: Kids::Barred, board: false, needs: Need::Nothing, start,
+    kids: Kids::Barred, board: false, pads: false, needs: Need::Nothing, start,
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {

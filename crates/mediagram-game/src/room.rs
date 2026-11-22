@@ -101,9 +101,9 @@ impl Room {
                 Some(ServerMsg::Welcome { player: None, token: None, now })
             }
             ClientMsg::Hello { role: Role::Board, token, .. } => Some(self.seat_board(conn, token, now)),
-            ClientMsg::Hello { role: Role::Phone, name, token, avatar, .. } => {
+            ClientMsg::Hello { role: Role::Phone, name, token, avatar, pad } => {
                 self.release(conn, now);
-                Some(match self.seat_phone(conn, name, token, avatar) {
+                Some(match self.seat_phone(conn, name, token, avatar, pad) {
                     Ok(id) => {
                         let token = self.player(id).map(|p| p.token.clone());
                         ServerMsg::Welcome { player: Some(id), token, now }
