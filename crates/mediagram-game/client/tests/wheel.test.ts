@@ -28,3 +28,14 @@ test("past_full_lock_is_one", () => {
   const t = rad(60);
   expect(steer([-G * Math.cos(t), -G * Math.sin(t), 0], 90)).toBe(1);
 });
+
+test("no_reading_is_straight", () => {
+  expect(steer([0, 0, 0], 90)).toBe(0);
+  expect(steer([0, 0, 0], 270)).toBe(0);
+});
+
+test("turned_anticlockwise_steers_left", () => {
+  const t = rad(30);
+  expect(steer([-G * Math.cos(t), G * Math.sin(t), 0], 90)).toBeCloseTo(-0.634, 3);
+  expect(steer([G * Math.cos(t), -G * Math.sin(t), 0], 270)).toBeCloseTo(-0.634, 3);
+});
