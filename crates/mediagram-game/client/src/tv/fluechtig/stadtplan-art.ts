@@ -32,7 +32,7 @@ export type StadtplanArt = {
 };
 
 /** A small seeded generator. */
-function seeded(seed: number) {
+export function seeded(seed: number) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
