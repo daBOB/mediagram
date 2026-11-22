@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { countdownText, minigameName, resultLine } from "../src/tv/spielwiese/spielwiese-text";
+import { countdownText, minigameName, places, resultLine } from "../src/tv/spielwiese/spielwiese-text";
 
 test("minigame names are German display names", () => {
   expect(minigameName("wiesenlauf")).toBe("Wiesenlauf");
@@ -9,9 +9,9 @@ test("minigame names are German display names", () => {
 });
 
 test("result line pluralises points", () => {
-  expect(resultLine(1, 3)).toBe("+3 Punkte");
-  expect(resultLine(2, 1)).toBe("+1 Punkt");
-  expect(resultLine(3, 0)).toBe("+0 Punkte");
+  expect(resultLine(3)).toBe("+3 Punkte");
+  expect(resultLine(1)).toBe("+1 Punkt");
+  expect(resultLine(0)).toBe("+0 Punkte");
 });
 
 test("countdown counts whole seconds up to the start", () => {
@@ -19,4 +19,9 @@ test("countdown counts whole seconds up to the start", () => {
   expect(countdownText(10_000, 8_001)).toBe("2");
   expect(countdownText(10_000, 9_999)).toBe("1");
   expect(countdownText(10_000, 10_000)).toBeNull();
+});
+
+test("places use competition ranking after a tie", () => {
+  expect(places([[1, 2], [3], [4]])).toEqual([1, 3, 4]);
+  expect(places([[1], [2], [3]])).toEqual([1, 2, 3]);
 });
