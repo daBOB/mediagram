@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react";
 import type { SpielwieseScene } from "../protocol/SpielwieseScene";
+import type { Connection } from "../net";
+import type { PlayerInfo } from "../protocol/PlayerInfo";
 import type { PadState } from "./spielwiese/pad-state";
+import { SwCalibrate } from "./spielwiese/SwCalibrate";
+import { SwIntro } from "./spielwiese/SwIntro";
+import { SwPlay } from "./spielwiese/SwPlay";
+import { SwResult } from "./spielwiese/SwResult";
+import "./spielwiese/spielwiese.css";
 
-type Props = { scene: SpielwieseScene; pad: PadState };
+type Props = { scene: SpielwieseScene; pad: PadState; players: PlayerInfo[]; conn: Connection };
 
 /** The phone-to-TV delay, repainted per animation frame because the pad state lives outside React. */
 function PadDelayReadout({ pad }: { pad: PadState }) {
@@ -22,12 +29,20 @@ function PadDelayReadout({ pad }: { pad: PadState }) {
   );
 }
 
-/** Spielwiese on the TV: the stage's name, plus the delay readout while a minigame plays. */
-export function TvSpielwiese({ scene, pad }: Props) {
+/** Spielwiese on the TV: one view per stage; the final ranking is the room's ceremony drawn over it. */
+export function TvSpielwiese({ scene, pad, players, conn }: Props) {
+  const s = scene.stage;
   return (
     <section className="tv-sw">
-      {scene.stage.stage === "play" && <PadDelayReadout pad={pad} />}
-      <p className="tv-sw-stage">{scene.stage.stage}</p>
+      {s.stage === "intro" && <SwIntro />}
+      {s.stage === "calibrate" && <SwCalibrate ready={s.ready} players={players} />}
+      {s.stage === "play" && (
+        <>
+          <SwPlay minigame={s.minigame} startsAt={s.starts_at} conn={conn} />
+          <PadDelayReadout pad={pad} />
+        </>
+      )}
+      {s.stage === "result" && <SwResult minigame={s.minigame} order={s.order} gained={s.gained} players={players} />}
     </section>
   );
 }

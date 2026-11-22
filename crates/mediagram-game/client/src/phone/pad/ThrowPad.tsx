@@ -1,3 +1,4 @@
+import { buzz } from "../app-bridge";
 import { useRef } from "react";
 import { pointing } from "./aim-map";
 import { useMotion, type MotionSample } from "./motion";
@@ -29,6 +30,7 @@ export function ThrowPad({ sender, centreYaw }: { sender: PadSender; centreYaw: 
         const now = latest.current?.t;
         if (now === undefined) return;
         sender.throwNow(buffer.current.release(now, centreYaw ?? downYaw.current));
+        buzz("throw");
       }}
     >
       <p className="pad-hint">Daumen halten, ausholen, loslassen</p>

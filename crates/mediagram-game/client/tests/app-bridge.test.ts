@@ -127,3 +127,10 @@ test("board acts reach the page parsed, until removed", () => {
   expect(acts).toEqual([{ t: "pick", player: 3 }]);
   expect(board()).toBeUndefined();
 });
+
+test("new_buzz_kinds_reach_the_app", () => {
+  const app = fakeBridge();
+  g.mediagramApp = app;
+  for (const kind of ["hit", "bump", "crash", "throw", "miss"] as const) buzz(kind);
+  expect(app.calls.vibrate).toEqual(["hit", "bump", "crash", "throw", "miss"]);
+});

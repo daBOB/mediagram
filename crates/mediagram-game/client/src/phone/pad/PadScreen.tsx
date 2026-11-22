@@ -18,7 +18,7 @@ export function PadScreen({ screen, conn }: { screen: Extract<PhoneScreen, { kin
     setSender(s);
     return () => s.stop();
   }, [conn]);
-  if (screen.calibrate) return <AimCalibration onDone={() => {}} />;
+  if (screen.calibrate) return <AimCalibration onDone={() => conn.send({ t: "action", action: { t: "pad_ready" } })} />;
   if (sender) {
     if (screen.pad === "stick") return <StickPad sender={sender} />;
     if (screen.pad === "aim") return <AimPad sender={sender} />;

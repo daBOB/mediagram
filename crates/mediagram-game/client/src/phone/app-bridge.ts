@@ -7,7 +7,7 @@
 import type { BoardAct } from "../protocol/BoardAct";
 import type { NativeBoardShow } from "./board-native";
 
-export type BuzzKind = "turn" | "accepted" | "wrong" | "won";
+export type BuzzKind = "turn" | "accepted" | "wrong" | "won" | "hit" | "bump" | "crash" | "throw" | "miss";
 
 type NativeBridge = {
   vibrate(kind: string): void;
@@ -29,6 +29,11 @@ const BROWSER_PATTERN: Record<BuzzKind, number | number[]> = {
   turn: [60, 80, 60],
   wrong: 300,
   won: [80, 60, 80, 60, 250],
+  hit: 25,
+  bump: 40,
+  crash: [120, 60, 120],
+  throw: 35,
+  miss: [15, 40, 15],
 };
 
 export function bridge(): NativeBridge | null {
