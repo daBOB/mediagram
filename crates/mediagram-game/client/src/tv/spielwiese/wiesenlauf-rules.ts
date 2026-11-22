@@ -1,5 +1,5 @@
 import { PAD } from "../../phone/pad/pad-buttons";
-import { seeded } from "../fluechtig/stadtplan-art";
+import { seeded } from "../seeded";
 import type { MinigameRules, Places, RumbleOut } from "./minigame";
 import type { PadState } from "./pad-state";
 
