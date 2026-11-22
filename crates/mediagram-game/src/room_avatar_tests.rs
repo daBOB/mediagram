@@ -9,6 +9,7 @@ fn join(r: &mut Room, conn: ConnId, name: &str, token: Option<&str>, avatar: Opt
         name: Some(name.into()),
         token: token.map(Into::into),
         avatar: avatar.map(Into::into),
+        pad: None,
     };
     decode(&r.handle(conn, &serde_json::to_string(&msg).unwrap(), 0.0)[0].1)
 }

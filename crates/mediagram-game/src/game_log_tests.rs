@@ -32,7 +32,7 @@ async fn a_started_games_lines_are_appended_to_the_file_with_the_wall_clock() {
     let (tx, _outbox) = mpsc::unbounded_channel();
     let before = unix_ms();
     events.send(Event::Connect(1, false, tx)).unwrap();
-    let hello = ClientMsg::Hello { role: Role::Phone, name: Some("Ana".into()), token: None, avatar: None };
+    let hello = ClientMsg::Hello { role: Role::Phone, name: Some("Ana".into()), token: None, avatar: None, pad: None };
     events.send(Event::Text(1, frame(&hello))).unwrap();
     events.send(Event::Text(1, frame(&ClientMsg::Action { action: Action::StartGame }))).unwrap();
     events.send(Event::Stop).unwrap();

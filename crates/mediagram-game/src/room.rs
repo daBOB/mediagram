@@ -101,7 +101,7 @@ impl Room {
                 Some(ServerMsg::Welcome { player: None, token: None, now })
             }
             ClientMsg::Hello { role: Role::Board, token, .. } => Some(self.seat_board(conn, token, now)),
-            ClientMsg::Hello { role: Role::Phone, name, token, avatar } => {
+            ClientMsg::Hello { role: Role::Phone, name, token, avatar, .. } => {
                 self.release(conn, now);
                 Some(match self.seat_phone(conn, name, token, avatar) {
                     Ok(id) => {

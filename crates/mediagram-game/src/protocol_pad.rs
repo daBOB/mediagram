@@ -11,3 +11,24 @@ pub struct PadThrow {
     pub strength: f32,
     pub angle: f32,
 }
+
+/// Whether a phone can serve as a motion controller.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum PadSupport {
+    Ok,
+    NoGyro,
+}
+
+/// A haptic cue the TV asks one phone to play.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum RumbleKind {
+    Hit,
+    Bump,
+    Crash,
+    Throw,
+    Miss,
+}

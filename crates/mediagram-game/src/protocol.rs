@@ -31,9 +31,9 @@ pub use crate::protocol_grand_allee::{
 };
 pub use crate::protocol_dreifelder::{DreifelderScene, DreifelderStage, FieldPick, OutPlayer};
 pub use crate::protocol_choice::{AnswerColor, BidRange, ChoiceOption, ChoiceStatus, HotelCard, OutcomeKey, SheetLine, Tone};
-pub use crate::protocol_pad::PadThrow;
+pub use crate::protocol_pad::{PadSupport, PadThrow, RumbleKind};
 pub use crate::protocol_poster::{PosterScene, PosterStage};
-pub use crate::protocol_spielwiese::{PadKind, SpielwieseScene, SpielwieseStage};
+pub use crate::protocol_spielwiese::{Minigame, PadKind, SpielwieseScene, SpielwieseStage};
 pub use crate::protocol_zuendstoff::{ZuendstoffScene, ZuendstoffSeat, ZuendstoffStage};
 pub use crate::protocol_letztes_wort::{HostAnswer, LetztesWortPhone, LetztesWortScene, LetztesWortStage};
 pub use crate::protocol_preisfrage::{ArticleView, PreisfrageScene, PreisfrageStage, PriceKeypad, PriceRow, PriceStanding};
@@ -62,6 +62,8 @@ pub enum ServerMsg {
     Error { code: ErrorCode, message: String },
     /// A phone's pad frame, relayed to the TV while the game takes pads.
     Pad { player: PlayerId, seq: u32, at: ServerTime, x: f32, y: f32, buttons: u8, throw: Option<PadThrow> },
+    /// Play a haptic cue on this phone.
+    Rumble { kind: RumbleKind },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]

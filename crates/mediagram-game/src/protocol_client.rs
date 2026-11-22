@@ -4,7 +4,7 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::protocol::{PadThrow, BoardAct, GameKind, GameLength, GameSpeed, QuizMode, ServerTime};
+use crate::protocol::{PadSupport, PadThrow, PlayerId, RumbleKind, BoardAct, GameKind, GameLength, GameSpeed, QuizMode, ServerTime};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "snake_case")]
@@ -29,6 +29,10 @@ pub enum ClientMsg {
         #[serde(default)]
         #[ts(optional)]
         avatar: Option<String>,
+        /// Whether the phone can be a motion controller; older clients leave it out.
+        #[serde(default)]
+        #[ts(optional)]
+        pad: Option<PadSupport>,
     },
     /// Clock sync. `t0` is the client's local time; it is echoed back.
     Ping {
@@ -95,6 +99,18 @@ pub enum Action {
         button: String,
         hand: Vec<u8>,
         table: Option<u8>,
+    },
+    /// A phone has finished calibrating its pad.
+    PadReady,
+    /// TV only: how a minigame ended, best first; a group shares a place.
+    MinigameResult {
+        round: u32,
+        order: Vec<Vec<PlayerId>>,
+    },
+    /// TV only: make one phone rumble.
+    Rumble {
+        player: PlayerId,
+        kind: RumbleKind,
     },
     /// From the drawing board only.
     Board {

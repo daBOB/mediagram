@@ -113,8 +113,8 @@ async fn the_loop_sends_a_pad_without_a_view_flush() {
     let (ph_tx, mut phone) = mpsc::unbounded_channel();
     tx.send(Event::Connect(11, true, tv_tx)).unwrap();
     tx.send(Event::Connect(10, false, ph_tx)).unwrap();
-    tx.send(text(11, ClientMsg::Hello { role: Role::Tv, name: None, token: None, avatar: None })).unwrap();
-    tx.send(text(10, ClientMsg::Hello { role: Role::Phone, name: Some("Ana".into()), token: None, avatar: None })).unwrap();
+    tx.send(text(11, ClientMsg::Hello { role: Role::Tv, name: None, token: None, avatar: None, pad: None })).unwrap();
+    tx.send(text(10, ClientMsg::Hello { role: Role::Phone, name: Some("Ana".into()), token: None, avatar: None, pad: None })).unwrap();
     tx.send(text(11, ClientMsg::Action { action: Action::StartGame })).unwrap();
     tokio::task::yield_now().await;
     while tv.try_recv().is_ok() {}

@@ -30,7 +30,7 @@ impl Game for SpielwieseGame {
     }
 
     fn tv_scene(&self, _view: &ViewCtx) -> TvScene {
-        TvScene::Spielwiese { scene: SpielwieseScene { stage: self.stage } }
+        TvScene::Spielwiese { scene: SpielwieseScene { stage: self.stage.clone(), round_count: 4 } }
     }
 
     fn seats(&self) -> Option<Vec<PlayerId>> {
