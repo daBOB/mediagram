@@ -1,6 +1,6 @@
 //! Pad frames: a phone's stick and buttons, passed on to the TV untouched.
 
-use crate::protocol::{ClientMsg, ErrorCode, Role, ServerMsg, ServerTime};
+use crate::protocol::{Action, ClientMsg, PlayerId, RumbleKind, ErrorCode, Role, ServerMsg, ServerTime};
 use crate::room::{ConnId, Outbox, Room, encode, error};
 
 /// What a frame produced. A relay goes straight to other connections and
@@ -23,6 +23,9 @@ impl Room {
     pub fn handle_frame(&mut self, conn: ConnId, text: &str, now: ServerTime) -> Handled {
         let reply = match serde_json::from_str::<ClientMsg>(text) {
             Ok(pad @ ClientMsg::Pad { .. }) => return Handled::Relay(self.relay_pad(conn, &pad)),
+            Ok(ClientMsg::Action { action: Action::Rumble { player, kind } }) => {
+                return Handled::Relay(self.relay_rumble(conn, player, kind));
+            }
             Ok(msg) => self.handle_msg(conn, msg, now),
             Err(_) => Some(error(ErrorCode::BadMessage, "Nachricht nicht lesbar.".into())),
         };
@@ -40,5 +43,15 @@ impl Room {
         }
         let json = encode(&ServerMsg::Pad { player, seq: *seq, at: *at, x: *x, y: *y, buttons: *buttons, throw: *throw });
         self.conns.iter().filter(|(_, c)| c.role == Some(Role::Tv)).map(|(id, _)| (*id, json.clone())).collect()
+    }
+
+    /// One `ServerMsg::Rumble` to each phone seated as `player`, when the
+    /// sender is a TV and the running game takes pads; empty otherwise.
+    pub(crate) fn relay_rumble(&self, conn: ConnId, player: PlayerId, kind: RumbleKind) -> Outbox {
+        if self.conns.get(&conn).is_none_or(|c| c.role != Some(Role::Tv)) || !self.game.as_ref().is_some_and(|g| g.takes_pads()) {
+            return Vec::new();
+        }
+        let json = encode(&ServerMsg::Rumble { kind });
+        self.conns.iter().filter(|(_, c)| c.role == Some(Role::Phone) && c.player == Some(player)).map(|(id, _)| (*id, json.clone())).collect()
     }
 }

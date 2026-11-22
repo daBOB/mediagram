@@ -2,7 +2,7 @@ use super::sketch::{flushed, start, tv_hello};
 use super::tests::{action, decode, hello, hello_with_pad};
 use super::*;
 use crate::game::{ActionError, ViewCtx};
-use crate::protocol::{GameKind, GameLength, GameSpeed, PadSupport, PhoneScreen, QuizMode, TvScene};
+use crate::protocol::{RumbleKind, GameKind, GameLength, GameSpeed, PadSupport, PhoneScreen, QuizMode, TvScene};
 use crate::room_loop::{Event, room_loop};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -180,4 +180,33 @@ fn other_games_ignore_pad_support() {
     let mut r = two_phones(None, "Lena");
     choose(&mut r, GameKind::MauMau);
     assert_eq!(r.blocked(), None, "a browser phone may play a game that needs no pad");
+}
+
+fn rumble_frame(player: PlayerId) -> String {
+    let action = Action::Rumble { player, kind: RumbleKind::Hit };
+    serde_json::to_string(&ClientMsg::Action { action }).unwrap()
+}
+
+#[test]
+fn the_tv_rumbles_one_player() {
+    let mut r = running();
+    let out = r.handle(11, &rumble_frame(1), 1.0);
+    assert_eq!(out.len(), 1);
+    assert_eq!(out[0].0, 12);
+    assert!(matches!(decode(&out[0].1), ServerMsg::Rumble { kind: RumbleKind::Hit }));
+}
+
+#[test]
+fn a_phone_cannot_rumble_another() {
+    let mut r = running();
+    assert!(r.handle(10, &rumble_frame(1), 1.0).is_empty());
+    let mut idle = super::tests::room(8);
+    start(&mut idle);
+    assert!(idle.handle(11, &rumble_frame(0), 1.0).is_empty());
+}
+
+#[test]
+fn rumble_is_a_relay() {
+    let mut r = running();
+    assert!(matches!(r.handle_frame(11, &rumble_frame(1), 1.0), Handled::Relay(_)));
 }
