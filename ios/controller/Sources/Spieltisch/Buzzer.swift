@@ -16,29 +16,38 @@ final class Buzzer {
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
         case "hit":
-            impact(.rigid)
+            impact(.rigid, intensity: 0.5)
         case "bump":
             impact(.medium)
         case "crash":
-            impact(.heavy)
-            impact(.heavy, after: 0.08)
+            impact(.heavy, twice: true)
         case "throw":
             impact(.soft)
         case "miss":
-            impact(.light)
-            impact(.light, after: 0.08)
+            impact(.light, twice: true)
         default:
             break
         }
     }
 
-    /// The second tap of a pair is delayed so the Taptic Engine does not fuse the two into one.
-    private func impact(_ style: UIImpactFeedbackGenerator.FeedbackStyle, after delay: TimeInterval = 0) {
-        let fire = { UIImpactFeedbackGenerator(style: style).impactOccurred() }
-        if delay == 0 {
-            fire()
-        } else {
-            DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: fire)
+    /// Gap between the two taps of a pair. Short enough to read as one event, long enough that the
+    /// Taptic Engine does not fuse them into a single tap.
+    private static let secondTapGap: TimeInterval = 0.08
+
+    /// One generator per call: it is prepared before the first tap and captured for the second, so the
+    /// delayed tap does not pay the cold-start latency that would push it past the gap.
+    private func impact(
+        _ style: UIImpactFeedbackGenerator.FeedbackStyle,
+        intensity: CGFloat = 1,
+        twice: Bool = false
+    ) {
+        let generator = UIImpactFeedbackGenerator(style: style)
+        generator.prepare()
+        generator.impactOccurred(intensity: intensity)
+        if twice {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Buzzer.secondTapGap) {
+                generator.impactOccurred(intensity: intensity)
+            }
         }
     }
 }
