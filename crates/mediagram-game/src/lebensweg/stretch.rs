@@ -1,123 +1,66 @@
-//! Which spaces come twice on a stretched board. Each stretch keeps its
-//! length (`round(m × more)`); the copies are picked one at a time so that every
-//! kind of space keeps its running total at `more` × the original's along the
-//! board: paydays and life fields by count, money fields by amount, each
-//! career's fields apart. Bots measured why each part is needed: copies spread
-//! by position gave a fork branch a second payday (+11 points), copies counted
-//! instead of weighed doubled a career's 125,000 field (+15).
+//! Which fields come twice on a stretched board. Each stretch keeps its kinds
+//! in order and grows to `round(n × more)` fields; the copies are picked one at
+//! a time so that every kind keeps its running count at `more` × the
+//! original's along the board. A fork's branches never get a second Zahltag:
+//! on the 2000 board one extra payday on one branch made it win 11 points more.
 
 use std::collections::HashMap;
 
-use super::cards::Perk;
-use super::spaces::{space, Effect};
-
-/// What makes two spaces the same kind for the balance: the effect, and for a
-/// career field whose career collects.
-type Class = (u8, Option<Perk>);
-
-fn class(e: Effect) -> Class {
-    let perk = if let Effect::Career(p, _) = e { Some(p) } else { None };
-    let tag = match e {
-        Effect::Payday => 0,
-        Effect::Life => 1,
-        Effect::Baby(_) => 2,
-        Effect::Collect(_) => 3,
-        Effect::Pay(_) => 4,
-        Effect::Career(..) => 5,
-        Effect::Taxes => 6,
-        Effect::Car(_) => 7,
-        Effect::Home(_) => 8,
-        Effect::MissTurn => 9,
-        Effect::NightSchool => 10,
-        Effect::NewCareer => 11,
-        Effect::TradeSalary => 12,
-        Effect::SpinAgainIfBehind => 13,
-        Effect::StockBoom => 14,
-        Effect::StockCrash => 15,
-    };
-    (tag, perk)
-}
-
-/// Money fields weigh their amount, every other space one.
-fn weight(e: Effect) -> f64 {
-    match e {
-        Effect::Collect(a) | Effect::Pay(a) | Effect::Career(_, a) | Effect::Car(a) | Effect::Home(a) => a as f64,
-        _ => 1.0,
-    }
-}
+use super::board::{kind_of, Kind};
 
 pub struct Stretcher {
     more: f64,
-    total: HashMap<Class, f64>,
-    /// Weight of the original's spaces passed so far, and of the fields made from them.
-    seen: HashMap<Class, f64>,
-    made: HashMap<Class, f64>,
+    total: HashMap<Kind, f64>,
+    /// The original's fields of each kind passed so far, and the fields made from them.
+    seen: HashMap<Kind, f64>,
+    made: HashMap<Kind, f64>,
 }
 
 impl Stretcher {
-    /// `stretches` are every stretch of the board, in board order.
-    pub fn new(more: f64, stretches: &[(u8, u8)]) -> Self {
+    /// `seqs` are every stretch of the board, in board order.
+    pub fn new(more: f64, seqs: &[&str]) -> Self {
         let mut total = HashMap::new();
-        for &(a, b) in stretches {
-            for id in a..=b {
-                let e = space(id).0;
-                *total.entry(class(e)).or_insert(0.0) += weight(e);
-            }
+        for c in seqs.iter().flat_map(|s| s.chars()) {
+            *total.entry(kind_of(c)).or_insert(0.0) += 1.0;
         }
         Self { more, total, seen: HashMap::new(), made: HashMap::new() }
     }
 
-    pub fn stretch(&mut self, range: (u8, u8)) -> Vec<u8> {
-        self.place(&[range]).remove(0)
-    }
-
-    /// A fork's two branches, placed together; a branch's payday never comes
-    /// twice (one extra payday on one branch made it win 11 points more).
-    pub fn stretch_pair(&mut self, a: (u8, u8), b: (u8, u8)) -> [Vec<u8>; 2] {
-        let mut v = self.place(&[a, b]);
-        let second = v.remove(1);
-        [v.remove(0), second]
-    }
-
-    fn place(&mut self, ranges: &[(u8, u8)]) -> Vec<Vec<u8>> {
-        let ids: Vec<Vec<u8>> = ranges.iter().map(|&(a, b)| (a..=b).collect()).collect();
-        let mut extra: Vec<usize> = ids.iter().map(|v| ((v.len() as f64 * self.more).round() as usize).max(1) - v.len()).collect();
-        for &id in ids.iter().flatten() {
-            let e = space(id).0;
-            *self.seen.entry(class(e)).or_insert(0.0) += weight(e);
-            *self.made.entry(class(e)).or_insert(0.0) += weight(e);
+    /// One stretch, or a fork's two branches placed together.
+    pub fn stretch(&mut self, seqs: &[&str]) -> Vec<Vec<Kind>> {
+        let kinds: Vec<Vec<Kind>> = seqs.iter().map(|s| s.chars().map(kind_of).collect()).collect();
+        let mut extra: Vec<usize> = kinds.iter().map(|v| ((v.len() as f64 * self.more).round() as usize).max(v.len()) - v.len()).collect();
+        for &k in kinds.iter().flatten() {
+            *self.seen.entry(k).or_insert(0.0) += 1.0;
+            *self.made.entry(k).or_insert(0.0) += 1.0;
         }
-        let fork = ids.len() == 2;
-        let mut twice: Vec<u8> = Vec::new();
-        while let Some(r) = (0..ids.len()).find(|&r| extra[r] > 0) {
-            let pick = ids[r]
-                .iter()
-                .copied()
-                .filter(|id| !twice.contains(id) && !(fork && space(*id).0 == Effect::Payday))
-                .min_by(|&x, &y| self.gain(x).total_cmp(&self.gain(y)).then(spread(&ids[r], &twice, y).cmp(&spread(&ids[r], &twice, x))));
-            let Some(id) = pick else { break };
-            let e = space(id).0;
-            *self.made.entry(class(e)).or_insert(0.0) += weight(e);
-            twice.push(id);
+        let fork = kinds.len() == 2;
+        let mut twice: Vec<(usize, usize)> = Vec::new();
+        while let Some(r) = (0..kinds.len()).find(|&r| extra[r] > 0) {
+            let pick = (0..kinds[r].len())
+                .filter(|&i| !twice.contains(&(r, i)) && !(fork && kinds[r][i] == Kind::Payday))
+                .min_by(|&x, &y| self.gain(kinds[r][x]).total_cmp(&self.gain(kinds[r][y])).then(spread(r, &twice, y).cmp(&spread(r, &twice, x))));
+            let Some(i) = pick else { break };
+            *self.made.entry(kinds[r][i]).or_insert(0.0) += 1.0;
+            twice.push((r, i));
             extra[r] -= 1;
         }
-        ids.iter().map(|v| v.iter().flat_map(|&id| std::iter::repeat_n(id, 1 + usize::from(twice.contains(&id)))).collect()).collect()
+        kinds.iter().enumerate()
+            .map(|(r, v)| v.iter().enumerate().flat_map(|(i, &k)| std::iter::repeat_n(k, 1 + usize::from(twice.contains(&(r, i))))).collect())
+            .collect()
     }
 
-    /// How much a copy of `id` moves its class away from `more` × its share so
-    /// far (negative: closer), relative to the class's total. Looking ahead to
-    /// the board's end as well was tried: Profisport +12, IT-Beratung −10 points.
-    fn gain(&self, id: u8) -> f64 {
-        let e = space(id).0;
-        let c = class(e);
-        let target = self.more * self.seen[&c];
-        let made = self.made[&c];
-        ((made + weight(e) - target).abs() - (made - target).abs()) / (self.more * self.total[&c])
+    /// How much a copy of a `k` field moves its kind away from `more` × its
+    /// count so far (negative: closer), relative to the kind's total.
+    fn gain(&self, k: Kind) -> f64 {
+        let target = self.more * self.seen[&k];
+        let made = self.made[&k];
+        ((made + 1.0 - target).abs() - (made - target).abs()) / (self.more * self.total[&k])
     }
 }
 
-/// Distance to the nearest space already doubled in this stretch: ties go to
-/// the space farthest from the other copies.
-fn spread(ids: &[u8], twice: &[u8], id: u8) -> usize {
-    twice.iter().filter(|t| ids.contains(t)).map(|&t| usize::from(t.abs_diff(id))).min().unwrap_or(usize::MAX)
+/// Distance to the nearest field already doubled in this stretch: ties go to
+/// the field farthest from the other copies.
+fn spread(r: usize, twice: &[(usize, usize)], i: usize) -> usize {
+    twice.iter().filter(|t| t.0 == r).map(|t| t.1.abs_diff(i)).min().unwrap_or(usize::MAX)
 }

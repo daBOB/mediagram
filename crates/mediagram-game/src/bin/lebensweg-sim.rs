@@ -1,31 +1,29 @@
 //! Plays many Lebensweg games with bots on the original board (original money)
-//! and on ours (stretched by --more), and prints how often each route, habit
+//! and on ours (stretched by --more), and prints how often each way, habit
 //! and career wins against its fair share (1.00 = fair), for tuning the numbers.
 //!
 //! cargo run --release -p mediagram-game --bin lebensweg-sim -- \
-//!   [--games 2000] [--players 2,4,6] [--more 1.3] [--gap 50]
+//!   [--games 2000] [--players 2,4,6] [--more 1.3]
 //!
-//! --fields prints the stretched board's fields in order instead (for writing their texts).
+//! --fields prints the stretched board's fields in order instead.
 
 use mediagram_game::lebensweg::board::Board;
-use mediagram_game::lebensweg::cards::CAREERS;
-use mediagram_game::lebensweg::spaces::space;
+use mediagram_game::lebensweg::cards::CARDS;
 use mediagram_game::lebensweg::play::{play, Record};
-use mediagram_game::lebensweg::rules::{Home, Rules};
+use mediagram_game::lebensweg::rules::Rules;
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let flag = |name: &str| args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).cloned();
     let games: u64 = flag("--games").map_or(2000, |v| v.parse().expect("--games N"));
     let players: Vec<usize> = flag("--players").unwrap_or("2,4,6".into()).split(',').map(|p| p.parse().expect("--players 2,4,6")).collect();
-    let gap: u32 = flag("--gap").map_or(Rules::default().gap_per_mille, |v| v.parse().expect("--gap per mille"));
     let more: f64 = flag("--more").map_or(Rules::default().more, |v| v.parse().expect("--more 1.3"));
     if args.iter().any(|a| a == "--fields") {
         return print_fields(more);
     }
-    let boards = [("original", Rules { more: 1.0, gap_per_mille: gap, ..Rules::default() }), ("ours", Rules { more, gap_per_mille: gap, ..Rules::default() })];
-    println!("{games} games per row; spinner gap {gap} ‰; ours stretched × {more}\n");
-    println!("| Board | Players | Minutes p50 (p10–p90) | Spins / player | Studium / Ausbildung | Familie / Abenteuer | Riskant / Sicher | Villa / Landhaus | Insured / not | Stock / not | Winner worth p50 | Ends in debt | Pile empty at |");
+    let boards = [("original", Rules { more: 1.0, ..Rules::default() }), ("ours", Rules { more, ..Rules::default() })];
+    println!("{games} games per row; ours stretched × {more}\n");
+    println!("| Board | Players | Minutes p50 (p10–p90) | Turns / player | Studium / Ausbildung | Hochzeit ja / nein | Kinder ja / nein | Freie Fahrt / Krise | Vorruhestand ja / nein | Geldanlage / keine | Haus / keins | Winner worth p50 | Seats with loans |");
     println!("|---|---|---|---|---|---|---|---|---|---|---|---|---|");
     let mut careers = Vec::new();
     for (name, rules) in &boards {
@@ -37,7 +35,7 @@ fn main() {
             }
         }
     }
-    println!("\nCareers retired from, 4 players (win vs fair): {}", CAREERS.iter().map(|c| c.name).collect::<Vec<_>>().join(" / "));
+    println!("\nCareers retired with, 4 players (win vs fair):");
     for (name, r) in careers {
         println!("- {name}: {r}");
     }
@@ -71,35 +69,30 @@ fn quantile(mut v: Vec<f64>, q: f64) -> f64 {
 
 fn row(name: &str, n: usize, recs: &[Record]) -> String {
     let minutes: Vec<f64> = recs.iter().map(|r| r.seconds / 60.0).collect();
-    let fork = |i: usize| move |r: &Record, p: usize| r.forks[p][i].map(|b| b == 0);
+    let way = |i: usize| move |r: &Record, p: usize| r.ways[p][i].map(|b| b == 0);
     let seats = (recs.len() * n) as f64;
-    let debt = recs.iter().map(|r| r.debt).sum::<usize>() as f64 / seats;
-    let pile: Vec<f64> = recs.iter().filter_map(|r| r.pile_empty_at).collect();
+    let loans = recs.iter().map(|r| r.loans).sum::<usize>() as f64 / seats;
     let winners: Vec<f64> = recs.iter().map(|r| r.worth[r.winner] as f64 / 1000.0).collect();
     format!(
-        "| {name} | {n} | {:.0} ({:.0}–{:.0}) | {:.0} | {} | {} | {} | {} | {} | {} | {:.0}k | {:.1} % | {} |",
+        "| {name} | {n} | {:.0} ({:.0}–{:.0}) | {:.0} | {} | {} | {} | {} | {} | {} | {} | {:.0}k | {:.0} % |",
         quantile(minutes.clone(), 0.5), quantile(minutes.clone(), 0.1), quantile(minutes, 0.9),
-        recs.iter().map(|r| r.spins as f64).sum::<f64>() / seats,
-        pair(recs, &fork(0)), pair(recs, &fork(1)), pair(recs, &fork(2)),
-        pair(recs, &|r, p| r.home[p].map(|h| h == Home::Villa)),
-        pair(recs, &|r, p| Some(r.insure[p])), pair(recs, &|r, p| Some(r.stock[p])),
-        quantile(winners, 0.5), 100.0 * debt,
-        if pile.is_empty() { "never".into() } else { format!("{:.0} % ({:.0} % of games)", 100.0 * quantile(pile.clone(), 0.5), 100.0 * pile.len() as f64 / recs.len() as f64) },
+        recs.iter().map(|r| r.turns as f64).sum::<f64>() / seats,
+        pair(recs, &way(0)), pair(recs, &way(1)), pair(recs, &way(2)), pair(recs, &way(3)), pair(recs, &way(4)),
+        pair(recs, &|r, p| Some(r.invest[p])), pair(recs, &|r, p| Some(r.house[p])),
+        quantile(winners, 0.5), 100.0 * loans,
     )
 }
 
 fn career_row(recs: &[Record]) -> String {
-    (0..CAREERS.len()).map(|c| fair(recs, &|r, p| r.career[p] == Some(c))).collect::<Vec<_>>().join(" / ")
+    CARDS.careers.iter().enumerate().map(|(c, k)| format!("{} {}", k.title, fair(recs, &|r, p| r.career[p] == Some(c)))).collect::<Vec<_>>().join(" · ")
 }
 
-/// One row per field: the original space it repeats, and which copy of it this is.
+/// One row per field: its stretch, kind and age.
 fn print_fields(more: f64) {
     let board = Board::new(more);
-    println!("| # | Stretch | Age | Space | Copy | Effect | Text |\n|---|---|---|---|---|---|---|");
+    println!("| # | Stretch | Branch | Kind | Age |\n|---|---|---|---|---|");
     for (i, f) in board.fields.iter().enumerate() {
-        let (effect, text) = f.space.map_or(("Stop".into(), f.name), |s| (format!("{:?}", space(s).0), space(s).1));
-        let copy = f.space.map_or(1, |s| board.fields[..=i].iter().filter(|g| g.space == Some(s)).count());
         let cell = |v: Option<u8>| v.map_or(String::new(), |v| v.to_string());
-        println!("| {i} | {} | {} | {} | {copy} | {effect} | {text} |", f.name, cell(f.age), cell(f.space));
+        println!("| {i} | {} | {} | {:?} | {} |", f.name, cell(f.branch), f.kind, cell(f.age));
     }
 }

@@ -1,49 +1,24 @@
-use super::board::{Board, Kind, MORE};
+use super::board::{Board, Kind, Stop};
 use super::walk::{walk, Halt};
 
-fn first(b: &Board, name: &str) -> usize {
-    b.fields.iter().position(|f| f.name == name).unwrap()
-}
-
 #[test]
-fn start_is_a_fork_so_the_first_move_needs_a_choice() {
-    let b = Board::new(MORE);
-    let w = walk(&b, b.start(), 7, None, None);
-    assert_eq!((w.to, w.halt, w.path.len()), (b.start(), Halt::Fork { left: 7 }, 0));
-}
-
-#[test]
-fn the_short_path_runs_into_the_career_stop_whatever_was_spun() {
-    let b = Board::new(MORE);
-    let w = walk(&b, b.start(), 10, Some(1), None);
-    assert_eq!(b.fields[w.to].name, "Berufswahl");
-    assert_eq!((w.halt, w.path.len()), (Halt::Stop, 5), "four Ausbildung fields, then the STOP");
-}
-
-#[test]
-fn a_payday_pays_when_passed_and_when_landed_on() {
+fn landing_on_a_zahltag_is_told_apart_from_passing_it() {
     let b = Board::new(1.0);
-    let from = first(&b, "Beruf") - 1;
-    let to_payday = (from + 1..).find(|&f| b.fields[f].kind == Kind::Payday).unwrap() - from;
-    assert_eq!(walk(&b, from, to_payday as u8, None, None).paydays, 1, "landed");
-    assert_eq!(walk(&b, from, to_payday as u8 + 1, None, None).paydays, 1, "passed");
-    assert_eq!(walk(&b, from, to_payday as u8 - 1, None, None).paydays, 0);
+    // Ausbildung (branch 1 at Start) begins with a Zahltag
+    let landed = walk(&b, b.start(), 1, Some(1));
+    assert_eq!((landed.paydays, landed.landed_on_payday(&b)), (1, true));
+    let passed = walk(&b, b.start(), 2, Some(1));
+    assert_eq!((passed.paydays, passed.landed_on_payday(&b)), (1, false));
+    assert_eq!(b.fields[passed.to].kind, Kind::Action);
 }
 
 #[test]
-fn a_fork_on_the_way_halts_with_the_steps_left_and_the_branch_finishes_the_move() {
-    let b = Board::new(MORE);
-    let fork = first(&b, "Familienweg") - 1;
-    let w = walk(&b, fork - 2, 6, None, None);
-    assert_eq!((w.to, w.halt), (fork, Halt::Fork { left: 4 }));
-    let on = walk(&b, fork, 4, Some(1), None);
-    assert_eq!((b.fields[on.to].name, on.halt), ("Abenteuerweg", Halt::Landed));
-}
-
-#[test]
-fn the_last_fork_is_the_retirement_choice_and_a_home_ends_the_race() {
-    let b = Board::new(MORE);
-    let last = first(&b, "Villa am See") - 1;
-    let w = walk(&b, last, 9, Some(1), None);
-    assert_eq!((b.fields[w.to].name, w.halt, w.path.len()), ("Landhaus", Halt::Home, 1));
+fn a_walk_halts_at_a_fork_without_a_way_at_a_stop_and_at_the_end() {
+    let b = Board::new(1.0);
+    assert_eq!(walk(&b, b.start(), 5, None).halt, Halt::Fork { left: 5 });
+    let to_exam = walk(&b, b.start(), 10, Some(0));
+    assert_eq!((to_exam.halt, b.fields[to_exam.to].stop), (Halt::Stop, Some(Stop::Exam)));
+    assert_eq!(to_exam.path.len(), 8, "seven Studium fields, then the exam");
+    let before_end = b.fields.iter().position(|f| f.next.iter().any(|&n| b.is_end(n))).unwrap();
+    assert_eq!(walk(&b, before_end, 10, None).halt, Halt::Home);
 }

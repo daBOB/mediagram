@@ -1,101 +1,79 @@
-use super::board::{Board, Kind, MORE};
+use std::collections::HashMap;
 
-fn spaces(board: &Board) -> Vec<u8> {
-    board.fields.iter().filter_map(|f| f.space).collect()
-}
+use super::board::{Board, Kind, Stop, FORKS, MORE};
 
-#[test]
-fn at_factor_one_the_board_is_the_originals_spaces_in_order() {
-    let b = Board::new(1.0);
-    let original: Vec<u8> = (1..=146).filter(|s| ![11, 25, 36, 81].contains(s)).collect();
-    assert_eq!(spaces(&b), original);
-    assert_eq!(b.fields.len(), 148, "142 spaces, 4 STOPs (Start, Berufswahl, Hochzeit, Hauskauf), 2 homes");
-}
-
-#[test]
-fn stretched_every_space_comes_once_or_twice_in_order() {
-    let b = Board::new(MORE);
-    assert_eq!(b.fields.len(), 192);
-    let s = spaces(&b);
-    assert!(s.windows(2).all(|w| w[0] <= w[1]), "order kept");
-    for id in (1..=146).filter(|s| ![11, 25, 36, 81].contains(s)) {
-        let n = s.iter().filter(|&&x| x == id).count();
-        assert!((1..=2).contains(&n), "space {id} comes {n} times");
+fn count(b: &Board) -> HashMap<Kind, usize> {
+    let mut c = HashMap::new();
+    for f in &b.fields {
+        *c.entry(f.kind).or_insert(0) += 1;
     }
+    c
 }
 
-#[test]
-fn the_field_colours_follow_the_spaces() {
-    let b = Board::new(1.0);
-    let count = |k: Kind| b.fields.iter().filter(|f| f.kind == k).count();
-    assert_eq!((count(Kind::Payday), count(Kind::Baby), count(Kind::Life)), (21, 8, 29));
-}
-
-#[test]
-fn the_path_forks_four_times_and_ends_in_two_homes() {
-    let b = Board::new(MORE);
-    let forks: Vec<&str> = b.fields.iter().filter(|f| f.next.len() == 2).map(|f| f.name).collect();
-    assert_eq!(forks, ["Start", "Kinder", "Kreuzung", "Ruhestand naht"]);
-    let ends: Vec<&str> = b.fields.iter().enumerate().filter(|(i, _)| b.is_end(*i)).map(|(_, f)| f.name).collect();
-    assert_eq!(ends, ["Villa am See", "Landhaus"]);
-}
-
-#[test]
-fn every_route_from_start_reaches_a_home_moving_forward() {
-    let b = Board::new(MORE);
-    for choices in 0..16u32 {
-        let (mut at, mut fork, mut steps) = (b.start(), 0, 0);
-        while !b.is_end(at) {
-            let next = &b.fields[at].next;
-            let pick = if next.len() == 2 { fork += 1; (choices >> (fork - 1)) as usize & 1 } else { 0 };
-            assert!(next[pick] > at, "field {at} leads back");
-            at = next[pick];
-            steps += 1;
+/// Every route from Start to the end: the fields entered on it (STOPs and the finish counted, Start not).
+fn routes(b: &Board) -> Vec<usize> {
+    fn go(b: &Board, at: usize, len: usize, out: &mut Vec<usize>) {
+        match b.fields[at].next.as_slice() {
+            [] => out.push(len),
+            next => next.iter().for_each(|&n| go(b, n, len + 1, out)),
         }
-        assert!(steps > 100, "route {choices:04b} is only {steps} steps");
+    }
+    let mut out = Vec::new();
+    go(b, b.start(), 0, &mut out);
+    out
+}
+
+#[test]
+fn at_factor_one_the_board_is_the_users_2021_board() {
+    let b = Board::new(1.0);
+    let c = count(&b);
+    let want = [(Kind::Action, 60), (Kind::Payday, 16), (Kind::Invest, 10), (Kind::Friend, 8), (Kind::House, 8), (Kind::Career, 7), (Kind::Pet, 5), (Kind::Baby, 2), (Kind::Twins, 1), (Kind::Stop, 7)];
+    for (k, n) in want {
+        assert_eq!(c.get(&k), Some(&n), "{k:?}");
+    }
+    assert_eq!(b.fields.len(), 124, "117 fields, 5 STOPPs, the finish, and Start");
+    let r = routes(&b);
+    assert_eq!((r.iter().min(), r.iter().max()), (Some(&67), Some(&95)), "the photo's shortest and longest route");
+    assert_eq!(r.len(), 32, "five forks, two ways each");
+}
+
+#[test]
+fn every_route_ends_at_ruhestand_and_every_fork_follows_its_stop() {
+    for more in [1.0, MORE] {
+        let b = Board::new(more);
+        let ends: Vec<usize> = (0..b.fields.len()).filter(|&f| b.is_end(f)).collect();
+        assert_eq!(ends.len(), 1);
+        assert_eq!(b.fields[ends[0]].stop, Some(Stop::Retire));
+        for (k, &stop) in FORKS.iter().enumerate() {
+            let at = b.fields.iter().position(|f| f.stop == Some(stop)).unwrap();
+            let next = &b.fields[at].next;
+            assert_eq!(next.len(), 2, "{stop:?} splits the road");
+            for (i, &n) in next.iter().enumerate() {
+                assert_eq!((b.fields[n].fork, b.fields[n].branch), (Some(k), Some(i as u8)), "{stop:?} branch {i}");
+            }
+        }
+        let exam = b.fields.iter().find(|f| f.stop == Some(Stop::Exam)).unwrap();
+        assert_eq!((exam.fork, exam.branch), (Some(0), Some(0)), "only the Studium cars pass the exam");
     }
 }
 
 #[test]
-fn stops_carry_their_age_and_the_homes_are_at_67() {
-    let b = Board::new(MORE);
-    let stops: Vec<(&str, Option<u8>)> = b.fields.iter().filter(|f| f.kind == Kind::Stop).map(|f| (f.name, f.age)).collect();
-    assert_eq!(stops, [("Start", Some(18)), ("Berufswahl", Some(22)), ("Hochzeit", Some(27)), ("Hauskauf", Some(31)), ("Villa am See", Some(67)), ("Landhaus", Some(67))]);
-}
-
-#[test]
-fn the_deck_is_the_originals_36_cards_and_25_tokens_worth_650_000() {
-    use super::cards::{CAREERS, HOUSES, SALARIES, STOCKS, TOKENS};
-    assert_eq!(CAREERS.len() + HOUSES.len() + SALARIES.len() + STOCKS.len(), 36);
-    assert_eq!(TOKENS.iter().map(|t| t.value).sum::<i64>(), 650_000);
-    assert_eq!(CAREERS.iter().filter(|c| c.degree).count(), 2);
-}
-
-#[test]
-fn stretched_each_careers_fields_end_within_one_field_of_1_3_times_and_paydays_grow_1_3() {
-    use super::cards::Perk;
-    use super::spaces::{space, Effect};
-    let amounts = |b: &Board, perk: Perk| -> Vec<i64> {
-        b.fields.iter().filter_map(|f| f.space).filter_map(|id| match space(id).0 {
-            Effect::Career(p, a) if p == perk => Some(a),
-            _ => None,
-        }).collect()
-    };
-    let (orig, ours) = (Board::new(1.0), Board::new(MORE));
-    for perk in [Perk::Art, Perk::Sport, Perk::Repair, Perk::Medicine, Perk::Stage, Perk::Sales, Perk::Teaching] {
-        let (o, s) = (amounts(&orig, perk), amounts(&ours, perk));
-        let off = (s.iter().sum::<i64>() as f64 - MORE * o.iter().sum::<i64>() as f64).abs();
-        // Fields are whole: Medizin's 5,000/5,000/25,000/100,000 cannot make × 1.3 exactly.
-        assert!(off <= *o.iter().max().unwrap() as f64, "{perk:?}: {off} off");
+fn stretched_every_kind_keeps_its_share_and_no_branch_gets_a_second_zahltag() {
+    let (one, b) = (Board::new(1.0), Board::new(MORE));
+    assert_eq!(b.fields.len(), 160);
+    let (c1, c) = (count(&one), count(&b));
+    for (k, n) in &c1 {
+        if *k != Kind::Stop {
+            let want = *n as f64 * MORE;
+            assert!((c[k] as f64 - want).abs() <= 2.0, "{k:?}: {} fields, {want:.1} wanted", c[k]);
+        }
     }
-    let paydays = |b: &Board| b.fields.iter().filter(|f| f.kind == Kind::Payday).count() as f64;
-    assert!((paydays(&ours) / paydays(&orig) - MORE).abs() < 0.1);
-}
-
-#[test]
-fn no_fork_branch_gets_a_second_payday() {
-    let b = Board::new(MORE);
-    for name in ["Ausbildung", "Familienweg", "Abenteuerweg", "Riskanter Weg", "Sicherer Weg"] {
-        assert_eq!(b.fields.iter().filter(|f| f.name == name && f.kind == Kind::Payday).count(), 1, "{name}");
+    let paydays = |b: &Board, k: usize, br: u8| b.fields.iter().filter(|f| f.fork == Some(k) && f.branch == Some(br) && f.kind == Kind::Payday).count();
+    for k in 0..FORKS.len() {
+        for br in 0..2 {
+            assert_eq!(paydays(&b, k, br), paydays(&one, k, br), "fork {k} branch {br}");
+        }
     }
+    let r = routes(&b);
+    assert!(r.iter().all(|&n| (85..=125).contains(&n)), "{r:?}");
 }

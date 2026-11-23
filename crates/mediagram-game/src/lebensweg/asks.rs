@@ -2,31 +2,45 @@
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Question {
-    /// Spin, or first buy something (only at the start of a turn).
+    /// Spin: to move, at the exam, or at Lebensmitte.
     Turn,
+    /// Before the first spin, each player in turn: Hochschule (branch 0) or Beruf.
+    Path,
+    /// A fork reached with no way picked (not on the 2021 board, where a STOP picks every way).
     Fork,
+    Wedding,
+    Family,
+    RetireEarly,
+    /// Which career card to keep (with Keep: the old one may stay).
     Career,
-    Salary,
-    NightSchool,
-    TradeSalary,
-    Steal,
-    HomeInsurance,
+    /// Haus field: buy, sell or neither.
+    House,
+    /// Which of the two drawn houses to buy.
+    HouseCard,
+    /// Which house to sell.
+    Sell,
+    /// Geldanlage: a free number, or not now.
+    Invest,
+    /// Geldanlage again: one level up (Yes) or move to a free number.
+    InvestAgain,
+    /// An Aktion card asks who pays or is paid, or who spins against the player.
+    Player,
+    /// An Aktion card with A or B.
+    Choice,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Opt {
     Spin,
-    CarInsurance,
-    HomeInsurance,
-    Stock,
-    /// Profisport: four tokens for the top salary.
-    SportTrade,
-    /// Lehramt: a second career for its perk.
-    SecondCareer,
     Branch(u8),
     Card(usize),
     Keep,
     Player(usize),
+    Number(u8),
+    Buy,
+    Sell,
+    A,
+    B,
     Yes,
     No,
 }

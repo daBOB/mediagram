@@ -1,51 +1,49 @@
-//! The original's money and counts, and how the stretched board scales them.
+//! The original's money and counts (2021 edition, Hasbro F0800), and how the
+//! stretched board scales them.
 
 use super::board::MORE;
 
-/// The original's numbers (2000 rulebook unless noted), before `more` scales
-/// the one-off ones (`Rules::once`).
+/// The original's numbers, before `more` scales the one-off ones (`Rules::once`).
+/// What a field, a card or a spin pays is not scaled: the stretched board has
+/// `more` times as many of those.
 #[derive(Debug, Clone)]
 pub struct Rules {
-    /// Board stretch; one-off amounts and token counts scale with it.
+    /// Board stretch; one-off amounts scale with it.
     pub more: f64,
     pub start_cash: i64,
-    /// Studium: two loans' worth, paid before the first move.
+    /// Hochschule, paid at once on choosing it.
     pub tuition: i64,
+    /// The exam passes from this number up; below it, spin again next turn.
+    pub pass_mark: u8,
+    /// Ja at Hochzeit? and at Nachwuchs?, each.
+    pub family: i64,
+    pub invest_price: i64,
+    /// What an investment pays each time its number comes up, level by level; the last level repeats.
+    pub invest_levels: [i64; 5],
+    /// Borrowed in whole loans when the cash runs out.
     pub loan: i64,
-    /// Per loan, due when it is repaid at retirement.
-    pub interest: i64,
-    pub car_insurance: i64,
-    pub stock_price: i64,
-    /// Per spin of the stock's number, any player's spin.
-    pub stock_payout: i64,
-    pub police_fine: i64,
-    pub art_sale: i64,
-    pub repair_fee: i64,
-    pub commission: i64,
-    /// Tokens set aside for the richest at the Villa am See.
-    pub estate_tokens: usize,
-    /// How often the spinner stops between two numbers, per mille (the clone's
-    /// wheel: 164; a tuning knob, measured with bots).
-    pub gap_per_mille: u32,
+    /// What each loan costs at the end.
+    pub loan_back: i64,
+    /// Every peg in the car (not the driver) at the end.
+    pub peg_value: i64,
+    /// At Ruhestand by order of arrival; the original seats 4, the 5th and 6th get the 4th's (user, 2026-11-22).
+    pub bonus: [i64; 6],
 }
 
 impl Default for Rules {
     fn default() -> Self {
         Self {
             more: MORE,
-            start_cash: 10_000,
-            tuition: 40_000,
-            loan: 20_000,
-            interest: 5_000,
-            car_insurance: 10_000,
-            stock_price: 50_000,
-            stock_payout: 10_000,
-            police_fine: 5_000,
-            art_sale: 10_000,
-            repair_fee: 50_000,
-            commission: 5_000,
-            estate_tokens: 4,
-            gap_per_mille: 50,
+            start_cash: 250_000,
+            tuition: 100_000,
+            pass_mark: 3,
+            family: 50_000,
+            invest_price: 50_000,
+            invest_levels: [10_000, 20_000, 30_000, 40_000, 50_000],
+            loan: 50_000,
+            loan_back: 60_000,
+            peg_value: 50_000,
+            bonus: [200_000, 100_000, 50_000, 10_000, 10_000, 10_000],
         }
     }
 }
@@ -55,8 +53,5 @@ impl Rules {
     /// charges `more` times as often, so what happens once grows with it.
     pub fn once(&self, amount: i64) -> i64 {
         (amount as f64 * self.more / 1_000.0).round() as i64 * 1_000
-    }
-    pub fn once_count(&self, n: usize) -> usize {
-        (n as f64 * self.more).round() as usize
     }
 }
