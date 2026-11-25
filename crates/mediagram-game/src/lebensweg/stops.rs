@@ -72,7 +72,7 @@ impl Game {
         let place = t.arrived;
         t.arrived += 1;
         t.seats[p].retired = Some(place);
-        let bonus = t.rules.once(t.rules.bonus[place.min(t.rules.bonus.len() - 1)]);
+        let bonus = t.rules.bonus[place.min(t.rules.bonus.len() - 1)];
         t.seats[p].cash += bonus;
         t.say(p, format!("Ruhestand, als {}.: +{bonus}", place + 1));
         if t.seats.iter().all(|s| s.retired.is_some()) {

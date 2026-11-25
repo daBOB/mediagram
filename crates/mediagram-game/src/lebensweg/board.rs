@@ -11,7 +11,7 @@ use ts_rs::TS;
 use super::layout::{Part, PARTS};
 use super::stretch::Stretcher;
 
-/// The factor the user's board uses: more fields, same mix (2026-11-12).
+/// The factor the user's board uses: more fields for a longer game (2026-11-12).
 pub const MORE: f64 = 1.3;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]

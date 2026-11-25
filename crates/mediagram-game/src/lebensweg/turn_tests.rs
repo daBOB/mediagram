@@ -301,7 +301,7 @@ fn ruhestand_pays_by_arrival_and_the_end_counts_houses_pegs_and_loans() {
     assert!(g.over && g.ask().is_none());
     let sale = g.table.rules.once(CARDS.houses[0].black);
     let got: Vec<i64> = cash(&g).iter().zip(&was).map(|(a, b)| a - b).collect();
-    assert_eq!(got, [260 + sale / K + 2 * 50 - 60, 130, 65, 13], "bonus × 1.3 by arrival; house, pegs, loan");
+    assert_eq!(got, [200 + sale / K + 2 * 50 - 60, 100, 50, 10], "the bonus by arrival, not scaled; house, pegs, loan");
 }
 
 #[test]

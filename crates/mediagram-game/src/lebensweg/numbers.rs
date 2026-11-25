@@ -27,6 +27,8 @@ pub struct Rules {
     /// Every peg in the car (not the driver) at the end.
     pub peg_value: i64,
     /// At Ruhestand by order of arrival; the original seats 4, the 5th and 6th get the 4th's (user, 2026-11-22).
+    /// Not scaled: the long way at Vorruhestand? cannot get `more` × its two Zahltage, and with a scaled
+    /// bonus the short cut won 6 points more than on the original.
     pub bonus: [i64; 6],
 }
 

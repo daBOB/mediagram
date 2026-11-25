@@ -58,22 +58,25 @@ fn every_route_ends_at_ruhestand_and_every_fork_follows_its_stop() {
 }
 
 #[test]
-fn stretched_every_kind_keeps_its_share_and_no_branch_gets_a_second_zahltag() {
+fn stretched_the_chances_to_buy_stay_and_a_forks_lead_in_zahltage_grows() {
     let (one, b) = (Board::new(1.0), Board::new(MORE));
     assert_eq!(b.fields.len(), 160);
     let (c1, c) = (count(&one), count(&b));
-    for (k, n) in &c1 {
-        if *k != Kind::Stop {
-            let want = *n as f64 * MORE;
-            assert!((c[k] as f64 - want).abs() <= 2.0, "{k:?}: {} fields, {want:.1} wanted", c[k]);
-        }
+    for k in [Kind::Invest, Kind::House] {
+        assert_eq!(c[&k], c1[&k], "{k:?}: a chance to buy never comes twice");
+    }
+    for k in [Kind::Payday, Kind::Friend, Kind::Pet, Kind::Baby, Kind::Twins, Kind::Career] {
+        let want = c1[&k] as f64 * MORE;
+        assert!((c[&k] as f64 - want).abs() <= 1.0, "{k:?}: {} fields, {want:.1} wanted", c[&k]);
     }
     let paydays = |b: &Board, k: usize, br: u8| b.fields.iter().filter(|f| f.fork == Some(k) && f.branch == Some(br) && f.kind == Kind::Payday).count();
     for k in 0..FORKS.len() {
-        for br in 0..2 {
-            assert_eq!(paydays(&b, k, br), paydays(&one, k, br), "fork {k} branch {br}");
-        }
+        let (was, now) = ([paydays(&one, k, 0), paydays(&one, k, 1)], [paydays(&b, k, 0), paydays(&b, k, 1)]);
+        assert_eq!(now.iter().min(), was.iter().min(), "fork {k}: the branch with fewer Zahltage keeps them");
+        let lead = (was[0].abs_diff(was[1]) as f64 * MORE).round() as usize;
+        assert_eq!(now[0].abs_diff(now[1]), lead, "fork {k}: the lead in Zahltage grows with the board");
     }
+    assert_eq!([paydays(&b, 0, 0), paydays(&b, 0, 1)], [0, 3], "Ausbildung's two Zahltage against none become three");
     let r = routes(&b);
     assert!(r.iter().all(|&n| (85..=125).contains(&n)), "{r:?}");
 }
