@@ -15,7 +15,7 @@ the drivers. **From the original:** the rules, the board's structure and order o
 
 | Part | 2021 |
 |---|---|
-| Board | The 14 stretches in their order, × 1.3 by the stretcher (kinds keep their share); 5 STOPPs; the midlife fork is decided by the spin's colour, the other three by the player; one end. |
+| Board | The 14 stretches in their order, × 1.3 by the stretcher (Geldanlage and Haus fields keep their number, phase 2); 5 STOPPs; the midlife fork is decided by the spin's colour, the other three by the player; one end. |
 | Field kinds | Aktion, Zahltag, a peg (Freund, Haustier, Baby; Zwillinge two), Haus, Beruf, Geldanlage. No life tokens, taxes, career fields, stocks, insurance. |
 | Zahltag | Passing pays the salary, landing the bonus salary instead. |
 | Start | 250K. Hochschule: 100K at once, exam STOPP (1–2 fail and try again next turn; 3+ four career cards, keep one). Beruf: two career cards, keep one without a diploma. |
@@ -30,8 +30,8 @@ the drivers. **From the original:** the rules, the board's structure and order o
 ### Numbers on our longer board (proposal, bots decide as in phase 2)
 
 What happens once grows × 1.3 (start money, tuition, wedding and family costs, Geldanlage price, house prices and sale
-prices, the arrival bonus); what a field or card pays stays (salaries, action cards, 50K per peg, loans), because the
-board has 1.3 times the fields.
+prices); what a field or card pays stays (salaries, action cards, 50K per peg, loans), because the board has 1.3 times
+the fields. The arrival bonus stays as printed (200K, 100K, 50K, 10K): the bots' finding in phase 2, 2026-11-24.
 
 ### Needs the user's word
 
@@ -83,7 +83,8 @@ investments, keep the rest"):
 - **Loans** are never paid back early (60K back at the end, flat: paying early never gains).
 - **5th and 6th car**: bonus 10K each like the 4th (the user's answer to question 1); every player has an Invest card.
 
-Simulator after the fixes (2,000 bot games a row, `--players 2,4,6`; win share vs fair, 1.00 = fair):
+Simulator after the fixes (2,000 bot games a row, `--players 2,4,6`; win share vs fair, 1.00 = fair). These are the
+numbers before the balance; phase 2 tuned the board on 2026-11-24, and its report has today's:
 
 | Board | Players | Minutes p50 | Turns / player | Studium / Ausbildung | Vorruhestand ja / nein | Geldanlage / keine | Haus / keins |
 |---|---|---|---|---|---|---|---|

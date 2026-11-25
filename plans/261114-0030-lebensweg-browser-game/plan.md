@@ -24,7 +24,7 @@ game (would be a second build later).
 | # | Phase | Status |
 |---|---|---|
 | 1 | [Rules and numbers](phase-01-rules-and-numbers.md): the original's rules, money × 1.3, Rust rules module with tests | built for 2021 (2026-11-22), open questions in the phase |
-| 2 | [Balance with bots](phase-02-balance-with-bots.md): `lebensweg-sim`, original board vs ours | redo for 2021 |
+| 2 | [Balance with bots](phase-02-balance-with-bots.md): `lebensweg-sim`, original board vs ours | done for 2021 (2026-11-24); the Geldanlage ladder is the user's call |
 | 3 | [Fields](phase-03-fields.md): a title, story and tile look for every field; staging of the STOPs and forks | waits for the 2021 board |
 | 4 | [Cards](phase-04-cards.md): Aktion, Beruf, Haus, Geldanlage (2021 edition): texts, pictures, where they show. First draft of 86 cards with pictures: `concept/cards.md` | in progress |
 | 5 | [Event animations](phase-05-event-animations.md): a storyboard per event, key frames rendered, game length re-measured | pending |
@@ -64,6 +64,7 @@ Rules and what changes: `research/spiel-des-lebens-2013-rules.md`. Board: 151 sp
 
 ## Open questions
 
-- Amounts: per-field amounts as the original, one-off amounts × 1.3 (bots: no further tuning needed).
-- Game length: bots at an assumed pace: 4 players 29 min (original 25), 6 players 47 (39).
-- Spinner gap: 5 % (IT-Beratung wins 1.34× its share) or 2 % (1.06×)?
+- Geldanlage: one more step on the pay-out ladder (10K, 20K, 20K, 30K, 40K, 50K)? It is the last choice more than
+  3 points off the original (+3 to +4); the step brings it to 0 / +1. See phase 2.
+- Game length: bots at an assumed pace: 4 players 19 min (original 16), 6 players 29 (24). A test night measures it.
+- The amounts on the user's board, checked against the German booklet.
