@@ -18,7 +18,8 @@ pub struct Rules {
     /// Ja at Hochzeit? and at Nachwuchs?, each.
     pub family: i64,
     pub invest_price: i64,
-    /// What an investment pays each time its number comes up, level by level; the last level repeats.
+    /// What an investment pays each time its number comes up, level by level, as printed on the
+    /// original's card; the last level repeats. The board's own ladder is `Rules::invest_ladder`.
     pub invest_levels: [i64; 5],
     /// Borrowed in whole loans when the cash runs out.
     pub loan: i64,
@@ -55,5 +56,17 @@ impl Rules {
     /// charges `more` times as often, so what happens once grows with it.
     pub fn once(&self, amount: i64) -> i64 {
         (amount as f64 * self.more / 1_000.0).round() as i64 * 1_000
+    }
+
+    /// The Geldanlage card's pay-outs on this board. A stretched board has more spins, so an
+    /// investment sat on its top level for longer and Geldanlage won 3 to 4 points more than on
+    /// the original; with the second level twice it wins the same (measured with bots).
+    /// shortcut: one extra step fits `more` 1.3, another stretch needs its own measurement.
+    pub fn invest_ladder(&self) -> Vec<i64> {
+        let mut ladder = self.invest_levels.to_vec();
+        if self.more > 1.0 {
+            ladder.insert(2, ladder[1]);
+        }
+        ladder
     }
 }

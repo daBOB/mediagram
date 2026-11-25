@@ -21,7 +21,7 @@ the drivers. **From the original:** the rules, the board's structure and order o
 | Start | 250K. Hochschule: 100K at once, exam STOPP (1–2 fail and try again next turn; 3+ four career cards, keep one). Beruf: two career cards, keep one without a diploma. |
 | STOPPs | Heirat? and Familienzuwachs?: Ja = 50K and a peg; both spin again. Midlife-Crisis: red or black sets the way (confirmed by the user 2026-11-22: "midlife crisis decided by the spinner"). Vorruhestand?: Ja the short cut, Nein the extra round. |
 | Action cards | 55, drawn and put back under the deck: bank or players pay or get, per peg, spin × 10K, red or black, all spin and the highest wins, A or B. A tie for the highest number: only the tied players spin again, until one is highest (neither the card nor the English F0800 booklet has a rule; user, 2026-11-22: "1, yes"). |
-| Geldanlage | 50K for a free spinner number; pays 10K, 20K … 50K each time anyone spins it; landing again: one level up, or move the card. |
+| Geldanlage | 50K for a free spinner number; pays 10K, 20K, 20K, 30K, 40K, 50K each time anyone spins it (the original's card has five steps, 10K to 50K; phase 2); landing again: one level up, or move the card. |
 | Haus | Buy one of two drawn, sell one by a red or black spin, or nothing; several houses allowed. |
 | Loans | 50K each when cash runs out, 60K back. |
 | End | Bonus by arrival 200K, 100K, 50K, 10K; retired players still take part in action cards and investments; then houses sold, 50K per peg, loans off, cash counted. |

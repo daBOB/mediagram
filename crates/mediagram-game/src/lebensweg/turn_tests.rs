@@ -186,7 +186,7 @@ fn geldanlage_pays_ten_to_fifty_thousand_whoever_spins_its_number() {
     assert_eq!(was - g.table.seats[0].cash, 65 * K, "50,000 × 1.3");
     assert!(!g.table.free_numbers().contains(&7), "one number per player");
     g.table.seats[0].retired = Some(0);
-    for paid in [10, 20, 30, 40, 50, 50] {
+    for paid in [10, 20, 20, 30, 40, 50, 50] {
         let was = g.table.seats[0].cash;
         g.table.queued.push_back(7);
         g.spin_for(1);
@@ -310,6 +310,20 @@ fn a_loan_is_taken_in_whole_fifties() {
     g.table.seats[0].cash = 10 * K;
     g.table.pay(0, 75 * K);
     assert_eq!((g.table.seats[0].cash, g.table.seats[0].loans), (35 * K, 2));
+}
+
+#[test]
+fn geldanlage_pays_its_second_level_twice_on_the_longer_board_only() {
+    for (more, ladder) in [(1.0, [10, 20, 30, 40, 50, 50, 50]), (1.3, [10, 20, 20, 30, 40, 50, 50])] {
+        let mut g = Game::new(1, Rules { more, ..Rules::default() }, 7);
+        g.table.seats[0].invest = Some(Invest { number: 7, level: 0 });
+        let paid = ladder.map(|_| {
+            let was = g.table.seats[0].cash;
+            g.invest_pays(0);
+            (g.table.seats[0].cash - was) / K
+        });
+        assert_eq!(paid, ladder, "more {more}");
+    }
 }
 
 #[test]

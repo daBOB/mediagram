@@ -124,7 +124,7 @@ fn view(t: &Table) -> Value {
     json!({
         "seed": t.seed,
         "more": tb.rules.more,
-        "levels": tb.rules.invest_levels,
+        "levels": tb.rules.invest_ladder(),
         "fields": tb.board.fields.iter().map(|f| json!({ "kind": f.kind, "name": f.name, "branch": f.branch, "age": f.age })).collect::<Vec<_>>(),
         "seats": seats,
         "ask": g.ask().map(|a| json!({

@@ -9,7 +9,7 @@ Status: draft for the user's review · 2026-11-21 · Phase 4 · follows the 2021
 | Aktion | 55 | title, one-sentence story, effect, picture |
 | Beruf | 20 | title (the job), salary, bonus salary, "Nur mit Studium" on 10 of them, picture |
 | Haus | 11 | title, price, selling price on red and on black, picture |
-| Geldanlage | 4 | one per car colour, the five pay-out levels; no picture yet |
+| Geldanlage | 4 | one per car colour, our six pay-out levels (10K, 20K, 20K, 30K, 40K, 50K; the original has five); no picture yet |
 | Entscheidung | 10 | not a card: the two pictures of each life-decision screen (Start, Hochzeit, Nachwuchs, Lebensmitte, Vorruhestand), square; see `fields.md` |
 
 **The card list is one file:** `crates/mediagram-game/tools/lebensweg-cards/lebensweg-cards.json`

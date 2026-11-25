@@ -108,7 +108,7 @@ impl Game {
     /// The investment of player `o` goes one level up and pays that level.
     pub(super) fn invest_pays(&mut self, o: usize) {
         let t = &mut self.table;
-        let levels = t.rules.invest_levels;
+        let levels = t.rules.invest_ladder();
         let Some(i) = t.seats[o].invest.as_mut() else { return };
         i.level = (i.level + 1).min(levels.len() as u8);
         let paid = levels[usize::from(i.level) - 1];
