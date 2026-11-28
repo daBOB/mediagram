@@ -376,6 +376,16 @@ test("Latest and Home carry the newest documentaries, and Latest jumps to each o
   expect(page()).toContain("A documentary");
 });
 
+test("Latest carries the newest audiobooks, newest first", async () => {
+  const book = (title: string, addedAt: number) => ({ ...film(title), kind: "book", container: "mp3", vcodec: null, acodec: "mp3", addedAt });
+  catalog = JSON.stringify([{ ...film("A film"), addedAt: 3 }, book("Older book", 1), book("Newer book", 2)]);
+  await start();
+  await env.navigate("#/latest");
+  const parts = descendants(env.node("main")).filter((node) => node.className === "shelf-sub").map(textOf);
+  expect(parts).toEqual(["Movies", "Audiobooks"]);
+  expect(page().indexOf("Newer book")).toBeLessThan(page().indexOf("Older book"));
+});
+
 test("course pages preserve nested folders, breadcrumbs and document links", async () => {
   catalog = JSON.stringify([
     { ...film("Lesson"), kind: "tut", show: "Course", path: "Basics/Advanced" },

@@ -22,10 +22,11 @@ const LATEST_LIMIT = 48;
 /** @typedef {{ openFilm: (set: any) => void, openShow: (section: string, name: string) => void, play?: (set: any) => void }} Openers */
 
 /**
- * Films, shows, documentaries and courses, newest arrival first, each under
- * its department's name, with a line of those names under the heading that
- * jumps to each: the page runs to four walls. A documentary plays from its
- * plate, as on the Documentaries page; it has no page of its own.
+ * Films, shows, documentaries, courses and audiobooks, newest arrival first,
+ * each under its department's name, with a line of those names under the
+ * heading that jumps to each: the page runs to five walls. A documentary or
+ * a book plays from its plate, as on its department page; neither has a page
+ * of its own.
  * @param {Openers} on
  */
 export function renderLatest(main, library, byId, { openFilm, openShow, play }) {
@@ -41,6 +42,8 @@ export function renderLatest(main, library, byId, { openFilm, openShow, play }) 
   if (rows.latestCourses.length > 0) {
     part(SECTIONS.tutorials.label, collectionGrid("tutorials", rows.latestCourses, (name) => openShow("tutorials", name), { mode: LIST }));
   }
+  const books = [...(library.audiobooks ?? [])].sort((a, b) => (Number(b.addedAt) || 0) - (Number(a.addedAt) || 0));
+  if (books.length > 0 && play) part(SECTIONS.audiobooks.label, movieGrid(books.slice(0, LATEST_LIMIT), play, { mode: GRID }));
   if (parts.length > 1) main.append(jumpNav(parts.map((one) => one.head)));
   for (const { head, node } of parts) main.append(head, node);
 }

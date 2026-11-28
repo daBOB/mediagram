@@ -5,6 +5,14 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.197.2 — Audiobooks on the web player's Latest page
+
+Media app 0.197.2; Spieltisch stays at 0.197.0.
+
+**Fixed**
+
+- **The web player's Latest page lists audiobooks.** It showed films, series, documentaries and courses but no books, so a new audiobook only turned up on the Audiobooks page. Latest now ends with an Audiobooks part, newest first, with its own entry in the jump line; a book plays from its cover, as on its department page. The tablet's and the TV's Latest pages still have no books.
+
 ## 0.197.1 — Dolby Digital Plus films have sound on the funstation
 
 Media app 0.197.1; Spieltisch stays at 0.197.0.
