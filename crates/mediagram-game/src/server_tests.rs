@@ -68,6 +68,19 @@ async fn the_games_log_is_served_as_text_once_it_exists() {
 }
 
 #[tokio::test]
+async fn the_question_history_beside_the_log_is_served_empty_until_something_is_asked() {
+    let dir = tempfile::tempdir().unwrap();
+    let cfg = HostConfig { preferred_port: 0, log: Some(dir.path().join("grand-allee-log.jsonl")), ..HostConfig::default() };
+    let host = Host::start(cfg, factory()).await.unwrap();
+    let (head, body) = get(host.port(), "/question-history").await;
+    assert!(head.starts_with("HTTP/1.1 200") && body.is_empty(), "{head}");
+    std::fs::write(dir.path().join("question-history.jsonl"), "{\"asked\":\"a\"}\n").unwrap();
+    let (_, body) = get(host.port(), "/question-history").await;
+    assert_eq!(body, "{\"asked\":\"a\"}\n");
+    host.stop().await;
+}
+
+#[tokio::test]
 async fn images_are_only_served_to_the_box() {
     use std::net::SocketAddr;
     use std::sync::Arc;

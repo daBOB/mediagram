@@ -16,7 +16,6 @@ use rust_embed::RustEmbed;
 use tokio::sync::mpsc;
 
 use crate::article_photos::article_photo;
-use crate::game_log::serve_log;
 use crate::image_files::{ImageLookup, content_type, title_image};
 use crate::poster_lookup::{PosterLookup, textless_file};
 use crate::room_loop::Event;
@@ -47,7 +46,8 @@ pub(crate) fn router(state: AppState) -> Router {
         .route("/qr.svg", get(qr_svg))
         .route("/img/{i}/{which}", get(image))
         .route("/img/article/{asin}", get(article_photo))
-        .route("/grand-allee-log", get(serve_log))
+        .route("/grand-allee-log", get(crate::game_log::serve_log))
+        .route("/question-history", get(crate::question_history::serve_history))
         .fallback(static_handler)
         .with_state(state)
 }

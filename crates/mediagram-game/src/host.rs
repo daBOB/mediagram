@@ -15,6 +15,7 @@ use crate::general::general_pack;
 use crate::image_files::ImageLookup;
 use crate::lan::lan_ip;
 use crate::poster_lookup::PosterLookup;
+use crate::question_history::beside;
 use crate::room::{Room, RoomConfig};
 use crate::room_loop::{Event, room_loop};
 use crate::room_settings::Readiness;
@@ -41,6 +42,7 @@ pub struct HostConfig {
     /// Preisfrage's articles; their photos come through `images`.
     pub articles: Arc<ArticleList>,
     /// Where games append their log lines, also served at `/grand-allee-log`; `None` keeps no log.
+    /// The question history (`/question-history`) is kept beside it.
     pub log: Option<PathBuf>,
 }
 
@@ -89,7 +91,8 @@ pub async fn start_game_night(
         log,
         ..HostConfig::default()
     };
-    let factory = game_factory(pool, Arc::new(general_pack()), textless, cfg.articles.clone());
+    let history = cfg.log.as_deref().map(beside);
+    let factory = game_factory(pool, Arc::new(general_pack()), textless, cfg.articles.clone(), history);
     Host::start(cfg, factory).await
 }
 

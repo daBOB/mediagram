@@ -2,7 +2,8 @@
 //! and the night's material, remembering what was asked and shown tonight.
 
 use std::collections::HashSet;
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::path::PathBuf;
+use std::sync::Arc;
 
 use rand::rngs::StdRng;
 
@@ -13,6 +14,7 @@ use crate::game::GameFactory;
 use crate::general::adult_pack;
 use crate::poster_lookup::PosterLookup;
 use crate::protocol::LobbySettings;
+use crate::question_history::{Asked, AskedGuard};
 use crate::quiz_config::Question;
 use crate::titles::TitlePool;
 
@@ -26,9 +28,9 @@ pub(crate) struct Night {
     pub articles: Arc<ArticleList>,
     /// Preisfrage's articles shown tonight, so a night repeats none until the list runs out.
     pub shown: HashSet<String>,
-    /// What was asked tonight. Shared with a running Kopfnuss, which marks questions as it asks them,
-    /// and with Dreifelder.
-    pub used: Arc<Mutex<HashSet<String>>>,
+    /// What was asked tonight, each new question also written to the history kept across nights.
+    /// Shared with a running Kopfnuss, which marks questions as it asks them, and with Dreifelder.
+    pub used: Arc<Asked>,
 }
 
 impl Night {
@@ -37,9 +39,8 @@ impl Night {
         if settings.asks_adult_questions() { &self.with_adult } else { &self.general }
     }
 
-    pub(crate) fn history(&self) -> MutexGuard<'_, HashSet<String>> {
-        // A poisoned lock still holds a usable history; losing it only risks a repeat.
-        self.used.lock().unwrap_or_else(|e| e.into_inner())
+    pub(crate) fn history(&self) -> AskedGuard<'_> {
+        self.used.lock()
     }
 
     /// Up to `count` film questions, marked as asked tonight.
@@ -49,15 +50,17 @@ impl Night {
 }
 
 /// The lobby blocks starting a game its material cannot supply, so none is
-/// built short of it.
+/// built short of it. `history` is the file every newly asked question is
+/// appended to; `None` remembers only tonight.
 pub fn game_factory(
     pool: Arc<TitlePool>,
     general: Arc<Vec<Question>>,
     textless: Option<PosterLookup>,
     articles: Arc<ArticleList>,
+    history: Option<PathBuf>,
 ) -> GameFactory {
     let with_adult = Arc::new(general.iter().cloned().chain(adult_pack()).collect());
-    let used = Arc::new(Mutex::new(HashSet::new()));
+    let used = Arc::new(Asked::new(history));
     let mut night = Night { pool, general, with_adult, textless, articles, shown: HashSet::new(), used };
     Box::new(move |ctx, settings| (entry(settings.game).start)(&mut night, ctx, settings))
 }

@@ -16,8 +16,8 @@ fn pack(cats: &[&str], per: usize) -> Arc<Vec<Question>> {
     Arc::new(cats.iter().flat_map(|c| (0..per).map(move |n| q(c, n))).collect())
 }
 
-fn used() -> Arc<Mutex<HashSet<String>>> {
-    Arc::new(Mutex::new(HashSet::new()))
+fn used() -> Arc<Asked> {
+    Arc::default()
 }
 
 fn rng() -> StdRng {
@@ -45,7 +45,7 @@ fn take_never_repeats_and_marks_asked() {
     assert_eq!((first.len(), second.len()), (3, 3));
     assert!(first.iter().all(|f| second.iter().all(|g| g.text != f.text)));
     assert_eq!(s.left("A"), 0);
-    assert_eq!(shared.lock().unwrap().len(), 6, "the night remembers them");
+    assert_eq!(shared.lock().len(), 6, "the night remembers them");
 }
 
 #[test]
@@ -69,11 +69,11 @@ fn film_questions_land_in_their_own_category() {
 fn a_spent_night_starts_the_general_pack_over() {
     let shared = used();
     let general = pack(&["A"], 4);
-    shared.lock().unwrap().extend(general.iter().map(|g| g.text.clone()));
-    shared.lock().unwrap().insert("year:film-key".into());
+    shared.lock().extend(general.iter().map(|g| g.text.clone()));
+    shared.lock().insert("year:film-key".into());
     let s = QuestionSupply::new(general, vec![], shared.clone(), 3);
     assert_eq!(s.left("A"), 4);
-    assert!(shared.lock().unwrap().contains("year:film-key"), "film history is kept");
+    assert!(shared.lock().contains("year:film-key"), "film history is kept");
 }
 
 #[test]

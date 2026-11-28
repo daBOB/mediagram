@@ -85,6 +85,7 @@ mod quiz;
 mod quiz_config;
 mod quiz_mix;
 mod quiz_views;
+mod question_history;
 mod fluechtig;
 mod fluechtig_config;
 mod fluechtig_intro;

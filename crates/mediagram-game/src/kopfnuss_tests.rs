@@ -1,5 +1,5 @@
 use std::collections::HashSet;
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use super::*;
 use crate::general::general_pack;
@@ -11,7 +11,7 @@ fn game(rounds: usize, players: &[Player]) -> KopfnussGame {
 
 fn seeded(rounds: usize, players: &[Player], seed: u64) -> KopfnussGame {
     let cfg = KopfnussConfig { rounds, seed: Some(seed), ..KopfnussConfig::default() };
-    let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::new(Mutex::new(HashSet::new())), 0);
+    let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0);
     KopfnussGame::new(cfg, supply, players, 0.0)
 }
 

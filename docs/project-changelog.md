@@ -5,6 +5,19 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.198.0 — a question editor, and the host remembers what it asked
+
+Spieltisch 0.198.0; the media app stays at 0.197.2.
+
+**Added**
+
+- **Question editor** (`crates/mediagram-game/tools/question-editor`, `bun …/serve.mjs`, localhost only). Browse the six text packs (Allgemein, Matratzensport, Letztes Wort, Spruchreif, Fakten, Sag's doch einfach), search, filter by category, edit, add and delete entries, tick *geprüft* or leave a *Notiz*, then save; each file keeps its own layout, so a save changes only the edited lines. A save refuses when the file changed on disk since the page loaded it, and is written to a temporary file and renamed over the pack. The server answers only requests addressed to localhost, so another web page cannot write the packs. A pack whose file is missing is left out. *Prüfen* runs the packs' tests (`general`, `letztes_wort_config`, `spruchreif`). Country outlines stay out (geodata).
+- **The host keeps a question history across nights.** Every question a game draws is appended to `question-history.jsonl` beside the game log and served at `GET /question-history`; the editor shows per question how often and when it was last used, and filters *Nie verwendet* / *Schon verwendet*. It counts draws, not questions shown (a Kopfnuss finale deck counts whole), and a question drawn twice in one night after its pack started over counts once. The history starts with this release; nothing earlier was recorded. Which questions a night picks is unchanged.
+
+**Changed**
+
+- `fakten.json` has the blank line before *Sternenstaub* its other groups have, so the editor writes it back unchanged.
+
 ## 0.197.2 — Audiobooks on the web player's Latest page
 
 Media app 0.197.2; Spieltisch stays at 0.197.0.

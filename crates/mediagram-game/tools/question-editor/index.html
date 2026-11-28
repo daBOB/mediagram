@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragen-Redaktion</title>
+<style>
+  :root { --bg: #f6f5f2; --card: #fff; --ink: #1d1d1b; --muted: #6b6a66; --line: #dddbd5; --accent: #2457c5; --ok: #2f7d4a; --warn: #a2461d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171716; --card: #222220; --ink: #ecebe7; --muted: #a09f9a; --line: #3a3936; --accent: #8fb0ff; --ok: #7fcf98; --warn: #f0a07a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 16px; display: grid; gap: 10px; }
+  h1 { margin: 0; font-size: 18px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  input[type=search], select, textarea, input[type=text], input[type=number] { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  input[type=search] { flex: 1 1 220px; }
+  button { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  button:disabled { opacity: .45; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #status { color: var(--muted); font-size: 13px; }
+  #status .warn, .warn { color: var(--warn); }
+  main { padding: 12px 16px 80px; max-width: 980px; margin: 0 auto; }
+  details { scroll-margin-top: 140px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; }
+  summary { padding: 8px 12px; cursor: pointer; list-style: none; display: grid; gap: 2px; }
+  summary::-webkit-details-marker { display: none; }
+  .title { font-weight: 500; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); }
+  .meta .ok { color: var(--ok); }
+  form { display: grid; gap: 10px; padding: 4px 12px 12px; border-top: 1px solid var(--line); }
+  label { display: grid; gap: 3px; font-size: 13px; color: var(--muted); }
+  label textarea, label input { color: var(--ink); width: 100%; }
+  textarea { resize: vertical; }
+  textarea.bad { border-color: var(--warn); }
+  .actions { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+  .check { display: flex; gap: 6px; align-items: center; color: var(--ink); font-size: 14px; }
+  pre#output { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 12px; max-height: 40vh; overflow: auto; }
+  pre#output:empty { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>Fragen-Redaktion</h1>
+    <select id="pack" aria-label="Fragenpaket"></select>
+    <span style="flex:1"></span>
+    <button id="add">+ Neuer Eintrag</button>
+    <button id="check" title="Speichert und prüft die Pakete mit den Regeln der Spiele">Prüfen</button>
+    <button id="save" class="primary" disabled>Speichern</button>
+  </div>
+  <div class="row">
+    <input id="q" type="search" placeholder="Suchen in Frage, Antworten, Quelle …" aria-label="Suchen">
+    <select id="group" aria-label="Kategorie"></select>
+    <select id="filter" aria-label="Filter">
+      <option value="">Alle</option>
+      <option value="unchecked">Ungeprüft</option>
+      <option value="checked">Geprüft</option>
+      <option value="note">Mit Notiz</option>
+      <option value="never">Nie verwendet</option>
+      <option value="asked">Schon verwendet (meiste zuerst)</option>
+    </select>
+  </div>
+  <div id="status" role="status"></div>
+  <pre id="output"></pre>
+</header>
+<main id="list"></main>
+<script type="module" src="/editor.js"></script>
+</body>
+</html>

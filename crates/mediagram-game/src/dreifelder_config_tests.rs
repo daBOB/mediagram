@@ -1,5 +1,5 @@
 use std::collections::HashSet;
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use rand::SeedableRng;
 
@@ -7,12 +7,13 @@ use super::*;
 use crate::dreifelder::tests::players;
 use crate::game::{GameCtx, ViewCtx};
 use crate::general::general_pack;
+use crate::question_history::Asked;
 use crate::protocol::{GameKind, GameLength, GameSpeed, LobbySettings, QuizMode, TvScene};
 use crate::titles::TitlePool;
 
 #[test]
 fn twelve_questions_at_most_three_films_and_none_repeated_tonight() {
-    let used = Arc::new(Mutex::new(HashSet::new()));
+    let used = Arc::new(Asked::default());
     let film = |i: usize| Question { category: "Film".into(), text: format!("Film {i}?"), correct: "a".into(), wrong: ["b".into(), "c".into(), "d".into()], image: None };
     let cfg = DreifelderConfig::default();
     let mut rng = StdRng::seed_from_u64(1);
@@ -30,7 +31,7 @@ fn twelve_questions_at_most_three_films_and_none_repeated_tonight() {
 
 #[test]
 fn the_factory_builds_dreifelder() {
-    let mut factory = crate::factory::game_factory(Arc::new(TitlePool::new(vec![], false)), Arc::new(general_pack()), None, Arc::default());
+    let mut factory = crate::factory::game_factory(Arc::new(TitlePool::new(vec![], false)), Arc::new(general_pack()), None, Arc::default(), None);
     let mut ps = players(2);
     let settings = LobbySettings { game: GameKind::Dreifelder, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only: false, kids_locked: false };
     let game = factory(&mut GameCtx { now: 0.0, players: &mut ps }, &settings);

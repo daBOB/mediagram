@@ -6,7 +6,7 @@ use crate::protocol::{BoardAct, DrawOp, GameKind, GameLength, GameSpeed, Kritzel
 use crate::titles::TitlePool;
 
 fn kritzelei_room() -> Room {
-    let factory = crate::factory::game_factory(Arc::new(TitlePool::new(vec![], false)), Arc::new(Vec::new()), None, Arc::default());
+    let factory = crate::factory::game_factory(Arc::new(TitlePool::new(vec![], false)), Arc::new(Vec::new()), None, Arc::default(), None);
     Room::new(cfg(8), factory)
 }
 

@@ -1286,6 +1286,22 @@ two lines of question and eight seats are taller than a 16:9 screen.
 **Tools.** `crates/mediagram-game/tools/smoke.mjs` plays a night with bot
 phones against the dev binary `game-night-dev`.
 
+**Question editor.** The question packs (`crates/mediagram-game/questions/*.json`)
+are compiled into the host, so they are edited in the repo, never on the host:
+`bun crates/mediagram-game/tools/question-editor/serve.mjs` serves an editor on
+`localhost:8791` that searches, edits, adds and deletes entries, marks them
+`checked` (date) or adds a `note` (fields the games ignore), and writes each
+file back in its own layout. *Prüfen* runs the packs' tests. Edits reach the TV
+with the next Spieltisch release. The editor also shows how often each question
+was used: the host appends every key added to the night's history
+(`question_history.rs`: a general question's text, `lw:`, `spruch:`, `land:`,
+`still:`/`year:`/`director:`/`cast:`, `poster:` + key) to `question-history.jsonl`
+beside the game log, across nights, served at `GET /question-history`
+(`SPIELTISCH_URL`, default `http://192.168.0.44:8080`). It counts draws, not
+questions shown (a Kopfnuss finale deck counts whole), so the editor says
+*verwendet*; a question drawn twice in one night after its pack started over
+counts once.
+
 ### Spieltisch, the games' own app
 
 The games are becoming an Android TV app of their own, **Spieltisch**
