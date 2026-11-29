@@ -1,5 +1,5 @@
 //! Builds the chosen game through its catalogue entry, from the lobby settings
-//! and the night's material, remembering what was asked and shown tonight.
+//! and the night's material, remembering what was asked (across nights) and shown tonight.
 
 use std::collections::HashSet;
 use std::path::PathBuf;
@@ -28,7 +28,7 @@ pub(crate) struct Night {
     pub articles: Arc<ArticleList>,
     /// Preisfrage's articles shown tonight, so a night repeats none until the list runs out.
     pub shown: HashSet<String>,
-    /// What was asked tonight, each new question also written to the history kept across nights.
+    /// What was asked since each pack last started over, picked up from the last night's history.
     /// Shared with a running Kopfnuss, which marks questions as it asks them, and with Dreifelder.
     pub used: Arc<Asked>,
 }

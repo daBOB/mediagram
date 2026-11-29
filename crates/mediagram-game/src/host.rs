@@ -42,7 +42,8 @@ pub struct HostConfig {
     /// Preisfrage's articles; their photos come through `images`.
     pub articles: Arc<ArticleList>,
     /// Where games append their log lines, also served at `/grand-allee-log`; `None` keeps no log.
-    /// The question history (`/question-history`) is kept beside it.
+    /// The question history (`/question-history`) is kept beside it and replayed at start,
+    /// so a new night does not repeat what earlier ones asked.
     pub log: Option<PathBuf>,
 }
 

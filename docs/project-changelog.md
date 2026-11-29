@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.199.0 — a new night does not repeat what earlier nights asked
+
+### Changed
+- The host replays `question-history.jsonl` when it starts, so every pack picks up its cycle where the last night left it: Buzzer-Quiz, Kopfnuss, Letztes Wort, Spruchreif, Grenzfall, Poster-Raten and Dreifelder ask nothing an earlier night asked until that pack has run out, then start over as before. A pack starting over now appends the keys it forgets as `cleared` lines; the question editor ignores them. Preisfrage's articles still start fresh each run.
+
 ## 0.198.0 — a question editor, and the host remembers what it asked
 
 Spieltisch 0.198.0; the media app stays at 0.197.2.

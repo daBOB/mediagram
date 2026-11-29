@@ -1,7 +1,7 @@
 //! Where Kopfnuss gets its questions: the general pack by category, plus the
 //! film questions as one category of their own. Asked questions are marked in
-//! the night's shared history as they are taken, so a later game tonight
-//! (Kopfnuss or Quiz) does not repeat them.
+//! the shared history as they are taken, so a later game, tonight or on a later
+//! night (Kopfnuss or Quiz), does not repeat them.
 
 use std::sync::Arc;
 

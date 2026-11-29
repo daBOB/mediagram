@@ -1300,7 +1300,11 @@ beside the game log, across nights, served at `GET /question-history`
 (`SPIELTISCH_URL`, default `http://192.168.0.44:8080`). It counts draws, not
 questions shown (a Kopfnuss finale deck counts whole), so the editor says
 *verwendet*; a question drawn twice in one night after its pack started over
-counts once.
+counts once. The file also carries the games across nights: a pack starting
+over appends its forgotten keys as `cleared`, and the host replays the file at
+start, so a new night picks each pack's cycle up where the last night left it
+and repeats nothing until that pack has run out (Preisfrage's articles, a live
+list, still start fresh each run).
 
 ### Spieltisch, the games' own app
 
