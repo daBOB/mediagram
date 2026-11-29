@@ -13,11 +13,12 @@ const LABELS = {
 // The local date as YYYY-MM-DD (sv-SE writes it so); toISOString would give UTC's, a day early after midnight.
 const today = () => new Date().toLocaleDateString("sv-SE");
 
-// `changed` runs after every edit, `remove` once the entry is confirmed deleted.
-export function entryForm(e, changed, remove) {
+// `changed` runs after every edit, `remove` once the entry is confirmed deleted;
+// `labels` overrides field names for one pack.
+export function entryForm(e, changed, remove, labels = {}) {
   const f = document.createElement("form");
   f.onsubmit = (ev) => ev.preventDefault();
-  for (const [k, v] of Object.entries(e)) if (!EDITORIAL.includes(k)) f.append(field(e, k, v, changed));
+  for (const [k, v] of Object.entries(e)) if (!EDITORIAL.includes(k)) f.append(field(e, k, v, changed, labels[k]));
   f.append(field(e, "note", e.note ?? "", changed, "Notiz (für die Redaktion, kein Spiel zeigt sie)"));
   const actions = document.createElement("div");
   actions.className = "actions";
@@ -40,6 +41,7 @@ export function entryForm(e, changed, remove) {
 
 // Strings and numbers edit as themselves, lists of strings one per line, anything nested as JSON.
 function field(e, key, value, changed, label = LABELS[key] ?? key) {
+  // An undefined override falls back to the default above.
   const l = document.createElement("label");
   l.textContent = label;
   const lines = Array.isArray(value) && value.every((x) => typeof x === "string");

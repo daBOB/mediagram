@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.199.1 — the question editor says what a Kopfnuss fact is
+
+### Fixed
+- The question editor called each Kopfnuss fact a *Frage*, though it is a statement with no answer. The Fakten pack now names the field *Fakt* and says above the list where the sentence appears: under „Wusstest du schon?“ when someone reaches the summit in Kopfnuss. A pack in `packs.mjs` can rename fields (`labels`) and explain itself (`about`).
+
 ## 0.199.0 — a new night does not repeat what earlier nights asked
 
 ### Changed
