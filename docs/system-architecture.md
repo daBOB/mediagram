@@ -1045,7 +1045,7 @@ on the box: a still, the year, the director, the cast, or the title from three
 billed actors (*In welchem Film spielen A, B und C mit?*, never offering a title
 that shares one of them, so a sequel cannot be a second right answer); wrong
 options come from the same kind of title. The general pack
-(`questions/allgemein.json`, about 570 German questions, each with the source it
+(`questions/allgemein.json`, about 1,490 German questions, each with the source it
 was checked against) is embedded in the binary. *Filme*, *Allgemein* and *Gemischt* choose the mix (`quiz_mix.rs`).
 
 **Poster game.** 10 rounds. The poster is pixelated in 8 sharpness steps, one

@@ -5,6 +5,13 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.204.0 — 917 more general questions from six trivia lists
+
+### Added
+- 917 general questions translated from six English trivia lists (opinionstage 304, today.com 272, thoughtcatalog 170, pastquestionsandanswers 76, kraftylab 74, english-culture 21), each fact-checked, with a source whose page was fetched and found to back the answer, and a note naming its list (the editor's *Mit Notiz* filter finds them). The general pack now holds 1,491 questions.
+- Corrected on the way, among others: Beethoven was born in Bonn, not Berlin; the smallest unit of memory is the bit, not the kilobyte; the Air Jordan went on sale in 1985; Churchill Downs is in Louisville; Coca-Cola never owned 7 Up; the first landing on the Moon's far side was China's Chang'e 4 in 2019; Connery made six official Bond films; Venus is not the only planet that turns backwards; Old Faithful erupts every 44 to 120 minutes, not every 90. Claims true only with a qualifier carry it (hot desert, above sea level, first powered, by the RIAA, US short ton), and what would go stale is asked as a fixed fact (the 828 m Burj Khalifa, Hamilton breaking Schumacher's record in 2020).
+- Left out: what the pack already asked (about 420, most of them the first list again, which three of the six pages copy) and 56 facts asked by two of the new lists, English-only wordplay and animal-group words, myths (giraffes without vocal cords, babies without kneecaps, rain of diamonds), disputed or unsourced claims, figures that go stale, and anything not for a family night.
+
 ## 0.203.0 — guess the film from its cast
 
 ### Added
