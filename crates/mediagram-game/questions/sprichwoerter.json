@@ -49,6 +49,7 @@
   {"lang": "de", "tier": 1, "start": "Ein Mann,", "end": "ein Wort", "wrong": ["ein Plan", "eine Tat", "ein Ziel"]},
   {"lang": "de", "tier": 1, "start": "Selbst ist", "end": "der Mann", "wrong": ["der Chef", "das Kind", "der Meister"]},
   {"lang": "de", "tier": 1, "start": "Geld regiert", "end": "die Welt", "wrong": ["das Haus", "die Bank", "die Stadt"]},
+  {"lang": "de", "tier": 1, "start": "Klappe zu,", "end": "Affe tot", "wrong": ["Vogel frei", "Licht aus", "Kiste leer"]},
 
   {"lang": "de", "tier": 2, "start": "Steter Tropfen", "end": "höhlt den Stein", "wrong": ["füllt das Glas", "macht den Boden nass", "nervt die Nachbarn"]},
   {"lang": "de", "tier": 2, "start": "Hochmut", "end": "kommt vor dem Fall", "wrong": ["kommt vor dem Lob", "kommt nach dem Sieg", "macht einsam"]},

@@ -5,6 +5,12 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.201.0 — the Kopfnuss facts become quiz questions, and „Klappe zu, Affe tot“
+
+### Added
+- 54 general questions made from the fun facts Kopfnuss used to show on the summit, each with three wrong answers and a source checked to exist: Russia's eleven time zones, the octopus's blue blood, Kleopatra nearer the Moon landing than the pyramids, the first SMS, the first „Tatort“, Chewbacca's voice and more. They are asked like any general question (Buzzer-Quiz, Kopfnuss, Dreifelder). Left out: seven facts the pack already asked, the marathon's length (asked too), Berlin's bridges (no answer set is safely wrong), the ball's net time in football (no source found) and the longest word in the Duden (the fact was wrong: the Duden's own page puts it at 44 letters).
+- Spruchreif: „Klappe zu, Affe tot“ (German, tier 1).
+
 ## 0.200.0 — Kopfnuss ends on the summit without a fun fact
 
 ### Removed
