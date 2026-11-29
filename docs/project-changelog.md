@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.203.0 — guess the film from its cast
+
+### Added
+- A film question that names three billed actors and asks for the title: *In welchem Film spielen A, B und C mit?* (or *welcher Serie*), with three other titles of the same kind as wrong options. A title sharing any of the three actors is never offered, so a sequel or spin-off cannot be a second right answer. Titles with fewer than three actors get none. It joins still, year, director and cast in the Buzzer-Quiz, Kopfnuss and Dreifelder; its history key is `ensemble:` + the title key.
+
 ## 0.202.0 — 136 Trivial Pursuit questions, translated and fact-checked
 
 ### Added

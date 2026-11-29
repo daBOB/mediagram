@@ -1,4 +1,5 @@
-//! Quiz questions generated from the title list: still, year, director, cast.
+//! Quiz questions generated from the title list: still, year, director, cast,
+//! and the title guessed from its cast (ensemble).
 
 use std::collections::HashSet;
 
@@ -15,10 +16,19 @@ enum Kind {
     Year,
     Director,
     Cast,
+    Ensemble,
 }
 
-const KINDS: [(Kind, &str); 4] =
-    [(Kind::Still, "still"), (Kind::Year, "year"), (Kind::Director, "director"), (Kind::Cast, "cast")];
+const KINDS: [(Kind, &str); 5] = [
+    (Kind::Still, "still"),
+    (Kind::Year, "year"),
+    (Kind::Director, "director"),
+    (Kind::Cast, "cast"),
+    (Kind::Ensemble, "ensemble"),
+];
+
+/// How many billed actors the ensemble question names.
+const ENSEMBLE: usize = 3;
 
 fn needs(kind: Kind, t: &GameTitle) -> bool {
     match kind {
@@ -26,6 +36,7 @@ fn needs(kind: Kind, t: &GameTitle) -> bool {
         Kind::Year => t.year.is_some(),
         Kind::Director => t.kind == TitleKind::Film && !t.directors.is_empty(),
         Kind::Cast => !t.cast.is_empty(),
+        Kind::Ensemble => t.cast.len() >= ENSEMBLE,
     }
 }
 
@@ -68,6 +79,20 @@ fn build(kind: Kind, pool: &TitlePool, eligible: &[usize], i: usize, rng: &mut S
             let names = others().flat_map(|o| o.cast.iter().take(3).cloned().collect::<Vec<_>>()).collect();
             let wrong = three(rng, names, &t.cast)?;
             ("Besetzung", format!("Wer spielt in „{}“ mit?", t.title), t.cast[0].clone(), wrong, None)
+        }
+        Kind::Ensemble => {
+            let [a, b, c] = [&t.cast[0], &t.cast[1], &t.cast[2]];
+            // A title with any of these actors (a sequel, a spin-off) could be right too.
+            let unrelated = others()
+                .filter(|o| o.kind == t.kind && !o.cast.iter().any(|x| [a, b, c].contains(&x)))
+                .map(|o| o.title.clone())
+                .collect();
+            let wrong = three(rng, unrelated, std::slice::from_ref(&t.title))?;
+            let what = match t.kind {
+                TitleKind::Film => "welchem Film",
+                TitleKind::Series => "welcher Serie",
+            };
+            ("Besetzung", format!("In {what} spielen {a}, {b} und {c} mit?"), t.title.clone(), wrong, None)
         }
     };
     Some(Question { category: category.into(), text, correct, wrong, image })

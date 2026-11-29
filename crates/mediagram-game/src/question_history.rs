@@ -8,7 +8,7 @@
 //!
 //! A key is what a game marks: a general question's text, `lw:` + a Letztes
 //! Wort prompt, `spruch:` + a proverb's start, `land:` + a country code,
-//! `still:`/`year:`/`director:`/`cast:`/`poster:` + a title key.
+//! `still:`/`year:`/`director:`/`cast:`/`ensemble:`/`poster:` + a title key.
 //!
 //! The file counts draws, not questions shown: a Kopfnuss finale deck counts
 //! whole. Lines are written per lock, from the set's change under it, so a pack

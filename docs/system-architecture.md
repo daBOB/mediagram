@@ -1041,10 +1041,12 @@ daily-limit time.
 buttons go live at once for 12 s; a right answer scores 1000 down to 500 by
 speed. Taps carry the phone's estimate of host time, trusted at most 400 ms
 before arrival. Film questions (`film_questions.rs`) are built from the library
-on the box: a still, the year, the director, the cast; wrong options come from
-the same kind of title. The general pack (`questions/allgemein.json`, 311
-German questions, each with the source it was checked against) is embedded in
-the binary. *Filme*, *Allgemein* and *Gemischt* choose the mix (`quiz_mix.rs`).
+on the box: a still, the year, the director, the cast, or the title from three
+billed actors (*In welchem Film spielen A, B und C mit?*, never offering a title
+that shares one of them, so a sequel cannot be a second right answer); wrong
+options come from the same kind of title. The general pack
+(`questions/allgemein.json`, about 570 German questions, each with the source it
+was checked against) is embedded in the binary. *Filme*, *Allgemein* and *Gemischt* choose the mix (`quiz_mix.rs`).
 
 **Poster game.** 10 rounds. The poster is pixelated in 8 sharpness steps, one
 every 2 s, then stays sharp for 3 s grace; a right tap scores 1000 at the first
@@ -1295,7 +1297,7 @@ file back in its own layout. *Prüfen* runs the packs' tests. Edits reach the TV
 with the next Spieltisch release. The editor also shows how often each question
 was used: the host appends every key added to the night's history
 (`question_history.rs`: a general question's text, `lw:`, `spruch:`, `land:`,
-`still:`/`year:`/`director:`/`cast:`, `poster:` + key) to `question-history.jsonl`
+`still:`/`year:`/`director:`/`cast:`/`ensemble:`, `poster:` + key) to `question-history.jsonl`
 beside the game log, across nights, served at `GET /question-history`
 (`SPIELTISCH_URL`, default `http://192.168.0.44:8080`). It counts draws, not
 questions shown (a Kopfnuss finale deck counts whole), so the editor says

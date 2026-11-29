@@ -111,3 +111,49 @@ fn series_never_get_director_questions() {
         assert!(qs.iter().filter(|q| q.image.is_some()).all(|q| q.category == "Serienbild"));
     }
 }
+
+fn ensemble_questions(pool: &TitlePool) -> Vec<Question> {
+    (0..30).flat_map(|seed| ask(pool, seed, 8)).filter(|q| q.text.starts_with("In welchem Film spielen")).collect()
+}
+
+#[test]
+fn the_ensemble_question_names_three_billed_actors_and_asks_for_the_title() {
+    let pool = films(8);
+    let qs = ensemble_questions(&pool);
+    assert!(!qs.is_empty());
+    for q in qs {
+        let t = (0..8).map(|i| pool.get(i)).find(|t| t.title == q.correct).expect("the answer is a title");
+        assert!(t.cast.iter().take(3).all(|c| q.text.contains(c.as_str())), "{}", q.text);
+        assert!(q.text.ends_with(" mit?"), "{}", q.text);
+    }
+}
+
+#[test]
+fn a_title_sharing_an_actor_is_never_offered_against_the_ensemble() {
+    let mut titles: Vec<_> = (0..8).map(|i| film(i, true, TitleKind::Film)).collect();
+    // A sequel: film 1 shares film 0's lead.
+    titles[1].cast[2] = titles[0].cast[0].clone();
+    let pool = TitlePool::new(titles, false);
+    let (first, sequel) = (pool.get(0).title.clone(), pool.get(1).title.clone());
+    let about: Vec<Question> = ensemble_questions(&pool).into_iter().filter(|q| q.correct == first || q.correct == sequel).collect();
+    assert!(!about.is_empty());
+    for q in about {
+        assert!(!q.wrong.contains(&first) && !q.wrong.contains(&sequel), "{} offers {:?}", q.text, q.wrong);
+    }
+}
+
+#[test]
+fn a_title_with_fewer_than_three_actors_gets_no_ensemble_question() {
+    let mut titles: Vec<_> = (0..8).map(|i| film(i, true, TitleKind::Film)).collect();
+    for t in &mut titles {
+        t.cast.truncate(2);
+    }
+    assert!(ensemble_questions(&TitlePool::new(titles, false)).is_empty());
+}
+
+#[test]
+fn a_series_ensemble_asks_for_the_series() {
+    let pool = TitlePool::new((0..8).map(|i| film(i, true, TitleKind::Series)).collect(), false);
+    let asked = (0..30).flat_map(|seed| ask(&pool, seed, 8)).filter(|q| q.text.starts_with("In welcher Serie spielen")).count();
+    assert!(asked > 0);
+}
