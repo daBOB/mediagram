@@ -5,6 +5,13 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.202.0 — 136 Trivial Pursuit questions, translated and fact-checked
+
+### Added
+- 136 general questions translated from a Trivial Pursuit list (teambuilding.com), each with three wrong answers, a source whose page was fetched and found to name the answer, and the note „Trivial Pursuit (teambuilding.com), übersetzt und geprüft“ (the editor's *Mit Notiz* filter finds them).
+- Corrected on the way: the first presidential residence was in New York, not Philadelphia; 1903 was the first *powered* flight, not the first flight; ohms measure resistance, not current; Elisabeth II. is no longer „the current queen“; Charlemagne as „first Holy Roman Emperor“ is disputed (Otto I.), so the question asks who was crowned in 800; the panda left the endangered list only at the IUCN; Kariba is the largest reservoir by volume, not by area; Roger Moore leads in *official* Bond films; misspelled names (Leonardo, Frida Kahlo, Michelangelo, Frank Lloyd Wright, Dorothea Lange, Frasier).
+- Left out: duplicates of questions the pack already asked (Lautmalerei, Monet's water lilies, Karl der Große, Fe, Newton, Russia's time zones, Australia, the marathon, boiling water, van Gogh, same-sex marriage in Matratzensport), and what could not be verified or is disputed: Brazil/Colombia's independence, checkers before chess, the basketball's 35,000 dots, Copernicus versus Tycho Brahe, competitive tickling, Cuba as „sugar bowl of the world“, the first MCU film without Stan Lee, and „the only country beginning with O“ (only true in English).
+
 ## 0.201.0 — the Kopfnuss facts become quiz questions, and „Klappe zu, Affe tot“
 
 ### Added
