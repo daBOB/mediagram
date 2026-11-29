@@ -146,17 +146,13 @@ function Mountain({ stations }: { stations: { step: number; x: number; y: number
   );
 }
 
-/** The winner on top, and the fact they take home. */
+/** The winner on top. */
 export function KopfnussFact({ stage, players }: { stage: FactStage; players: PlayerInfo[] }) {
   const winner = players.find((p) => p.id === stage.winner);
   return (
     <section className="kn-fact">
       {winner && <Token player={winner} size="lg" />}
       <h1 className="kn-fact-title">{winner ? `${winner.name} erreicht den Gipfel!` : "Gipfel erreicht!"}</h1>
-      <article className="qcard">
-        <p className="kn-fact-kicker">Wusstest du schon?</p>
-        <p className="qtext">{stage.text}</p>
-      </article>
     </section>
   );
 }

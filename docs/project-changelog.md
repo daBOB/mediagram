@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.200.0 — Kopfnuss ends on the summit without a fun fact
+
+### Removed
+- The fun fact under „Wusstest du schon?“ when someone reaches the summit in Kopfnuss, and its pack `questions/fakten.json` with it (also gone from the question editor). The TV and the phones still show who reached the summit, now for 6 seconds instead of 12, then the ceremony. The protocol's `fact` stage keeps its name (the TV arena's camera for the moment carries it) and loses its `text`.
+
 ## 0.199.1 — the question editor says what a Kopfnuss fact is
 
 ### Fixed

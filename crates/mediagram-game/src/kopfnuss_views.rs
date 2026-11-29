@@ -71,14 +71,14 @@ impl KopfnussGame {
                 Some(climb) => climb.phone(player),
                 None => PhoneScreen::Wait { title: String::new(), text: None },
             },
-            Stage::Fact { .. } => {
+            Stage::Summit { .. } => {
                 let winner = self.order.first().copied();
                 let title = if winner == Some(player) {
                     "Du hast den Gipfel erreicht!".to_string()
                 } else {
                     format!("{} hat den Gipfel erreicht", winner.map_or("", |w| name(view.players, w)))
                 };
-                PhoneScreen::Wait { title, text: Some(self.fact.clone()) }
+                PhoneScreen::Wait { title, text: None }
             }
             Stage::Final => unasked(),
         }
@@ -132,8 +132,8 @@ impl KopfnussGame {
                 Some(c) => KopfnussStage::Climb { steps: c.steps(), climbers: c.climbers(), ends_at: c.ends_at },
                 None => KopfnussStage::Final { order: self.order.clone() },
             },
-            Stage::Fact { ends_at } => {
-                KopfnussStage::Fact { winner: self.order.first().copied(), text: self.fact.clone(), ends_at }
+            Stage::Summit { ends_at } => {
+                KopfnussStage::Fact { winner: self.order.first().copied(), ends_at }
             }
             Stage::Final => KopfnussStage::Final { order: self.order.clone() },
         };

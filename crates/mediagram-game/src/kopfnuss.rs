@@ -9,7 +9,7 @@ use rand::{Rng, SeedableRng, seq::IndexedRandom};
 
 use crate::game::{ActionError, Game, GameCtx, ViewCtx};
 use crate::kopfnuss_climb::Climb;
-use crate::{kopfnuss_config::KopfnussConfig, kopfnuss_facts::pick_fact};
+use crate::kopfnuss_config::KopfnussConfig;
 use crate::kopfnuss_picks::{Sent, Sheet, Step, resolve_category, resolve_tricks};
 use crate::kopfnuss_supply::QuestionSupply;
 use crate::protocol::{Action, PhoneScreen, PlayerId, Ranking, ServerTime, Trick, TrickHit, TvScene};
@@ -23,7 +23,8 @@ pub(crate) enum Stage {
     Resolve { ends_at: ServerTime },
     Question,
     Climb,
-    Fact { ends_at: ServerTime },
+    /// The winner on top, before the ceremony.
+    Summit { ends_at: ServerTime },
     Final,
 }
 
@@ -43,7 +44,6 @@ pub struct KopfnussGame {
     pub(crate) tricks: BTreeMap<PlayerId, Vec<Trick>>,
     pub(crate) quiz: Option<Quiz>,
     pub(crate) climb: Option<Climb>,
-    pub(crate) fact: String,
     pub(crate) order: Vec<PlayerId>,
 }
 
@@ -64,7 +64,6 @@ impl KopfnussGame {
             tricks: BTreeMap::new(),
             quiz: None,
             climb: None,
-            fact: String::new(),
             order: Vec::new(),
         };
         game.start_round(players, now);
@@ -173,11 +172,10 @@ impl Game for KopfnussGame {
                 if climb.winner.is_some() {
                     self.order = climb.standings();
                     climb.award(ctx.players, &self.order);
-                    self.fact = pick_fact(&mut self.rng);
-                    self.stage = Stage::Fact { ends_at: now + self.cfg.fact_ms };
+                    self.stage = Stage::Summit { ends_at: now + self.cfg.summit_ms };
                 }
             }
-            Stage::Fact { ends_at } if now >= ends_at => self.stage = Stage::Final,
+            Stage::Summit { ends_at } if now >= ends_at => self.stage = Stage::Final,
             _ => {}
         }
     }

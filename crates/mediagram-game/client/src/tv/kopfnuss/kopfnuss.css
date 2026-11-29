@@ -189,7 +189,7 @@
   box-shadow: 0 0.15rem 0.35rem rgb(57 32 78 / 0.25);
 }
 
-/* ------------------------------------------------------------ Fact */
+/* ------------------------------------------------------------ Summit */
 
 .kn-fact {
   height: 100%;
@@ -204,18 +204,6 @@
   margin: 0;
   font-family: var(--display);
   font-size: 3rem;
-}
-
-.kn-fact .qcard {
-  max-width: 60rem;
-}
-
-.kn-fact-kicker {
-  margin: 0 0 0.6rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
 }
 
 /* Blender arena: readable HTML above the 3D set, old screens only as fallback. */

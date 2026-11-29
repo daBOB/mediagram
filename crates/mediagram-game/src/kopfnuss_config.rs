@@ -44,7 +44,8 @@ pub struct KopfnussConfig {
     pub step_points: i32,
     /// Questions in the finale's shared stream.
     pub deck: usize,
-    pub fact_ms: ServerTime,
+    /// How long the winner stands on the summit before the ceremony.
+    pub summit_ms: ServerTime,
     pub seed: Option<u64>,
 }
 
@@ -66,7 +67,7 @@ impl Default for KopfnussConfig {
             climb_ms: 90_000.0,
             step_points: 100,
             deck: 30,
-            fact_ms: 12_000.0,
+            summit_ms: 6_000.0,
             seed: None,
         }
     }

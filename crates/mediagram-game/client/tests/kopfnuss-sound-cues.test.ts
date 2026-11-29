@@ -63,7 +63,7 @@ test("head-start steps are silent; every step climbed knocks once; the summit so
   expect(names(soundsDue(s, climb([[0, 3], [1, 2]]), 1000))).toEqual([]);
   expect(names(soundsDue(s, climb([[0, 4], [1, 2]]), 1100))).toEqual(["step"]);
   expect(names(soundsDue(s, climb([[0, 4], [1, 2]]), 1200))).toEqual([]);
-  const fact = scene({ stage: "fact", winner: 0, text: "x", ends_at: 9000 }, 0);
+  const fact = scene({ stage: "fact", winner: 0, ends_at: 9000 }, 0);
   expect(names(soundsDue(s, fact, 2000))).toEqual(["summit"]);
   expect(names(soundsDue(s, fact, 2100))).toEqual([]);
   expect(names(soundsDue(s, scene({ stage: "final", order: [0, 1] }, 0), 3000))).toEqual([]);

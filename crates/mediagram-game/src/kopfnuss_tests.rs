@@ -141,7 +141,7 @@ fn a_disconnected_player_neither_blocks_nor_gets_targeted() {
 }
 
 #[test]
-fn after_the_last_round_comes_the_climb_then_the_fact_then_the_finish() {
+fn after_the_last_round_comes_the_climb_then_the_summit_then_the_finish() {
     let mut players = trio();
     let mut g = game(1, &players);
     let mut now = run_until(&mut g, &mut players, 0.0, |g| g.stage == Stage::Climb);
@@ -155,9 +155,8 @@ fn after_the_last_round_comes_the_climb_then_the_fact_then_the_finish() {
         tap(&mut g, &mut players, now, 2, right).unwrap();
         tick(&mut g, &mut players, now);
     }
-    assert!(matches!(g.stage, Stage::Fact { .. }));
+    assert!(matches!(g.stage, Stage::Summit { .. }));
     assert_eq!(g.order[0], 2);
-    assert!(!g.fact.is_empty());
     run_until(&mut g, &mut players, now, |g| g.stage == Stage::Final);
     assert_eq!(g.ranking(&players).and_then(|r| r.place_of(2)), Some(1));
 }

@@ -84,10 +84,3 @@ fn deck_draws_from_any_category_once() {
     assert_eq!(s.left("A") + s.left("B"), 1);
 }
 
-#[test]
-fn fact_pack_parses_with_text() {
-    let facts = crate::kopfnuss_facts::fact_pack();
-    assert!(facts.len() >= 50, "{}", facts.len());
-    assert!(facts.iter().all(|f| !f.text.trim().is_empty()));
-    assert!(!crate::kopfnuss_facts::pick_fact(&mut rng()).is_empty());
-}

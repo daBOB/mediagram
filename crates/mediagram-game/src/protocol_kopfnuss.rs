@@ -108,9 +108,10 @@ pub enum KopfnussStage {
         climbers: Vec<Climber>,
         ends_at: ServerTime,
     },
+    /// The winner on the summit, before the ceremony. Named for the fun fact it once
+    /// showed; the TV arena's camera for this moment still carries the name.
     Fact {
         winner: Option<PlayerId>,
-        text: String,
         ends_at: ServerTime,
     },
     /// Players in finishing order: the climb decides, not the points.

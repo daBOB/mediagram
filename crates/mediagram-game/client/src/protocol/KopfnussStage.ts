@@ -8,4 +8,4 @@ export type KopfnussStage = { "stage": "pick", categories: Array<string>, done: 
 /**
  * Votes per offered category, same order.
  */
-votes: Array<number>, chosen: number, hits: Array<TrickHit>, ends_at: number, } | { "stage": "question", category: string, quiz: QuizScene, tricks: Array<TrickLoad>, } | { "stage": "climb", steps: number, climbers: Array<Climber>, ends_at: number, } | { "stage": "fact", winner: number | null, text: string, ends_at: number, } | { "stage": "final", order: Array<number>, };
+votes: Array<number>, chosen: number, hits: Array<TrickHit>, ends_at: number, } | { "stage": "question", category: string, quiz: QuizScene, tricks: Array<TrickLoad>, } | { "stage": "climb", steps: number, climbers: Array<Climber>, ends_at: number, } | { "stage": "fact", winner: number | null, ends_at: number, } | { "stage": "final", order: Array<number>, };

@@ -34,11 +34,6 @@ function renderPackSelect() {
   $("pack").value = current;
 }
 
-function renderAbout() {
-  $("about").textContent = pack().about ?? "";
-  $("about").hidden = !pack().about;
-}
-
 function renderGroups() {
   const groups = [...new Set(pack().entries.map(groupOf).filter(Boolean))];
   $("group").innerHTML = `<option value="">Alle Kategorien</option>` + groups.map((g) => `<option>${escape(g)}</option>`).join("");
@@ -97,7 +92,7 @@ function card(e) {
       pack().entries.splice(pack().entries.indexOf(e), 1);
       markDirty();
       d.remove();
-    }, pack().labels));
+    }));
   });
   return d;
 }
@@ -148,7 +143,7 @@ function escape(s) {
   return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
 
-$("pack").onchange = () => { current = Number($("pack").value); $("q").value = ""; $("group").value = ""; renderAbout(); renderGroups(); render(); };
+$("pack").onchange = () => { current = Number($("pack").value); $("q").value = ""; $("group").value = ""; renderGroups(); render(); };
 for (const id of ["q", "group", "filter"]) $(id).addEventListener("input", render);
 $("add").onclick = add;
 $("save").onclick = () => run($("save"), saveAll);
@@ -162,7 +157,6 @@ addEventListener("beforeunload", (ev) => { if (packs.some((p) => p.dirty)) ev.pr
 
 packs = await (await fetch("/api/packs")).json();
 renderPackSelect();
-renderAbout();
 renderGroups();
 render();
 // The host may be off; the list does not wait for its history.
