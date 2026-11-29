@@ -30,7 +30,17 @@ pub struct GeneralEntry {
     pub wrong: [String; 3],
     /// Where the fact was checked; kept in the file only.
     pub source: String,
+    /// A picture shown with the question, a file in `client/public/fragen/`. It shows
+    /// something the question names, never the answer.
+    #[serde(default)]
+    pub image: Option<String>,
+    /// Where the picture comes from; kept in the file only.
+    #[serde(default)]
+    pub image_source: Option<String>,
 }
+
+/// The app files' folder (`client/public/`) that holds the questions' pictures.
+pub(crate) const IMAGE_DIR: &str = "fragen";
 
 /// The 18+ category, kept in its own file: asked only when the lobby's
 /// *Matratzensport (ab 18)* switch is on, which kids mode keeps off.
@@ -47,7 +57,13 @@ pub fn adult_pack_entries() -> Vec<GeneralEntry> {
 fn questions(entries: Vec<GeneralEntry>) -> Vec<Question> {
     entries
         .into_iter()
-        .map(|e| Question { category: e.category, text: e.text, correct: e.correct, wrong: e.wrong, image: None })
+        .map(|e| Question {
+            category: e.category,
+            text: e.text,
+            correct: e.correct,
+            wrong: e.wrong,
+            image: e.image.map(|file| format!("/{IMAGE_DIR}/{file}")),
+        })
         .collect()
 }
 

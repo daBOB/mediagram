@@ -1046,7 +1046,9 @@ billed actors (*In welchem Film spielen A, B und C mit?*, never offering a title
 that shares one of them, so a sequel cannot be a second right answer); wrong
 options come from the same kind of title. The general pack
 (`questions/allgemein.json`, about 1,490 German questions, each with the source it
-was checked against) is embedded in the binary. *Filme*, *Allgemein* and *Gemischt* choose the mix (`quiz_mix.rs`).
+was checked against) is embedded in the binary. A general question can show a
+picture (`image`, a file in `client/public/fragen/` that the app embeds, with its
+`image_source`); it shows something the question names, never the answer. *Filme*, *Allgemein* and *Gemischt* choose the mix (`quiz_mix.rs`).
 
 **Poster game.** 10 rounds. The poster is pixelated in 8 sharpness steps, one
 every 2 s, then stays sharp for 3 s grace; a right tap scores 1000 at the first

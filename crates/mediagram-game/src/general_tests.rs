@@ -21,6 +21,11 @@ fn assert_sourced_and_well_formed(entries: &[GeneralEntry], categories: &[&str])
         assert!(categories.contains(&q.category.as_str()), "{}", q.text);
         assert!(q.text.ends_with('?') && q.text.chars().count() <= 140, "{}", q.text);
         assert!(q.source.starts_with("https://"), "{}", q.text);
+        if let Some(file) = &q.image {
+            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("client/public").join(IMAGE_DIR).join(file);
+            assert!(path.is_file(), "{} shows {file}, which is not in client/public/{IMAGE_DIR}", q.text);
+            assert!(q.image_source.as_deref().is_some_and(|s| s.starts_with("https://")), "{} has no image source", q.text);
+        }
         assert!(
             std::iter::once(&q.correct).chain(&q.wrong).all(|o| !o.is_empty() && o.chars().count() <= 40),
             "{}",
@@ -48,4 +53,19 @@ fn adult_pack_is_its_own_category_and_file() {
 #[test]
 fn pack_has_300_questions() {
     assert!(general_pack_entries().len() >= 300);
+}
+
+#[test]
+fn a_question_with_a_picture_shows_it_from_the_app_files() {
+    let entry: GeneralEntry = serde_json::from_str(
+        r#"{"category": "Kunst & Literatur", "text": "Wer malte die „Mona Lisa“?", "correct": "Leonardo da Vinci",
+            "wrong": ["Raffael", "Tizian", "Michelangelo"], "source": "https://x", "image": "mona-lisa.webp", "image_source": "https://y"}"#,
+    )
+    .unwrap();
+    assert_eq!(questions(vec![entry])[0].image.as_deref(), Some("/fragen/mona-lisa.webp"));
+}
+
+#[test]
+fn a_question_without_a_picture_has_none() {
+    assert!(general_pack().iter().any(|q| q.image.is_none()));
 }

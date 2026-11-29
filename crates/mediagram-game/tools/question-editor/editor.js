@@ -49,7 +49,7 @@ function visible() {
     if (group && groupOf(e) !== group) return false;
     const used = usageOf(e);
     return ({
-      unchecked: !e.checked, checked: Boolean(e.checked), note: Boolean(e.note),
+      unchecked: !e.checked, checked: Boolean(e.checked), note: Boolean(e.note), image: Boolean(e.image),
       never: used?.count === 0, asked: used?.count > 0,
     })[filter] ?? true;
   });
@@ -59,7 +59,7 @@ function visible() {
 function metaOf(e) {
   const used = usageOf(e);
   const usage = !used ? "" : used.count ? `${used.count}× verwendet · zuletzt ${date(used.last)}` : "nie verwendet";
-  return [escape(groupOf(e)), usage, e.checked ? `<span class="ok">✓ geprüft ${escape(e.checked.split("-").reverse().join("."))}</span>` : "", e.note ? `<span class="warn">Notiz: ${escape(e.note)}</span>` : ""]
+  return [escape(groupOf(e)), usage, e.checked ? `<span class="ok">✓ geprüft ${escape(e.checked.split("-").reverse().join("."))}</span>` : "", e.note ? `<span class="warn">Notiz: ${escape(e.note)}</span>` : "", e.image ? "🖼 mit Bild" : ""]
     .filter(Boolean).map((m) => `<span>${m}</span>`).join("");
 }
 
@@ -92,7 +92,7 @@ function card(e) {
       pack().entries.splice(pack().entries.indexOf(e), 1);
       markDirty();
       d.remove();
-    }));
+    }, { images: pack().images }));
   });
   return d;
 }

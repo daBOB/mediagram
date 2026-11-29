@@ -6,7 +6,7 @@
 // Listens on localhost only: it writes into the repository.
 import { rename } from "node:fs/promises";
 import { join } from "node:path";
-import { PACKS, packPath } from "./packs.mjs";
+import { PACKS, packPath, IMAGE_DIR } from "./packs.mjs";
 import { formatPack, layoutOf } from "./pack-format.mjs";
 
 const HOST = process.env.SPIELTISCH_URL ?? "http://192.168.0.44:8080";
@@ -101,6 +101,9 @@ Bun.serve({
       if (pathname === "/api/packs" && req.method === "GET") return json(await readPacks());
       if (pathname.startsWith("/api/packs/") && req.method === "PUT") return await savePack(decodeURIComponent(pathname.slice(11)), req);
       if (pathname === "/api/history") return await history();
+      // A picture by its bare file name, so no path can leave the folder.
+      const picture = pathname.match(/^\/fragen\/([\w.-]+\.(webp|jpg|png))$/);
+      if (picture) return new Response(Bun.file(join(IMAGE_DIR, picture[1])));
       if (pathname === "/api/check" && req.method === "POST") return await check();
       return new Response("Not found", { status: 404 });
     } catch (e) {

@@ -5,6 +5,15 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.205.0 — pictures for general questions
+
+### Added
+- A general question can show a picture on the TV, as film stills already do: `image` names a file in `client/public/fragen/`, which the app embeds, and `image_source` records where it comes from (the pack test checks both). 29 questions have one, all from the lead image of their Wikipedia article (freely licensed, about 90 KB each as WebP): paintings (Mona Lisa, Das Abendmahl, Der Schrei, Sternennacht, Das Mädchen mit dem Perlenohrring, Monet's water lilies), buildings and places (Taj Mahal, Kolosseum, Neuschwanstein, Machu Picchu, Fallingwater, the Sydney opera house), animals and planets. A picture shows what the question names, never the answer, so the Zugspitze, the Chinese Wall or a wombat get none; works still under copyright (Dalí, Picasso, Warhol) are left out.
+- The question editor shows a question's picture with its file name and source, can set one, and filters *Mit Bild*.
+
+### Changed
+- The translated questions' origin (the list they came from) moved from the editorial note into its own field `origin` (*Herkunft* in the editor), so notes stay for real remarks; the editor's search finds a list by its name, e.g. „today.com“.
+
 ## 0.204.0 — 917 more general questions from six trivia lists
 
 ### Added

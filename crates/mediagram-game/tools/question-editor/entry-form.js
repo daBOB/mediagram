@@ -1,23 +1,28 @@
 // The form for one pack entry: every field of its own shape, then the editorial
 // note, the "geprüft" mark and delete. Edits change `e` in place.
 
-// Fields the editor adds to entries; the games ignore them.
-export const EDITORIAL = ["note", "checked"];
+// Fields the generic loop leaves to their own controls below.
+export const EDITORIAL = ["note", "checked", "image", "image_source"];
+// Removed from the entry when emptied, so they never stay behind as "".
+const OPTIONAL = ["note", "image", "image_source"];
 
 const LABELS = {
   category: "Kategorie", text: "Frage", q: "Frage", correct: "Richtige Antwort", wrong: "Falsche Antworten", answers: "Richtige Antworten",
   source: "Quelle", lang: "Sprache", tier: "Stufe", start: "Anfang", end: "Ende", type: "Typ", clues: "Hinweise", shown: "Gezeigt",
   answer: "Antwort", rule: "Regel", items: "Einträge", groups: "Gruppen",
+  image: "Bild (Datei in client/public/fragen; zeigt nie die Antwort)", image_source: "Bildquelle", origin: "Herkunft",
 };
 
 // The local date as YYYY-MM-DD (sv-SE writes it so); toISOString would give UTC's, a day early after midnight.
 const today = () => new Date().toLocaleDateString("sv-SE");
 
-// `changed` runs after every edit, `remove` once the entry is confirmed deleted.
-export function entryForm(e, changed, remove) {
+// `changed` runs after every edit, `remove` once the entry is confirmed deleted;
+// `images` adds the picture fields for packs whose questions can show one.
+export function entryForm(e, changed, remove, { images = false } = {}) {
   const f = document.createElement("form");
   f.onsubmit = (ev) => ev.preventDefault();
   for (const [k, v] of Object.entries(e)) if (!EDITORIAL.includes(k)) f.append(field(e, k, v, changed));
+  if (images) f.append(picture(e, changed));
   f.append(field(e, "note", e.note ?? "", changed, "Notiz (für die Redaktion, kein Spiel zeigt sie)"));
   const actions = document.createElement("div");
   actions.className = "actions";
@@ -57,9 +62,24 @@ function field(e, key, value, changed, label = LABELS[key] ?? key) {
     else if (nested) {
       try { next = JSON.parse(next); input.classList.remove("bad"); } catch { return input.classList.add("bad"); }
     }
-    if (key === "note" && !next.trim()) delete e.note; else e[key] = next;
+    if (OPTIONAL.includes(key) && !next.trim()) delete e[key]; else e[key] = next;
     changed();
   };
   l.append(input);
   return l;
+}
+
+// The picture with its preview, the file name and where it comes from.
+function picture(e, changed) {
+  const box = document.createElement("div");
+  box.className = "picture";
+  const img = document.createElement("img");
+  img.alt = "";
+  const show = () => {
+    img.hidden = !e.image;
+    if (e.image) img.src = `/fragen/${encodeURIComponent(e.image)}`;
+  };
+  box.append(img, field(e, "image", e.image ?? "", () => { show(); changed(); }), field(e, "image_source", e.image_source ?? "", changed));
+  show();
+  return box;
 }

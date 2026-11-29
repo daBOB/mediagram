@@ -36,6 +36,8 @@
   textarea { resize: vertical; }
   textarea.bad { border-color: var(--warn); }
   .actions { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+  .picture { display: grid; gap: 10px; }
+  .picture img { max-width: 360px; max-height: 270px; border-radius: 6px; border: 1px solid var(--line); }
   .check { display: flex; gap: 6px; align-items: center; color: var(--ink); font-size: 14px; }
   pre#output { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 12px; max-height: 40vh; overflow: auto; }
   pre#output:empty { display: none; }
@@ -59,6 +61,7 @@
       <option value="unchecked">Ungeprüft</option>
       <option value="checked">Geprüft</option>
       <option value="note">Mit Notiz</option>
+      <option value="image">Mit Bild</option>
       <option value="never">Nie verwendet</option>
       <option value="asked">Schon verwendet (meiste zuerst)</option>
     </select>
