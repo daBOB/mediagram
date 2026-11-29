@@ -1045,7 +1045,7 @@ on the box: a still, the year, the director, the cast, or the title from three
 billed actors (*In welchem Film spielen A, B und C mit?*, never offering a title
 that shares one of them, so a sequel cannot be a second right answer); wrong
 options come from the same kind of title. The general pack
-(`questions/allgemein.json`, about 1,490 German questions, each with the source it
+(`questions/allgemein.json`, about 2,470 German questions, each with the source it
 was checked against) is embedded in the binary. A general question can show a
 picture (`image`, a file in `client/public/fragen/` that the app embeds, with its
 `image_source`); it shows something the question names, never the answer. *Filme*, *Allgemein* and *Gemischt* choose the mix (`quiz_mix.rs`).

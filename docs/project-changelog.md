@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.206.0 — insider questions about the series and films in the library
+
+### Added
+- 979 questions about what happens inside 153 series and films the library holds, the household's most-watched first: the Arconia in „Only Murders in the Building“, the Dragonfly Inn in „Gilmore Girls“, Al Bundy's four touchdowns for Polk High, Worf's warrior's drink (Pflaumensaft), Moe's, Central Perk, Pumuckl, the Feuersteins, Harry Potter, Herr der Ringe, Zurück in die Zukunft and more. Names follow the German dub where it differs (Galaxius vom Saxilus, Nikki-Graus, Specki, „Tee, Earl Grey, heiß“). No question gives away a death, a killer, a secret identity or an ending. Each has a source whose page names the answer (Wikipedia or the show's fan wiki, read through the wiki's API) and the origin „Insider: <Titel>“, so the editor's search lists one show's questions. Star Trek and Star Wars ones go to *Sternenstaub*, the rest to *Film & Fernsehen*. The general pack now holds 2,470 questions.
+
 ## 0.205.0 — pictures for general questions
 
 ### Added
