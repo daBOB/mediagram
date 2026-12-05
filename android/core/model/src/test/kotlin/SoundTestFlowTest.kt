@@ -49,4 +49,20 @@ class SoundTestFlowTest {
         assertEquals(SoundTestUi.Idle, soundTestUi(null, null, null, 1000))
         assertEquals(SoundTestUi.Idle, soundTestUi("me", null, null, 1000))
     }
+
+    @Test
+    fun aFinishedTestThatTheHelperClearedIsIdleNotNoAnswer() {
+        assertEquals(SoundTestUi.Idle, soundTestUi("me", null, 0, 600_000, seenMine = true))
+    }
+
+    @Test
+    fun neverAnsweredStillGivesNoAnswer() {
+        assertEquals(SoundTestUi.NoAnswer, soundTestUi("me", null, 0, 10_001, seenMine = false))
+    }
+
+    @Test
+    fun doneWithoutAVerdictStillEnds() {
+        val t = FunstationSoundTest("me", "done", null, null, null, false, null)
+        assertEquals(SoundTestUi.Done("The sound test has finished."), soundTestUi("me", t, 0, 1000))
+    }
 }

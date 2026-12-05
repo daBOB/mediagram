@@ -93,4 +93,27 @@ class FunstationStatusTest {
         assertEquals(emptyList(), status.history)
         assertNull(status.soundTest)
     }
+
+    @Test
+    fun checkedAtMayBeAnyJsonNumber() {
+        for (n in listOf("1.7965E9", "1796500000.0", "1796500000.5")) {
+            val status = assertNotNull(parseFunstationStatus(example.replace("1796500000", n)), n)
+            assertEquals(1796500000L, status.checkedAt, n)
+        }
+        assertNull(parseFunstationStatus(example.replace("\"checked_at\": 1796500000", "\"checked_at\": \"1796500000\"")))
+    }
+
+    @Test
+    fun extraChecksAreIgnoredAndOrderFollowsTheContract() {
+        val base = assertNotNull(parseFunstationStatus(example))
+        val extra = example.replace(
+            "\"checks\": [",
+            "\"checks\": [{\"id\":\"future\",\"state\":\"ok\",\"summary\":\"x\"},",
+        )
+        assertEquals(base.checks.map { it.id }, assertNotNull(parseFunstationStatus(extra)).checks.map { it.id })
+        val reordered = example.replace("\"id\": \"wifi\"", "\"id\": \"zz\"").replace("\"id\": \"android-sound\"", "\"id\": \"wifi\"").replace("\"id\": \"zz\"", "\"id\": \"android-sound\"")
+        val got = assertNotNull(parseFunstationStatus(reordered))
+        assertEquals(listOf("android-sound", "wifi", "tv-sound"), got.checks.map { it.id })
+        assertEquals("Good signal (-56 dBm), no drops today", got.checks[0].summary)
+    }
 }

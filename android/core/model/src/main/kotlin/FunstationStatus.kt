@@ -8,7 +8,6 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.doubleOrNull
-import kotlinx.serialization.json.longOrNull
 
 // What the funstation-doctor helper on the host reports about the box, read from
 // its status broadcast (version 1). The text is the helper's own English and is
@@ -63,13 +62,15 @@ fun FunstationStatus.isStale(nowSeconds: Long): Boolean = nowSeconds - checkedAt
 fun parseFunstationStatus(json: String): FunstationStatus? =
     try {
         val root = Json.parseToJsonElement(json) as? JsonObject
-        val checks = (root?.get("checks") as? JsonArray)?.map { parseCheck(it) ?: return null }
-        if (root.long("version") != 1L || checks == null || checks.map { it.id } != CHECK_IDS) {
+        val parsed = (root?.get("checks") as? JsonArray)?.mapNotNull { parseCheck(it) }
+        // Unknown extra checks are ignored; the known ones come back in contract order.
+        val checks = parsed?.let { all -> CHECK_IDS.map { id -> all.firstOrNull { it.id == id } } }
+        if (root.long("version") != 1L || checks == null || checks.any { it == null }) {
             null
         } else {
             FunstationStatus(
                 checkedAt = root.long("checked_at") ?: return null,
-                checks = checks,
+                checks = checks.filterNotNull(),
                 history = (root["history"] as? JsonArray)?.mapNotNull { parseFix(it) }.orEmpty(),
                 soundTest = parseSoundTest(root["sound_test"]),
             )
@@ -128,6 +129,7 @@ private fun JsonObject?.prim(key: String): JsonPrimitive? = (this?.get(key) as? 
 
 private fun JsonObject?.str(key: String): String? = prim(key)?.takeIf { it.isString }?.content
 
-private fun JsonObject?.long(key: String): Long? = prim(key)?.takeIf { !it.isString }?.longOrNull
+// A JSON number may arrive as 1.7965E9 or 1796500000.0; truncated to whole seconds.
+private fun JsonObject?.long(key: String): Long? = prim(key)?.takeIf { !it.isString }?.doubleOrNull?.toLong()
 
 private fun JsonObject?.bool(key: String): Boolean? = prim(key)?.takeIf { !it.isString }?.booleanOrNull
