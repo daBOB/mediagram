@@ -28,12 +28,15 @@ Restart=on-failure
 WantedBy=graphical-session.target
 UNIT
 
-# No user session yet (a first setup) is fine: the unit starts with the graphical session.
 if systemctl --user show-environment >/dev/null 2>&1; then
   systemctl --user daemon-reload
   systemctl --user enable funstation-doctor.service
   # enable --now leaves a running old version alone, so restart it to pick up the new files.
   systemctl --user restart funstation-doctor.service
 else
-  echo "no user session: the doctor starts with the next graphical session"
+  # No user manager to ask (a first setup over SSH): enable it by hand, the link `enable` would make.
+  wants=~/.config/systemd/user/graphical-session.target.wants
+  mkdir -p "$wants"
+  ln -sfn ../funstation-doctor.service "$wants/funstation-doctor.service"
+  echo "no user session: the doctor is enabled and starts with the next graphical session"
 fi
