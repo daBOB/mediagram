@@ -28,6 +28,7 @@ import catalog.CatalogUiState
 import catalog.BrowseViewModel
 import catalog.CatalogViewModel
 import catalog.Department
+import catalog.MenuScreen
 import catalog.Entry
 import catalog.LibraryPages
 import catalog.everyFilm
@@ -125,11 +126,17 @@ internal fun TvLibrary(
     // resume, so Back lands on the page; the player's own door keeps a kid's used-up day. A title this
     // person's shelves do not hold opens nothing.
     LaunchedEffect(launch, ready != null) {
-        if (launch == null || ready == null) return@LaunchedEffect
-        launch.targetIn(shelves)?.let { target ->
-            at.toCatalog()
-            at.openTitle(target.setId)
-            if (target.play) at.openPlayer(target.setId)
+        if (launch == null) return@LaunchedEffect
+        // Troubleshooting needs no shelves, so it does not wait for them.
+        if (launch == HomeLaunch.Troubleshooting) {
+            at.openMenu(MenuScreen.Troubleshooting)
+        } else {
+            if (ready == null) return@LaunchedEffect
+            launch.targetIn(shelves)?.let { target ->
+                at.toCatalog()
+                at.openTitle(target.setId)
+                if (target.play) at.openPlayer(target.setId)
+            }
         }
         onLaunchHandled()
     }

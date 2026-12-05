@@ -39,6 +39,7 @@ private val IconOf =
         SettingsSection.APPEARANCE to R.drawable.core_designsystem_ic_settings_appearance,
         SettingsSection.PROFILES to R.drawable.core_designsystem_ic_settings_profile,
         SettingsSection.SYSTEM to R.drawable.core_designsystem_ic_settings_system,
+        SettingsSection.TROUBLESHOOTING to R.drawable.core_designsystem_ic_settings_troubleshooting,
     )
 
 /**
@@ -80,8 +81,9 @@ internal fun TvSettingsIndex(
         )
         for (section in SettingsSection.entries.filter { it in statuses }) {
             // The mockup's own "apart" gap: System reads as its own group,
-            // away from the account/device questions above it.
-            if (section == SettingsSection.SYSTEM) Spacer(Modifier.height(Spacing.medium))
+            // away from the account/device questions above it, and the
+            // funstation's Troubleshooting, about the box, apart again.
+            if (section == SettingsSection.SYSTEM || section == SettingsSection.TROUBLESHOOTING) Spacer(Modifier.height(Spacing.medium))
             TvSettingsIndexRow(
                 section = section,
                 selected = section == selected,

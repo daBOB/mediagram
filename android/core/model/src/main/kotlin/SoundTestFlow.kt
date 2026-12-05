@@ -16,7 +16,8 @@ sealed interface SoundTestUi {
     data object NoAnswer : SoundTestUi
 }
 
-private const val NO_ANSWER_AFTER_MILLIS = 10_000L
+/** How long a request to the funstation doctor waits for a status before the page says the box isn't answering. */
+const val NO_ANSWER_AFTER_MILLIS = 10_000L
 
 /**
  * [myId] is the id of the test this screen asked for and [sentAtMillis] when it

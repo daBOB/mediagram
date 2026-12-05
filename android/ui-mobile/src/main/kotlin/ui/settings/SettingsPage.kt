@@ -99,6 +99,8 @@ internal fun SettingsPage(
 
             SettingsSection.PROFILES -> ProfilesPage(profile)
             SettingsSection.SYSTEM -> SystemScreen(expanded = expanded)
+            // Never in a phone's index: only a funstation's doctor reports one.
+            SettingsSection.TROUBLESHOOTING -> Unit
         }
     }
 }

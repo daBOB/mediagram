@@ -21,6 +21,9 @@ enum class SettingsSection(val title: String, val pageEyebrow: String) {
      */
     PROFILES("Profiles", "Who is watching, and managing profiles"),
     SYSTEM("System", "What this player is doing, refreshed as it happens"),
+
+    /** A funstation's own: what the host's doctor checks and fixes. Only on a television the doctor has reported to. */
+    TROUBLESHOOTING("Troubleshooting", "What this box checks and fixes on its own"),
 }
 
 /**

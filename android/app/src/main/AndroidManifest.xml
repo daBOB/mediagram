@@ -88,6 +88,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
+            <!-- The funstation doctor reopens Settings' Troubleshooting page with `am start -a … -p com.mediagram.android`,
+                 an implicit start that only resolves through a filter; the TV home screen's own actions arrive explicit. -->
+            <intent-filter>
+                <action android:name="com.mediagram.android.action.OPEN_TROUBLESHOOTING" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
         <!-- Who is watching, their Continue and My List, for the TV home screen (our saTV); read-only. -->

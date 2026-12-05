@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings index's Troubleshooting row — a wrench, drawn in the same 1.4 stroke as the System row's sliders. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M15,6 L18,9 L21,6 A6,6 0 0,1 13,13.5 L6.5,20 A2,2 0 0,1 4,17.5 L10.5,11 A6,6 0 0,1 18,3 Z" />
+</vector>

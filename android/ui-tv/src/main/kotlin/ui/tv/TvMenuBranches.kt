@@ -97,6 +97,8 @@ internal fun TvMenuScreenBranch(
         MenuScreen.Settings -> TvSettingsScreen(initial = SettingsSection.TELEGRAM)
         // A film page's own "Raise the cache budget" link.
         MenuScreen.Storage -> TvSettingsScreen(initial = SettingsSection.STORAGE)
+        // The funstation doctor's reopen after a restart the page asked for.
+        MenuScreen.Troubleshooting -> TvSettingsScreen(initial = SettingsSection.TROUBLESHOOTING)
         MenuScreen.TmdbKey -> TvTmdbKeyScreen(hasKey = fetchState.hasKey, onSave = fetchViewModel::saveKey)
     }
 }

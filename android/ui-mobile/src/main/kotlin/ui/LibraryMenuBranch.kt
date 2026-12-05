@@ -50,7 +50,8 @@ internal fun MenuBranch(
                 )
             }
 
-        MenuScreen.Settings ->
+        // Troubleshooting is a funstation's page; a phone has no doctor to show, so it opens Settings.
+        MenuScreen.Settings, MenuScreen.Troubleshooting ->
             Box(Modifier.pageTurn()) {
                 SettingsScreen(
                     initial = null,
@@ -85,5 +86,5 @@ internal fun destinationOf(screen: MenuScreen): Destination =
     when (screen) {
         MenuScreen.System -> Destination.System
         MenuScreen.TmdbKey -> Destination.TmdbKey
-        MenuScreen.Settings, MenuScreen.Storage -> Destination.Settings
+        MenuScreen.Settings, MenuScreen.Storage, MenuScreen.Troubleshooting -> Destination.Settings
     }
