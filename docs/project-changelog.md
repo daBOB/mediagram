@@ -5,6 +5,15 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.208.0 — Nachtwache and Spielwiese on the shelf
+
+### Added
+- Nachtwache (2–6 players, not for kids): a gatekeeper on the TV hurries the players round a haunted board to gather all six keys before his clock runs out. Two editions, Spuknacht (12+) and Blutnacht (18+), each with its own Blender-made board, 17 character and host portraits and 200 card pictures; the TV shows the board, the host and the dice, each phone holds its key rack and Time cards. Lobby tempo and length scale its clocks and rounds. Not yet play-tested live.
+- Spielwiese: four minigames with the phone as a motion controller — Wiesenlauf (run), Krähenschreck (aim), Hufeisen (throw) and Seifenkiste (steer a cart) — with points per place. It waits until every seated phone is an app phone with a gyroscope; the Android and iOS controller apps send motion, lock the screen and rumble on hits.
+
+### Not on the shelf yet
+- Feldzug's rules engine, its map on the original's network and a bot balance simulator; Grundstück's board and card asset tools; Lebensweg's rules follow the 2021 edition, with the Lebensberg board made in Blender and a card picture generator.
+
 ## 0.207.0 — the funstation looks after itself
 
 ### Added
