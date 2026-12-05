@@ -10,6 +10,9 @@ use ts_rs::TS;
 
 use super::board::Realm;
 
+pub use super::cards_fate::{FateCard, FateEffect};
+pub use super::cards_time::{TimeCard, TimeTrigger};
+
 /// Selectable edition in the Nachtwache lobby (both are `Kids::Barred`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
 #[serde(rename_all = "snake_case")]
@@ -78,165 +81,10 @@ pub struct CardSkin {
     pub scene: String,
 }
 
-/// Mechanical effect of a Schicksalkarte (Fate Card).
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-#[serde(tag = "kind", rename_all = "snake_case")]
-pub enum FateEffect {
-    EscapeBlackHole {
-        pass_after: String,
-    },
-    Immunity {
-        pass_after: String,
-    },
-    CounterSteal {
-        target_realm: u8,
-    },
-    SocialStartleStealKey,
-    GravestoneStealTime {
-        target_realm: u8,
-    },
-    NumberBonusTurns {
-        player_number: u8,
-        turns: u8,
-    },
-    AllReturnRealmKey {
-        target_realm: u8,
-        skip_if_missing: u8,
-    },
-    NumberRoulette {
-        picker: String,
-        variant: u8,
-    },
-    BurnKeysEachPlayer,
-    BurnKeysEachRealm,
-    ReturnOnePlayerKey,
-    CursePlague,
-    CurseNoFlyRight,
-    BountyMark,
-    PassBlackKeyInner,
-    AllToDuel,
-    LeftNeighborsDuel,
-    RightAndLeft,
-    BanishAny,
-    BanishSelf,
-    AllBackSteps {
-        steps: u8,
-    },
-    ChoiceAllPenalty {
-        variant: String,
-    },
-    DiceTrial {
-        variant: String,
-    },
-}
-
-#[derive(Debug, Clone, Deserialize)]
-pub struct FateCard {
-    pub id: String,
-    #[serde(flatten)]
-    pub effect: FateEffect,
-    #[serde(default)]
-    pub keep: bool,
-    #[serde(default)]
-    pub secret: bool,
-    #[serde(default)]
-    pub social: bool,
-    pub teen: CardSkin,
-    pub adult: CardSkin,
-}
-
-impl FateCard {
-    pub fn skin(&self, edition: Edition) -> &CardSkin {
-        match edition {
-            Edition::Teen => &self.teen,
-            Edition::Adult => &self.adult,
-        }
-    }
-}
-
 /// Official countdown lengths matching Spieltisch's lobby Dauer setting (user, 2026-11-23).
 pub const DURATION_KURZ_SECS: u32 = 30 * 60; // 30 min (1800 s)
 pub const DURATION_NORMAL_SECS: u32 = 60 * 60; // 1 hour (3600 s)
 pub const DURATION_LANG_SECS: u32 = 90 * 60; // 90 min (5400 s)
-
-/// Adaptive countdown trigger for a Zeitkarte (scales automatically to Kurz 30m / Normal 60m / Lang 90m!).
-/// Percentages measure **remaining clock**: `100` = start of game, `0` = time up.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
-pub enum TimeTrigger {
-    /// Fires at one specific point of the remaining countdown (with a small grace window).
-    AtPct { pct: u8 },
-    /// Active across a remaining-time window (`high >= low`, e.g. 74% down to 71%).
-    WindowPct { high: u8, low: u8 },
-    /// Can be played at any moment.
-    Anytime,
-}
-
-impl TimeTrigger {
-    /// Resolves this relative trigger to actual remaining seconds for a game of `total_secs`.
-    /// Returns `None` for `Anytime`, or `Some((high_secs, low_secs))` where `high_secs >= low_secs`.
-    pub fn window_secs(self, total_secs: u32) -> Option<(u32, u32)> {
-        match self {
-            TimeTrigger::Anytime => None,
-            TimeTrigger::AtPct { pct } => {
-                let target = (total_secs * u32::from(pct)) / 100;
-                // 20-second activation window centered around the exact clock beat so players can tap comfortably.
-                let high = (target + 10).min(total_secs);
-                let low = target.saturating_sub(10);
-                Some((high, low))
-            }
-            TimeTrigger::WindowPct { high, low } => {
-                let hi = (total_secs * u32::from(high)) / 100;
-                let lo = (total_secs * u32::from(low)) / 100;
-                Some((hi, lo))
-            }
-        }
-    }
-
-    /// True if the card's moment has already passed (so drawing it discards it under the deck).
-    pub fn is_expired(self, remaining_secs: u32, total_secs: u32) -> bool {
-        match self.window_secs(total_secs) {
-            None => false,
-            Some((_hi, lo)) => remaining_secs < lo,
-        }
-    }
-
-    /// True if the card can be triggered right now.
-    pub fn is_active_now(self, remaining_secs: u32, total_secs: u32) -> bool {
-        match self.window_secs(total_secs) {
-            None => true,
-            Some((hi, lo)) => remaining_secs <= hi && remaining_secs >= lo,
-        }
-    }
-}
-
-#[derive(Debug, Clone, Deserialize)]
-pub struct TimeCard {
-    pub id: String,
-    pub trigger: TimeTrigger,
-    pub effect: String,
-    #[serde(default)]
-    pub target_realm: Option<u8>,
-    #[serde(default)]
-    pub amount: Option<u8>,
-    #[serde(default)]
-    pub duration_pct: Option<u8>,
-    #[serde(default)]
-    pub min_keys: Option<u8>,
-    #[serde(default)]
-    pub social: bool,
-    pub teen: CardSkin,
-    pub adult: CardSkin,
-}
-
-impl TimeCard {
-    pub fn skin(&self, edition: Edition) -> &CardSkin {
-        match edition {
-            Edition::Teen => &self.teen,
-            Edition::Adult => &self.adult,
-        }
-    }
-}
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct Deck {

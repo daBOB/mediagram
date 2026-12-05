@@ -36,10 +36,8 @@ pub use crate::protocol_poster::{PosterScene, PosterStage};
 pub use crate::protocol_spielwiese::{Minigame, PadKind, SpielwieseScene, SpielwieseStage};
 pub use crate::protocol_zuendstoff::{ZuendstoffScene, ZuendstoffSeat, ZuendstoffStage};
 pub use crate::protocol_letztes_wort::{HostAnswer, LetztesWortPhone, LetztesWortScene, LetztesWortStage};
-pub use crate::protocol_nachtwache::{
-    NachtwacheBanner, NachtwacheDiceRoll, NachtwachePhone, NachtwachePhoneCard, NachtwacheScene,
-    NachtwacheStage, NachtwacheTvSeat,
-};
+pub use crate::protocol_nachtwache::{NachtwacheBanner, NachtwacheDiceRoll, NachtwachePhone, NachtwachePhoneCard};
+pub use crate::protocol_nachtwache::{NachtwacheScene, NachtwacheStage, NachtwacheTvSeat};
 pub use crate::protocol_preisfrage::{ArticleView, PreisfrageScene, PreisfrageStage, PriceKeypad, PriceRow, PriceStanding};
 pub use crate::protocol_quiz::{QuizQuestionView, QuizResult, QuizScene, QuizStage};
 pub use crate::protocol_race::{RaceCapture, RaceMove, RaceScene, RaceSeat, RaceStage};
@@ -127,13 +125,9 @@ pub enum PhoneScreen {
         /// The game catalogue, in lobby order.
         games: Vec<GameEntry>,
     },
-    /// A motion pad: the phone streams its sensors to the TV and shows only `title`.
-    Pad {
-        pad: PadKind,
-        /// Ask for a calibration before the first frame.
-        calibrate: bool,
-        title: String,
-    },
+    /// A motion pad: the phone streams its sensors to the TV and shows only `title`;
+    /// `calibrate` asks for a calibration before the first frame.
+    Pad { pad: PadKind, calibrate: bool, title: String },
     Wait {
         title: String,
         text: Option<String>,
@@ -195,9 +189,7 @@ pub enum PhoneScreen {
         phone: LetztesWortPhone,
     },
     /// Nachtwache: private 6-color key rack, adaptive Time cards & Host obedience.
-    Nachtwache {
-        phone: Box<NachtwachePhone>,
-    },
+    Nachtwache { phone: Box<NachtwachePhone> },
     Final {
         rank: u8,
         of: u8,

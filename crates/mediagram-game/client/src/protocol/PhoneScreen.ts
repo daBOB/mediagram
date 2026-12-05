@@ -29,11 +29,7 @@ avatars: Array<AvatarSlot>,
 /**
  * The game catalogue, in lobby order.
  */
-games: Array<GameEntry>, } | { "kind": "pad", pad: PadKind, 
-/**
- * Ask for a calibration before the first frame.
- */
-calibrate: boolean, title: string, } | { "kind": "wait", title: string, text: string | null, } | { "kind": "choice", prompt: string | null, options: Array<ChoiceOption>, opens_at: number, closes_at: number | null, picked: number | null, 
+games: Array<GameEntry>, } | { "kind": "pad", pad: PadKind, calibrate: boolean, title: string, } | { "kind": "wait", title: string, text: string | null, } | { "kind": "choice", prompt: string | null, options: Array<ChoiceOption>, opens_at: number, closes_at: number | null, picked: number | null, 
 /**
  * Kopfnuss nuisances drawn over the buttons; empty in every other game.
  */

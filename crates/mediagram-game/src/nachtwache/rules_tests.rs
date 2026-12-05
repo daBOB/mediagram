@@ -1,6 +1,7 @@
 use super::*;
 use crate::nachtwache::bots::{simulate_game, BotStyle};
-use crate::nachtwache::cards::DURATION_KURZ_SECS;
+use crate::nachtwache::board::GATE_THRESHOLD_ID;
+use crate::nachtwache::cards::{Edition, FateEffect, DECK, DURATION_KURZ_SECS, DURATION_NORMAL_SECS};
 
 #[test]
 fn setup_initializes_realms_numbers_keys_and_gravestones() {

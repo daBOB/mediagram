@@ -1,4 +1,6 @@
 use super::*;
+use crate::nachtwache::cards::Edition;
+use crate::protocol::NachtwacheStage;
 use crate::room_seats::Player;
 
 fn make_players(n: usize) -> Vec<Player> {
