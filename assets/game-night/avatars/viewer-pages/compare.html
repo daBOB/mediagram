@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip comparison</title>
+<style>
+  body { margin: 0; background: #14121a; color: #eee; font: 16px system-ui, sans-serif; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 16px 0; }
+  .pane h2 { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+  iframe { width: 100%; height: 62vh; border: 0; border-radius: 12px; display: block; }
+  canvas { width: 100%; height: 120px; display: block; margin-top: 8px; border-radius: 10px; }
+  .now { margin-top: 6px; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .now.bad { color: #ff6b8a; } .now.ok { color: #06d6a0; }
+  .bar { display: flex; gap: 12px; align-items: center; padding: 12px 16px; }
+  .bar input { flex: 1; }
+  button { font: inherit; padding: 8px 14px; border-radius: 10px; border: 0; background: #333; color: #eee; }
+  p.note { color: #aaa; padding: 0 16px 16px; margin: 0; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="pane"><h2>Meshy as delivered</h2><iframe id="fa"></iframe><canvas id="ca"></canvas><div class="now" id="na">loading…</div></div>
+  <div class="pane"><h2>Corrected by the script</h2><iframe id="fb"></iframe><canvas id="cb"></canvas><div class="now" id="nb">loading…</div></div>
+</div>
+<div class="bar"><button id="play" disabled>Play</button><input id="t" type="range" min="0" max="1000" value="0"><span id="clock"></span></div>
+<p class="note">The chart is the deepest point of either arm (paw, forearm, upper arm) at each moment, measured against the head's surface. Above the line (red) the arm is inside the head; below it, the gap between arm and head. Turn either fox with the mouse; the other follows.</p>
+<script type="module">
+  const q = new URLSearchParams(location.search);
+  const data = await (await fetch((q.get('data') || 'scratch-depth.json') + '?v=' + Date.now())).json();
+  const frames = { a: document.getElementById('fa'), b: document.getElementById('fb') };
+  const ready = {}, times = { a: 0, b: 0 };
+  const dur = data.a.times[data.a.times.length - 1];
+  const tell = (k, msg) => frames[k].contentWindow.postMessage(msg, '*');
+  const both = (msg) => { tell('a', msg); tell('b', msg); };
+  for (const k of ['a', 'b']) {
+    frames[k].src = `compare-pane.html?id=${k}&m=${encodeURIComponent(data[k].file)}&clip=${encodeURIComponent(data.clip)}`;
+  }
+  let playing = false;
+  const btn = document.getElementById('play'), slider = document.getElementById('t');
+  const setPlaying = (on) => { playing = on; btn.textContent = on ? 'Pause' : 'Play'; both({ type: on ? 'play' : 'pause' }); };
+  btn.onclick = () => setPlaying(!playing);
+  slider.oninput = () => { if (playing) setPlaying(false); const t = slider.value / 1000 * dur; both({ type: 'seek', t }); times.a = times.b = t; update(); };
+
+  addEventListener('message', (e) => {
+    const m = e.data, other = m.id === 'a' ? 'b' : 'a';
+    if (m.type === 'ready') {
+      ready[m.id] = true;
+      if (ready.a && ready.b) { both({ type: 'seek', t: 0 }); btn.disabled = false; setPlaying(true); }
+    } else if (m.type === 'time') {
+      times[m.id] = m.t;
+      // the two panes play on their own clocks; pull B back onto A only when they drift apart
+      if (m.id === 'a' && playing && Math.abs(times.a - times.b) > 0.08) tell('b', { type: 'seek', t: times.a });
+      if (m.id === 'a') update();
+    } else if (m.type === 'orbit') tell(other, { type: 'orbit', orbit: m.orbit });
+  });
+
+  // the curves never change, so draw them once and only move the playhead
+  const charts = {};
+  function drawStatic(k) {
+    const c = document.getElementById('c' + k);
+    const w = c.width = c.clientWidth * devicePixelRatio, h = c.height = c.clientHeight * devicePixelRatio;
+    const off = new OffscreenCanvas(w, h), g = off.getContext('2d');
+    const top = 10, bottom = -3, y = (d) => (top - Math.max(bottom, Math.min(top, d))) / (top - bottom) * h;
+    g.fillStyle = '#1d1a24'; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(255,107,138,.12)'; g.fillRect(0, 0, w, y(0));
+    g.strokeStyle = '#555'; g.lineWidth = devicePixelRatio; g.beginPath(); g.moveTo(0, y(0)); g.lineTo(w, y(0)); g.stroke();
+    g.fillStyle = '#888'; g.font = `${11 * devicePixelRatio}px system-ui`;
+    g.fillText('10 cm inside', 6, 14 * devicePixelRatio); g.fillText('touching', 6, y(0) - 4); g.fillText('3 cm clear', 6, h - 6);
+    const ts = data[k].times, ds = data[k].depth;
+    g.lineWidth = 2 * devicePixelRatio;
+    for (let i = 1; i < ts.length; i++) {
+      g.strokeStyle = ds[i] > 0 ? '#ff6b8a' : '#06d6a0';
+      g.beginPath(); g.moveTo(ts[i - 1] / dur * w, y(ds[i - 1])); g.lineTo(ts[i] / dur * w, y(ds[i])); g.stroke();
+    }
+    charts[k] = { c, off, w, h };
+  }
+  function depthAt(k, time) {
+    const ts = data[k].times; let lo = 0, hi = ts.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (ts[mid] <= time) lo = mid; else hi = mid - 1; }
+    return data[k].depth[lo];
+  }
+  function update() {
+    const t = times.a;
+    if (playing) slider.value = t / dur * 1000;
+    document.getElementById('clock').textContent = t.toFixed(2) + ' / ' + dur.toFixed(2) + ' s';
+    for (const k of ['a', 'b']) {
+      const { c, off, w, h } = charts[k], g = c.getContext('2d');
+      g.drawImage(off, 0, 0);
+      g.strokeStyle = '#fff'; g.lineWidth = devicePixelRatio;
+      g.beginPath(); g.moveTo(t / dur * w, 0); g.lineTo(t / dur * w, h); g.stroke();
+      const d = depthAt(k, t), n = document.getElementById('n' + k);
+      // the surface measure is exact only within 2 cm of the skin, so a reading of exactly 2 means "at least 2"
+      const capped = Math.abs(Math.abs(d) - 2) < 0.01;
+      n.textContent = d > 0 ? `arm ${d.toFixed(1)} cm${capped ? ' or more' : ''} inside the head` : `arm clear of the head by ${(-d).toFixed(1)} cm${capped || d < -2 ? ' or more' : ''}`;
+      n.className = 'now ' + (d > 0 ? 'bad' : 'ok');
+    }
+  }
+  const redraw = () => { drawStatic('a'); drawStatic('b'); update(); };
+  addEventListener('resize', redraw);
+  redraw();
+</script>
+</body>
+</html>

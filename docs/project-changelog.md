@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.208.2 (Spieltisch) — game-night assets on the home server
+
+### Changed
+- The game-night avatars and posters (about 5 GB of `.glb` and images) live on the home server instead of only in one checkout's git index. `scripts/sync-game-assets.sh pull` fills a checkout or release worktree, `push` sends new or changed assets back; neither side ever deletes. The binaries are git-ignored; the avatar tools beside them are not.
+
 ## 0.207.1 (media) and 0.208.1 (Spieltisch) — security updates
 
 ### Fixed

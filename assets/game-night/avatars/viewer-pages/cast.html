@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar cast</title>
+<style>
+ body { margin: 0; background: #14121a; color: #eee; font: 15px system-ui, sans-serif; }
+ h1 { font-size: 20px; margin: 16px; } p { margin: 0 16px 12px; color: #aaa; }
+ nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; }
+ a { color: #eee; background: #333; padding: 9px 14px; border-radius: 10px; text-decoration: none; }
+ a:hover { background: #ef476f; }
+ img { max-width: 100%; display: block; margin: 0 auto 24px; }
+</style></head><body>
+<h1>Avatar cast: 22 characters, 33 motions each</h1>
+<p>Click a name to open it in the viewer with all its motion buttons. Below: Idle from the front and the side, and the wave.</p>
+<nav id="n"></nav>
+<img src="cast.png" alt="All 13 avatars in Idle and waving">
+<script>
+for (const n of ['fox', 'mummy', 'witch', 'bodybuilder', 'dark-knight', 'ghost', 'granny', 'android', 'panda', 'armour-hero', 'princess', 'vampire', 'piglet', 'fashion-doll', 'samurai', 'frog', 'raccoon', 'bear', 'cat', 'bunny', 'yeti', 'hedgehog']) {
+  const a = document.createElement('a'); a.href = `./?m=${n}/${n}.glb`; a.textContent = n; document.getElementById('n').append(a);
+}
+</script></body></html>

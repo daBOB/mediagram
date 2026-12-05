@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar check</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  body { margin: 0; background: #14121a; color: #eee; font: 16px system-ui, sans-serif; }
+  model-viewer { width: 100vw; height: 80vh; background: radial-gradient(#2a2633, #14121a); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; }
+  button { font: inherit; padding: 10px 14px; border-radius: 10px; border: 0; background: #333; color: #eee; }
+  button.on { background: #ef476f; }
+</style>
+</head>
+<body>
+<model-viewer id="mv" camera-controls autoplay shadow-intensity="1" exposure="1.1"></model-viewer>
+<nav id="clips"></nav>
+<script>
+  const mv = document.getElementById('mv');
+  const nav = document.getElementById('clips');
+  // the GLB files get replaced under the same name, so never let the browser reuse an old copy
+  mv.src = 'avatars/' + (new URLSearchParams(location.search).get('m') || 'fox/fox.glb') + '?v=' + Date.now();
+  mv.addEventListener('load', () => {
+    nav.replaceChildren(...mv.availableAnimations.map((name) => {
+      const b = document.createElement('button');
+      b.textContent = name;
+      b.onclick = () => {
+        mv.animationName = name;
+        mv.currentTime = 0;
+        mv.play();
+        nav.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+      };
+      return b;
+    }));
+    window.clips = mv.availableAnimations;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+{
+  "settings_3d": "meshy-7.1, geometry_resolution 4k, texture_resolution 4k, enable_pbr, remesh 50000 triangles, t-pose, glb",
+  "fox": {
+    "concept": "fox/fox-concept-v3.png",
+    "model": "01a1a8ef-3d00-701a-a702-b71940f742de",
+    "old_rig_20k": "01a1a3a3-a4ba-74ad-bcc3-247b6e778f24",
+    "rig": "01a1a8f3-10c6-7191-8afd-7d97160cd9f2",
+    "anim_10": "01a1a8f4-a651-70e1-bd0e-8510a1a3bb5d",
+    "anim_swing": "01a1a8f4-e217-7243-9796-44824d7e764e",
+    "gestures_tasks": [
+      "01a1a937-f235-703b-b765-5979f6694ace",
+      "01a1a937-f52b-72f1-9716-f21f9d226444",
+      "01a1a937-f832-7159-b67f-41d6b4f6226e"
+    ],
+    "zuendstoff_rig": "01a1e16f-db64-7084-9250-c511ad31d031",
+    "zuendstoff_anim": "01a1e170-6d98-76c1-9bf1-f295ac0ec02f",
+    "spielwiese_anim": [
+      "01a20511-5977-705b-a59e-798de1926e45",
+      "01a20511-afa5-7032-b7ef-51a54ef0156e"
+    ],
+    "picks3_anim": [
+      "01a20536-914d-7786-a47d-554d23141b4c",
+      "01a20536-a0e9-70c1-bfdd-742fd6383e9a",
+      "01a20536-b085-7491-99ae-6025b486db55",
+      "01a20539-dbcd-7193-9bab-8950f79959ce",
+      "01a20553-ba3d-737b-9724-6aa2b6365e0a",
+      "01a20554-8528-73a1-ae24-fa3de6afb8f6"
+    ]
+  },
+  "mummy": {
+    "image": "01a1a8e5-da24-7601-8057-169cb9adbd23",
+    "model": "01a1a8ee-daad-752d-b9c1-386cb259cdc1",
+    "rig": "01a1a8f1-e519-7019-8071-b6a8fb69fbe9",
+    "anim_10": "01a1a8f4-9a66-7565-afcf-37b4aac11448",
+    "anim_swing": "01a1a8f4-d85c-74a0-96da-8b016a61db39",
+    "gestures_tasks": [
+      "01a1a947-7f8e-766d-a2cf-132a6aa8fc24",
+      "01a1a947-c60d-7438-a174-57fbff81e4d0",
+      "01a1a948-0c4a-76fb-abd9-2e469afc4758"
+    ],
+    "zuendstoff_rig": "01a1e17b-515a-7041-a6d6-b1e65f4c4d99",
+    "zuendstoff_anim": "01a1e17c-f2b7-77b0-bed8-ab2df546e9db",
+    "spielwiese_anim": [
+      "01a20515-f6c7-7527-8628-b9ab0cc28260",
+      "01a20517-a588-779e-844b-957809d2f4ef"
+    ]
+  },
+  "witch": {
+    "image": "01a1a8e7-9a0f-7557-94b3-8a4c5b2ac1b3",
+    "model": "01a1a8ee-e384-727c-9fa5-9cc05e9cca50",
+    "rig": "01a1a8f3-7028-7377-a971-4eb017748af6",
+    "anim_10": "01a1a8f4-ba11-740b-90aa-1366f998003f",
+    "anim_swing": "01a1a8f4-f348-75f9-ad8f-d9f4ea2c7e0a",
+    "gestures_tasks": [
+      "01a1a947-8252-71ed-a50f-6977838da780",
+      "01a1a947-c9f4-725f-a9b2-0b491c580e06",
+      "01a1a948-1236-747a-9802-8a29509354be"
+    ],
+    "zuendstoff_rig": "01a1e17c-511b-7437-acef-674bcfa0725e",
+    "zuendstoff_anim": "01a1e17d-3e1f-7740-b272-0cb4b87472dc",
+    "spielwiese_anim": [
+      "01a20516-0673-747a-9ebd-2186b3f0bf82",
+      "01a20517-b65f-71f9-bcc7-a331ed4a1cd8"
+    ]
+  },
+  "bodybuilder": {
+    "image": "01a1a8ee-d32e-73f3-aa1d-50cb3d5d0637",
+    "concept": "bodybuilder/bodybuilder-concept-v3.png",
+    "model": "01a1a8ef-da7f-7790-b57f-f4bc10ea9a24",
+    "rig": "01a1a8f2-fe40-74bb-83fc-fcc9c820d2c7",
+    "anim_10": "01a1a8f4-a266-77c3-801f-193c1f325499",
+    "anim_swing": "01a1a8f4-defe-7176-8951-fa30fc043175",
+    "gestures_tasks": [
+      "01a1a947-869c-735b-bdc5-8787cd1cfa79",
+      "01a1a947-ce3e-76ed-9759-36f41fe20897",
+      "01a1a948-1479-7299-88c9-8a9b389c71ec"
+    ],
+    "zuendstoff_rig": "01a1e17a-007d-71df-80bd-2f4c65d82b38",
+    "zuendstoff_anim": "01a1e17c-bd5e-7076-ab4c-7bd2ff5890d5",
+    "spielwiese_anim": [
+      "01a20516-15d8-72b0-920a-9d4c007da596",
+      "01a20517-c6c9-7663-afe5-2252333b52a1"
+    ]
+  },
+  "dark-knight": {
+    "image": "01a1a8e5-fe4b-776e-a8c8-77d6f51b122e",
+    "model": "01a1a8ee-ec71-77df-83b3-8467f6901a94",
+    "rig": "01a1a8f3-cced-7569-99bb-23aa97d18dec",
+    "anim_10": "01a1a8f4-c280-746b-b7ec-6efe72cd2ea8",
+    "anim_swing": "01a1a8f4-fd5f-7454-b7ff-72dae188233d",
+    "gestures_tasks": [
+      "01a1a947-8ae6-714f-b929-2b8f566e7ced",
+      "01a1a947-d7a4-7668-a500-30f0dfbdc77f",
+      "01a1a948-1747-7594-a87a-bf0f7f368557"
+    ],
+    "zuendstoff_rig": "01a1e17a-75e5-771a-bed0-d350a4317c7c",
+    "zuendstoff_anim": "01a1e17c-c80a-730f-8e85-c3f06af33dd5",
+    "spielwiese_anim": [
+      "01a20516-255d-73e0-88b5-a2305f3cbac6",
+      "01a20517-d792-71f3-a561-6a2f6eac42ff"
+    ]
+  },
+  "ghost": {
+    "image": "01a1a8e6-0b5f-7329-bb40-c6a51e91cf79",
+    "model": "01a1a8ee-f628-75a7-97d3-a74e9ea06402",
+    "rig": "01a1a8f4-0192-778b-8ade-bc9e24b01436",
+    "anim_10": "01a1a8f4-ca4b-72bc-8bc1-417815bae2d8",
+    "anim_swing": "01a1a8f5-04c2-70fb-a3b7-f140eca0f122",
+    "gestures_tasks": [
+      "01a1a947-8ecb-756d-bf0d-0cc6f14a0cee",
+      "01a1a947-da99-71af-9022-2d34c447ff4b",
+      "01a1a948-1a7c-7755-8fd6-c973c471b7c5"
+    ],
+    "zuendstoff_rig": "01a1e17a-fca5-709c-b68d-4d79d027d8e8",
+    "zuendstoff_anim": "01a1e17c-eb57-722f-a0b9-477dc3a9f6f4",
+    "spielwiese_anim": [
+      "01a20516-3520-70e7-8db3-16585e61177f",
+      "01a20517-e89f-76ec-9958-d1bd9153b778"
+    ]
+  },
+  "granny": {
+    "image": "01a1a8e6-16e5-7539-ac58-44de9ed2d9fa",
+    "model": "01a1a8ee-fe67-759c-bb80-778814dac3a5",
+    "rig": "01a1a8f3-5bc1-7757-974d-2c729982cb5a",
+    "anim_10": "01a1a8f4-b629-7639-90a0-873b7432626e",
+    "anim_swing": "01a1a8f4-f0c5-710e-ba95-e39d629f2fd3",
+    "gestures_tasks": [
+      "01a1a947-9320-714b-9a99-778800ae47ec",
+      "01a1a947-dd22-72f1-a343-4177dfb667f8",
+      "01a1a948-1e69-7044-9142-aa345e1ba9d9"
+    ],
+    "zuendstoff_rig": "01a1e17b-177c-75ab-9eb8-ecd2cd3d554a",
+    "zuendstoff_anim": "01a1e17c-ed08-7094-b383-7a7f954a88b0",
+    "spielwiese_anim": [
+      "01a20516-449a-7144-abca-724270a51b9d",
+      "01a20517-f95c-70f5-8ed0-48fb3ed6b58f"
+    ]
+  },
+  "android": {
+    "image": "01a1a8e6-2300-7041-be89-97fab2f9a0df",
+    "model": "01a1a8ef-07a1-7556-915e-6513a3b4155d",
+    "rig": "01a1a8f2-0ffb-7087-9153-ba49a8850434",
+    "anim_10": "01a1a8f4-9e53-70f6-97a8-1fac6c464625",
+    "anim_swing": "01a1a8f4-dbb6-74dc-867d-d5fd643bfd0c",
+    "gestures_tasks": [
+      "01a1a947-973b-702f-bb41-2a9054f37a36",
+      "01a1a947-e005-7266-b726-6768567bc7f4",
+      "01a1a948-25ba-7465-963c-c55bbb3edaf8"
+    ],
+    "zuendstoff_rig": "01a1e179-a24b-77ac-9645-77b3f44901a4",
+    "zuendstoff_anim": "01a1e17c-b2cc-7027-b4ca-035168d491b2",
+    "spielwiese_anim": [
+      "01a20516-5475-749c-9b5f-8d4c55c9e058",
+      "01a20518-0a4a-71b9-a57d-39796d0faae6"
+    ]
+  },
+  "panda": {
+    "image": "01a1a8e6-2d5c-7771-8870-cc433a22f6e3",
+    "model": "01a1a8ef-1061-71fd-be99-15eb75a34f60",
+    "rig": "01a1a8f3-efe6-76a7-84c9-88a407420ea1",
+    "anim_10": "01a1a8f4-c7f0-7280-8bc0-5ae29a5c5b36",
+    "anim_swing": "01a1a8f5-0272-730f-a284-ee4ec3114b4e",
+    "gestures_tasks": [
+      "01a1a947-9d04-738d-8538-1005233f289d",
+      "01a1a947-e2f1-714d-9720-8e99ea2f790f",
+      "01a1a948-2807-72d7-a37e-100e3e06cc43"
+    ],
+    "zuendstoff_rig": "01a1e17b-6d8f-71e5-a052-f0fb84a8a4d7",
+    "zuendstoff_anim": "01a1e17c-f5e0-727e-8298-3f41bf37edec",
+    "spielwiese_anim": [
+      "01a20516-8fba-7400-88f4-99d874b6dcac",
+      "01a20518-38cf-71ca-85c1-27abae074194"
+    ]
+  },
+  "armour-hero": {
+    "image": "01a1a8e6-3912-7060-b736-62403857bdea",
+    "model": "01a1a8ef-1938-767b-ae62-934e1fa08a8b",
+    "rig": "01a1a8f3-4b09-76fb-b42d-2268917745d0",
+    "anim_10": "01a1a8f4-b23c-7575-bd61-87e766e48f11",
+    "anim_swing": "01a1a8f4-edea-75ea-85ab-d5156efc36f3",
+    "gestures_tasks": [
+      "01a1a947-9f65-7178-994b-63ab834ee6e4",
+      "01a1a947-eb37-71c5-9185-e35cb0664cc8",
+      "01a1a948-2a39-758f-a871-f606e154d75e"
+    ],
+    "zuendstoff_rig": "01a1e179-c0be-773f-890d-fb1f15a5c036",
+    "zuendstoff_anim": "01a1e17c-b67f-7318-94d2-89d7725c960f",
+    "spielwiese_anim": [
+      "01a20516-9f55-71d1-b249-9ad21af1e015",
+      "01a20518-4a72-706e-8ee4-1cc79921f519"
+    ]
+  },
+  "princess": {
+    "image": "01a1a8e6-4564-7231-84f2-0166ed001ee8",
+    "model": "01a1a8ef-21c2-732c-8bb8-dbb75bbcb55d",
+    "rig": "01a1a8f3-3adb-77b9-ac08-eed249e8cbfd",
+    "anim_10": "01a1a8f4-ae62-74a6-85ef-4d998a6e9e76",
+    "anim_swing": "01a1a8f4-ebbd-71fe-85e7-e7c7c462f0b6",
+    "gestures_tasks": [
+      "01a1a947-a3b5-74e2-895f-603809e77ad1",
+      "01a1a947-ee16-7634-9030-2cdfed8540da",
+      "01a1a948-2cd6-729c-869f-63d07f682da9"
+    ],
+    "zuendstoff_rig": "01a1e17b-bc0d-7288-a116-14af6a782b8a",
+    "zuendstoff_anim": "01a1e17d-1275-7325-9cef-c5842962dcfc",
+    "spielwiese_anim": [
+      "01a20516-aebc-7069-b6ec-22419c132f75",
+      "01a20518-5ae1-77ad-9d8b-4b8500ca049e"
+    ]
+  },
+  "vampire": {
+    "image": "01a1a8e6-5276-72fa-b991-6cb6e5f83ea7",
+    "model": "01a1a8ef-2af3-762c-a57f-c22b577cbd0e",
+    "rig": "01a1a8f3-de5a-743f-ab19-4ee678a1788f",
+    "anim_10": "01a1a8f4-c54c-73fc-89e2-c79e10f3588e",
+    "anim_swing": "01a1a8f5-0019-7546-9354-3b391c724201",
+    "gestures_tasks": [
+      "01a1a947-a808-718b-ae74-c52d143b4d00",
+      "01a1a947-f069-7749-8df4-a4a1678fc7f2",
+      "01a1a948-2fce-7261-9398-5796d757b212"
+    ],
+    "zuendstoff_rig": "01a1e17c-280e-72e3-b5bf-4b6797fdd98b",
+    "zuendstoff_anim": "01a1e17d-1c10-723d-97e4-780a4689d6aa",
+    "spielwiese_anim": [
+      "01a20516-be4e-743e-8c9b-fbe4f2e68bed",
+      "01a20518-6b05-746f-ba06-d9916a949627"
+    ]
+  },
+  "piglet": {
+    "image": "01a1a8e6-5d1b-76ca-b1a7-3877103e1c91",
+    "model": "01a1a8ef-33f5-76fd-8cf2-5ed29fae6a89",
+    "rig": "01a1a8f3-21d7-7716-a200-90124b796312",
+    "anim_10": "01a1a8f4-aa49-71b2-a1cb-ddffccf99da7",
+    "anim_swing": "01a1a8f4-e964-7699-bf87-17be4da8552a",
+    "gestures_tasks": [
+      "01a1a947-b090-7043-bebc-323e6d2f87d6",
+      "01a1a947-f313-7586-886d-ae5d4ccb11f6",
+      "01a1a948-331d-74f4-a34a-652fc0f10b45"
+    ],
+    "zuendstoff_rig": "01a1e17b-a2c6-75e8-a0ee-d483ee334120",
+    "zuendstoff_anim": "01a1e17d-0ebf-778e-a326-147e4ad96374",
+    "spielwiese_anim": [
+      "01a20516-cdd0-73ed-beaa-6b6cf3c1efb7",
+      "01a20518-7b99-772d-84e5-0bfcb6770915"
+    ]
+  },
+  "motions": [
+    0,
+    28,
+    44,
+    317,
+    412,
+    34,
+    42,
+    41,
+    203,
+    82,
+    75
+  ],
+  "fashion-doll": {
+    "image": "01a1a919-5a09-758e-915a-9afe5553f451",
+    "model": "01a1a91a-9e00-719c-9a4f-357d24ac70ff",
+    "rig": "01a1a91d-ad11-75d3-9ff1-37938733fb2c",
+    "anim_10": "01a1a91e-624f-7248-801a-c628be4ff2a1",
+    "anim_swing": "01a1a91e-6906-70d2-a2b3-0f5fe7ba166a",
+    "gestures_tasks": [
+      "01a1a947-b2f6-7176-b47d-10100d1607cc",
+      "01a1a947-f715-7251-882e-636b1d34083d",
+      "01a1a948-394d-77eb-bbeb-f58759af3420"
+    ],
+    "zuendstoff_rig": "01a1e17a-b8be-7309-a12a-d4d027ef2591",
+    "zuendstoff_anim": "01a1e17c-e21f-7366-845d-4197b49bbdd0",
+    "spielwiese_anim": [
+      "01a20516-dd54-7226-83e3-59f47a1defe0",
+      "01a20518-8c24-75e7-a6a5-9ac2144ee6b1"
+    ]
+  },
+  "samurai": {
+    "image": "01a1a919-6562-774a-bedb-dd8307576a9b",
+    "model": "01a1a91a-a4b3-7398-a7ef-aaebfcb42407",
+    "rig": "01a1a91e-51c7-7671-a8eb-9bf5f04907ca",
+    "anim_10": "01a1a91e-f1a0-701c-93c3-ddf8dbe3edd4",
+    "anim_swing": "01a1a91e-f497-710b-ae79-2c0dd85590ce",
+    "gestures_tasks": [
+      "01a1a947-b62d-760b-b7b2-a6be09183a01",
+      "01a1a947-fa54-7598-acdd-25f0b1817a00",
+      "01a1a948-3bd6-737b-8005-c5174c679a3a"
+    ],
+    "zuendstoff_rig": "01a1e17c-01d2-7724-bf86-05b5255861d9",
+    "zuendstoff_anim": "01a1e17d-185d-7291-84aa-47166d4319de",
+    "spielwiese_anim": [
+      "01a20516-ed1e-70d2-9ca7-8c877acd3661",
+      "01a20518-9cdb-7214-af99-b1be411aa156"
+    ]
+  },
+  "frog": {
+    "image": "01a1a930-ffe1-737a-bb23-909236af6c4e",
+    "model": "01a1a947-1d85-777b-97df-708769bb93c9",
+    "rig": "01a1a94b-5098-75e5-a16b-1ed59cfdca1d",
+    "anim_sets": [
+      "01a1a94c-75e6-7520-b434-ae58fc430229",
+      "01a1a94c-79c4-71c4-baa0-d1a2e68db3f8",
+      "01a1a94c-7f14-7486-b177-9ae77420d37a",
+      "01a1a94c-8169-7364-bc6f-70644b4462b6"
+    ],
+    "zuendstoff_rig": "01a1e17a-d93d-73f2-bd67-9d81557a04be",
+    "zuendstoff_anim": "01a1e17c-e471-70cc-9d62-d4730177d618",
+    "spielwiese_anim": [
+      "01a20517-18c0-771a-b1af-0df21e324b20",
+      "01a20518-cd8b-70f5-8a8a-3ce27c116c4c"
+    ]
+  },
+  "raccoon": {
+    "image": "01a1a931-0acd-744d-82fe-4b5dee1e034e",
+    "model": "01a1a947-2500-75f4-a722-f032c23c32d3",
+    "rig": "01a1a94b-3b23-74b0-b44e-3080e29e9df6",
+    "anim_sets": [
+      "01a1a94c-8543-75c7-9a9e-d2d92ec3cf69",
+      "01a1a94c-8932-719b-9852-bed29fbf5eea",
+      "01a1a94c-8d48-759b-b222-491e6df749bf",
+      "01a1a94c-9059-709a-8dc4-918a0758119f"
+    ],
+    "zuendstoff_rig": "01a1e17b-da27-746a-b7c0-2a3810f465b4",
+    "zuendstoff_anim": "01a1e17d-14da-7492-9f16-a0e06a03f305",
+    "spielwiese_anim": [
+      "01a20517-2855-7621-8703-b475dbe404bd",
+      "01a20518-de13-7035-9aee-06c3dc720e36"
+    ]
+  },
+  "bear": {
+    "image": "01a1a931-16f2-774a-b81b-17cb13c73cc9",
+    "model": "01a1a947-2dc8-72c2-97c7-6527f328a65f",
+    "rig": "01a1a94b-2125-7434-b851-c8c4887af392",
+    "anim_sets": [
+      "01a1a94b-d69c-72b9-8a5b-d61c8983247b",
+      "01a1a94b-e4fa-70f4-a56f-261b810a74c5",
+      "01a1a94b-e7cb-74a7-931c-eaf130df311f",
+      "01a1a94b-ea01-700a-8521-fb23ee9689db"
+    ],
+    "zuendstoff_rig": "01a1e179-e44e-7606-b74f-be65608a717f",
+    "zuendstoff_anim": "01a1e17c-b9d3-74a0-a865-52ac3c32d2f6",
+    "spielwiese_anim": [
+      "01a20517-37d5-7016-8f96-6ad5fd140715",
+      "01a20518-ee7c-702e-b403-f7757d5b8201"
+    ]
+  },
+  "cat": {
+    "image": "01a1a931-229f-7151-b58a-86f066b4e1dd",
+    "model": "01a1a947-36ed-7671-8d73-28cd8dcb85e5",
+    "rig": "01a1a94b-10a6-7659-aff3-289013e10131",
+    "anim_sets": [
+      "01a1a94b-ebc6-70e7-89a4-00af6009be83",
+      "01a1a94b-ee17-7671-bfb0-0e439b9bdb90",
+      "01a1a94b-f65d-7037-bd05-791108dc3040",
+      "01a1a94b-f851-7777-aa6c-0a359576777b"
+    ],
+    "zuendstoff_rig": "01a1e17a-5bb4-73fc-9520-68e9cefc4ad1",
+    "zuendstoff_anim": "01a1e17c-c65c-7060-94a7-ddb80284892a",
+    "spielwiese_anim": [
+      "01a20517-476c-76e8-8619-d9548ae0def2",
+      "01a20518-ff1e-7736-a0cd-a77cfc50cdc2"
+    ]
+  },
+  "bunny": {
+    "image": "01a1a931-2e93-7345-badb-ef4351d72732",
+    "model": "01a1a947-3f8b-76b3-81d3-f6fafda764e3",
+    "rig": "01a1a94a-514d-76d9-b26f-e9d86cd19cd0",
+    "anim_sets": [
+      "01a1a94c-09de-7212-bba2-fddd955be2e6",
+      "01a1a94c-0c42-771e-8190-c33c39037771",
+      "01a1a94c-0e61-7634-a3b5-6139052e612a",
+      "01a1a94c-1060-770d-b864-080156967f64"
+    ],
+    "zuendstoff_rig": "01a1e17a-3a6d-73dd-a313-5264a96fc110",
+    "zuendstoff_anim": "01a1e17c-c48c-7717-ba14-7b6abc1d0912",
+    "spielwiese_anim": [
+      "01a20517-5742-7528-a6fa-9c1c9d96aff8",
+      "01a20519-0f2a-74e4-917b-795276d0809a"
+    ]
+  },
+  "yeti": {
+    "image": "01a1a931-3ab5-74b5-9a8a-4a1bf2e70688",
+    "model": "01a1a947-48c4-74e1-a9a2-1c9a2f2204bd",
+    "rig": "01a1a94a-ff13-7275-9e95-bb0908877a4e",
+    "anim_sets": [
+      "01a1a94b-fa19-7510-8368-d4ddfe6edd9b",
+      "01a1a94b-fca1-72e4-9fb3-32defa73216c",
+      "01a1a94b-feb9-7192-a80d-c931aac69af3",
+      "01a1a94c-00d4-75ad-8b55-56d82e4d9f65"
+    ],
+    "zuendstoff_rig": "01a1e17c-6cd5-74ec-a34a-94a6ca3bb530",
+    "zuendstoff_anim": "01a1e17d-4075-72d2-8feb-496c83cab66a",
+    "spielwiese_anim": [
+      "01a20517-66e7-7111-8ab6-cbf35378a859",
+      "01a20519-1f8e-7697-84e3-8f0181a01b03"
+    ]
+  },
+  "hedgehog": {
+    "image": "01a1a931-46b7-72d3-93f6-2e86d0222fe1",
+    "model": "01a1a947-5141-7078-ad8c-01051fd2f78d",
+    "rig": "01a1a94b-93a7-722b-853f-53a8b5c90952",
+    "anim_sets": [
+      "01a1a94c-67d6-70ec-96bc-2e735bf08117",
+      "01a1a94c-6b96-7279-a383-406e83eecf81",
+      "01a1a94c-6e69-73fd-9685-53f1f119e02e",
+      "01a1a94c-71f1-7607-a4df-5c61b2d529a6"
+    ],
+    "zuendstoff_rig": "01a1e17b-34c4-748e-8d04-a98952929130",
+    "zuendstoff_anim": "01a1e17c-ef04-758d-94a9-e95dac943c46",
+    "spielwiese_anim": [
+      "01a20517-7676-74f9-8014-45ab008d09fa",
+      "01a20519-2fe0-7051-91fc-c8be3e06dca8"
+    ]
+  },
+  "gestures": [
+    [
+      27,
+      31,
+      68,
+      66,
+      64,
+      62,
+      650,
+      255,
+      256,
+      257
+    ],
+    [
+      250,
+      306,
+      315,
+      599,
+      366,
+      65,
+      74,
+      316,
+      385,
+      386
+    ],
+    [
+      388,
+      394
+    ]
+  ],
+  "animal_sets_note": "anim_sets = [11-set first 10, Indoor Swing + 9 gestures, 10 gestures, 3 gestures]: save as -meshy-10, -meshy-swing (= -meshy-g1), -meshy-g2, -meshy-g3",
+  "zuendstoff_note": "2026-11-16: re-rigged on the Meshy MCP account (the old rig ids are on another account) from each avatar's T-pose mesh at 1.7 m; zuendstoff_anim holds Over_Shoulder_Throw, Leap_Right_and_Catch, Jump_to_Catch_and_Fall, Male_Bend_Over_Pick_Up (action ids 421, 465, 419, 276), added as <id>-meshy-g4.glb.",
+  "spielwiese_note": "2026-11-22: on each zuendstoff_rig, Run_03 (action 15) and Sit_Steer (text-to-motion prime 01a20511-470a-7197-99fb-38a666c5a493, 'sits in a low go-kart, both hands on the wheel, turns it and leans'); spielwiese_anim = [run task, steer task], saved as <id>-meshy-g5.glb / -g6.glb by prepare_meshy_clip_gltf.py, added by add-gestures.sh; backups in _backup-before-spielwiese-clips-2026-11-22/",
+  "picks3": [
+    [
+      32,
+      33,
+      299,
+      300,
+      302,
+      307,
+      40,
+      39,
+      591,
+      405
+    ],
+    [
+      594,
+      79,
+      61,
+      51,
+      46,
+      38,
+      58,
+      293,
+      294,
+      336
+    ],
+    [
+      26,
+      25,
+      35,
+      248,
+      251,
+      318,
+      389,
+      313,
+      356,
+      60
+    ],
+    [
+      55
+    ]
+  ],
+  "picks3_note": "2026-11-22: 31 more presets the user picked, made on the fox's zuendstoff_rig only (the fox ran 356, 60 Walk to Sit and 55 Stage Walk as one-clip tasks, prepared with prepare_meshy_clip_gltf.py). Donors kept as fox/fox-picks3-meshy-g7/g8/g9/g9b/g9c/g9d.glb, NOT yet named fox-meshy-g*.glb, so add-gestures.sh leaves them out until the user has judged them; test copy fox/fox-picks3-test.glb. Not yet on the other 21. Test copy built in a scratch folder with add-gestures.sh, then, on the fox: push_paws_out_of_head on Sit_Hands_On_Head_Lean_Back (user screenshot: paws in the face); push_arms_out_of_body on every other new clip, one clip per call (user screenshot: Sit Cheer arm in the head) - it refused Excited_Walk_F, OMG_Groove, Happy_Jump_M, Shouting_Angrily, Angry_Stomp (arm would snap between keys), left as Meshy made them; Stand_Clap_And_Sit_Down and Clapping_Run put back as Meshy made them, because the swing pulls the hands apart and the clap no longer meets; Stage_Walk pinned in place (walked 1.4 m); Walk_To_Sit (ends 64 cm off) and Step_To_Sit_Transition (41 cm) keep their travel until the user decides. add-gestures.sh does none of this yet."
+}

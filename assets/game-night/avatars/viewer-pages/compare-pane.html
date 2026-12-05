@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip pane</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; background: #14121a; }
+  model-viewer { width: 100%; height: 100%; background: radial-gradient(#2a2633, #14121a); }
+</style>
+</head>
+<body>
+<model-viewer id="mv" camera-controls shadow-intensity="1" exposure="1.1"></model-viewer>
+<script>
+  // One model per page: two model-viewers in one page share a canvas, which Firefox copies slowly and with red/blue swapped.
+  const q = new URLSearchParams(location.search), id = q.get('id'), mv = document.getElementById('mv');
+  const send = (msg) => parent.postMessage({ id, ...msg }, '*');
+  mv.src = 'avatars/' + q.get('m') + '?v=' + Date.now();
+  mv.addEventListener('load', () => {
+    mv.animationName = q.get('clip');
+    mv.pause();
+    mv.currentTime = 0;
+    send({ type: 'ready', duration: mv.duration });
+    setInterval(() => send({ type: 'time', t: mv.currentTime }), 50);
+  });
+  mv.addEventListener('camera-change', (e) => {
+    if (e.detail.source === 'user-interaction') send({ type: 'orbit', orbit: mv.getCameraOrbit().toString() });
+  });
+  addEventListener('message', (e) => {
+    const m = e.data;
+    if (m.type === 'seek') mv.currentTime = m.t;
+    else if (m.type === 'play') mv.play();
+    else if (m.type === 'pause') mv.pause();
+    else if (m.type === 'orbit') { mv.cameraOrbit = m.orbit; mv.jumpCameraToGoal(); }
+  });
+</script>
+</body>
+</html>
