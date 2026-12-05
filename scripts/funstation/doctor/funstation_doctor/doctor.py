@@ -11,7 +11,7 @@ from .android_sound_check import STUCK, AndroidSoundCheck
 from .fixes import DOING, FRESH_SIGNAL, RESTARTED, WIFI, fresh_tv_signal, restart_android, wifi_step
 from .policies import AndroidRestartPolicy, Decision, WifiPolicy, WifiStep
 from .requests import take_requests
-from .sound_test import SoundTest, tv_sound_line
+from .sound_test import SoundTest
 from .status import History, HistoryEntry, status_json
 from .wifi_check import WifiCheck
 
@@ -43,6 +43,7 @@ class Doctor:
         self.sound_test = SoundTest(box, clock, lambda: self.broadcast(force=True), self.run_fix)
         self.last_tick = None
         self._handled = set()
+        self._fix_done_ms = {}  # request kind ("fix-wifi") -> when its last run finished
         self._fixing = None
         self._sent_key = self._sent_at = self._saved = None
 
@@ -59,20 +60,25 @@ class Doctor:
         self.broadcast(force or ran)
 
     def poll(self) -> None:
+        now_ms = int(self.clock.now() * 1000)
         # Older than a minute (e.g. left from before a reboot): deleted without action.
-        not_before = int(self.clock.now() * 1000) - STALE_MS
         requests = take_requests(self.box.request_folder, self.box.read, self.box.delete, self.box.names,
-                                 not_before)
+                                 now_ms - STALE_MS)
         keys = {(r.at_ms, r.kind) for r in requests}
         # A request whose file could not be deleted comes back every poll; it still runs once.
         fresh = [r for r in requests if (r.at_ms, r.kind) not in self._handled]
         self._handled = keys
         for r in fresh:
+            # Pressed again while that fix ran: it already ran. A last run "after now" means the clock
+            # was set back since, and says nothing about this press.
+            if r.at_ms < self._fix_done_ms.get(r.kind, 0) <= now_ms:
+                log.info("request: %s pressed before its last run finished, dropped", r.kind)
+                continue
             log.info("request: %s", r.kind)
             if r.kind == "sound-test":
                 self.sound_test.start(r.test_id)
             elif r.kind in ("heard-yes", "heard-no"):
-                if not self.sound_test.on_heard(r.test_id, r.kind == "heard-yes"):
+                if not self.sound_test.on_heard(r.test_id, r.kind == "heard-yes", r.at_ms):
                     self.broadcast(force=True)
             else:
                 if r.kind != "check":
@@ -101,6 +107,7 @@ class Doctor:
                 did, worked = wifi_step(self.box, WifiStep.RECONNECT)
             else:
                 did, worked = FRESH_SIGNAL, fresh_tv_signal(self.box)
+        self._fix_done_ms[f"fix-{check}"] = int(self.clock.now() * 1000)
         if check == "android-sound" and not auto:
             self.box.open_troubleshooting()
         log.info("%s: %s, worked=%s, auto=%s", check, did, worked, auto)
@@ -118,7 +125,7 @@ class Doctor:
             self._fixing = None
 
     def lines(self):
-        lines = [self.android.line, self.wifi.line, tv_sound_line(self.sound_test.state())]
+        lines = [self.android.line, self.wifi.line, self.sound_test.line()]
         if self._fixing:
             check, doing = self._fixing
             # No button while it runs: a press now would queue a second restart right after this one.

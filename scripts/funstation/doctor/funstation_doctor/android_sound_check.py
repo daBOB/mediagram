@@ -62,5 +62,5 @@ class AndroidSoundCheck:
     def _near_miss(self, near: bool, now: float) -> None:
         # Once per episode: playback shows a blocked thread all the time, so every sign alone would flood the history.
         if near and not self.near_miss_logged:
-            self.add_history(HistoryEntry(int(now), "android-sound", NEAR_MISS, "No restart", None, True))
+            self.add_history(HistoryEntry(int(now), "android-sound", NEAR_MISS, "no restart", None, True))
         self.near_miss_logged = near

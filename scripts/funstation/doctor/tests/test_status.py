@@ -14,7 +14,7 @@ def entry(at):
 
 
 class StatusJsonTest(unittest.TestCase):
-    def test_example_matches_contract(self):
+    def test_example_status_matches_fixture(self):
         checks = [
             Check("android-sound", "ok", "Android's sound is working",
                   ["Last sound written 3 s ago"], "Restart Android"),

@@ -16,10 +16,11 @@ WIFI = {  # step: (while it runs, once it ran)
 }
 
 
-def restart_android(box, clock) -> bool:
+def restart_android(box, clock) -> bool | None:
     """Restart the whole WayDroid session: restarting only the audio HAL hangs it for good.
 
-    Returns whether Android booted and its sound is not stuck 10 seconds later.
+    Returns whether Android booted and its sound is not stuck 10 seconds later;
+    None when its sound can't be read then, which says nothing either way.
     """
     package = box.top_app()
     in_front = box.android_in_front()
@@ -35,8 +36,10 @@ def restart_android(box, clock) -> bool:
     if not booted:
         return False
     clock.sleep(SETTLE)
-    sinks = box.sink_inputs()
-    return sinks is None or not audio_stuck_signs(mixer_threads(box.audio_flinger()), sinks).all_three
+    threads, sinks = mixer_threads(box.audio_flinger()), box.sink_inputs()
+    if not threads or sinks is None:
+        return None
+    return not audio_stuck_signs(threads, sinks).all_three
 
 
 def wifi_step(box, step: WifiStep) -> tuple[str, bool]:

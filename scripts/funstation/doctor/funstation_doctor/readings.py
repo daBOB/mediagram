@@ -98,6 +98,11 @@ def _first_int(pattern: str, text: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def sink_volume_percent(pactl_text: str) -> int | None:
+    """The first channel of `pactl get-sink-volume`, e.g. "Volume: front-left: 42597 /  65% / -11.23 dB"."""
+    return _first_int(r"(\d+)%", pactl_text)
+
+
 def wifi_link(iw_link_text: str) -> WifiLink:
     ssid = re.search(r"^\s*SSID: (.+)$", iw_link_text, re.M)
     signal = _first_int(r"^\s*signal: (-?\d+) dBm", iw_link_text)

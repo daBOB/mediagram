@@ -10,7 +10,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from .readings import FRONT_MARK, front_is_android, hdmi_sink_name, router_answers, top_package
+from .readings import FRONT_MARK, front_is_android, hdmi_sink_name, router_answers, sink_volume_percent, top_package
 
 HOME = Path.home()
 APP = "com.mediagram.android"
@@ -77,9 +77,12 @@ class Box:
 
     def gateway_answers(self) -> bool | None:
         # None when the check itself fails: that must never count as a silent router.
-        route = re.search(r"\bvia (\S+)", _out(["ip", "-4", "route", "show", "default"], 5) or "")
-        if route is None:
+        routes = _out(["ip", "-4", "route", "show", "default"], 5)
+        if routes is None:
             return None
+        route = re.search(r"\bvia (\S+)", routes)
+        if route is None:
+            return False  # linked but without a gateway: nothing beyond the box can answer
         ping = _run(["ping", "-c", "2", "-W", "2", route.group(1)], 10)
         code = ping.returncode if ping is not None else None
         neigh = _out(["ip", "neigh", "show", route.group(1), "dev", "wlan0"], 5) if code == 1 else None
@@ -152,6 +155,9 @@ class Box:
     def sink_muted(self, name: str) -> bool | None:
         out = _out(["pactl", "get-sink-mute", name], 5)
         return None if out is None else "yes" in out
+
+    def sink_volume(self, name: str) -> int | None:
+        return sink_volume_percent(_out(["pactl", "get-sink-volume", name], 5) or "")
 
     def suspend_toggle(self, name: str) -> None:
         _run(["pactl", "suspend-sink", name, "1"], 5)

@@ -58,7 +58,8 @@ class DoctorTest(DoctorCase):
         self.box.out["audio_flinger"] = fixture("audio-flinger-stuck.txt")
         self.ticks(5)
         self.assertEqual(self.box.count("session_stop"), 0)
-        self.assertEqual(sum(e.what.startswith(NEAR_MISS) for e in self.history()), 1)
+        # The page shows "what — did", so the outcome reads on from the sentence before it.
+        self.assertEqual([e.did for e in self.history() if e.what == NEAR_MISS], ["no restart"])
 
     def test_extra_check_does_not_count_as_second_reading(self):
         self.stuck()
@@ -89,6 +90,37 @@ class DoctorTest(DoctorCase):
         fixing = json.loads(self.box.args("broadcast")[0][0])["checks"][0]
         self.assertEqual((fixing["state"], fixing["summary"], fixing["fix"]), ("fixing", "Restarting Android", None))
 
+    def test_second_restart_press_during_the_first_runs_no_second_restart(self):
+        def pressed_again():
+            self.clock.sleep(0.4)
+            self.box.requests[f"{int(self.clock.now() * 1000)}-fix-android-sound"] = ""
+        self.box.requests["1796500000000-fix-android-sound"] = ""
+        self.box.session_stop = pressed_again
+        self.doctor.poll()
+        self.clock.sleep(2)
+        self.doctor.poll()
+        self.assertEqual(self.box.count("session_restart"), 1)
+        self.assertEqual(self.box.requests, {})
+
+    def test_clock_set_back_after_a_restart_still_takes_the_next_press(self):
+        self.box.requests["1796500000000-fix-android-sound"] = ""
+        self.doctor.poll()
+        self.clock.t -= 3600
+        self.box.requests[f"{int(self.clock.now() * 1000)}-fix-android-sound"] = ""
+        self.doctor.poll()
+        self.assertEqual(self.box.count("session_restart"), 2)
+
+    def test_restart_with_no_reading_afterwards_has_no_outcome(self):
+        # Empty dumpsys, then a failed pactl: neither says the restart worked.
+        self.box.out["audio_flinger"] = ""
+        self.box.requests["1796500000000-fix-android-sound"] = ""
+        self.doctor.poll()
+        self.box.out.update(audio_flinger=fixture("audio-flinger-playing.txt"), sink_inputs=None)
+        self.clock.sleep(30)
+        self.box.requests[f"{int(self.clock.now() * 1000)}-fix-android-sound"] = ""
+        self.doctor.poll()
+        self.assertEqual([e.worked for e in self.history()], [None, None])
+
     def test_request_older_than_a_minute_is_dropped(self):
         # Left over from before a reboot: must not restart Android or start a test out of nowhere.
         self.box.requests.update({"1796499939000-fix-android-sound": "", "1796499939001-sound-test": "k3x9"})
@@ -109,7 +141,7 @@ class DoctorTest(DoctorCase):
             self.clock.sleep(2)
         self.assertEqual(self.box.count("session_restart"), 1)
 
-    def test_broadcast_carries_contract_json(self):
+    def test_broadcast_carries_the_three_checks_in_order(self):
         self.doctor.tick()
         status = self.status()
         self.assertEqual([c["id"] for c in status["checks"]], ["android-sound", "wifi", "tv-sound"])
