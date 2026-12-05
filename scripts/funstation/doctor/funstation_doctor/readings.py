@@ -70,7 +70,9 @@ def mixer_threads(dumpsys_text: str) -> list[MixerThread]:
 def audio_stuck_signs(threads: list[MixerThread], sink_inputs_text: str) -> AudioSigns:
     return AudioSigns(
         blocked=any(t.blocked for t in threads),
-        old_write=any(t.last_write_ms is not None and t.last_write_ms > OLD_WRITE_MS for t in threads),
+        # Same thread as the blocked sign: an idle offload thread's old write says nothing.
+        old_write=any(t.blocked and t.last_write_ms is not None and t.last_write_ms > OLD_WRITE_MS
+                      for t in threads),
         no_stream=f'application.name = "{STREAM_APP}"' not in sink_inputs_text,
         readable=bool(threads),
     )

@@ -19,6 +19,11 @@ def fixture(name):
     return (FIXTURES / name).read_text()
 
 
+def thread(name, standby, last_write_ms, blocked):
+    return (f"Output thread 0x7f, name {name}, tid 1, type 0 (MIXER):\n  Standby: {standby}\n"
+            f"  Last write occurred (msecs): {last_write_ms}\n  Blocked in write: {blocked}\n")
+
+
 class ReadingsTest(unittest.TestCase):
     def test_stuck_is_stuck(self):
         threads = mixer_threads(fixture("audio-flinger-stuck.txt"))
@@ -40,6 +45,28 @@ class ReadingsTest(unittest.TestCase):
         signs = audio_stuck_signs(threads, "")
         self.assertFalse(signs.blocked)
         self.assertFalse(signs.all_three)
+
+    def test_old_write_on_another_thread_is_not_stuck(self):
+        text = thread("AudioOut_D", "no", 20, "yes") + thread("AudioOut_1", "no", 99999, "no")
+        signs = audio_stuck_signs(mixer_threads(text), "")
+        self.assertTrue(signs.blocked)
+        self.assertFalse(signs.old_write)
+        self.assertFalse(signs.all_three)
+
+    def test_blocked_thread_with_old_write_among_many_is_stuck(self):
+        text = thread("AudioOut_1", "yes", 5, "no") + thread("AudioOut_D", "yes", 79604470, "yes")
+        self.assertTrue(audio_stuck_signs(mixer_threads(text), "").all_three)
+
+    def test_other_sections_do_not_corrupt_threads(self):
+        text = (
+            thread("AudioOut_D", "yes", 40000, "yes")
+            + "Input thread 0x7f, name AudioIn_D, tid 9, type 1 (RECORD):\n"
+            + "  Standby: no\n  Last write occurred (msecs): 1\n  Blocked in write: no\n"
+            + "Clients:\n  Standby: no\n"
+        )
+        threads = mixer_threads(text)
+        self.assertEqual([t.name for t in threads], ["AudioOut_D"])
+        self.assertEqual((threads[0].blocked, threads[0].last_write_ms, threads[0].standby), (True, 40000, True))
 
     def test_empty_dumpsys_is_unknown(self):
         self.assertEqual(mixer_threads(""), [])
