@@ -34,6 +34,7 @@ pub mod grand_allee;
 pub mod host;
 pub mod lan;
 pub mod lebensweg;
+pub mod feldzug;
 pub mod protocol;
 mod protocol_board;
 #[cfg(test)]

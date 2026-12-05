@@ -168,3 +168,21 @@ listing every given answer and a multi-option question about used answers. The u
 showing the correct answers", then "AGAIN. We have ONE Question …".
 Rule: build the stated rules literally. Anything I add (what the TV shows, tie rules, edge cases) goes
 in as a one-line proposal marked as mine, never as a menu that reopens the rule.
+
+## 2026-11-25 — A clone's board keeps the original's structure, not only its totals
+
+Feldzug: the stand-in map of the look study had the original's totals (42 territories, six regions of
+12, 9, 7, 6, 4 and 4) but its regions were cut from one generated blob. The user sent a picture of the
+original's board: "our needs structured like" it.
+Rule: before a board of a clone is drawn, even as a stand-in, write down the original's structure as numbers
+(per region: size, value, links inside, ways in, links to which other regions) and build to them; totals alone
+are not the board. Keep shapes, names and the arrangement inside a region our own, and say that this is the reading.
+
+## 2026-11-29 — Right links are not a good-looking map
+
+Feldzug: the map had the original's network link for link and identical bot numbers, and I called it done.
+The user: "ugly map structure", then picked "Territory shapes" (slivers, arms reaching into the next region,
+stair-step borders from growing each land along its links).
+Rule: a map is done when it passes the checks and also looks like a map. Before showing one, judge the territory
+shapes on their own, as a player would: compact, no slivers or arms, borders that wind but do not zigzag. Measure
+it too (roundness, elongation, smallest and largest area), and compare with the original's board side by side.
