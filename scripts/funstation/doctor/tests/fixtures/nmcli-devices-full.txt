@@ -1,0 +1,6 @@
+wlan0:wifi:connected
+br0:bridge:connecting (getting IP configuration)
+waydroid0:bridge:connected (externally)
+lo:loopback:connected (externally)
+enp1s0:ethernet:unavailable
+vethfCqsiq:ethernet:unmanaged

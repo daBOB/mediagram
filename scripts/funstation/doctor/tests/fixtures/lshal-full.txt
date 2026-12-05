@@ -1,0 +1,93 @@
+| All HIDL binderized services (registered with hwservicemanager)
+VINTF R Interface                                                                 Thread Use Server Clients
+FM    Y android.frameworks.cameraservice.service@2.0::ICameraService/default      N/A        245    
+FM    Y android.frameworks.cameraservice.service@2.1::ICameraService/default      N/A        245    
+FM    Y android.frameworks.cameraservice.service@2.2::ICameraService/default      N/A        245    
+FM    Y android.frameworks.displayservice@1.0::IDisplayService/default            N/A        199    
+FM    Y android.frameworks.schedulerservice@1.0::ISchedulingPolicyService/default N/A        407    
+FM    Y android.frameworks.sensorservice@1.0::ISensorManager/default              N/A        407    
+FM    Y android.frameworks.stats@1.0::IStats/default                              N/A        407    
+DM,FC Y android.hardware.audio.effect@7.0::IEffectsFactory/default                N/A        174    
+DM,FC Y android.hardware.audio@7.0::IDevicesFactory/default                       N/A        174    
+DM,FC Y android.hardware.audio@7.1::IDevicesFactory/default                       N/A        174    
+DM,FC Y android.hardware.bluetooth@1.0::IBluetoothHci/default                     N/A        178    
+DM,FC Y android.hardware.bluetooth@1.1::IBluetoothHci/default                     N/A        178    
+DM,FC Y android.hardware.camera.provider@2.4::ICameraProvider/external/0          N/A        179    
+DM,FC Y android.hardware.camera.provider@2.5::ICameraProvider/external/0          N/A        179    
+DM,FC Y android.hardware.camera.provider@2.6::ICameraProvider/external/0          N/A        179    
+DM,FC Y android.hardware.camera.provider@2.7::ICameraProvider/external/0          N/A        179    
+DM    Y android.hardware.cas@1.0::IMediaCasService/default                        N/A        180    
+DM,FC Y android.hardware.cas@1.1::IMediaCasService/default                        N/A        180    
+DM,FC Y android.hardware.cas@1.2::IMediaCasService/default                        N/A        180    
+DM    Y android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default          N/A        181    
+DM,FC Y android.hardware.configstore@1.1::ISurfaceFlingerConfigs/default          N/A        181    
+DM,FC Y android.hardware.gatekeeper@1.0::IGatekeeper/default                      N/A        183    
+DM,FC Y android.hardware.graphics.allocator@4.0::IAllocator/default               N/A        64     
+DM,FC Y android.hardware.graphics.composer@2.1::IComposer/default                 N/A        175    
+DM,FC Y android.hardware.keymaster@4.0::IKeymasterDevice/default                  N/A        94     
+DM,FC Y android.hardware.keymaster@4.1::IKeymasterDevice/default                  N/A        94     
+DM,FC Y android.hardware.light@2.0::ILight/default                                N/A        185    
+DM    Y android.hardware.media.c2@1.0::IComponentStore/ffmpeg                     N/A        186    
+FM,FC Y android.hardware.media.c2@1.0::IComponentStore/software                   N/A        257    
+DM    Y android.hardware.media.c2@1.1::IComponentStore/ffmpeg                     N/A        186    
+FM,FC Y android.hardware.media.c2@1.1::IComponentStore/software                   N/A        257    
+DM,FC Y android.hardware.media.c2@1.2::IComponentStore/ffmpeg                     N/A        186    
+FM,FC Y android.hardware.media.c2@1.2::IComponentStore/software                   N/A        257    
+DM,FC Y android.hardware.media.omx@1.0::IOmx/default                              N/A        255    
+DM,FC Y android.hardware.media.omx@1.0::IOmxStore/default                         N/A        255    
+DM,FC Y android.hardware.memtrack@1.0::IMemtrack/default                          N/A        187    
+DM,FC Y android.hardware.sensors@1.0::ISensors/default                            N/A        188    
+FM    Y android.hidl.allocator@1.0::IAllocator/ashmem                             N/A        177    
+X     Y android.hidl.base@1.0::IBase/ashmem                                       N/A        177    
+X     Y android.hidl.base@1.0::IBase/default                                      N/A        169    
+X     Y android.hidl.base@1.0::IBase/external/0                                   N/A        179    
+X     Y android.hidl.base@1.0::IBase/ffmpeg                                       N/A        186    
+X     Y android.hidl.base@1.0::IBase/software                                     N/A        257    
+DC,FM Y android.hidl.manager@1.0::IServiceManager/default                         N/A        72     
+FM    Y android.hidl.manager@1.1::IServiceManager/default                         N/A        72     
+FM    Y android.hidl.manager@1.2::IServiceManager/default                         N/A        72     
+FM    Y android.hidl.token@1.0::ITokenManager/default                             N/A        72     
+FM    Y android.system.net.netd@1.0::INetd/default                                N/A        169    
+FM    Y android.system.net.netd@1.1::INetd/default                                N/A        169    
+FM    Y android.system.suspend@1.0::ISystemSuspend/default                        N/A        92     
+FM    Y android.system.wifi.keystore@1.0::IKeystore/default                       N/A        253    
+DM,FC N vendor.waydroid.clipboard@1.0::IWaydroidClipboard/default                 N/A        175    
+DM    Y vendor.waydroid.display@1.0::IWaydroidDisplay/default                     N/A        175    
+DM    Y vendor.waydroid.display@1.1::IWaydroidDisplay/default                     N/A        175    
+DM,FC N vendor.waydroid.display@1.2::IWaydroidDisplay/default                     N/A        175    
+DM,FC N vendor.waydroid.task@1.0::IWaydroidTask/default                           N/A        176    
+DM    Y vendor.waydroid.window@1.0::IWaydroidWindow/default                       N/A        175    
+DM    Y vendor.waydroid.window@1.1::IWaydroidWindow/default                       N/A        175    
+DM,FC N vendor.waydroid.window@1.2::IWaydroidWindow/default                       N/A        175    
+
+| All HIDL interfaces getService() has ever returned as a passthrough interface;
+| PIDs / processes shown below might be inaccurate because the process
+| might have relinquished the interface or might have died.
+| The Server / Server CMD column can be ignored.
+| The Clients / Clients CMD column shows all process that have ever dlopen'ed 
+| the library and successfully fetched the passthrough implementation.
+VINTF R Interface                                                  Thread Use Server Clients
+FC    ? android.hardware.audio.effect@7.0::IEffectsFactory/default N/A        174    174
+FC    ? android.hardware.audio@7.1::IDevicesFactory/default        N/A        174    174
+FC    ? android.hardware.gatekeeper@1.0::IGatekeeper/default       N/A        183    183
+DM,FC ? android.hardware.graphics.mapper@4.0::IMapper/default      N/A        N/A    175 199 257 407 705 808 1162 1310
+FC    ? android.hardware.memtrack@1.0::IMemtrack/default           N/A        187    187
+
+| All available HIDL passthrough implementations (all -impl.so files).
+| These may return subclasses through their respective HIDL_FETCH_I* functions.
+VINTF R Interface                                                                          Thread Use Server Clients
+X     ? android.hardware.audio.effect@7.0::I*/* (/vendor/lib/hw/)                          N/A        N/A    174
+X     ? android.hardware.audio.effect@7.0::I*/* (/vendor/lib64/hw/)                        N/A        N/A    
+X     ? android.hardware.audio@7.1::I*/* (/vendor/lib/hw/)                                 N/A        N/A    174
+X     ? android.hardware.audio@7.1::I*/* (/vendor/lib64/hw/)                               N/A        N/A    
+X     ? android.hardware.gatekeeper@1.0::I*/* (/vendor/lib/hw/)                            N/A        N/A    
+X     ? android.hardware.gatekeeper@1.0::I*/* (/vendor/lib64/hw/)                          N/A        N/A    183
+X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib/hw/) (.minigbm)            N/A        N/A    172 847 1650
+X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib/hw/) (.minigbm_gbm_mesa)   N/A        N/A    172 847 1650
+X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib64/hw/) (.minigbm)          N/A        N/A    171 407 705 778 790 802 808 827 960 1045 1060 1086 1105 1108 1162 1290 1310 1330 1338 1364 1384 1395 1481 1502 1583 1606 1765 1779 1813 1850 1861 1870 1893 1928 1949 1958 1971 1999 2031 2047 2069 2093 2113 2154 2186 2244 2260 2275 2378 2396 2469 2472 3078
+X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib64/hw/) (.minigbm_gbm_mesa) N/A        N/A    171 175 199 257 407 705 778 790 802 808 827 960 1045 1060 1086 1105 1108 1162 1290 1310 1330 1338 1364 1384 1395 1481 1502 1583 1606 1765 1779 1813 1850 1861 1870 1893 1928 1949 1958 1971 1999 2031 2047 2069 2093 2113 2154 2186 2244 2260 2275 2378 2396 2469 2472 3078
+X     ? android.hardware.memtrack@1.0::I*/* (/vendor/lib/hw/)                              N/A        N/A    
+X     ? android.hardware.memtrack@1.0::I*/* (/vendor/lib64/hw/)                            N/A        N/A    187
+X     ? android.hidl.memory@1.0::I*/* (/vendor/lib/hw/)                                    N/A        N/A    
+X     ? android.hidl.memory@1.0::I*/* (/vendor/lib64/hw/)                                  N/A        N/A    
+

@@ -1,0 +1,199 @@
+Dec 04 15:41:04 funstation NetworkManager[543]: <info>  [1796395264.3291] dhcp4 (wlan0): state changed new lease, address=192.168.0.42
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.1006] device (waydroid0): state change: activated -> unmanaged (reason 'unmanaged-external-down', managed-type: 'external')
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.7475] manager: (waydroid0): new Bridge device (/org/freedesktop/NetworkManager/Devices/7)
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.7576] device (waydroid0): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.7584] device (waydroid0): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.7590] device (waydroid0): Activation: starting connection 'waydroid0' (6b1a5db3-7344-4fb1-9844-e8499d48602f)
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.7593] device (waydroid0): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.7594] device (waydroid0): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.7595] device (waydroid0): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.7599] device (waydroid0): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.7623] device (waydroid0): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.7625] device (waydroid0): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.7630] device (waydroid0): Activation: successful, device activated.
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.8330] manager: (vethy639Ky): new Veth device (/org/freedesktop/NetworkManager/Devices/8)
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.8359] device (vethy639Ky): carrier: link connected
+Dec 04 22:12:14 funstation NetworkManager[543]: <info>  [1796418734.8361] device (waydroid0): carrier: link connected
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.6613] manager: sleep: sleep requested (sleeping: no  enabled: yes)
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.6630] device (enp1s0): state change: unavailable -> unmanaged (reason 'unmanaged-nm-disabled', managed-type: 'full')
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.6714] manager: NetworkManager state is now DISABLED (ASLEEP)
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.6725] device (wlan0): state change: activated -> deactivating (reason 'sleeping', managed-type: 'full')
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.6728] dhcp4 (wlan0): canceled DHCP transaction
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.6729] dhcp4 (wlan0): activation: beginning transaction (timeout in 45 seconds)
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.6730] dhcp4 (wlan0): state changed no lease
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.6732] dhcp6 (wlan0): canceled DHCP transaction
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.6732] dhcp6 (wlan0): activation: beginning transaction (timeout in 45 seconds)
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.6733] dhcp6 (wlan0): state changed no lease
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.7701] device (wlan0): supplicant interface state: completed -> disconnected
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.7703] device (wlan0): state change: deactivating -> disconnected (reason 'sleeping', managed-type: 'full')
+Dec 05 00:44:45 funstation NetworkManager[543]: <info>  [1796427885.7781] device (wlan0): set-hw-addr: set MAC address to FA:43:94:3B:DF:03 (scanning)
+Dec 05 00:44:46 funstation NetworkManager[543]: <info>  [1796427886.2258] device (wlan0): supplicant interface state: disconnected -> interface_disabled
+Dec 05 00:44:46 funstation NetworkManager[543]: <info>  [1796427886.2275] device (wlan0): supplicant interface state: interface_disabled -> disconnected
+Dec 05 00:44:46 funstation NetworkManager[543]: <info>  [1796427886.2279] device (wlan0): state change: disconnected -> unmanaged (reason 'unmanaged-nm-disabled', managed-type: 'full')
+Dec 05 00:44:46 funstation NetworkManager[543]: <info>  [1796427886.6712] device (wlan0): set-hw-addr: reset MAC address to 0C:CD:D0:02:B0:AB (unmanage)
+Dec 05 03:32:05 funstation NetworkManager[543]: <info>  [1796437925.5121] manager: sleep: wake requested (sleeping: yes  enabled: yes)
+Dec 05 03:32:05 funstation NetworkManager[543]: <info>  [1796437925.5137] device (enp1s0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 05 03:32:05 funstation NetworkManager[543]: <info>  [1796437925.7282] device (wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 05 03:32:05 funstation NetworkManager[543]: <info>  [1796437925.7388] device (wlan0): set-hw-addr: set MAC address to 9E:17:7C:25:DA:D0 (scanning)
+Dec 05 03:32:06 funstation NetworkManager[543]: <info>  [1796437926.2327] manager: NetworkManager state is now CONNECTING
+Dec 05 03:32:06 funstation NetworkManager[543]: <info>  [1796437926.2419] device (wlan0): supplicant interface state: internal-starting -> disconnected
+Dec 05 03:32:06 funstation NetworkManager[543]: <info>  [1796437926.2423] device (wlan0): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+Dec 05 03:32:09 funstation NetworkManager[543]: <info>  [1796437929.8787] policy: auto-activating connection 'HOMELAB' (31a2ed6a-edea-4552-a74a-25bcb8d16f70)
+Dec 05 03:32:09 funstation NetworkManager[543]: <info>  [1796437929.8797] device (wlan0): Activation: starting connection 'HOMELAB' (31a2ed6a-edea-4552-a74a-25bcb8d16f70)
+Dec 05 03:32:09 funstation NetworkManager[543]: <info>  [1796437929.8799] device (wlan0): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 05 03:32:09 funstation NetworkManager[543]: <info>  [1796437929.8927] device (wlan0): set-hw-addr: reset MAC address to 0C:CD:D0:02:B0:AB (preserve)
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3527] device (wlan0): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3543] device (wlan0): Activation: (wifi) access point 'HOMELAB' has security, but secrets are required.
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3545] device (wlan0): state change: config -> need-auth (reason 'none', managed-type: 'full')
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3548] device (wlan0): supplicant interface state: disconnected -> interface_disabled
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3559] device (wlan0): state change: need-auth -> prepare (reason 'none', managed-type: 'full')
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3568] device (wlan0): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3574] device (wlan0): Activation: (wifi) connection 'HOMELAB' has security, and secrets exist.  No new secrets needed.
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3577] Config: added 'ssid' value 'HOMELAB'
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3584] Config: added 'scan_ssid' value '1'
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3584] Config: added 'bgscan' value 'simple:30:-70:86400'
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3585] Config: added 'key_mgmt' value 'WPA-PSK WPA-PSK-SHA256 FT-PSK SAE FT-SAE'
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3585] Config: added 'auth_alg' value 'OPEN'
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3585] Config: added 'psk' value '<hidden>'
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.3589] device (wlan0): supplicant interface state: interface_disabled -> inactive
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.8321] device (wlan0): supplicant interface state: inactive -> authenticating
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.8344] device (wlan0): supplicant interface state: authenticating -> associating
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.8446] device (wlan0): supplicant interface state: associating -> associated
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.8660] device (wlan0): supplicant interface state: associated -> 4way_handshake
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.8875] device (wlan0): supplicant interface state: 4way_handshake -> completed
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.8875] device (wlan0): Activation: (wifi) Stage 2 of 5 (Device Configure) successful. Connected to wireless network "HOMELAB"
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.8881] device (wlan0): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 05 03:32:10 funstation NetworkManager[543]: <info>  [1796437930.8886] dhcp4 (wlan0): activation: beginning transaction (timeout in 45 seconds)
+Dec 05 03:32:11 funstation NetworkManager[543]: <info>  [1796437931.1945] dhcp4 (wlan0): state changed new lease, address=192.168.0.42, acd pending
+Dec 05 03:32:11 funstation NetworkManager[543]: <info>  [1796437931.3053] dhcp4 (wlan0): state changed new lease, address=192.168.0.42
+Dec 05 03:32:11 funstation NetworkManager[543]: <info>  [1796437931.3091] policy: set 'HOMELAB' (wlan0) as default for IPv4 routing and DNS
+Dec 05 03:32:11 funstation NetworkManager[543]: <info>  [1796437931.3293] device (wlan0): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+Dec 05 03:32:11 funstation NetworkManager[543]: <info>  [1796437931.3340] device (wlan0): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+Dec 05 03:32:11 funstation NetworkManager[543]: <info>  [1796437931.3344] device (wlan0): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+Dec 05 03:32:11 funstation NetworkManager[543]: <info>  [1796437931.3347] manager: NetworkManager state is now CONNECTED_SITE
+Dec 05 03:32:11 funstation NetworkManager[543]: <info>  [1796437931.3364] device (wlan0): Activation: successful, device activated.
+Dec 05 03:32:11 funstation NetworkManager[543]: <info>  [1796437931.4396] manager: NetworkManager state is now CONNECTED_GLOBAL
+Dec 05 03:32:13 funstation NetworkManager[543]: <info>  [1796437933.0397] dhcp6 (wlan0): activation: beginning transaction (timeout in 45 seconds)
+Dec 05 03:32:13 funstation NetworkManager[543]: <info>  [1796437933.0420] policy: set 'HOMELAB' (wlan0) as default for IPv6 routing and DNS
+Dec 05 04:11:10 funstation NetworkManager[543]: <info>  [1796440270.8700] device (waydroid0): state change: activated -> unmanaged (reason 'unmanaged-external-down', managed-type: 'external')
+Dec 05 04:11:11 funstation NetworkManager[543]: <info>  [1796440271.9503] caught SIGTERM, shutting down normally.
+Dec 05 04:11:11 funstation systemd[1]: Stopping Network Manager...
+Dec 05 04:11:11 funstation NetworkManager[543]: <info>  [1796440271.9764] device (wlan0): state change: activated -> deactivating (reason 'unmanaged', managed-type: 'full')
+Dec 05 04:11:11 funstation NetworkManager[543]: <info>  [1796440271.9765] dhcp4 (wlan0): canceled DHCP transaction
+Dec 05 04:11:11 funstation NetworkManager[543]: <info>  [1796440271.9765] dhcp4 (wlan0): activation: beginning transaction (timeout in 45 seconds)
+Dec 05 04:11:11 funstation NetworkManager[543]: <info>  [1796440271.9765] dhcp4 (wlan0): state changed no lease
+Dec 05 04:11:11 funstation NetworkManager[543]: <info>  [1796440271.9767] dhcp6 (wlan0): canceled DHCP transaction
+Dec 05 04:11:11 funstation NetworkManager[543]: <info>  [1796440271.9767] dhcp6 (wlan0): activation: beginning transaction (timeout in 45 seconds)
+Dec 05 04:11:11 funstation NetworkManager[543]: <info>  [1796440271.9767] dhcp6 (wlan0): state changed no lease
+Dec 05 04:11:11 funstation NetworkManager[543]: <info>  [1796440271.9770] manager: NetworkManager state is now CONNECTING
+Dec 05 04:11:11 funstation NetworkManager[543]: <warn>  [1796440271.9807] dispatcher: (33) failed (after 0.004 sec): Could not activate remote peer 'org.freedesktop.nm_dispatcher': activation request failed: unit is invalid
+Dec 05 04:11:11 funstation NetworkManager[543]: <info>  [1796440271.9809] device (wlan0): state change: deactivating -> unmanaged (reason 'unmanaged-quitting', managed-type: 'full')
+Dec 05 04:11:12 funstation NetworkManager[543]: <info>  [1796440272.0193] exiting (success)
+Dec 05 04:11:12 funstation systemd[1]: NetworkManager.service: Deactivated successfully.
+Dec 05 04:11:12 funstation systemd[1]: Stopped Network Manager.
+Dec 05 04:11:12 funstation systemd[1]: NetworkManager.service: Consumed 38.202s CPU time over 1d 21h 42min 55.238s wall clock time, 31.2M memory peak.
+Dec 05 14:40:01 funstation systemd[1]: Starting Network Manager...
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.5736] NetworkManager (version 1.58.1-3) is starting... (boot:918f2d69-b92e-4d74-9934-e8cf805c1ad3)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.5738] Read config: /etc/NetworkManager/NetworkManager.conf, /usr/lib/NetworkManager/conf.d/{20-connectivity.conf,dns.conf}
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.5825] manager[0x55cfb7e3b820]: monitoring kernel firmware directory '/lib/firmware'.
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6103] hostname: hostname: using hostnamed
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6105] hostname: static hostname changed from (none) to "funstation"
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6106] dns-mgr: init: dns=systemd-resolved rc-manager=symlink, plugin=systemd-resolved
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6118] rfkill1: found Wi-Fi radio killswitch (at /sys/devices/pci0000:00/0000:00:02.2/0000:02:00.0/ieee80211/phy0/rfkill1) (driver rtw88_8821ce)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6120] manager[0x55cfb7e3b820]: rfkill: Wi-Fi hardware radio set enabled
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6120] manager[0x55cfb7e3b820]: rfkill: WWAN hardware radio set enabled
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6148] Loaded device plugin: NMAtmManager (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-adsl.so)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6194] Loaded device plugin: NMBluezManager (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-bluetooth.so)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6204] Loaded device plugin: NMOvsFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-ovs.so)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6650] Loaded device plugin: NMTeamFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-team.so)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6671] Loaded device plugin: NMWifiFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-wifi.so)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6676] Loaded device plugin: NMWwanFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-wwan.so)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6678] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6679] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6680] manager: Networking is enabled by state file
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6681] settings: Loaded settings plugin: keyfile (internal)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6697] dhcp: init: Using DHCP client 'internal'
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6699] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6706] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6708] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6711] device (lo): Activation: starting connection 'lo' (632df568-d1b3-4701-9acc-8ec33e4ed33f)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6716] manager: (enp1s0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.6717] device (enp1s0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.8107] device (wlan0): driver supports Access Point (AP) mode
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.8116] manager: (wlan0): new 802.11 Wi-Fi device (/org/freedesktop/NetworkManager/Devices/3)
+Dec 05 14:40:01 funstation NetworkManager[544]: <info>  [1796478001.8121] device (wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.2570] device (wlan0): set-hw-addr: set MAC address to B2:72:DF:3E:BA:20 (scanning)
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.6931] manager: (br0): new Bridge device (/org/freedesktop/NetworkManager/Devices/4)
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7388] device (br0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 05 14:40:02 funstation NetworkManager[544]: <warn>  [1796478002.7397] device (br0): connectivity: "/proc/sys/net/ipv4/conf/br0/rp_filter" is set to "1". This might break connectivity checking for IPv4 on this device
+Dec 05 14:40:02 funstation systemd[1]: Started Network Manager.
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7403] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7411] ovsdb: disconnected from ovsdb
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7411] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7413] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7415] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7420] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7429] device (br0): state change: unavailable -> disconnected (reason 'none', managed-type: 'full')
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7446] policy: auto-activating connection 'br0' (2e7fd5d3-65d0-4398-82ca-92586a8164c4)
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7448] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7449] device (br0): Activation: starting connection 'br0' (2e7fd5d3-65d0-4398-82ca-92586a8164c4)
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7450] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7452] device (lo): Activation: successful, device activated.
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7454] device (br0): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7455] manager: NetworkManager state is now CONNECTING
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7458] device (br0): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7460] device (br0): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7552] device (wlan0): supplicant interface state: internal-starting -> disconnected
+Dec 05 14:40:02 funstation NetworkManager[544]: <info>  [1796478002.7553] device (wlan0): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+Dec 05 14:40:05 funstation NetworkManager[544]: <info>  [1796478005.9037] agent-manager: agent[b3e08a678463baba,:1.31/org.kde.plasma.networkmanagement/1000]: agent registered
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.3509] policy: auto-activating connection 'HOMELAB' (31a2ed6a-edea-4552-a74a-25bcb8d16f70)
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.3514] device (wlan0): Activation: starting connection 'HOMELAB' (31a2ed6a-edea-4552-a74a-25bcb8d16f70)
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.3515] device (wlan0): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.3567] device (wlan0): set-hw-addr: reset MAC address to 0C:CD:D0:02:B0:AB (preserve)
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7923] device (wlan0): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7925] device (wlan0): Activation: (wifi) access point 'HOMELAB' has security, but secrets are required.
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7925] device (wlan0): state change: config -> need-auth (reason 'none', managed-type: 'full')
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7926] device (wlan0): supplicant interface state: disconnected -> interface_disabled
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7930] device (wlan0): state change: need-auth -> prepare (reason 'none', managed-type: 'full')
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7932] device (wlan0): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7934] device (wlan0): Activation: (wifi) connection 'HOMELAB' has security, and secrets exist.  No new secrets needed.
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7934] Config: added 'ssid' value 'HOMELAB'
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7934] Config: added 'scan_ssid' value '1'
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7934] Config: added 'bgscan' value 'simple:30:-70:86400'
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7934] Config: added 'key_mgmt' value 'WPA-PSK WPA-PSK-SHA256 FT-PSK SAE FT-SAE'
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7934] Config: added 'auth_alg' value 'OPEN'
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7934] Config: added 'psk' value '<hidden>'
+Dec 05 14:40:06 funstation NetworkManager[544]: <info>  [1796478006.7949] device (wlan0): supplicant interface state: interface_disabled -> inactive
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.2587] device (wlan0): supplicant interface state: inactive -> authenticating
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.2612] device (wlan0): supplicant interface state: authenticating -> associating
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.2734] device (wlan0): supplicant interface state: associating -> associated
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.2924] device (wlan0): supplicant interface state: associated -> 4way_handshake
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.3287] device (wlan0): supplicant interface state: 4way_handshake -> completed
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.3287] device (wlan0): Activation: (wifi) Stage 2 of 5 (Device Configure) successful. Connected to wireless network "HOMELAB"
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.3289] device (wlan0): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.3294] dhcp4 (wlan0): activation: beginning transaction (timeout in 45 seconds)
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.5486] dhcp4 (wlan0): state changed new lease, address=192.168.0.42, acd pending
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.7010] dhcp4 (wlan0): state changed new lease, address=192.168.0.42
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.7033] policy: set 'HOMELAB' (wlan0) as default for IPv4 routing and DNS
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.7115] device (wlan0): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.7136] device (wlan0): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.7138] device (wlan0): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.7142] manager: NetworkManager state is now CONNECTED_SITE
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.7145] device (wlan0): Activation: successful, device activated.
+Dec 05 14:40:07 funstation NetworkManager[544]: <info>  [1796478007.8133] manager: NetworkManager state is now CONNECTED_GLOBAL
+Dec 05 14:40:09 funstation NetworkManager[544]: <info>  [1796478009.6978] dhcp6 (wlan0): activation: beginning transaction (timeout in 45 seconds)
+Dec 05 14:40:09 funstation NetworkManager[544]: <info>  [1796478009.6995] policy: set 'HOMELAB' (wlan0) as default for IPv6 routing and DNS
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.0474] manager: (waydroid0): new Bridge device (/org/freedesktop/NetworkManager/Devices/5)
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.0551] device (waydroid0): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.0553] device (waydroid0): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.0566] device (waydroid0): Activation: starting connection 'waydroid0' (f9bac8bb-fd07-4220-9432-aad6be3edb82)
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.0578] device (waydroid0): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.0583] device (waydroid0): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.0584] device (waydroid0): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.0595] device (waydroid0): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.0603] device (waydroid0): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.0608] device (waydroid0): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.0612] device (waydroid0): Activation: successful, device activated.
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.1982] manager: (vethfCqsiq): new Veth device (/org/freedesktop/NetworkManager/Devices/6)
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.2022] device (vethfCqsiq): carrier: link connected
+Dec 05 14:40:11 funstation NetworkManager[544]: <info>  [1796478011.2023] device (waydroid0): carrier: link connected
