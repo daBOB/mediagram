@@ -1,21 +1,13 @@
 import json
-import tempfile
 import unittest
-from pathlib import Path
 
-from funstation_doctor.doctor import Doctor
-from funstation_doctor.status import History
-from tests.fake_box import FakeBox, FakeClock, fixture
+from tests.doctor_test_case import DoctorCase
+from tests.fake_box import fixture
 
 
-class SoundTestTest(unittest.TestCase):
+class SoundTestTest(DoctorCase):
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.state_dir = Path(tmp.name)
-        self.box = FakeBox()
-        self.clock = FakeClock()
-        self.doctor = Doctor(self.box, self.clock, self.state_dir)
+        super().setUp()
         self.test = self.doctor.sound_test
 
     def phases(self):
@@ -58,8 +50,26 @@ class SoundTestTest(unittest.TestCase):
         self.assertEqual(self.test.state()["failed_step"], "android")
         self.assertEqual(self.box.count("session_restart"), 1)
         self.assertEqual(self.box.count("open_troubleshooting"), 1)
-        entry = History(self.state_dir / "history.json").entries()[0]
+        entry = self.history()[0]
         self.assertEqual((entry.did, entry.auto), ("Restarted Android", False))
+
+    def test_empty_dumpsys_runs_no_fix(self):
+        self.box.out["audio_flinger"] = ""
+        self.test.start("k3x9")
+        state = self.test.state()
+        self.assertEqual((state["phase"], state["failed_step"], state["box_ok"]), ("done", None, None))
+        self.assertTrue(state["verdict"].startswith("Can't read Android's sound right now"))
+        self.assertEqual((self.box.count("session_stop"), self.box.count("suspend_toggle")), (0, 0))
+        self.assertEqual(self.line("tv-sound")["state"], "unknown")
+
+    def test_idle_mixer_without_stuck_signs_restarts_nothing(self):
+        # The page plays the tone itself: a person who left it leaves Android's mixer idle.
+        self.box.out["audio_flinger"] = fixture("audio-flinger-idle.txt")
+        self.test.start("k3x9")
+        state = self.test.state()
+        self.assertEqual((state["phase"], state["failed_step"]), ("done", "android"))
+        self.assertTrue(state["verdict"].startswith("The tone didn't reach Android's sound mixer"))
+        self.assertEqual((self.box.count("session_stop"), self.box.count("suspend_toggle")), (0, 0))
 
     def test_heard_says_sound_works_then_clears(self):
         self.test.start("k3x9")
@@ -67,7 +77,7 @@ class SoundTestTest(unittest.TestCase):
         self.test.on_heard("k3x9", True)
         self.assertEqual(self.test.state()["verdict"], "Sound works")
         self.doctor.tick()
-        tv = json.loads(self.box.args("broadcast")[-1][0])["checks"][2]
+        tv = self.line("tv-sound")
         self.assertEqual(tv["state"], "ok")
         self.clock.sleep(601)
         self.assertIsNone(self.test.state())

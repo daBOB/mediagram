@@ -11,6 +11,7 @@ from funstation_doctor.readings import (
     hdmi_sink_name,
     mixer_threads,
     peak_db,
+    router_answers,
     top_package,
     wifi_drops,
     wifi_connected,
@@ -127,6 +128,21 @@ class ReadingsTest(unittest.TestCase):
     def test_android_stream(self):
         self.assertTrue(has_android_stream(fixture("sink-inputs-waydroid.txt")))
         self.assertFalse(has_android_stream(""))
+
+    def test_router_ignoring_ping_but_answering_arp_answers(self):
+        self.assertIs(router_answers(1, "192.168.0.1 lladdr 86:8a:20:b8:fe:74 router REACHABLE\n"), True)
+        self.assertIs(router_answers(1, "192.168.0.1 lladdr 86:8a:20:b8:fe:74 STALE\n"), True)
+
+    def test_router_silent_on_ping_and_arp(self):
+        self.assertIs(router_answers(1, "192.168.0.1 FAILED\n"), False)
+        self.assertIs(router_answers(1, "192.168.0.1 INCOMPLETE\n"), False)
+        self.assertIs(router_answers(1, ""), False)  # no neighbour entry at all
+
+    def test_router_check_that_failed_is_unknown(self):
+        self.assertIs(router_answers(0, None), True)
+        self.assertIsNone(router_answers(2, "192.168.0.1 FAILED\n"))  # ping's own error
+        self.assertIsNone(router_answers(None, "192.168.0.1 FAILED\n"))  # ping missing or hung
+        self.assertIsNone(router_answers(1, None))  # ip neigh failed
 
     def test_peak_db(self):
         self.assertAlmostEqual(peak_db(array("h", [0, 16384, -8192, 0]).tobytes()), -6.02, delta=0.01)

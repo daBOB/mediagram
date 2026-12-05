@@ -37,7 +37,8 @@ def _parse(name: str, content: str) -> Request | None:
 
 def take_requests(folder: Path, read: Callable[[Path], str],
                   delete: Callable[[Path], None],
-                  names: Callable[[Path], list[str]]) -> list[Request]:
+                  names: Callable[[Path], list[str]], not_before_ms: int = 0) -> list[Request]:
+    """Requests stamped before `not_before_ms` are deleted and dropped like bad ones."""
     taken: list[Request] = []
     seen_fixes: set[str] = set()
     for name in sorted(names(folder)):
@@ -54,7 +55,8 @@ def take_requests(folder: Path, read: Callable[[Path], str],
             delete(path)
         except (OSError, subprocess.SubprocessError):
             pass  # it will be listed again next poll; this call still handles it once
-        if req is None:
+        # Dropped before collapsing, so a stale fix cannot swallow a fresh press of the same kind.
+        if req is None or req.at_ms < not_before_ms:
             continue
         if req.kind.startswith("fix-"):
             # Several waiting fixes of one kind must cause one restart, not many.

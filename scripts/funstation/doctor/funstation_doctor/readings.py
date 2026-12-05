@@ -130,6 +130,19 @@ def wifi_connected(nmcli_device_text: str) -> bool:
     return _device_connected(nmcli_device_text, "wifi")
 
 
+def router_answers(ping_code: int | None, neigh_text: str | None) -> bool | None:
+    """ping's exit code (0 a reply, 1 none, else its own error) and `ip neigh` for the gateway, read after it.
+
+    A router that ignores ping but answers ARP is answering: fixing it would drop a working link.
+    """
+    if ping_code == 0:
+        return True
+    if ping_code != 1 or neigh_text is None:
+        return None
+    words = neigh_text.split()
+    return bool(words) and words[-1] not in ("FAILED", "INCOMPLETE")
+
+
 def peak_db(raw_s16le: bytes) -> float:
     samples = array("h")
     samples.frombytes(raw_s16le[: len(raw_s16le) // 2 * 2])

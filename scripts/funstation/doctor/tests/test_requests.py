@@ -84,6 +84,14 @@ class TakeRequestsTest(unittest.TestCase):
         self.assertEqual([r.kind for r in got], ["check", "fix-tv-sound"])
         self.assertEqual(len(deleted), 3)
 
+    def test_old_request_is_dropped_before_collapsing(self):
+        files = {"1796499939000-fix-android-sound": "", "1796500000000-fix-android-sound": ""}
+        deleted = []
+        got = take_requests(FOLDER, lambda p: files[p.name], lambda p: deleted.append(p.name),
+                            lambda _f: list(files), not_before_ms=1796499940000)
+        self.assertEqual(got, [Request(1796500000000, "fix-android-sound", None)])
+        self.assertEqual(sorted(deleted), sorted(files))
+
     def test_different_fix_kinds_both_survive(self):
         got, _ = run({"1796500000000-fix-wifi": "",
                       "1796500000001-fix-android-sound": ""})

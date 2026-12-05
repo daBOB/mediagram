@@ -46,8 +46,13 @@ class WifiCheck:
             self.line = self._line("skipped", "The network cable is in use, so Wi-Fi isn't checked")
             return False
         connected = wifi_connected(devices)
-        good = connected and self.box.gateway_answers()
+        good = self.box.gateway_answers() if connected else False
         link = wifi_link(self.box.iw_link())
+        if good is None:
+            # Can't tell whether the router answers: neither a fix nor the end of an outage.
+            self.policy.observe(None, now)
+            self.line = self._line("unknown", "Connected, but the router can't be checked right now", link)
+            return False
         if good:
             self.bad_since = None
         elif self.bad_since is None or now < self.bad_since:

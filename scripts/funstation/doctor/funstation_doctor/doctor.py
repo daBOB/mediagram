@@ -16,6 +16,7 @@ from .status import History, HistoryEntry, status_json
 from .wifi_check import WifiCheck
 
 RESEND = 600  # seconds: an unchanged status still goes out every 10 minutes
+STALE_MS = 60000
 FROM_PAGE = "Asked from the Troubleshooting page"
 # The signal's dBm wobbles from reading to reading; only its word counts as a change.
 DBM = re.compile(r"-?\d+ dBm")
@@ -58,7 +59,10 @@ class Doctor:
         self.broadcast(force or ran)
 
     def poll(self) -> None:
-        requests = take_requests(self.box.request_folder, self.box.read, self.box.delete, self.box.names)
+        # Older than a minute (e.g. left from before a reboot): deleted without action.
+        not_before = int(self.clock.now() * 1000) - STALE_MS
+        requests = take_requests(self.box.request_folder, self.box.read, self.box.delete, self.box.names,
+                                 not_before)
         keys = {(r.at_ms, r.kind) for r in requests}
         # A request whose file could not be deleted comes back every poll; it still runs once.
         fresh = [r for r in requests if (r.at_ms, r.kind) not in self._handled]
@@ -83,6 +87,13 @@ class Doctor:
     def run_fix(self, check: str, what: str, auto: bool = False) -> bool | None:
         """Fixes pressed by hand (auto=False) always run and count toward no limit."""
         doing = WIFI[WifiStep.RECONNECT][0] if check == "wifi" else DOING[check]
+        if check == "android-sound":
+            # Recorded and saved first: a doctor stopped mid-restart must still keep the 10-minute gap.
+            if auto:
+                self.android.policy.restart_done(self.clock.now())
+            else:
+                self.android.policy.manual_pressed()
+            self._save_policies()
         with self.fixing(check, doing):
             if check == "android-sound":
                 did, worked = RESTARTED, restart_android(self.box, self.clock)
@@ -90,12 +101,8 @@ class Doctor:
                 did, worked = wifi_step(self.box, WifiStep.RECONNECT)
             else:
                 did, worked = FRESH_SIGNAL, fresh_tv_signal(self.box)
-        if check == "android-sound":
-            if auto:
-                self.android.policy.restart_done(self.clock.now())
-            else:
-                self.android.policy.manual_pressed()
-                self.box.open_troubleshooting()
+        if check == "android-sound" and not auto:
+            self.box.open_troubleshooting()
         log.info("%s: %s, worked=%s, auto=%s", check, did, worked, auto)
         self.history.add(HistoryEntry(int(self.clock.now()), check, what, did, worked, auto))
         return worked

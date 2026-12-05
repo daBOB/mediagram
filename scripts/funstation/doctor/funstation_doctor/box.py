@@ -10,7 +10,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from .readings import FRONT_MARK, front_is_android, hdmi_sink_name, top_package
+from .readings import FRONT_MARK, front_is_android, hdmi_sink_name, router_answers, top_package
 
 HOME = Path.home()
 APP = "com.mediagram.android"
@@ -75,9 +75,15 @@ class Box:
         return _out(["sudo", "-n", "journalctl", "-u", "NetworkManager", "--since", "-24h",
                      "-q", "--no-pager"], 30) or ""
 
-    def gateway_answers(self) -> bool:
+    def gateway_answers(self) -> bool | None:
+        # None when the check itself fails: that must never count as a silent router.
         route = re.search(r"\bvia (\S+)", _out(["ip", "-4", "route", "show", "default"], 5) or "")
-        return route is not None and _ok(["ping", "-c", "2", "-W", "2", route.group(1)], 10)
+        if route is None:
+            return None
+        ping = _run(["ping", "-c", "2", "-W", "2", route.group(1)], 10)
+        code = ping.returncode if ping is not None else None
+        neigh = _out(["ip", "neigh", "show", route.group(1), "dev", "wlan0"], 5) if code == 1 else None
+        return router_answers(code, neigh)
 
     def nmcli_connect(self) -> bool:
         return _ok(["sudo", "-n", "nmcli", "--wait", "30", "device", "connect", "wlan0"], 40)
