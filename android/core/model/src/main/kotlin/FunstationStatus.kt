@@ -55,7 +55,8 @@ private const val STALE_AFTER_SECONDS = 900L
 fun FunstationStatus.isStale(nowSeconds: Long): Boolean = nowSeconds - checkedAt > STALE_AFTER_SECONDS
 
 /**
- * The status, or null unless it is version 1 with the three check ids in order.
+ * The status, or null unless it is version 1 and carries all three known checks, in any order;
+ * extra check ids are ignored.
  * The text arrives in a broadcast, so nothing here throws: a wrong type in an
  * optional part falls back to its default, in a required part it gives null.
  */

@@ -21,7 +21,7 @@ class FunstationStatusTest {
         }
 
     @Test
-    fun parsesTheContractExample() {
+    fun parsesTheDoctorsExampleStatus() {
         val status = assertNotNull(parseFunstationStatus(example))
         assertEquals(3, status.checks.size)
         assertEquals(CheckState.OK, status.checks[0].state)
@@ -32,6 +32,20 @@ class FunstationStatusTest {
         assertTrue(status.history[0].auto)
         assertEquals(true, status.history[0].worked)
         assertNull(status.soundTest)
+    }
+
+    @Test
+    fun historyKeepsEveryEntryWithAnUnknownOrFailedOutcome() {
+        val json = example.replace(
+            "\"history\": [",
+            """"history": [
+              {"at": 1796265800, "check": "wifi", "what": "Wi-Fi was down", "did": "Reconnected Wi-Fi", "worked": null, "auto": true},
+              {"at": 1796265750, "check": "tv-sound", "what": "w", "did": "d", "worked": false, "auto": false},""",
+        )
+        val history = assertNotNull(parseFunstationStatus(json)).history
+        assertEquals(listOf("wifi", "tv-sound", "android-sound"), history.map { it.check })
+        assertEquals(listOf(null, false, true), history.map { it.worked })
+        assertEquals(listOf(true, false, true), history.map { it.auto })
     }
 
     @Test
@@ -104,7 +118,7 @@ class FunstationStatusTest {
     }
 
     @Test
-    fun extraChecksAreIgnoredAndOrderFollowsTheContract() {
+    fun extraChecksAreIgnoredAndKnownOnesComeInPageOrder() {
         val base = assertNotNull(parseFunstationStatus(example))
         val extra = example.replace(
             "\"checks\": [",

@@ -36,9 +36,9 @@ import kotlin.test.assertEquals
 
 /**
  * The funstation doctor's page in TV Settings, over the real app: a device the
- * helper never told shows no Troubleshooting at all; a reported status adds the
- * section, its fix buttons leave request files for the helper, and its sound
- * test follows the helper's phases.
+ * helper never told shows no Troubleshooting at all, though every visit asks; a
+ * reported status adds the section, its fix buttons leave request files for the
+ * helper, and its sound test follows the helper's phases.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w960dp-h540dp")
@@ -72,9 +72,14 @@ class TvTroubleshootingSectionTest {
     }
 
     @Test
-    fun aDeviceNobodyToldShowsNoTroubleshooting() {
+    fun aDeviceNobodyToldAsksOnceAndShowsNoTroubleshooting() {
+        val old = File(requestFolder().apply { mkdirs() }, "${System.currentTimeMillis() - 120_000}-check").apply { writeText("") }
         openSettings()
         compose.onNodeWithText("Troubleshooting", substring = true).assertDoesNotExist()
+        assertEquals(false, old.exists(), "a request older than a minute is pruned")
+        val names = requests().map { it.name }
+        assertEquals(1, names.count { Regex("^[0-9]{13}-check$").matches(it) }, "one fresh check: $names")
+        assertEquals(1, names.size, "nothing else: $names")
     }
 
     @Test
@@ -103,11 +108,12 @@ class TvTroubleshootingSectionTest {
     }
 
     @Test
-    fun historyShowsWhatTheBoxDid() {
+    fun historyShowsWhatTheBoxDidAndWhenItDidNotHelp() {
         openSettings()
-        report(funstationStatusJson())
+        report(funstationStatusJson(history = "$RESTART_WORKED, ${RESTART_WORKED.replace("\"worked\": true", "\"worked\": false")}"))
         press(troubleshootingRow())
         compose.onNodeWithText("Android's sound was stuck — Restarted Android").assertExists()
+        compose.onNodeWithText("Android's sound was stuck — Restarted Android — it didn't help").assertExists()
     }
 
     @Test
@@ -161,7 +167,9 @@ class TvTroubleshootingSectionTest {
     /** The index row itself: once its section is shown, the page head repeats its name. */
     private fun troubleshootingRow() = compose.onNode(hasText("Troubleshooting") and hasClickAction())
 
-    private fun requests() = File(RuntimeEnvironment.getApplication().getExternalFilesDir(null), "funstation/requests").listFiles().orEmpty().toList()
+    private fun requestFolder() = File(RuntimeEnvironment.getApplication().getExternalFilesDir(null), "funstation/requests")
+
+    private fun requests() = requestFolder().listFiles().orEmpty().toList()
 
     private fun report(json: String) {
         val intent = Intent(FUNSTATION_STATUS_ACTION).putExtra(FUNSTATION_STATUS_EXTRA, json)

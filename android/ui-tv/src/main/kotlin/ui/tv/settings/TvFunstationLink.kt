@@ -38,12 +38,14 @@ internal const val FUNSTATION_STATUS_SENDER = "android.permission.DUMP"
 private const val PREFS = "funstation_status"
 private const val KEY = "json"
 private const val REQUESTS = "funstation/requests"
+private const val REQUEST_MAX_AGE_MILLIS = 60_000L
 private const val TAG = "FunstationLink"
 
 /**
  * The helper's last status, or `null` when it never reported one; kept as the raw JSON across
- * launches. Only heard while Settings is open, so a stored status is asked to be fresh again
- * (a `check` request) as soon as this starts listening.
+ * launches. Only heard while Settings is open, and the helper speaks unasked only on a change or
+ * every 10 minutes, so every visit asks for one (a `check` request) as soon as this listens —
+ * told before or not, since a box set up a moment ago has told nobody yet.
  */
 @Composable
 internal fun rememberFunstationStatus(): FunstationStatus? {
@@ -62,7 +64,8 @@ internal fun rememberFunstationStatus(): FunstationStatus? {
         ContextCompat.registerReceiver(
             context, receiver, IntentFilter(FUNSTATION_STATUS_ACTION), FUNSTATION_STATUS_SENDER, null, ContextCompat.RECEIVER_EXPORTED,
         )
-        if (status != null) writeFunstationRequest(context, "check")
+        pruneFunstationRequests(context)
+        writeFunstationRequest(context, "check")
         onDispose { context.unregisterReceiver(receiver) }
     }
     return status
@@ -90,6 +93,19 @@ internal fun writeFunstationRequest(context: Context, kind: String, testId: Stri
         Log.w(TAG, "request $name not written", e)
     }
     return millis
+}
+
+/**
+ * Deletes this app's request files older than a minute, by the millis in their names: the helper
+ * drops those unread anyway, and a device without one keeps at most the latest visit's `check`.
+ */
+private fun pruneFunstationRequests(context: Context) {
+    val cutoff = System.currentTimeMillis() - REQUEST_MAX_AGE_MILLIS
+    val files = File(context.getExternalFilesDir(null) ?: return, REQUESTS).listFiles() ?: return
+    for (file in files) {
+        val millis = file.name.substringBefore('-').toLongOrNull() ?: continue
+        if (millis < cutoff && !file.delete()) Log.w(TAG, "old request ${file.name} not deleted")
+    }
 }
 
 /**

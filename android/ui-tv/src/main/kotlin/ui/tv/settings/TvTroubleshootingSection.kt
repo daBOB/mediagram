@@ -20,6 +20,7 @@ import designsystem.Spacing
 import designsystem.TvType
 import model.CheckState
 import model.FunstationCheck
+import model.FunstationFix
 import model.FunstationStatus
 import model.isStale
 import ui.common.settings.IndexStatus
@@ -67,12 +68,15 @@ internal fun TvTroubleshootingSection(
             val today = LocalDate.now()
             TvInfoBlock(
                 heading = "What the box fixed on its own",
-                rows = status.history.map { stamp(it.at, today) to "${it.what} — ${it.did}" },
+                rows = status.history.map { stamp(it.at, today) to historyLine(it) },
                 focusable = true,
             )
         }
     }
 }
+
+/** What was wrong and what the box did, and that it didn't help when the helper knows it didn't. */
+private fun historyLine(fix: FunstationFix) = "${fix.what} — ${fix.did}" + if (fix.worked == false) " — it didn't help" else ""
 
 /** One check: its summary, the helper's details under it, and its fix's button. */
 @Composable
