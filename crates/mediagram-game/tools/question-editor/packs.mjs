@@ -13,6 +13,8 @@ export const PACKS = [
   { file: "letztes-wort.json", label: "Letztes Wort", key: { field: "q", prefix: "lw:" } },
   { file: "sprichwoerter.json", label: "Spruchreif (Sprichwörter)", key: { field: "start", prefix: "spruch:" }, blankBetween: ["lang", "tier"] },
   { file: "sags-doch-einfach.json", label: "Sag's doch einfach (noch in keinem Spiel)" },
+  { file: "outquizzed.json", label: "Outquizzed (noch in keinem Spiel)", blankBetween: ["kind", "category"], images: true },
+  { file: "nerd-quiz.json", label: "Nerd Quiz (noch in keinem Spiel)", blankBetween: ["kind", "category"] },
 ];
 
 export const packPath = (pack) => join(QUESTIONS_DIR, pack.file);
