@@ -8,6 +8,7 @@ import type { KopfnussScene } from "./KopfnussScene";
 import type { KritzeleiScene } from "./KritzeleiScene";
 import type { LetztesWortScene } from "./LetztesWortScene";
 import type { LobbySettings } from "./LobbySettings";
+import type { NachtwacheScene } from "./NachtwacheScene";
 import type { PosterScene } from "./PosterScene";
 import type { PreisfrageScene } from "./PreisfrageScene";
 import type { QuizScene } from "./QuizScene";
@@ -26,4 +27,4 @@ games: Array<GameEntry>,
 /**
  * A drawing board is connected.
  */
-board: boolean, } | { "kind": "quiz", scene: QuizScene, } | { "kind": "poster", scene: PosterScene, } | { "kind": "race", scene: RaceScene, } | { "kind": "cards", scene: CardsScene, } | { "kind": "kopfnuss", scene: KopfnussScene, } | { "kind": "grand_allee", scene: GrandAlleeScene, } | { "kind": "dreifelder", scene: DreifelderScene, } | { "kind": "fluechtig", scene: FluechtigScene, } | { "kind": "preisfrage", scene: PreisfrageScene, } | { "kind": "kritzelei", scene: KritzeleiScene, } | { "kind": "zuendstoff", scene: ZuendstoffScene, } | { "kind": "letztes_wort", scene: LetztesWortScene, };
+board: boolean, } | { "kind": "quiz", scene: QuizScene, } | { "kind": "poster", scene: PosterScene, } | { "kind": "race", scene: RaceScene, } | { "kind": "cards", scene: CardsScene, } | { "kind": "kopfnuss", scene: KopfnussScene, } | { "kind": "grand_allee", scene: GrandAlleeScene, } | { "kind": "dreifelder", scene: DreifelderScene, } | { "kind": "fluechtig", scene: FluechtigScene, } | { "kind": "preisfrage", scene: PreisfrageScene, } | { "kind": "kritzelei", scene: KritzeleiScene, } | { "kind": "zuendstoff", scene: ZuendstoffScene, } | { "kind": "letztes_wort", scene: LetztesWortScene, } | { "kind": "nachtwache", scene: NachtwacheScene, };

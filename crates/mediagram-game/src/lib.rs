@@ -35,6 +35,7 @@ pub mod grand_allee;
 pub mod host;
 pub mod lan;
 pub mod lebensweg;
+pub mod nachtwache;
 pub mod protocol;
 mod protocol_board;
 #[cfg(test)]
@@ -123,6 +124,7 @@ mod letztes_wort_config;
 mod letztes_wort_rules;
 mod letztes_wort_views;
 mod protocol_letztes_wort;
+mod protocol_nachtwache;
 
 pub use game::{ActionError, Game, GameCtx, GameFactory, ViewCtx};
 pub use host::{Host, HostConfig, start_game_night};

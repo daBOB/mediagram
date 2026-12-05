@@ -25,6 +25,8 @@ function asks(s: PhoneScreen): boolean {
       return s.desk.buttons.length > 0;
     case "fluechtig":
       return s.phone.ask !== null;
+    case "nachtwache":
+      return s.phone.options.length > 0;
     default:
       return false;
   }
@@ -36,6 +38,7 @@ function sameAsk(a: PhoneScreen, b: PhoneScreen): boolean {
   if ((a.kind === "choice" || a.kind === "sheet") && (b.kind === "choice" || b.kind === "sheet")) return a.opens_at === b.opens_at;
   // one move asks twice (field, then ticket) from the same field; the next move starts elsewhere
   if (a.kind === "fluechtig" && b.kind === "fluechtig") return a.phone.round === b.phone.round && a.phone.ask?.at === b.phone.ask?.at;
+  if (a.kind === "nachtwache" && b.kind === "nachtwache") return a.phone.opens_at === b.phone.opens_at;
   return true;
 }
 

@@ -9,6 +9,7 @@ import type { GameEntry } from "./GameEntry";
 import type { HotelCard } from "./HotelCard";
 import type { LetztesWortPhone } from "./LetztesWortPhone";
 import type { LobbySettings } from "./LobbySettings";
+import type { NachtwachePhone } from "./NachtwachePhone";
 import type { OutcomeKey } from "./OutcomeKey";
 import type { PriceKeypad } from "./PriceKeypad";
 import type { SheetLine } from "./SheetLine";
@@ -55,4 +56,4 @@ keys: Array<OutcomeKey>,
 /**
  * The running score under the result; off where a game scores only at the end.
  */
-show_score: boolean, } | { "kind": "cards", desk: CardDesk, } | { "kind": "fluechtig", phone: FluechtigPhone, } | { "kind": "price", keypad: PriceKeypad, } | { "kind": "letztes_wort", phone: LetztesWortPhone, } | { "kind": "final", rank: number, of: number, score: number, can_restart: boolean, };
+show_score: boolean, } | { "kind": "cards", desk: CardDesk, } | { "kind": "fluechtig", phone: FluechtigPhone, } | { "kind": "price", keypad: PriceKeypad, } | { "kind": "letztes_wort", phone: LetztesWortPhone, } | { "kind": "nachtwache", phone: NachtwachePhone, } | { "kind": "final", rank: number, of: number, score: number, can_restart: boolean, };

@@ -37,6 +37,8 @@ pub enum GameKind {
     Spruchreif,
     /// Letztes Wort: buzz, answer out loud, the host judges; the stick's holder at the hidden end wins.
     LetztesWort,
+    /// Nachtwache: real-time hosted horror board game (Spuknacht 12+ & Blutnacht 18+).
+    Nachtwache,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]

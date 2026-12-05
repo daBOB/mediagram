@@ -1,0 +1,133 @@
+{
+  "defaults": {
+    "model": "nano-banana-2",
+    "aspect_ratio": "3:4",
+    "resolution": "1K"
+  },
+  "styles": {
+    "spuknacht_character": "Cinematic dark gothic fantasy character portrait, classic 1990s atmospheric horror board-game aesthetic brought to life as a tactile hand-painted dark diorama photography portrait, moody moonlit rim lighting with subtle colored realm glow, rich theatrical shadows, crisp detail on face and costume, centered three-quarter portrait framed cleanly for a character card, no text, no letters, no numbers, no logos, no frame, no border.",
+    "blutnacht_character": "Grim hyper-detailed dark survival-horror monster portrait, terrifying practical cinema creature sculpture in the unsettling macabre style of dark baroque nightmare art, wet black obsidian shadows, dark crimson wet patina and deep scarlet grime stains, pale skeletal bone, cracked antique porcelain, rusted iron and tattered burial linen, harsh flickering crimson candlelight and deep abyssal darkness, intense creepy dread, centered three-quarter portrait framed cleanly for a character card, no text, no letters, no numbers, no logos, no frame, no border.",
+    "blutnacht_flesh": "Grim hyper-detailed dark survival-horror monster portrait, terrifying practical cinema creature sculpture in the unsettling macabre style of dark baroque nightmare art, wet black obsidian shadows, dark crimson wet patina and deep scarlet grime stains, rusted iron and tattered burial linen, harsh flickering crimson candlelight and deep abyssal darkness, intense creepy dread, centered three-quarter portrait framed cleanly for a character card, no text, no letters, no numbers, no logos, no frame, no border."
+  },
+  "jobs": [
+    {
+      "id": "teen-00-spukkind-lotta",
+      "edition": "teen",
+      "realm": 0,
+      "style": "spuknacht_character",
+      "scene": "Spooky translucent Victorian phantom girl floating in a dim moonlit mirror chamber, pale glowing violet aura, messy dark curls, mischievous eerie smile, holding an antique cracked wind-up music box while glowing purple glass marbles orbit around her in mid-air, shattered mirrors in the misty background."
+    },
+    {
+      "id": "teen-01-aschenhexe-maren",
+      "edition": "teen",
+      "realm": 1,
+      "style": "spuknacht_character",
+      "scene": "Sharp-eyed gothic moorland witch in a tattered charred velvet cloak and crooked pointed hat, holding a twisted wooden staff with a glowing forged-iron ember lantern casting warm orange sparks, a fierce black raven with glowing amber eyes perched on her shoulder, misty autumn ash grove behind her."
+    },
+    {
+      "id": "teen-02-nebelwolf",
+      "edition": "teen",
+      "realm": 2,
+      "style": "spuknacht_character",
+      "scene": "Towering silver-furred gothic werewolf emerging from icy cold blue pine fog under a full silver moon, ragged dark hunter coat torn over broad furry shoulders, gleaming curved claws raised, fierce glowing amber eyes staring forward, ancient frosted forest behind."
+    },
+    {
+      "id": "teen-03-gruftkoenig-ramseth",
+      "edition": "teen",
+      "realm": 3,
+      "style": "spuknacht_character",
+      "scene": "Ancient bandaged tomb sovereign draped in weathered ochre linen wraps and a cracked tarnished gold funerary mask, eerie glowing emerald eyes peering through the eye slits, clutching a cursed gleaming golden scarab relic, swirling desert crypt sand and torchlight behind."
+    },
+    {
+      "id": "teen-04-graefin-vespera",
+      "edition": "teen",
+      "realm": 4,
+      "style": "spuknacht_character",
+      "scene": "Regal gothic vampire countess in tattered deep crimson velvet gown with high lace collar, luminous pale skin, subtle sharp fangs catching warm candlelight, holding an ornate silver chalice, ruined gothic ballroom arches and dark swooping bats behind her."
+    },
+    {
+      "id": "teen-05-moorwaechter-jakob",
+      "edition": "teen",
+      "realm": 5,
+      "style": "spuknacht_character",
+      "scene": "Grinning moss-covered undead graveyard keeper rising from swirling sickly emerald swamp mist, battered tilted bowler hat, pale weathered skeletal grin, carrying a rusted iron grave spade over one shoulder and a flickering green lantern, ghostly will-o-the-wisps and crooked headstones behind."
+    },
+    {
+      "id": "teen-host-nachtwaechter",
+      "edition": "teen",
+      "realm": -1,
+      "style": "spuknacht_character",
+      "scene": "Imposing gothic horned Krampus-like crypt keeper standing inside a misty dark stone archway, shrouded at the beginning in a heavy dramatic dark tattered hooded cape and high collar, huge curved ridged ram horns rising majestically above the hood, glowing crimson-amber eyes and wild dark grey beard glaring menacingly from beneath the shadow of the cape, dark clawed hand holding a blazing brass storm lantern while clutching an iron ring of six colored antique keys."
+    },
+    {
+      "id": "adult-00-puppenmutter",
+      "edition": "adult",
+      "realm": 0,
+      "style": "blutnacht_character",
+      "scene": "Nightmarish surreal horror puppet creature in a wet dark stone cellar illuminated by eerie cold violet light: an unsettling contorted silhouette with a shattered antique porcelain doll face cracked open to reveal hollow pitch-black eye sockets leaking dark shiny black tar, long spindly jointed wooden-and-bone fingers holding rusted antique sewing needles, tattered dark scarlet-stained Victorian lace dress."
+    },
+    {
+      "id": "adult-01-verbrannte",
+      "edition": "adult",
+      "realm": 1,
+      "style": "blutnacht_flesh",
+      "scene": "Terrifying ancient dark cult witch hag emerging from swirling ash and glowing orange embers in pitch darkness, gaunt weathered soot-smudged elderly face with wild silver-white hair, intense milky-amber glowing eyes peering beneath a jagged crown of blackened twisted branches and dripping red-orange tallow candles, tattered soot-darkened velvet robe, gripping a swinging rusted iron fire censer pouring glowing orange sparks and thick dark smoke."
+    },
+    {
+      "id": "adult-02-knochenhaeuter",
+      "edition": "adult",
+      "realm": 2,
+      "style": "blutnacht_character",
+      "scene": "Monstrous predatory dark-fantasy bone-beast stalking through freezing slate-blue moonlight: a gaunt skeletal hound-like nightmare with a cracked stag-antlered predator skull, jagged fangs stained dark crimson, elongated curved ribcage and pale bony claws gripping rusted iron chains, icy mist and wet dark basalt rocks behind."
+    },
+    {
+      "id": "adult-03-eingemauerte",
+      "edition": "adult",
+      "realm": 3,
+      "style": "blutnacht_character",
+      "scene": "Creepy ancient mummified crypt zealot emerging from broken ochre tomb bricks, dry sunken skeletal visage wrapped in weathered yellowed burial parchment, twisted rusted iron wire bound around an unsettling wide grin, pitch-black liquid weeping from hollow eye sockets, gripping a weathered bone skull reliquary."
+    },
+    {
+      "id": "adult-04-blutbraut",
+      "edition": "adult",
+      "realm": 4,
+      "style": "blutnacht_character",
+      "scene": "Terrifying gothic crimson phantom bride standing in a dark scarlet-lit stone vault, tattered antique lace wedding veil drenched in glossy deep crimson liquid stains, half her pale face covered by a shattered porcelain mask revealing a menacing skeletal cheekbone and sharp vampiric teeth, gripping heavy rusted antique iron shears."
+    },
+    {
+      "id": "adult-05-leichengeflecht",
+      "edition": "adult",
+      "realm": 5,
+      "style": "blutnacht_flesh",
+      "scene": "Grotesque ancient swamp-fungus nightmare creature rising from toxic emerald bog mist, hunched towering humanoid wrapped in soaked tattered burlap and gnarled black marsh roots, pale ghostly fungal growths and wet dark moss covering its shrouded monstrous visage, unsettling wide staring pale glowing eyes under a dripping burlap hood, several eerie pale grasping hands reaching outward from the shadowed wet robes."
+    },
+    {
+      "id": "adult-host-waechter-der-gruft",
+      "edition": "adult",
+      "realm": -1,
+      "style": "blutnacht_flesh",
+      "scene": "Terrifying horned Krampus-demon crypt lord at the beginning of the night, looming in cold blue-grey mountain mist and flickering red embers, draped in a heavy floor-length tattered black gothic cape with a wide shadowed cloak clasp hiding most of his massive dark furred shoulders, enormous curved ridged black-and-crimson ram horns arching dramatically from his brow, ferocious snarling dark demonic visage with glowing red eyes, pointed ears and shaggy wild grey-black beard, clawed hand gripping a heavy rusted iron chain of six antique keys."
+    },
+    {
+      "id": "adult-host-phase2-uncloaked",
+      "edition": "adult",
+      "realm": -1,
+      "style": "blutnacht_flesh",
+      "scene": "Terrifying horned Krampus-demon crypt lord throwing his heavy tattered black cape wide open off his massive muscular dark shaggy-furred shoulders, enormous curved ridged ram horns arching high against jagged dark mountain crags and cold mist, fierce snarling demonic face with blazing crimson eyes, sharp fangs bared in a cruel roar, dark grey wild beard, holding a heavy iron key chain in one clawed hand and a curved dark iron hook staff in the other, orange fire glow rising from below."
+    },
+    {
+      "id": "adult-host-phase3-wrath",
+      "edition": "adult",
+      "realm": -1,
+      "style": "blutnacht_flesh",
+      "scene": "Towering horned Krampus-like dark fantasy crypt lord striding forward through howling storm wind as his ragged tattered black cape whips dramatically behind him, gigantic curved ridged ram horns illuminated by warm orange firelight below, intense glowing crimson eyes, fierce snarling dark bearded beast face, dark furred shoulders and clawed hands holding heavy antique iron chains against jagged icy mountain peaks and blue fog."
+    },
+    {
+      "id": "adult-host-phase4-finale",
+      "edition": "adult",
+      "realm": -1,
+      "style": "blutnacht_flesh",
+      "scene": "Colossal ancient horned Krampus-like dark fantasy beast lord at midnight without his cape, massive muscular dark shaggy-furred guardian filling the dark rocky cavern frame amid blazing orange hearth fire and swirling icy mist, gigantic sweeping ridged ram horns, fierce glowing red eyes and wild dark grey beard, gripping an ornate twisted dark iron staff and heavy iron key chains."
+    }
+  ]
+}
