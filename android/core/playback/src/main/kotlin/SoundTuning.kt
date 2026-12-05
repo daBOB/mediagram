@@ -42,7 +42,7 @@ fun interface SoundTuningSource {
 
 /**
  * Reads [file] over the starting values. A missing file, an unreadable one
- * or a value that is not a number all leave the starting value in place;
+ * or a value that is not a finite number in its range all leave the starting value in place;
  * tuning must never be the reason a film does not play.
  */
 fun readSoundTuning(file: File): SoundTuning = readSoundTuning(file) {}
@@ -57,17 +57,23 @@ private fun readSoundTuning(file: File, onUnreadable: (Exception) -> Unit): Soun
         return SoundTuning()
     }
     val start = SoundTuning()
-    fun number(key: String, fallback: Float) = props.getProperty(key)?.trim()?.toFloatOrNull() ?: fallback
+    // A value that is not finite or lies outside its range is treated like a garbled one:
+    // the key keeps its starting value. The make-up gain derived from these goes to the speakers.
+    fun number(key: String, fallback: Float, min: Float, max: Float, minExclusive: Boolean = false): Float {
+        val value = props.getProperty(key)?.trim()?.toFloatOrNull() ?: return fallback
+        val aboveMin = if (minExclusive) value > min else value >= min
+        return if (value.isFinite() && aboveMin && value <= max) value else fallback
+    }
     return SoundTuning(
-        voice = number("voice", start.voice),
-        surround = number("surround", start.surround),
-        clearThresholdDb = number("clear_threshold_db", start.clearThresholdDb),
-        clearRatio = number("clear_ratio", start.clearRatio),
-        nightThresholdDb = number("night_threshold_db", start.nightThresholdDb),
-        nightRatio = number("night_ratio", start.nightRatio),
-        attackMs = number("attack_ms", start.attackMs),
-        releaseMs = number("release_ms", start.releaseMs),
-        ceilingDb = number("ceiling_db", start.ceilingDb),
+        voice = number("voice", start.voice, 0f, 2f),
+        surround = number("surround", start.surround, 0f, 2f),
+        clearThresholdDb = number("clear_threshold_db", start.clearThresholdDb, -60f, 0f),
+        clearRatio = number("clear_ratio", start.clearRatio, 1f, 20f),
+        nightThresholdDb = number("night_threshold_db", start.nightThresholdDb, -60f, 0f),
+        nightRatio = number("night_ratio", start.nightRatio, 1f, 20f),
+        attackMs = number("attack_ms", start.attackMs, 0f, 2000f, minExclusive = true),
+        releaseMs = number("release_ms", start.releaseMs, 0f, 2000f, minExclusive = true),
+        ceilingDb = number("ceiling_db", start.ceilingDb, -20f, 0f),
         sixChannels = when (props.getProperty("six_channels")?.trim()?.lowercase()) {
             "true" -> true
             "false" -> false

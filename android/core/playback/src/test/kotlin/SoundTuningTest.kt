@@ -36,6 +36,18 @@ class SoundTuningTest {
     }
 
     @Test
+    fun nonFiniteAndOutOfRangeValuesFallBack() {
+        val tuning = readSoundTuning(
+            tuningFile(
+                "voice=5\nsurround=NaN\nclear_ratio=0.5\nnight_ratio=Infinity\n" +
+                    "clear_threshold_db=-Infinity\nnight_threshold_db=-20\n" +
+                    "attack_ms=0\nrelease_ms=500\nceiling_db=3\n",
+            ),
+        )
+        assertEquals(SoundTuning(nightThresholdDb = -20f, releaseMs = 500f), tuning)
+    }
+
+    @Test
     fun sixChannelsIsReadAsABoolean() {
         assertEquals(false, readSoundTuning(tuningFile("six_channels=false")).sixChannels)
         assertEquals(true, readSoundTuning(tuningFile("six_channels=true")).sixChannels)
