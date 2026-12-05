@@ -80,49 +80,57 @@ const V3 = THREE.Vector3;
 const Q = new URLSearchParams(location.search);
 
 // ───────────────────────── the board (data) ─────────────────────────
-// Play order. An entry is a STOP field, a run of fields, or a fork of two branches (end: the branches never rejoin).
-// n and mix are the ORIGINAL board's counts per stretch (the ~2000 edition, 147 spaces, counted from the GamingPackXV4 clone
-// and checked against the 1991/2000 rules; its extra "sell house" STOP is in neither rulebook and left out). mix = fields of
-// each kind, the rest are plain events (miss a turn, trade salary, spin again, night school, lose job).
-// MORE stretches every stretch and every kind by the same factor: a longer game with the original's mix and fork ratios.
-// The money (salaries, house prices, loans, LIFE values) has to scale with it — that is the balance test, not this file.
+// Play order. An entry is a STOP field, a run of fields, or a fork of two branches that meet again.
+// The board Lebensweg follows is the user's own 2021 copy, read field by field from their photo
+// (plans/261114-0030-lebensweg-browser-game/research/spiel-des-lebens-2021-board-from-photo.md). Every stretch is its kinds in
+// order: a Aktion, z Zahltag, f Freund, p Haustier, y Baby, t Zwillinge, h Haus, b Beruf, g Geldanlage. `last` is a STOP only
+// that branch passes. MORE lengthens every stretch by the same factor. Which fields come twice is a placeholder here
+// (evenly spread, never a Zahltag: 16 of 153 fields instead of the original's 16 of 117); the rules will lay the board
+// that keeps every kind's share, and the page then takes it from the host.
+// The names of stretches and STOPs are ours, and placeholders until the fields concept is redone on this board.
 const MORE = 1.3;
 const BOARD = [
   { stop: 'Start', stage: 0, age: 18 },
   { stage: 0, fork: [
-    { name: 'Studium', n: 10, mix: { life: 4, minus: 3, plus: 2 }, bulge: 1.0, tint: '#dfe6ee' },
-    { name: 'Ausbildung', n: 3, mix: { pay: 1, minus: 1, plus: 1 }, bulge: -0.55, tint: '#efe2cf' } ] },
-  { stop: 'Berufswahl', stage: 0, age: 22 },
-  { run: 'Beruf', stage: 1, n: 11, mix: { pay: 2, life: 5, minus: 2, plus: 1 } },
-  { stop: 'Hochzeit', stage: 1, age: 27 },
-  { run: 'Erste Wohnung', stage: 1, n: 11, mix: { pay: 1, life: 2, minus: 5, plus: 1 } },
-  { stop: 'Hauskauf', stage: 1, age: 31 },
-  { run: 'Kinder', stage: 2, n: 11, mix: { pay: 2, baby: 4, minus: 3, plus: 1 }, ageEnd: 37 },
+    { name: 'Studium', seq: 'afafafa', last: 'Prüfung', bulge: 1.0 },
+    { name: 'Ausbildung', seq: 'zagafabaz', bulge: -0.8 } ] },
+  { run: 'Beruf', stage: 1, seq: 'ahazafa' },
+  { stop: 'Hochzeit?', stage: 1, age: 27 },
+  { stage: 1, fork: [
+    { name: 'Hochzeit', seq: 'aaazahag', bulge: 0.95 },
+    { name: 'Ledig', seq: 'bazag', bulge: -0.75 } ] },
+  { run: 'Eigenes Heim', stage: 1, seq: 'aha' },
+  { stop: 'Nachwuchs?', stage: 2, age: 31 },
   { stage: 2, fork: [
-    { name: 'Familienweg', n: 8, mix: { pay: 1, life: 3, minus: 3 }, bulge: 0.95, tint: '#f1dfe2' },
-    { name: 'Abenteuerweg', n: 6, mix: { pay: 1, life: 2, minus: 2, plus: 1 }, bulge: -0.95, tint: '#dfeadb' } ] },
-  { run: 'Lebensmitte', stage: 3, n: 20, mix: { pay: 3, life: 5, minus: 5, plus: 1 }, ageEnd: 47 },
-  { run: 'Kreuzung', stage: 3, n: 2, mix: { minus: 1, plus: 1 } },
+    { name: 'Familie', seq: 'ayazahatapaaya', bulge: 0.95 },
+    { name: 'Zu zweit', seq: 'abazagpa', bulge: -0.95 } ] },
+  { run: 'Familienjahre', stage: 2, seq: 'zahazafabag', ageEnd: 44 },
+  { stop: 'Lebensmitte', stage: 3, age: 45 },
+  // no choice at this one: the spin's colour sends the car one way or the other
   { stage: 3, fork: [
-    { name: 'Riskanter Weg', n: 8, mix: { pay: 1, life: 2, minus: 3, plus: 1 }, bulge: -0.85, tint: '#f0dccd' },
-    { name: 'Sicherer Weg', n: 4, mix: { pay: 1, minus: 2, plus: 1 }, bulge: 0.85, tint: '#e2e1ea' } ] },
-  { run: 'Goldene Jahre', stage: 4, n: 26, mix: { pay: 4, life: 5, minus: 10, plus: 2 }, ageEnd: 57 },
-  { run: 'Ruhestand naht', stage: 5, n: 26, mix: { pay: 4, life: 6, minus: 9, plus: 1 }, ageEnd: 65 },
-  { stage: 5, end: true, fork: [
-    { name: 'Villa am See', n: 1, bulge: 0.9, tint: '#dbe9f0', age: 67 },
-    { name: 'Landhaus', n: 1, bulge: -0.9, tint: '#e9ecd6', age: 67 } ] },
+    { name: 'Freie Fahrt', seq: 'azafa', bulge: 0.85 },
+    { name: 'Krise', seq: 'gabahazapaga', bulge: -0.85 } ] },
+  { run: 'Goldene Jahre', stage: 4, seq: 'zagahab', ageEnd: 57 },
+  { run: 'Ruhestand naht', stage: 5, seq: 'gzafaa' },
+  { stop: 'Vorruhestand?', stage: 5, age: 62 },
+  // The top (user, 2026-11-21: "a ramp with strong inclination to the house or player drives outside to the house", then "if
+  // we work longer use the full circle"): Ja is the ramp straight up to the one retirement house, Nein the whole last turn
+  // round the mountain. The long way keeps to the road; the ramp and the finish lie where the variant puts them (`trunk.summit`).
+  { stage: 5, summit: true, fork: [
+    { name: 'Weiterarbeiten', seq: 'abgpazahapaza' },
+    { name: 'Vorruhestand', seq: 'za' } ] },
+  { stop: 'Ruhestand', stage: 5, age: 67, summit: true },
 ];
-const ORIGINAL_FIELDS = BOARD.reduce((s, e) => s + (e.stop ? 1 : e.fork ? e.fork[0].n + e.fork[1].n : e.n), 0);
-{ const up = (o, end) => { if (end) return; o.n = Math.max(1, Math.round(o.n * MORE)); for (const k in o.mix || {}) o.mix[k] = Math.round(o.mix[k] * MORE); };
-  for (const e of BOARD) e.fork ? e.fork.forEach(b => up(b, e.end)) : e.run && up(e); }
 const STAGES = ['Jugend', 'Beruf & Heim', 'Familie', 'Lebensmitte', 'Goldene Jahre', 'Ruhestand'];
-// lacquered wooden fields: pay day green, LIFE purple, baby pink, collect blue, pay orange, STOP red, events ivory
-const KIND_COLOR = { event: '#ece3cf', pay: '#2f7d50', life: '#6a4bb0', baby: '#d9799b', plus: '#3f7fc6', minus: '#c9662f', stop: '#b8282b' };
+// lacquered wooden fields: Aktion ivory (half the board: a card is drawn), Zahltag green, a new peg in the car (friend, pet,
+// child) blue, Haus purple, Beruf rose, Geldanlage orange, STOP red
+const PEG = '#3f7fc6';
+const KIND_COLOR = { aktion: '#ece3cf', pay: '#2f7d50', freund: PEG, haustier: PEG, baby: PEG, zwillinge: PEG, haus: '#6a4bb0', beruf: '#bf4f83', geld: '#c9662f', stop: '#b8282b' };
 const PLAYERS = [
-  { name: 'Mia', avatar: 'fox', color: '#b5121b', hair: '#5a3825', skin: '#f1c7a5', choices: [0, 0, 1, 0] },
-  { name: 'Ben', avatar: 'panda', color: '#1d4f9a', hair: '#2b2421', skin: '#e8b48f', choices: [1, 0, 0, 1], at: 0.42, family: { partner: true, kids: 1 } },
-  { name: 'Ilse', avatar: 'granny', color: '#d9a400', hair: '#a8733a', skin: '#f6d3b8', choices: [0, 0, 0, 1], at: 0.74, family: { partner: true, kids: 3 } },
-  { name: 'Kai', avatar: 'samurai', color: '#1b6e43', hair: '#3b2a1e', skin: '#c98f68', choices: [1, 1, 0, 0], at: 0.16, family: {} },
+  { name: 'Mia', avatar: 'fox', color: '#b5121b', hair: '#5a3825', skin: '#f1c7a5', choices: [0, 0, 0, 0, 1] },
+  { name: 'Ben', avatar: 'panda', color: '#1d4f9a', hair: '#2b2421', skin: '#e8b48f', choices: [1, 0, 0, 1, 1], at: 0.42, family: { partner: true, kids: 1 } },
+  { name: 'Ilse', avatar: 'granny', color: '#d9a400', hair: '#a8733a', skin: '#f6d3b8', choices: [0, 0, 0, 0, 1], at: 0.74, family: { partner: true, kids: 3 } },
+  { name: 'Kai', avatar: 'samurai', color: '#1b6e43', hair: '#3b2a1e', skin: '#c98f68', choices: [1, 1, 0, 1, 0], at: 0.16, family: {} },
 ];
 // the lobby's avatar heads, as the phones show them (the TV game serves the 3D copies from /game-avatars/<id>.glb)
 const AVATAR_HEAD = id => `../../crates/mediagram-game/client/public/avatars/${id}-head.webp`;
@@ -131,37 +139,46 @@ const CAR_SCALE = 0.86;
 const BUILDING_SCALE = 1.6;
 
 function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function expandKinds(n, mix = {}, rnd) {
-  const a = Array(n).fill('event'); const pay = mix.pay || 0;
-  for (let i = 0; i < pay; i++) a[Math.min(n - 1, Math.floor((i + 0.5) * n / pay))] = 'pay';
-  for (const [k, c] of Object.entries(mix)) if (k !== 'pay') for (let i = 0; i < c; i++) {
-    let j, tries = 0; do { j = Math.floor(rnd() * n); } while (a[j] !== 'event' && ++tries < 60); a[j] = k;
-  }
-  return a;
-}
-{ const rnd = rng(11); for (const e of BOARD) {
-  if (e.fork) e.fork.forEach(b => b.kinds = expandKinds(b.n, b.mix, rnd));
-  else if (e.run) e.kinds = expandKinds(e.n, e.mix, rnd);
-} }
-const spanOf = e => e.stop ? 1 : e.fork ? Math.max(e.fork[0].n, e.fork[1].n) * 0.82 + (e.end ? 0.6 : 1.4) : e.n;
+const KIND = { a: 'aktion', z: 'pay', f: 'freund', p: 'haustier', y: 'baby', t: 'zwillinge', h: 'haus', b: 'beruf', g: 'geld' };
+// round(n × MORE) fields: the extra ones repeat a field, spread evenly along the stretch; a Zahltag is never the one repeated
+// (a branch with two would pay twice)
+function stretch(seq) { const n = seq.length, extra = Math.max(1, Math.round(n * MORE)) - n, twice = new Set();
+  for (let j = 0; j < extra; j++) { let i = Math.floor((j + .5) * n / extra); for (let t = 0; t < n && (seq[i] === 'z' || twice.has(i)); t++) i = (i + 1) % n; twice.add(i); }
+  return [...seq].flatMap((c, i) => twice.has(i) ? [KIND[c], KIND[c]] : [KIND[c]]); }
+for (const e of BOARD) { if (e.run) { e.kinds = stretch(e.seq); e.n = e.kinds.length; }
+  if (e.fork) for (const b of e.fork) { b.kinds = stretch(b.seq); if (b.last) b.kinds.push('stop'); b.n = b.kinds.length; } }
+const ORIGINAL_FIELDS = BOARD.reduce((s, e) => s + (e.stop ? 0 : e.fork ? e.fork[0].seq.length + e.fork[1].seq.length : e.seq.length), 0);
+// The top's long way is the spiral's whole last turn (variant A's numbers, kept here because they set how much road the
+// board needs): the road ends TOP_R1 from the middle, with TOP_GAP between its turns. The STOP stands TOP_PAST metres of
+// road less than one turn before that end, so its ramp lands just beyond the end, on the summit.
+const TOP_R1 = 5, TOP_GAP = 5, TOP_PAST = 1.2, TOP_STEPS = (Math.PI * 2 * (TOP_R1 + TOP_GAP / 2) - TOP_PAST) / SPACING - .5;
+const spanOf = e => e.summit ? (e.fork ? TOP_STEPS : 0) : e.stop ? 1 : e.fork ? Math.max(e.fork[0].n, e.fork[1].n) * 0.82 + 1.4 : e.n;
 const TOTAL_STEPS = BOARD.reduce((s, e) => s + spanOf(e), 0);
 const FIELD_COUNT = BOARD.reduce((s, e) => s + (e.stop ? 1 : e.fork ? e.fork[0].n + e.fork[1].n : e.n), 0);
 const stageAtStep = (() => { const ends = []; let acc = 0; for (const e of BOARD) { acc += spanOf(e); ends.push([acc, e.stage]); } return st => (ends.find(([a]) => st < a) || ends.at(-1))[1]; })();
 
-// Lays the board out along a trunk curve; forks bulge sideways off it. Fills e.fields / b.fields.
+// Lays the board out along a trunk curve; forks bulge sideways off it. At the top the long way keeps to the road to its end;
+// the finish and the short way are the variant's (`trunk.summit`), or the road's end and a straight line to it. Fills e.fields / b.fields.
 function placeFields(trunk) {
-  const sp = trunk.L / TOTAL_STEPS, fields = []; let d0 = 0;
+  const sp = trunk.L / TOTAL_STEPS, fields = []; let d0 = 0, top = null;
   for (const e of BOARD) {
     const span = spanOf(e) * sp;
     const mk = (d, lat, f) => { const fr = trunk.at(d); Object.assign(f, { d, lat, t: fr.t, n: fr.n, stage: e.stage, p: fr.p.clone().addScaledVector(fr.n, lat) }); fields.push(f); return f; };
+    const at = (pt, f) => { Object.assign(f, { d: pt.d ?? trunk.L, lat: 0, t: pt.t, n: pt.n || new V3(-pt.t.z, 0, pt.t.x), stage: e.stage, p: pt.p.clone() }); fields.push(f); return f; };
     e.d0 = d0; e.span = span;
-    if (e.stop) e.fields = [mk(d0 + span / 2, 0, { kind: 'stop', label: e.stop, age: e.age })];
+    if (e.summit && e.fork) { const [far, near] = e.fork, stop = fields.at(-1), end = trunk.at(trunk.L);
+      top = trunk.summit?.(near.n, stop) ?? { finish: { p: end.p.clone(), t: end.t, n: end.n },
+        short: Array.from({ length: near.n }, (_, j) => ({ p: stop.p.clone().lerp(end.p, (j + 1) / (near.n + 1)), t: end.p.clone().sub(stop.p).setY(0).normalize() })) };
+      const tail = end.p.distanceTo(top.finish.p), step = (trunk.L - stop.d + tail) / (far.n + 1);   // the long way's fields evenly from the STOP to the finish
+      far.fields = far.kinds.map((kind, k) => { const d = stop.d + (k + 1) * step;
+        return d <= trunk.L ? mk(d, 0, { kind, branch: far.name }) : at({ p: end.p.clone().lerp(top.finish.p, (d - trunk.L) / tail), t: end.t }, { kind, branch: far.name }); });
+      near.fields = top.short.map((pt, k) => at(pt, { kind: near.kinds[k], branch: near.name })); }
+    else if (e.summit) e.fields = [at(top.finish, { kind: 'stop', label: e.stop, age: e.age })];
+    else if (e.stop) e.fields = [mk(d0 + span / 2, 0, { kind: 'stop', label: e.stop, age: e.age })];
     else if (e.fork) for (const b of e.fork) b.fields = b.kinds.map((kind, k) => {
-      const u = (k + 1) / (b.n + (e.end ? 0.25 : 1));
-      const lat = e.end ? b.bulge * THREE.MathUtils.smootherstep(u, 0, 0.45) : b.bulge * Math.sin(Math.PI * u);
-      const last = e.end && k === b.n - 1;
-      return mk(d0 + u * span, lat, { kind: last ? 'stop' : kind, tint: b.tint, branch: b.name, label: last ? b.name : null, age: last ? b.age : undefined });
-    });
+      // the lanes part quickly (power .6), so the last discs of two branches of unequal length keep clear of each other
+      const u = (k + 1) / (b.n + 1), lat = b.bulge * Math.sin(Math.PI * u) ** .6;
+      return mk(d0 + u * span, lat, { kind, branch: b.name, label: kind === 'stop' ? b.last : null }); });
     else { e.fields = e.kinds.map((kind, k) => mk(d0 + (k + 0.5) * sp, 0, { kind, run: e.run })); if (e.ageEnd) e.fields.at(-1).age = e.ageEnd; }
     d0 += span;
   }
@@ -319,14 +336,8 @@ function hipRoof(w, d, h) {
   const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([c[3], c[2], r1, c[3], r1, r0, c[1], c[0], r0, c[1], r0, r1, c[0], c[3], r0, c[2], c[1], r1].flat(), 3));
   g.computeVertexNormals(); return g;
 }
-// The university: a neoclassical hall in warm plaster on a sandstone plinth. Six columns on three steps carry a pediment
-// with a clock; two lower wings under slate hip roofs; a drum with windows under a patina dome and a gilt lantern.
-// Front faces +z. Windows have a white surround, sill, cross bar and glass set back inside the frame (never on a face).
-function university(g) {
-  const wall = pbr('painted_plaster_wall', { tint: '#ecd8b4' }), trim = pbr('painted_plaster_wall', { tint: '#fbf6ea' }), stone = pbr('large_sandstone_blocks', { tint: '#dccfb8' });
-  const slate = pbr('roof_slates_02', { tint: '#9aa4ae' }), copper = cached('patina', () => new THREE.MeshStandardMaterial({ color: '#7fae98', roughness: .55, metalness: .25 }));
-  const gilt = cached('gilt', () => new THREE.MeshStandardMaterial({ color: '#d8b04a', metalness: 1, roughness: .3 }));
-  const box = (w, h, d, mat, x, y, z, tile = .4) => M(projUV(new THREE.BoxGeometry(w, h, d), tile), mat, x, y, z, g);
+// Windows for the grand buildings: `win` adds one to `frames` and `panes`, which the building merges into two meshes.
+function surrounds() {
   const frames = [], panes = [];
   // one solid surround (a rectangle with the opening cut out) and one cross-shaped glazing bar, so no part has inner faces;
   // same-facing faces that overlap stay ≥ 5 mm apart (the model check's 2 mm, with the building at 55 % of 1.6)
@@ -340,6 +351,72 @@ function university(g) {
     put(new THREE.BoxGeometry(w + .04, .016, .04).translate(0, -h / 2 - .018, .006), frames);   // sill, z -.014..026
     put(new THREE.BoxGeometry(w + .044, .02, .038).translate(0, h / 2 + .02, -.001), frames);   // lintel, z -.020..018
     put(new THREE.BoxGeometry(w + .008, h + .008, .008).translate(0, 0, .001), panes); };   // glass, z -.003..005, edges in the surround
+  return { win, frames, panes };
+}
+// The retirement house, for show: an ivory palace on a raised sandstone terrace. The centre block has a portico of four
+// columns through both storeys under a pediment with a gilt sun, a gilt-framed door and a steep slate roof with gilt
+// cresting and a spire; two wings under hip roofs each end in a round tower with a slate cone and a gilt ball. A flight of
+// steps with a red runner between gilt urns leads down to a fountain. Front faces +z.
+// Faces that look the same way and overlap stay at least 5 mm apart; walls start inside the terrace.
+function mansion(g) {
+  const wall = pbr('painted_plaster_wall', { tint: '#f6efe0' }), trim = pbr('painted_plaster_wall', { tint: '#ffffff' }), stone = pbr('large_sandstone_blocks', { tint: '#e3d7c0' });
+  const slate = pbr('roof_slates_02', { tint: '#5a6470' }), gilt = cached('gilt', () => new THREE.MeshStandardMaterial({ color: '#d8b04a', metalness: 1, roughness: .3 }));
+  const red = paint('#9e1b2c', .9), water = cached('basin', () => new THREE.MeshPhysicalMaterial({ color: '#3fa7c9', roughness: .02, clearcoat: 1 })), oak = pbr('brown_planks_05', { tint: '#7a4a2e' });
+  const box = (w, h, d, mat, x, y, z, tile = .4) => M(projUV(new THREE.BoxGeometry(w, h, d), tile), mat, x, y, z, g);
+  const rod = (rt, rb, h, mat, x, y, z, seg = 24) => M(new THREE.CylinderGeometry(rt, rb, h, seg), mat, x, y, z, g);
+  const ball = (r, x, y, z) => M(geo('giltBall' + r, () => new THREE.SphereGeometry(r, 14, 10)), gilt, x, y, z, g);
+  const { win, frames, panes } = surrounds(), B = .2;   // B: the terrace's top
+  box(3.04, B, 1.36, stone, 0, B / 2, .04, .3);
+  // centre block: string course, cornice, attic, the steep roof with its gilt cresting and spire
+  box(1.04, .96, .86, wall, 0, B - .03 + .48, -.1, .45); box(1.05, .02, .87, trim, 0, B + .46, -.1); box(1.1, .05, .92, trim, 0, B + .95, -.1); box(1, .08, .82, wall, 0, B + 1.015, -.1, .45);
+  M(projUV(new THREE.CylinderGeometry(.34, .69, .36, 4).rotateY(Math.PI / 4).scale(1.02, 1, .84), .3), slate, 0, B + 1.055 + .18, -.1, g);
+  for (const [w, d, x, z] of [[.5, .012, 0, .2], [.5, .012, 0, -.2], [.012, .412, .244, 0], [.012, .412, -.244, 0]]) box(w, .03, d, gilt, x, B + 1.25, -.1 + z);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) ball(.018, sx * .244, B + 1.285, -.1 + sz * .2);
+  rod(.008, .012, .3, gilt, 0, B + 1.385, -.1, 8); ball(.026, 0, B + 1.555, -.1);
+  // wings, 7 cm back, and the round towers on their outer front corners
+  for (const sx of [-1, 1]) { const cx = sx * .86, tx = sx * 1.21;
+    box(.7, .71, .76, wall, cx, B - .03 + .355, -.12, .45); box(.71, .018, .77, trim, cx, B + .36, -.12); box(.75, .04, .81, trim, cx, B + .7, -.12);
+    M(projUV(hipRoof(.8, .86, .26), .3), slate, cx, B + .72, -.12, g);
+    for (const fy of [.2, .52]) for (const dx of [-.17, .17]) { win(cx + dx, B + fy, .26, 0, .08, fy < .3 ? .17 : .14); win(cx + dx, B + fy, -.5, Math.PI, .08, fy < .3 ? .17 : .14); }
+    rod(.2, .2, 1.01, wall, tx, B - .03 + .505, .26); rod(.214, .214, .03, trim, tx, B + .995, .26); rod(.207, .207, .02, trim, tx, B + .45, .26);
+    M(new THREE.ConeGeometry(.25, .44, 24), slate, tx, B + 1.01 + .22, .26, g); ball(.024, tx, B + 1.47, .26);
+    for (const [k, a] of [0, sx * .9, sx * 1.8].entries()) for (const fy of [.25, .68]) { const w = M(geo('towerWin', () => new THREE.BoxGeometry(.05, .13, .012)), WINDOW, tx + Math.sin(a) * .2, B + fy, .26 + Math.cos(a) * .2, g); w.rotation.y = a; w.name = 'towerWin' + k; } }
+  // front: tall windows between the columns, one over the door; the back has two rows of four
+  for (const x of [-.26, .26]) for (const fy of [.22, .68]) win(x, B + fy, .33, 0, .09, fy < .3 ? .2 : .17);
+  win(0, B + .7, .33, 0, .1, .2);
+  for (const x of [-.36, -.12, .12, .36]) for (const fy of [.22, .68]) win(x, B + fy, -.53, Math.PI, .09, .17);
+  // the door in its gilt frame
+  box(.32, .5, .012, gilt, 0, B + .25, .336); box(.25, .45, .02, oak, 0, B + .225, .345, .2);
+  for (const sx of [-1, 1]) ball(.012, sx * .03, B + .22, .358);
+  // portico: four columns through both storeys, entablature, cornice, pediment with raking cornices and a gilt sun
+  for (const x of [-.39, -.13, .13, .39]) { box(.09, .03, .09, trim, x, B + .015, .47); rod(.034, .04, .8, trim, x, B + .43, .47, 18); box(.095, .035, .095, trim, x, B + .8475, .47); }
+  box(1, .06, .22, trim, 0, B + .895, .44); box(1.06, .03, .27, trim, 0, B + .94, .445);
+  { const ped = new THREE.Shape(); ped.moveTo(-.52, 0); ped.lineTo(.52, 0); ped.lineTo(0, .22); ped.closePath();
+    M(projUV(new THREE.ExtrudeGeometry(ped, { depth: .23, bevelEnabled: false }), .4), wall, 0, B + .955, .335, g);
+    for (const sx of [-1, 1]) { const r = box(Math.hypot(.54, .23) + .02, .025, .27, trim, sx * .265, B + 1.075, .445); r.rotation.z = -sx * Math.atan2(.22, .52); }
+    M(geo('sun', () => new THREE.CylinderGeometry(.062, .062, .012, 28).rotateX(Math.PI / 2)), gilt, 0, B + 1.03, .573, g); }
+  // the steps down from the terrace, 5 mm each into the next, the red runner on them and up to the door, gilt urns on the newels
+  for (let k = 0; k < 4; k++) { const top = B - (k + 1) * .04, z = .72 + .035 + k * .07; box(.86, top, .075, stone, 0, top / 2, z, .3); box(.24, .006, .07, red, 0, top + .003, z + .0025); }
+  box(.24, .006, .37, red, 0, B + .003, .535);
+  for (const sx of [-1, 1]) { box(.1, .16, .1, trim, sx * .5, B + .08, .66); rod(.035, .02, .05, gilt, sx * .5, B + .185, .66, 14); ball(.04, sx * .5, B + .235, .66); }
+  // a balustrade along the terrace's front, left and right of the steps
+  for (const sx of [-1, 1]) { box(.92, .022, .034, trim, sx * 1.01, B + .115, .68);
+    for (let i = 0; i < 12; i++) M(geo('baluster', () => new THREE.CylinderGeometry(.011, .016, .104, 8)), trim, sx * (.6 + i * .075), B + .052, .68, g); }
+  // the fountain before the steps: a stone basin, water 8 mm over its floor's rim, a bowl on a stem and a gilt figure
+  { const z = 1.42; rod(.25, .27, .08, stone, 0, .04, z, 32); rod(.215, .215, .012, water, 0, .082, z, 32); rod(.03, .04, .2, trim, 0, .18, z, 14); rod(.1, .03, .035, trim, 0, .2975, z, 20);
+    M(new THREE.ConeGeometry(.03, .1, 12), gilt, 0, .365, z, g); ball(.02, 0, .43, z); }
+  M(projUV(mergeGeometries(frames), .3), trim, 0, 0, 0, g); M(mergeGeometries(panes), WINDOW, 0, 0, 0, g);
+  for (const sx of [-1, 1]) { const l = streetLamp(); l.position.set(sx * .62, 0, 1.02); g.add(l); }
+}
+// The university: a neoclassical hall in warm plaster on a sandstone plinth. Six columns on three steps carry a pediment
+// with a clock; two lower wings under slate hip roofs; a drum with windows under a patina dome and a gilt lantern.
+// Front faces +z. Windows have a white surround, sill, cross bar and glass set back inside the frame (never on a face).
+function university(g) {
+  const wall = pbr('painted_plaster_wall', { tint: '#ecd8b4' }), trim = pbr('painted_plaster_wall', { tint: '#fbf6ea' }), stone = pbr('large_sandstone_blocks', { tint: '#dccfb8' });
+  const slate = pbr('roof_slates_02', { tint: '#9aa4ae' }), copper = cached('patina', () => new THREE.MeshStandardMaterial({ color: '#7fae98', roughness: .55, metalness: .25 }));
+  const gilt = cached('gilt', () => new THREE.MeshStandardMaterial({ color: '#d8b04a', metalness: 1, roughness: .3 }));
+  const box = (w, h, d, mat, x, y, z, tile = .4) => M(projUV(new THREE.BoxGeometry(w, h, d), tile), mat, x, y, z, g);
+  const { win, frames, panes } = surrounds();
   // plinth, centre block (walls start inside the plinth), wings set 4 cm back
   box(1.86, .06, .82, stone, 0, .03, -.06, .3);
   box(.86, .795, .78, wall, 0, .4225, -.06, .45); box(.87, .018, .79, trim, 0, .42, -.06); box(.92, .045, .85, trim, 0, .84, -.06); box(.84, .06, .77, wall, 0, .89, -.06, .45);
@@ -428,15 +505,7 @@ const PROPS = {
     const wood = pbr('brown_planks_05', { tint: '#8a6440' });
     for (const sx of [-1, 1]) M(geo('beam', () => projUV(new THREE.BoxGeometry(.04, .36, .04), .1)), wood, sx * .18, .18, .36, g); M(projUV(new THREE.BoxGeometry(.44, .05, .05), .1), wood, 0, .38, .36, g);
     for (const sx of [-1, 1]) M(new THREE.BoxGeometry(.012, .012, .4), CHROME, sx * .07, .006, .55, g); },
-  villa(g) { building(g, { w: 1.6, d: 1.0, h: .62, wall: '#f6f3ee', flat: true }); building(g, { y0: .67, x: -.3, w: .8, d: .7, h: .44, wall: '#f6f3ee', flat: true, floors: 1 });   // on the slab, not inside it
-    M(projUV(new THREE.BoxGeometry(.8, .04, .55), .3), pbr('concrete', { tint: '#e8e2d8' }), 1.35, .02, .25, g);
-    M(new THREE.BoxGeometry(.66, .02, .42), new THREE.MeshPhysicalMaterial({ color: '#3fa7c9', roughness: .02, clearcoat: 1 }), 1.35, .045, .25, g); },
-  farm(g) { building(g, { x: -.35, w: 1.1, d: .8, h: .62, wallTex: 'brown_planks_05', wall: '#a8473a', roof: 'roof_slates_02', chimney: false, floors: 1 });
-    for (const [x, z] of [[.55, .45], [.75, .2], [.6, -.05]]) { const b = M(geo('hay', () => new THREE.CylinderGeometry(.1, .1, .14, 16)), paint('#d8b65a', .95), x, .1, z, g); b.rotation.z = Math.PI / 2; }
-    const tw = M(new THREE.CylinderGeometry(.14, .22, .9, 8), pbr('brown_planks_05', { tint: '#c9b79c' }), .8, .45, -.6, g); M(new THREE.ConeGeometry(.19, .22, 8), pbr('roof_slates_02'), .8, 1.0, -.6, g);
-    const sails = new THREE.Group(); sails.position.set(.8, .82, -.42); g.add(sails);
-    for (let i = 0; i < 4; i++) { const s = M(geo('sail', () => new THREE.BoxGeometry(.07, .5, .008).translate(0, .26, 0)), paint('#efe6d6', .9), 0, 0, 0, sails); s.rotation.z = i * Math.PI / 2; }
-    g.userData.tick = tt => { sails.rotation.z = tt * .7; }; tw.castShadow = true; },
+  mansion(g) { mansion(g); },
   signpost(g, ca, cb) { const wood = pbr('brown_planks_05', { tint: '#8a6440' }); M(geo('post', () => projUV(new THREE.BoxGeometry(.035, .55, .035), .1)), wood, 0, .27, 0, g);
     M(new THREE.BoxGeometry(.32, .08, .015), enamel(ca), .14, .48, 0, g); M(new THREE.BoxGeometry(.32, .08, .015), enamel(cb), -.14, .38, 0, g); },
 };
@@ -562,12 +631,17 @@ function label(text, stop) {
 function iconTex(kind) {
   return geo('icon' + kind, () => {
     const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.translate(128, 128);
-    x.fillStyle = x.strokeStyle = '#f8f2e4'; x.lineCap = 'round'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = x.strokeStyle = '#f8f2e4'; x.lineCap = x.lineJoin = 'round'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const heart = (cx, s) => { x.beginPath(); x.moveTo(cx, 70 * s); x.bezierCurveTo(cx - 110 * s, -10 * s, cx - 60 * s, -95 * s, cx, -40 * s); x.bezierCurveTo(cx + 60 * s, -95 * s, cx + 110 * s, -10 * s, cx, 70 * s); x.fill(); };
     if (kind === 'pay') { x.fillStyle = '#e2b93b'; x.beginPath(); x.arc(0, 0, 84, 0, 7); x.fill(); x.lineWidth = 9; x.strokeStyle = '#a8801c'; x.beginPath(); x.arc(0, 0, 68, 0, 7); x.stroke(); x.fillStyle = '#8a6712'; x.font = 'bold 96px Georgia, serif'; x.fillText('€', 0, 6); }
-    else if (kind === 'life') { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 38 : 92; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.fill(); }
-    else if (kind === 'baby') { x.beginPath(); x.moveTo(0, 70); x.bezierCurveTo(-110, -10, -60, -95, 0, -40); x.bezierCurveTo(60, -95, 110, -10, 0, 70); x.fill(); }
-    else if (kind === 'plus') { x.lineWidth = 34; x.beginPath(); x.moveTo(-60, 0); x.lineTo(60, 0); x.moveTo(0, -60); x.lineTo(0, 60); x.stroke(); }
-    else if (kind === 'minus') { x.lineWidth = 34; x.beginPath(); x.moveTo(-60, 0); x.lineTo(60, 0); x.stroke(); }
+    else if (kind === 'aktion') { x.strokeStyle = '#9a7b45'; x.lineWidth = 12; x.rotate(-.2); x.beginPath(); x.roundRect(-52, -70, 104, 140, 16); x.stroke(); x.beginPath(); x.moveTo(-22, -30); x.lineTo(22, -30); x.moveTo(-22, 2); x.lineTo(22, 2); x.stroke(); }   // a card to draw
+    else if (kind === 'freund') { x.beginPath(); x.arc(0, -42, 34, 0, 7); x.fill(); x.beginPath(); x.moveTo(-58, 78); x.quadraticCurveTo(-58, 2, 0, 2); x.quadraticCurveTo(58, 2, 58, 78); x.closePath(); x.fill(); }   // a peg for the car
+    else if (kind === 'haustier') { x.beginPath(); x.ellipse(0, 30, 46, 38, 0, 0, 7); x.fill(); for (const [px, py] of [[-58, -18], [-22, -56], [22, -56], [58, -18]]) { x.beginPath(); x.ellipse(px, py, 19, 24, 0, 0, 7); x.fill(); } }   // a paw
+    else if (kind === 'baby') heart(0, 1);
+    else if (kind === 'zwillinge') { heart(-44, .62); heart(44, .62); }
+    else if (kind === 'haus') { x.beginPath(); x.moveTo(-84, -4); x.lineTo(0, -80); x.lineTo(84, -4); x.closePath(); x.fill(); x.fillRect(-56, -4, 112, 78); }
+    else if (kind === 'beruf') { x.beginPath(); x.roundRect(-80, -30, 160, 104, 16); x.fill(); x.lineWidth = 14; x.beginPath(); x.roundRect(-30, -62, 60, 34, 10); x.stroke(); }   // a briefcase
+    else if (kind === 'geld') { x.lineWidth = 22; x.beginPath(); x.moveTo(-82, 54); x.lineTo(-28, 4); x.lineTo(10, 34); x.lineTo(70, -40); x.stroke(); x.beginPath(); x.moveTo(84, -62); x.lineTo(84, -8); x.lineTo(30, -52); x.closePath(); x.fill(); }   // a rising line
     else if (kind === 'stop') { x.font = '900 64px system-ui, sans-serif'; x.fillText('STOP', 0, 4); }
     else return null;
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
@@ -594,12 +668,15 @@ function makeWorld(V) {
 
   // fields: lacquered wooden discs with printed symbols; over water they sit on a pier
   for (const f of fields) {
-    const g = new THREE.Group(), stop = f.kind === 'stop', color = f.kind === 'event' && f.tint ? f.tint : KIND_COLOR[f.kind];
+    const g = new THREE.Group(), stop = f.kind === 'stop', color = KIND_COLOR[f.kind];
     const disc = M(DISC, enamel(color), 0, 0, 0, g); if (stop) disc.scale.set(1.25, 1.1, 1.25);
     M(CAP, capMat(f.kind, color), 0, DISC_TOP, 0, disc);
     let y = groundAt(f.p.x, f.p.z);
-    if (y != null) y -= (V.slope || 0) * .31 * (stop ? 1.25 : 1) + .004;   // on a ramp the downhill rim touches, the uphill one sinks in
-    else { y = V.pierY; const wood = pbr('brown_planks_05', { tint: '#a57c55' });
+    if (y != null) { const rise = u => { const lo = groundAt(f.p.x - u.x * .25, f.p.z - u.z * .25), hi = groundAt(f.p.x + u.x * .25, f.p.z + u.z * .25); return lo != null && hi != null ? (hi - lo) / .5 : 0; };
+      const climb = rise(f.t), lean = rise(f.n);   // along the road and across it (the ramp's foot follows the ledge's own climb, so the ramp is twisted)
+      if (Math.hypot(climb, lean) > .07) { g.quaternion.setFromUnitVectors(new V3(0, 1, 0), new V3(-climb * f.t.x - lean * f.n.x, 1, -climb * f.t.z - lean * f.n.z).normalize()); y -= .004; }   // on the last, steeper stretch and on the ramp the disc lies on the slope (level, its uphill half would be in the ground)
+      else y -= Math.abs(climb) * .31 * (stop ? 1.25 : 1) + .004; }   // on the road's gentle climb the downhill rim touches, the uphill one sinks in
+    else { y = V.pierY ?? V.waterY ?? 0; const wood = pbr('brown_planks_05', { tint: '#a57c55' });
       const pier = M(projUV(new THREE.BoxGeometry(.62, .05, SPACING * 1.05), .25), wood, 0, -.03, 0, g); pier.rotation.y = Math.atan2(f.t.x, f.t.z);
       for (const sx of [-.26, .26]) M(geo('pile', () => projUV(new THREE.CylinderGeometry(.03, .03, .55, 8), .15)), wood, sx * Math.cos(pier.rotation.y), -.3, -sx * Math.sin(pier.rotation.y), g); }
     g.position.set(f.p.x, y, f.p.z); f.y0 = y; f.p.y = y + DISC_TOP * (stop ? 1.1 : 1);
@@ -625,12 +702,12 @@ function makeWorld(V) {
     const road = M(projUV(rg, V.roadTile), pbr(V.road, { tint: V.roadTint || '#ffffff' })); road.castShadow = false; road.name = 'road'; scene.add(road); }
   // branch names and signposts
   for (const e of BOARD) if (e.fork) {
-    for (const b of e.fork) { const m = b.fields[Math.floor(b.n / 2)]; if (!e.end) { const s = label(b.name); s.position.set(m.p.x, m.p.y + .8, m.p.z); labels.add(s); } }
-    const fr = V.trunk.at(e.d0 + e.span * (e.end ? .95 : .5)), lat = e.end ? 0 : (e.fork[0].bulge + e.fork[1].bulge) / 2;
+    for (const b of e.fork) { const m = b.fields[Math.floor(b.n / 2)], s = label(b.name); s.position.set(m.p.x, m.p.y + .8, m.p.z); labels.add(s); }
+    if (e.summit) continue;   // on the top the STOP itself is where the road divides
+    const fr = V.trunk.at(e.d0 + e.span * .5), lat = (e.fork[0].bulge + e.fork[1].bulge) / 2;
     const x = fr.p.x + fr.n.x * lat, z = fr.p.z + fr.n.z * lat;
-    if (groundAt(x, z) != null) { const g = new THREE.Group(); PROPS.signpost(g, KIND_COLOR.event, '#c9b28f'); g.name = 'signpost'; place(g, x, z, Math.atan2(fr.t.x, fr.t.z) + Math.PI / 2); take(x, z, .3); }
+    if (groundAt(x, z) != null) { const g = new THREE.Group(); PROPS.signpost(g, '#ece3cf', '#c9b28f'); g.name = 'signpost'; place(g, x, z, Math.atan2(fr.t.x, fr.t.z) + Math.PI / 2); take(x, z, .3); }
   }
-  V.features?.(scene, { fields, take, ticks });
   // the office district's street: pavements on both sides and street lamps, before any building takes the ground
   const street = fields.filter(f => f.run === DISTRICT);
   if (street.length) {
@@ -661,6 +738,13 @@ function makeWorld(V) {
   const sideDirs = s => [s, -s].flatMap(k => Array.from({ length: 23 }, (_, i) => 1.2 + i * .1).flatMap(dl => [0, .5, -.5, 1, -1, 1.5, -1.5, 2, -2, 2.5, -2.5, 3, -3].map(dt => [dl * k, dt])));
   const byLabel = l => fields.find(f => f.label === l), mid = arr => arr[Math.floor(arr.length / 2)];
   const branch = n => BOARD.flatMap(e => e.fork || []).find(b => b.name === n), side = n => sideDirs(Math.sign(branch(n).bulge));
+  // The one retirement house first, then the stream, then everything else: the house has one place, the stream finds
+  // another line, and the other buildings keep off the stream.
+  // The house: straight on from the finish, as the ramp points (the finish disc's n), its door and fountain towards it;
+  // else the nearest spot to that. It needs 3.5 m to the finish for its steps and fountain.
+  { const want = [3.6, 0], spots = []; for (let dl = 2.6; dl <= 7; dl += .25) for (let dt = -3; dt <= 3; dt += .25) spots.push([dl, dt]);
+    site(byLabel('Ruhestand'), 'mansion', spots.sort((a, b) => Math.hypot(a[0] - want[0], a[1] - want[1]) - Math.hypot(b[0] - want[0], b[1] - want[1]))); }
+  V.features?.(scene, { fields, take, ticks, free });
   site(byLabel('Start'), 'school', sideDirs(1));
   site(mid(branch('Studium').fields), 'uni', side('Studium'));
   site(mid(branch('Ausbildung').fields), 'workshop', side('Ausbildung'));
@@ -668,17 +752,11 @@ function makeWorld(V) {
   // the office district: a block on each side of every other disc of the street, as far as the ledge has room
   { const rndD = rng(21); for (let i = 0; i < street.length; i += 2) for (const sgn of [1, -1]) { const make = g => officeBlock(g, rndD); make.label = 'officeBlock';
       site(street[i], make, [.7, .9, 1.1, 1.3, 1.6].flatMap(dl => [0, .4, -.4].map(dt => [dl * sgn, dt]))); } }
-  site(byLabel('Hochzeit'), 'chapel', sideDirs(1));
-  site(byLabel('Hauskauf'), 'house', sideDirs(1));
-  site(mid(BOARD.find(e => e.run === 'Kinder').fields), 'family', sideDirs(1));
-  site(mid(branch('Familienweg').fields), 'house', side('Familienweg'));
-  site(mid(branch('Abenteuerweg').fields), 'tent', side('Abenteuerweg'));
-  site(branch('Abenteuerweg').fields[1], 'balloon', side('Abenteuerweg'));
-  site(mid(branch('Riskanter Weg').fields), 'mine', side('Riskanter Weg'));
-  const around = f => { const c = []; for (let x = -6; x <= 6; x += .3) for (let z = -6; z <= 6; z += .3) { const dx = x - f.p.x, dz = z - f.p.z; c.push([dx * f.n.x + dz * f.n.z, dx * f.t.x + dz * f.t.z]); }
-    return c.sort((a, b) => Math.hypot(...a) - Math.hypot(...b)); };   // a grid over the summit, nearest to the finish disc first
-  site(byLabel('Villa am See'), 'villa', around(byLabel('Villa am See')));
-  site(byLabel('Landhaus'), 'farm', around(byLabel('Landhaus')));
+  site(byLabel('Hochzeit?'), 'chapel', sideDirs(1));
+  site(mid(BOARD.find(e => e.run === 'Eigenes Heim').fields), 'house', sideDirs(1));
+  site(mid(BOARD.find(e => e.run === 'Familienjahre').fields), 'family', sideDirs(1));   // beside the branch itself the lanes leave no room
+  site(mid(branch('Zu zweit').fields), 'tent', side('Zu zweit'));
+  site(branch('Krise').fields[1], 'balloon', side('Krise'));
 
   // a tree, bush or rock goes in only where its crown clears higher ground and the board's edge, and keeps off road, fields and buildings
   const plant = (g, x, z) => { const y = groundAt(x, z); if (y == null) return null;
@@ -730,11 +808,16 @@ const FOAM = paint('#f4f8fa', .9);
 // Organic: the cliff lines wander in and out (smooth noise in world space, so both sides of a seam move together) and
 // the rock faces are worn back in bands under a grass lip. A stream springs on the summit and falls down every wall.
 function variantA() {
-  const L = TOTAL_STEPS * SPACING, gap = 5, inner = 3.2, outer = gap - inner, r1 = 3.6;
-  const r0 = Math.sqrt(L * gap / Math.PI + r1 * r1), turns = (r0 - r1) / gap, H = turns * 2.4, RB = r0 + outer + 1.4;
+  // The top: the STOP "Vorruhestand?" stands on the ledge one whole turn below the road's end, the one retirement house on
+  // the summit above it. Ja climbs a steep ramp straight up the wall between them; Nein drives the whole last turn round
+  // the mountain. The wall is as high as that turn climbs, about 2 m.
+  const L = TOTAL_STEPS * SPACING, gap = TOP_GAP, inner = 3.2, outer = gap - inner, r1 = TOP_R1, CREST = .55;
+  const r0 = Math.sqrt(L * gap / Math.PI + r1 * r1), turns = (r0 - r1) / gap, H = turns * 3, RB = r0 + outer + 1.4;   // a turn rises 3 m (2.4 with the first, longer board: the mountain keeps its height for its width)
+  // the mountain is turned so that the start and the STOP lie as far right and left of the front (+z) as each other
+  const th0 = Math.PI / 2 - ((turns - 1) % 1) * Math.PI;
   const pts = [], K = Math.ceil(turns * 48);
-  for (let k = 0; k <= K; k++) { const f = k / K, th = Math.PI / 2 + f * turns * Math.PI * 2, r = r0 + (r1 - r0) * f; pts.push(new V3(r * Math.cos(th), 0, r * Math.sin(th))); }
-  const trunk = curveTrunk(pts), mid = (inner - outer) / 2, yAt = d => .01 + (H - .01) * d / trunk.L;
+  for (let k = 0; k <= K; k++) { const f = k / K, th = th0 + f * turns * Math.PI * 2, r = r0 + (r1 - r0) * f; pts.push(new V3(r * Math.cos(th), 0, r * Math.sin(th))); }
+  const trunk = curveTrunk(pts), mid = (inner - outer) / 2, yAt = d => .01 + (H - .01) * d / trunk.L, dS = trunk.L - (TOP_STEPS + .5) * trunk.L / TOTAL_STEPS;   // dS: where the STOP stands
   const led = []; for (let d = 0; d <= trunk.L + .01; d += .3) { const fr = trunk.at(d); led.push({ fr, d, y: yAt(d), x: fr.p.x + fr.n.x * mid, z: fr.p.z + fr.n.z * mid }); }
   // nearest ledge sample within half a ledge, from a 2.6 m grid of samples (the 3×3 cells around a point cover 2.52 m)
   const CELL = 2.6, grid = new Map(), cellKey = (i, j) => i * 1000 + j;
@@ -758,29 +841,45 @@ function variantA() {
   if (Math.sign(ahead(edge(led[k0], inner))) === -Math.sign(ahead(endO.clone().add(endS.fr.t)))) k0++;
   const topY = led.at(-1).y, plain = (s, lat) => new V3(s.fr.p.x + s.fr.n.x * lat, s.y, s.fr.p.z + s.fr.n.z * lat);
   const rim = [...led.slice(k0).map(s => plain(s, inner)), plain(led.at(-1), -outer)];
-  const inSummit = (x, z) => { if (x * x + z * z > 49) return false; let c = false; for (let i = 0, j = rim.length - 1; i < rim.length; j = i++) { const a = rim[i], b = rim[j]; if ((a.z > z) !== (b.z > z) && x < (b.x - a.x) * (z - a.z) / (b.z - a.z) + a.x) c = !c; } return c; };
+  const inSummit = (x, z) => { if (x * x + z * z > (r1 + gap) ** 2) return false; let c = false; for (let i = 0, j = rim.length - 1; i < rim.length; j = i++) { const a = rim[i], b = rim[j]; if ((a.z > z) !== (b.z > z) && x < (b.x - a.x) * (z - a.z) / (b.z - a.z) + a.x) c = !c; } return c; };
   const ledgeAtW = (x, z) => ledgeAt(...warp(x, z)), inSummitW = (x, z) => inSummit(...warp(x, z));
-  // the ramp's exact height: the nearest sample plus the slope along the path
-  const groundY = (x, z) => { if (Math.hypot(x, z) > RB - .3) return null; [x, z] = warp(x, z); if (inSummit(x, z)) return topY; const s = ledgeAt(x, z);
+  // The ramp: RAMPW wide, from U0 inside the STOP (clear of its disc) straight up to where the summit begins. Its height
+  // starts from the ledge's own all along its foot, so the road runs onto it without a step.
+  const stopFr = trunk.at(dS), RAMPW = 1.2, U0 = .62; let uRim = 2; while (uRim < 6 && !inSummitW(stopFr.p.x + stopFr.n.x * uRim, stopFr.p.z + stopFr.n.z * uRim)) uRim += .02;
+  const onRamp = (x, z) => { const dx = x - stopFr.p.x, dz = z - stopFr.p.z; return [dx * stopFr.n.x + dz * stopFr.n.z, dx * stopFr.t.x + dz * stopFr.t.z]; };
+  const rampPoint = (u, v) => [stopFr.p.x + stopFr.n.x * u + stopFr.t.x * v, stopFr.p.z + stopFr.n.z * u + stopFr.t.z * v];
+  trunk.summit = nShort => {
+    // the finish: on the summit, where the road ends and the ramp's line meets it; one disc of the short way on the level
+    // between ramp and finish, the others on the ramp's even part (on the rounded crest a disc's uphill rim would hang in the air)
+    const S = stopFr.p.clone(), end = trunk.at(trunk.L), uD = end.p.clone().addScaledVector(end.t, .6).sub(S).dot(stopFr.n), D = S.clone().addScaledVector(stopFr.n, uD), even = uRim - U0 - ROUND;
+    const us = [...Array.from({ length: nShort - 1 }, (_, j) => U0 + even * (j + .5) / (nShort - 1)), (uRim + uD) / 2];
+    console.info('Lebensweg: the top; the ramp climbs', (topY - yAt(dS)).toFixed(2), 'm at', (Math.atan((topY - yAt(dS)) / (uRim - U0 - ROUND / 2)) * 180 / Math.PI).toFixed(0), '°; the finish lies', (uD - uRim).toFixed(2), 'm past its crest');
+    return { short: us.map(u => ({ p: S.clone().addScaledVector(stopFr.n, u), t: stopFr.n.clone() })), finish: { p: D, t: stopFr.t.clone(), n: stopFr.n.clone() } }; };
+  const bareY = (x, z) => { if (Math.hypot(x, z) > RB - .3) return null; [x, z] = warp(x, z); if (inSummit(x, z)) return topY; const s = ledgeAt(x, z);
     const along = s ? (x - s.x) * s.fr.t.x + (z - s.z) * s.fr.t.z : 0; if (!s || s.d + along < 0) return 0;   // in front of the ramp: table grass
     return THREE.MathUtils.clamp(s.y + along * H / trunk.L, 0, topY); };
+  // even up to ROUND before the summit, then rounded off into it: over a sharp crest the street's pieces would cut through the ground
+  const ROUND = .3, rampY = (u, v) => { const foot = bareY(...rampPoint(U0, v)), run = uRim - U0, m = (topY - foot) / (run - ROUND / 2), x = THREE.MathUtils.clamp(u - U0, 0, run);
+    return x <= run - ROUND ? foot + m * x : topY - m * (run - x) ** 2 / (2 * ROUND); };
+  const groundY = (x, z) => { const y = bareY(x, z); if (y == null) return y; const [u, v] = onRamp(x, z); return Math.abs(v) <= RAMPW / 2 && u >= U0 && u <= uRim + .02 ? Math.max(y, rampY(u, v)) : y; };
   const stageOf = d => stageAtStep(d / trunk.L * TOTAL_STEPS);
   const TINT = ['#dcffb0', '#cdf2a0', '#e6efa8', '#f2d79a', '#e6bf94'];
   // unwrapped angle along the path, to find where the path passes a given direction on every turn
   const unw = [angOf(led[0])]; for (let k = 1; k < led.length; k++) { let da = angOf(led[k]) - angOf(led[k - 1]); da -= Math.round(da / (Math.PI * 2)) * Math.PI * 2; unw.push(unw[k - 1] + da); }
   const crossings = a => { const ds = []; for (let m = Math.ceil((unw[0] - a) / (Math.PI * 2)); a + m * Math.PI * 2 <= unw.at(-1); m++) { const u = a + m * Math.PI * 2, k = unw.findIndex(v => v >= u); if (k > 0) ds.push(led[k - 1].d + (u - unw[k - 1]) / (unw[k] - unw[k - 1]) * (led[k].d - led[k - 1].d)); } return ds; };
   const sampleAt = d => { const fr = trunk.at(d); return { fr, d, y: yAt(d) }; };
-  return { name: 'Lebensberg', bg: '#cfc6ba', fog: [70, 150], trunk, groundY, slope: H / trunk.L, road: 'gravelly_sand', roadTile: 1.2, roadW: .78,
+  return { name: 'Lebensberg', bg: '#cfc6ba', fog: [70, 150], trunk, groundY, road: 'gravelly_sand', roadTile: 1.2, roadW: .78,
     bounds: { w: RB * 2, d: RB * 2, h: H, at: new V3(0, H * .35, 0) }, overPitch: 44, focus: { dist: 8, pitch: 38 },
     focusAz: p => Math.atan2(p.x, p.z), sun: new V3(-.55, .75, .5),
     // the stream: a spring on the summit, a fall down every wall, a run across every ledge under the road, a pond at the foot
-    features(scene, { fields, take, ticks }) {
+    features(scene, { fields, take, ticks, free }) {
       const forks = BOARD.filter(e => e.fork), stops = fields.filter(f => f.kind === 'stop');
       const dist = fields.filter(f => f.run === DISTRICT).map(f => f.d);
-      const ok = d => forks.every(e => d < e.d0 - 1.4 || d > e.d0 + e.span + 1.4) && stops.every(f => Math.abs(f.d - d) > 1.4) && !(dist.length && d > Math.min(...dist) - 1.4 && d < Math.max(...dist) + 1.4);
+      const ok = d => forks.every(e => e.summit || d < e.d0 - 1.4 || d > e.d0 + e.span + 1.4) && stops.every(f => Math.abs(f.d - d) > 1.4) && !(dist.length && d > Math.min(...dist) - 1.4 && d < Math.max(...dist) + 1.4);
       let best = null;
       for (let deg = 0; deg < 360; deg++) { const a = deg * Math.PI / 180, ds = crossings(a); if (!ds.length || !ds.every(ok)) continue;
         if (yAt(ds[0]) < 1.2 || topY - yAt(ds.at(-1)) < 1.2) continue;   // the outermost wall and the summit wall both high enough to fall from
+        { const s = sampleAt(ds.at(-1)), c = edge(s, inner).addScaledVector(s.fr.n, 1.1); if (!inSummitW(c.x, c.z) || !free(c.x, c.z, .95)) continue; }   // the spring's pool needs room beside the house
         const score = Math.abs(Math.atan2(Math.sin(a - Math.PI / 2), Math.cos(a - Math.PI / 2)));   // as close to the front (+z, the TV's side) as possible
         if (!best || score < best.score) best = { a, ds, score }; }
       if (!best) { console.warn('Lebensweg: no clear line for the waterfall'); return; }
@@ -847,7 +946,7 @@ function variantA() {
         if (m === 0) pool(land, POND, out);   // the pond at the mountain's foot, right where the last fall lands
       }
     },
-    build(scene, { plant, free }) {
+    build(scene, { plant, free, take }) {
       const wood = pbr('fine_grained_wood', { tint: '#c9a27c', rough: .6 });
       const base = new THREE.CylinderGeometry(RB, RB, 1.4, 128, 1); const uvb = base.attributes.uv; for (let i = 0; i < uvb.count; i++) uvb.setXY(i, uvb.getX(i) * RB * 6.28 / 3, uvb.getY(i) * 1.4 / 3);
       M(base, wood, 0, -.71, 0, scene).name = 'base-wood';
@@ -882,16 +981,31 @@ function variantA() {
       const snowC = new THREE.Color('#ffffff'), rimW = [...led.slice(k0).map(s => edge(s, inner)), edge(led.at(-1), -outer)];
       const plate = rimW.map(v => push(new V3(v.x, topY, v.z), snowC, v.x / 6, v.z / 6));
       for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(rimW.map(v => new THREE.Vector2(v.x, v.z)), [])) tri(top[1], plate[a], plate[b], plate[c], UP);
-      run = 0; let pw = null;
-      for (let k = 0; k < rimW.length - 1; k++) { const v = rimW[k], s = led[k0 + k]; if (k) run += v.distanceTo(rimW[k - 1]);
+      // The rim's first point lies up to one ledge sample (.3 m) past the road's end, and that stretch had no rock: a slit
+      // into the hollow mountain, as wide as the layout happened to leave it. The summit's face starts at the last turn's own.
+      let pw = prev[2].slice(0, ROWS + 1);
+      for (let k = 0; k < rimW.length - 1; k++) { const v = rimW[k], s = led[k0 + k]; run += v.distanceTo(k ? rimW[k - 1] : rimW.at(-1));
         const col = face(v.clone().setY(topY), s.fr.n, topY, s.y, run, false);
-        if (pw) for (let r = 0; r < col.length - 1; r++) quad(wall, pw[r], pw[r + 1], col[r], col[r + 1], s.fr.n.clone().negate()); pw = col; }
+        for (let r = 0; r < col.length - 1; r++) quad(wall, pw[r], pw[r + 1], col[r], col[r + 1], s.fr.n.clone().negate()); pw = col; }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
       g.setIndex([...top[0], ...top[1], ...wall]); g.addGroup(0, top[0].length, 0); g.addGroup(top[0].length, top[1].length, 1); g.addGroup(top[0].length + top[1].length, wall.length, 2); g.computeVertexNormals();
       // the snow line: patches begin a metre below the last stage's ledge and close up just after it starts
       const ySnow = (led.find(s => stageOf(s.d) >= 5) ?? led.at(-1)).y;
       console.log('snow line', ySnow.toFixed(2), 'top', topY.toFixed(2), 'stage starts', [0, 1, 2, 3, 4, 5].map(k => led.find(s => stageOf(s.d) >= k)?.y.toFixed(2)).join(' '));
       M(g, [snowyGrass(ySnow - 1, ySnow + .2), pbr('snow_02', { side: THREE.DoubleSide }), pbr('cliff_side', { tint: '#d8cbb8', side: THREE.DoubleSide })], 0, 0, 0, scene).name = 'ledges';
+      // The ramp: its top is the ground function's own surface, its two sides reach down into the ledge. It counts as
+      // ground like the ledges (the Blender build lays the street on whatever is named so).
+      { const P = [], U = [], I = [[], []], NU = 36, NV = 4, U1 = uRim + .12;   // 7 cm strips: the rounded crest in small steps
+        const at = (u, v, y) => { const [x, z] = rampPoint(u, v); P.push(x, y, z); U.push(u / 1.2, (v + y) / 1.2); return P.length / 3 - 1; };
+        const uAt = i => U0 + (U1 - U0) * i / NU, vAt = j => (j / NV - .5) * RAMPW, yTop = (u, v) => rampY(u, v) - (u > uRim ? .004 : 0);   // under the snow where it runs into the summit
+        const top = Array.from({ length: NU + 1 }, (_, i) => Array.from({ length: NV + 1 }, (_, j) => at(uAt(i), vAt(j), yTop(uAt(i), vAt(j)))));
+        for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) I[0].push(top[i][j], top[i + 1][j], top[i][j + 1], top[i][j + 1], top[i + 1][j], top[i + 1][j + 1]);
+        for (const j of [0, NV]) for (let i = 0; i < NU; i++) { const u0 = uAt(i), u1 = uAt(i + 1), v = vAt(j), low = u => Math.min(yTop(u, v), bareY(...rampPoint(u, v))) - .3;
+          const a = at(u0, v, yTop(u0, v)), b = at(u1, v, yTop(u1, v)), c = at(u0, v, low(u0)), d = at(u1, v, low(u1)); I[1].push(a, b, c, c, b, d); }
+        const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); rg.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
+        rg.setIndex([...I[0], ...I[1]]); rg.addGroup(0, I[0].length, 0); rg.addGroup(I[0].length, I[1].length, 1); rg.computeVertexNormals();
+        M(rg, [pbr('snow_02', { side: THREE.DoubleSide }), pbr('cliff_side', { tint: '#d8cbb8', side: THREE.DoubleSide })], 0, 0, 0, scene).name = 'ledges';
+        for (let u = U0; u <= uRim; u += .3) for (const v of [-.4, 0, .4]) take(...rampPoint(u, v), .3); }
       const rnd = rng(3); let placed = 0;
       // boulders along the cliff feet and on the edges (plant() keeps them off higher ground, the road and the fields)
       for (let t = 0, n = 0; t < 4000 && n < 110; t++) { const s = led[Math.floor(rnd() * led.length)], sc = .7 + rnd() * .8, foot = rnd() < .65, rr = .3 * sc;
@@ -992,8 +1106,9 @@ function setup(key) {
   sun.shadow.bias = -.0003; sun.shadow.normalBias = .02; w.scene.add(sun, sun.target);
   w.labels.visible = Q.get('labels') !== '0';
   w.cars = PLAYERS.map((src, i) => {
-    const pl = { ...src, kids: [], partner: null }, route = routeFor(pl.choices), holder = new THREE.Group(); w.scene.add(holder);
-    const car = { pl, route, holder, idx: 0, u: 0, heading: null, sig: '', built: null, lane: (i - 1.5) * .2 };
+    const pl = { ...src, kids: [], partner: null }, route = routeFor(pl.choices), holder = new THREE.Group(); holder.name = 'car'; w.scene.add(holder);
+    // lanes 10 cm apart: the outer cars' wheels stay on the street (.82 m wide, a car .52)
+    const car = { pl, route, holder, idx: 0, u: 0, heading: null, sig: '', built: null, lane: (i - 1.5) * .1 };
     const start = i === 0 ? Math.min(route.length - 1, +(Q.get('at') || 0)) : Math.round((src.at || 0) * (route.length - 1));
     for (let j = 0; j <= start; j++) arrive(car, route[j], i !== 0);
     car.idx = start; return car;
@@ -1001,29 +1116,29 @@ function setup(key) {
   w.driver = w.cars[0]; w.driver.state = 'pause'; w.driver.wait = 1.2;
   renderPass.scene = gtao.scene = bokeh.scene = w.scene; W = w; W.V = V;
   document.getElementById('vlabel').textContent = `${key} · ${V.name}`;
-  document.getElementById('sub').textContent = `${FIELD_COUNT} Felder · Original ${ORIGINAL_FIELDS} (147 + Start und Ziele) × ${String(MORE).replace('.', ',')} · Drehrad 1–10`;
+  document.getElementById('sub').textContent = `${FIELD_COUNT} Scheiben, 7 davon STOPs · Original ${ORIGINAL_FIELDS} Felder und 5 STOPs × ${String(MORE).replace('.', ',')} · Drehrad 1–10`;
   camState.snap = true; camState.overUntil = performance.now() / 1000 + 2.5;
   history.replaceState(null, '', '?' + new URLSearchParams({ ...Object.fromEntries(Q), variant: key }).toString());
 }
 // What happens to a family on a field: marriage adds the partner, baby fields add a child (passing counts, for the demo).
 // quiet: a parked player placed mid-board gets its preset family instead of the baby fields it skipped.
 function arrive(car, f, quiet) {
-  if (f.label === 'Hochzeit' && !car.pl.partner) addPartner(car.pl);
-  if (f.kind === 'baby' && !quiet) addKid(car.pl, f.age);
+  if (f.branch === 'Hochzeit' && !car.pl.partner) addPartner(car.pl);
+  if ((f.kind === 'baby' || f.kind === 'zwillinge') && !quiet) { addKid(car.pl, f.age); if (f.kind === 'zwillinge') addKid(car.pl, f.age); }
   if (quiet && car.pl.family) { if (car.pl.family.partner && !car.pl.partner && f.age > 27) addPartner(car.pl); while ((car.pl.kids?.length || 0) < (car.pl.family.kids || 0) && f.age > 30 + car.pl.kids.length * 3) addKid(car.pl, f.age); }
 }
 function carPose(car) {
   const a = car.route[car.idx], b = car.route[Math.min(car.idx + 1, car.route.length - 1)], u = car.u;
   const p = a.p.clone().lerp(b.p, u), dir = b === a ? a.t.clone() : b.p.clone().sub(a.p).setY(0).normalize();
   p.addScaledVector(new V3(-dir.z, 0, dir.x), car.lane);
-  return { p, dir, age: a.age + (b.age - a.age) * u };
+  return { p, dir, age: a.age + (b.age - a.age) * u, pitch: Math.atan2(b.p.y - a.p.y, Math.hypot(b.p.x - a.p.x, b.p.z - a.p.z) || 1) };
 }
 function updateCar(car, dt) {
-  const { p, dir, age } = carPose(car), ppl = crew(car.pl, age), sig = ppl.map(q => q ? Math.floor(q.age / 2) : '-').join(',');
+  const { p, dir, age, pitch } = carPose(car), ppl = crew(car.pl, age), sig = ppl.map(q => q ? Math.floor(q.age / 2) : '-').join(',');
   if (sig !== car.sig) { car.sig = sig; if (car.built) car.holder.remove(car.built.g); car.built = buildCar(car.pl.color, ppl, AVATARS.get(car.pl.avatar)); car.holder.add(car.built.g); }
   car.holder.position.copy(p);
   const want = Math.atan2(-dir.z, dir.x); car.heading = car.heading == null ? want : car.heading + Math.atan2(Math.sin(want - car.heading), Math.cos(want - car.heading)) * Math.min(1, dt * 8);
-  car.holder.rotation.y = car.heading;
+  car.holder.rotation.set(0, car.heading, pitch);   // heading, then nose up the climb (it matters on the ramp)
 }
 function stepDriver(dt) {
   const d = W.driver, r = d.route;

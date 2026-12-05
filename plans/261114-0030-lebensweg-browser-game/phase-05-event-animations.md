@@ -9,6 +9,10 @@ The bots assumed 3 s per event and 0.4 s per field driven (`play.rs`). Animation
 ## Deliver: `concept/event-animations.md`, one storyboard per event
 What the TV shows, where the camera goes, how long it takes, the sound, what the phone shows.
 - [ ] Turn: spin (the wheel, stopping between two numbers), drive (paydays passed on the way), fork choice.
+- [ ] Card reveal, the frame every field event starts with (user, 2026-11-20): lands 0.0 s, turned over 0.8 s,
+      booked to the player 2.6 s; three key frames in the mockup named in phase 4. It fits the 3 s the bots assume.
+- [ ] The fork on the top terrace (user, 2026-11-20: "at the top we can decide early retirement or still working"):
+      Weiterarbeiten or Vorruhestand, before Villa am See / Landhaus.
 - [ ] Money: payday, money in, money out, career fee to the perk holder, taxes, a loan taken.
 - [ ] Life: life token, wedding (the partner joins the car), baby and twins (children join), house bought
       (its miniature appears), car and home damage with and without insurance.

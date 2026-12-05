@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lebensweg · Drehrad (Entwurf)</title>
+<!-- A mockup, not the game. The phone (controller app) spins the wheel with a swipe: how fast the finger moves sets how
+     fast and how long the wheel turns. The TV shows the same turn as an overlay over the board, and the result.
+     The number comes from the server, never from the swipe: the swipe only shapes the motion, which is computed so that
+     it stops on the number drawn. Red are the odd numbers, black the even ones (the user's 2021 spinner).
+     ?view=phone|tv &ctx=zug|lebensmitte &zahl=1..10 &at=0..1 freezes a spin onto that number (at=1: the result).
+     &bare=1 (TV only): the wheel alone on a clear background, embedded by event-card-reveal-mockup.html.
+     Live: open ?view=phone and ?view=tv in two tabs of one browser; a swipe on the phone plays on the TV. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #2b2620; --paper: #f5eddd; --card: #fffaf0; --muted: #8a7b67; --gold: #d8a93a; --car: #b5121b; --rot: #b8282b; --schwarz: #1f1b17; }
+  html, body { margin: 0; overflow: hidden; background: var(--paper); color: var(--ink); font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+  .phone { width: 1080px; height: 1920px; }
+  .tv { width: 1920px; height: 1080px; background: #1d1a17; }
+  .who { display: flex; align-items: center; gap: 14px; padding: 10px 26px 10px 10px; border-radius: 999px; background: var(--card); box-shadow: 0 3px 10px #0002; }
+  .who img { width: 72px; height: 72px; border-radius: 50%; border: 5px solid var(--car); object-fit: cover; }
+  .who b { display: block; font-size: 32px; line-height: 1.05; }
+  .who span { font-size: 27px; color: #6b5f50; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 6px 24px; border-radius: 999px; color: #fff; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .pill.rot { background: var(--rot); } .pill.schwarz { background: var(--schwarz); }
+  svg text { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; }
+
+  /* phone: who and where on top, the wheel in the middle, the hint or the result below */
+  .phone .screen { position: absolute; inset: 0; padding: 56px 56px 72px; box-sizing: border-box; display: flex; flex-direction: column; }
+  .phone header { display: flex; align-items: center; justify-content: space-between; }
+  .phone header small { font-size: 28px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .phone h1 { margin: 44px 0 0; font-size: 96px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+  .legend { display: flex; gap: 14px; margin-top: 24px; font-size: 28px; }
+  .phone .wheel { width: 968px; margin: auto; touch-action: none; cursor: grab; }
+  .phone .below { text-align: center; }
+  .hint { font-size: 46px; font-weight: 800; } .hint small { display: block; margin-top: 10px; font-size: 30px; font-weight: 500; color: var(--muted); }
+  .result { display: none; align-items: center; justify-content: center; gap: 28px; }
+  .result b { display: grid; place-items: center; width: 190px; height: 190px; border-radius: 50%; color: #fff; font-size: 120px; box-shadow: 0 8px 20px #0004; }
+  .result span { text-align: left; font-size: 52px; font-weight: 800; line-height: 1.1; } .result span small { display: block; font-size: 32px; font-weight: 500; color: #4a4036; }
+  .over .hint { display: none; } .over .result { display: flex; }
+
+  /* TV: the board stays visible, dimmed towards the wheel; a card beside the wheel names who spins and what came up */
+  .tv .backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tv .dim { position: absolute; inset: 0; background: linear-gradient(90deg, #0000 25%, #000a 70%); }
+  .tv .wheel { position: absolute; width: 860px; right: 110px; top: 90px; filter: drop-shadow(0 30px 40px #000a); }
+  .tv .panel { position: absolute; right: 1010px; top: 50%; transform: translateY(-50%); width: 520px; padding: 34px 38px; border-radius: 30px; background: var(--card); box-shadow: 0 20px 50px #0008; }
+  .tv .panel .who { box-shadow: none; padding: 0; background: none; }
+  .tv .panel p { margin: 22px 0 0; font-size: 40px; font-weight: 800; line-height: 1.15; }
+  .tv .panel p small { display: block; margin-top: 10px; font-size: 30px; font-weight: 500; color: #4a4036; }
+  .tv .result { justify-content: flex-start; margin-top: 22px; } .tv .result b { width: 150px; height: 150px; font-size: 96px; }
+  .tv .result span { font-size: 44px; }
+  /* &bare=1: the wheel alone on a clear page, for other mockups to embed (the card reveal) */
+  .bare.tv { width: 100vw; height: 100vh; background: none; }
+  .bare .backdrop, .bare .dim, .bare .panel { display: none; }
+  .bare .wheel { right: 0; top: 0; width: 100%; filter: drop-shadow(0 20px 30px #000a); }
+</style>
+</head>
+<body>
+<div class="screen" id="screen">
+  <header><div class="who"><img src="../../../crates/mediagram-game/client/public/avatars/fox-head.webp" alt=""><div><b>Mia</b><span>185.000</span></div></div><small id="where"></small></header>
+  <h1 id="title"></h1>
+  <div class="legend" id="legend"></div>
+  <svg class="wheel" id="wheel" viewBox="-500 -520 1000 1020"><g id="disc"></g>
+    <g id="flap"><path d="M-34 -512 L34 -512 L0 -418 Z" fill="var(--gold)" stroke="#2b2620" stroke-width="8" stroke-linejoin="round"/><circle cx="0" cy="-494" r="12" fill="#2b2620"/></g></svg>
+  <div class="below">
+    <div class="hint" id="hint">↻ Wischen zum Drehen<small>Je schneller du wischst, desto länger dreht es.</small></div>
+    <div class="result" id="result"></div>
+  </div>
+</div>
+<script>
+  const url = new URLSearchParams(location.search), view = url.get('view') === 'tv' ? 'tv' : 'phone', ctx = url.get('ctx') || 'zug';
+  const SEG = 36, P = 2.6;   // ten numbers; P is the braking curve: 2 brakes evenly, more lets the wheel crawl at the end
+  const RED = '#b8282b', BLACK = '#1f1b17', colour = n => n % 2 ? 'rot' : 'schwarz';
+  const $ = id => document.getElementById(id), screen = $('screen'), wheel = $('wheel'), disc = $('disc'), flap = $('flap');
+  document.body.className = view;
+  if (view === 'tv' && url.has('bare')) { document.body.classList.add('bare'); document.documentElement.style.background = 'none'; }
+  if (view === 'tv') {
+    screen.insertAdjacentHTML('afterbegin', '<img class="backdrop" src="board-overview-backdrop.jpg" alt=""><div class="dim"></div>');
+    const panel = document.createElement('div'); panel.className = 'panel';
+    panel.append(screen.querySelector('.who'), Object.assign(document.createElement('p'), { innerHTML: 'Mia dreht …<small>Am Handy wischen</small>' }), $('result'));
+    screen.append(panel); screen.querySelector('header').remove(); $('title').remove(); $('legend').remove(); $('hint').remove();
+  } else {
+    $('where').textContent = ctx === 'lebensmitte' ? 'Lebensmitte · 45 Jahre' : 'Dein Zug';
+    $('title').textContent = ctx === 'lebensmitte' ? 'Midlife-Krise?' : 'Dreh das Rad';
+    if (ctx === 'lebensmitte') $('legend').innerHTML = '<span class="pill rot">Rot</span> Midlife-Krise <span class="pill schwarz" style="margin-left:18px">Schwarz</span> Freie Fahrt';
+  }
+
+  // the wheel: ten segments clockwise from the top, a cream rim with a peg at every edge for the flap to tick on
+  const pt = (deg, r) => `${(r * Math.sin(deg * Math.PI / 180)).toFixed(1)} ${(-r * Math.cos(deg * Math.PI / 180)).toFixed(1)}`;
+  let svg = '<circle r="482" fill="#efe4cf" stroke="#2b2620" stroke-width="10"/>';
+  for (let n = 1; n <= 10; n++) {
+    const a = (n - 1.5) * SEG;
+    svg += `<path d="M0 0 L${pt(a, 440)} A440 440 0 0 1 ${pt(a + SEG, 440)} Z" fill="${n % 2 ? RED : BLACK}" stroke="#efe4cf" stroke-width="4"/>
+      <g transform="rotate(${(n - 1) * SEG}) translate(0 -300)"><text text-anchor="middle" dominant-baseline="central" font-size="${n === 10 ? 118 : 136}" fill="#f5eddd">${n}</text>
+        ${n === 6 || n === 9 ? '<rect x="-30" y="66" width="60" height="12" rx="6" fill="#f5eddd"/>' : ''}</g>
+      <circle cx="${pt(a, 461).split(' ')[0]}" cy="${pt(a, 461).split(' ')[1]}" r="11" fill="#2b2620"/>`;
+  }
+  disc.innerHTML = svg + `<circle r="440" fill="url(#shade)"/><circle r="118" fill="#f5eddd" stroke="#2b2620" stroke-width="10"/><circle r="54" fill="var(--gold)" stroke="#2b2620" stroke-width="8"/>
+    <defs><radialGradient id="shade"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
+    <filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="blurAmount" stdDeviation="0"/></filter></defs>`;
+
+  // A spin: the swipe gives the start speed v0 (degrees a second) and the direction s; the server gives the number n.
+  // The wheel runs about as far as a free wheel with that speed would, stretched to the next stop inside segment n.
+  function plan(r0, s, v0, n, inSegment) {
+    const free = v0 * (1.2 + v0 / 500) / P;
+    const theta = free + (((s * (-(n - 1) * SEG + inSegment - r0) - free) % 360) + 360) % 360;
+    return { r0, s, theta, T: P * theta / v0, n };
+  }
+  const angle = (m, t) => m.r0 + m.s * m.theta * (1 - Math.pow(1 - Math.min(1, t / m.T), P));
+  const speed = (m, t) => m.theta * P / m.T * Math.pow(Math.max(0, 1 - t / m.T), P - 1);
+
+  let r = 0, kick = 0, lastPeg = 0;
+  function draw(rot, v = 0) {
+    r = rot; disc.setAttribute('transform', `rotate(${rot})`);
+    $('blurAmount').setAttribute('stdDeviation', Math.min(7, v / 260).toFixed(1));   // fast reads as a blur, as with a real wheel
+    if (v > 300) disc.setAttribute('filter', 'url(#blur)'); else disc.removeAttribute('filter');
+    const peg = Math.floor(rot / SEG + .5);   // a peg passes the flap: it kicks, the phone ticks
+    if (peg !== lastPeg) { kick = 1; lastPeg = peg; if (view === 'phone' && navigator.vibrate) navigator.vibrate(4); }
+    flap.setAttribute('transform', `rotate(${(-16 * kick * Math.sign(v || 1)).toFixed(1)} 0 -494)`); kick *= .8;
+  }
+  function showResult(n) {
+    const c = colour(n), name = { rot: 'Rot', schwarz: 'Schwarz' }[c];
+    // a normal turn: the number is what counts; at Lebensmitte the colour picks the lane and the number how far into it
+    const [big, small] = ctx === 'lebensmitte' ? [c === 'rot' ? 'Midlife-Krise' : 'Freie Fahrt', `${name} · ${n} Felder`] : [`${n} Felder vor`, name];
+    $('result').innerHTML = `<b style="background:${c === 'rot' ? RED : BLACK}">${n}</b><span>${big}<small>${small}</small></span>`;
+    if (view === 'tv') screen.querySelector('.panel p').textContent = `Mia dreht eine ${n}`;
+    document.body.classList.add('over');
+  }
+  function play(m, t0) {
+    document.body.classList.remove('over');
+    const frame = () => { const t = (Date.now() - t0) / 1000; draw(angle(m, t), speed(m, t)); if (t < m.T) requestAnimationFrame(frame); else { draw(angle(m, m.T)); showResult(m.n); } };
+    frame();
+  }
+
+  const channel = 'BroadcastChannel' in window ? new BroadcastChannel('lebensweg-spinner') : null;
+  if (view === 'tv' && channel) channel.onmessage = e => e.data.spin ? play(e.data.spin, e.data.t0) : draw(e.data.drag);
+
+  // the phone: the wheel follows the finger; letting go spins it with the finger's speed over the last tenth of a second
+  if (view === 'phone') {
+    let held = null, samples = [];
+    const fingerAngle = e => { const b = wheel.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * 520 / 1020;
+      return Math.atan2(e.clientX - cx, cy - e.clientY) * 180 / Math.PI; };
+    wheel.onpointerdown = e => { if (document.body.classList.contains('spinning')) return; held = fingerAngle(e); samples = [{ t: performance.now(), r }]; wheel.setPointerCapture(e.pointerId); };
+    wheel.onpointermove = e => { if (held === null) return; const a = fingerAngle(e), d = ((a - held + 540) % 360) - 180; held = a;
+      draw(r + d); samples.push({ t: performance.now(), r }); samples = samples.filter(s => s.t > performance.now() - 100); channel?.postMessage({ drag: r }); };
+    wheel.onpointerup = () => {
+      if (held === null) return; held = null;
+      const a = samples[0], b = samples.at(-1), w = b && b.t > a.t ? (b.r - a.r) / (b.t - a.t) * 1000 : 0;
+      if (Math.abs(w) < 250) { $('hint').firstChild.textContent = 'Kräftiger wischen'; return; }
+      const n = 1 + Math.floor(Math.random() * 10);   // stands in for the server's draw
+      const m = plan(r, Math.sign(w), Math.min(2400, Math.max(700, Math.abs(w))), n, (Math.random() * 2 - 1) * 12), t0 = Date.now();
+      document.body.classList.add('spinning'); channel?.postMessage({ spin: m, t0 }); play(m, t0);
+      setTimeout(() => document.body.classList.remove('spinning'), m.T * 1000);
+    };
+  }
+
+  // a frozen frame for pictures: a medium swipe onto zahl, at the given share of its time
+  if (url.has('zahl')) { const n = +url.get('zahl'), m = plan(0, 1, 1500, n, 7), t = m.T * Math.min(1, +(url.get('at') ?? 1));
+    draw(angle(m, t), speed(m, t)); if (t >= m.T) showResult(n); else if (view === 'tv') screen.querySelector('.panel p').innerHTML = 'Mia dreht …<small>Das Rad läuft</small>'; }
+  Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => { document.title = 'bereit'; });
+</script>
+</body>
+</html>

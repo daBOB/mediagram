@@ -169,6 +169,43 @@ showing the correct answers", then "AGAIN. We have ONE Question …".
 Rule: build the stated rules literally. Anything I add (what the TV shows, tie rules, edge cases) goes
 in as a one-line proposal marked as mine, never as a menu that reopens the rule.
 
+## 2026-11-21 — A one-line wish about a board is a picture of the user's own game: get the picture first
+
+Lebensweg: "at the top we can decide early retirement or still working". I read it as a fork of two lanes,
+kept two retirement homes behind it, and a day later built an Abfindung of 45,000 for the short lane into
+the rules, tested and bot-balanced. The user: "no, the finish line is the retirement house", with a photo of
+their board: a STOP "Vorruhestand?", a short cut to the one finish or an extra round. Their board was also
+a newer edition (2021, F0800) than the one the plan followed (2013), which nobody had noticed.
+Rule: when a wish names a part of a board the user owns, ask for a photo of that part before designing
+it, and check the photo's edition against the plan's. What the wish does not say (what a branch gives)
+is asked as one question; it is not built as a proposal first.
+
+## 2026-11-21 — Two layouts in play: show both as pictures, do not pick one on paper
+
+Lebensweg's top: I had told the user "short cut straight up, round around the summit", then worked out on paper that a
+ramp would be awkward, built a flat round on the summit instead and showed only that. The user: "i like more the idea
+at the retirement branch it goes a ramp with strong inclination to the house or player drives outside to the house".
+The ramp took one more pass and was fine.
+Rule: when I have named a layout to the user and then prefer another, the named one is still theirs to see. Build the
+quick version of both (prototype shots are minutes) and show them side by side; "dropped on paper" is not a reason
+the user has seen.
+
+## 2026-11-21 — A shape the user names is built whole; the numbers bend to it
+
+Lebensweg's top, third pass: the user had said "player drives outside to the house". I made the long way a third of a
+turn and a cut across the summit, because the original's 17 fields at the road's spacing are only that long. The user:
+"no if we work longer use the full circle".
+Rule: when the user names a shape (a circle, a round, a ramp), build that shape complete and let the count or spacing
+adapt (here: the same 17 fields, spread over the whole turn). Say what was bent to fit; do not cut the shape to keep
+a number the user never asked about.
+
+## 2026-11-22 — Don't swap the original's naming scheme for a reason of my own without saying so
+
+Lebensweg's career cards: I named them by the place of work (Bergklinik, Skischule) so no German job title would name
+a gender. The user: "name the card to the job itself not to the place". The reason was mine and never shown to them.
+Rule: when the original names a thing one way (a job, a field), keep that scheme. If I see a reason to change it, put
+both versions side by side and ask, rather than building the change in.
+
 ## 2026-11-25 — A clone's board keeps the original's structure, not only its totals
 
 Feldzug: the stand-in map of the look study had the original's totals (42 territories, six regions of

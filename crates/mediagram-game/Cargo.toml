@@ -35,6 +35,10 @@ path = "src/bin/grand-allee-sim.rs"
 name = "lebensweg-sim"
 path = "src/bin/lebensweg-sim.rs"
 
+[[bin]]
+name = "lebensweg-test-table"
+path = "src/bin/lebensweg-test-table/main.rs"
+
 [dev-dependencies]
 tempfile.workspace = true
 tokio = { workspace = true, features = ["test-util"] }

@@ -1,10 +1,11 @@
 //! Plays one whole game with a bot in every seat and records what the
-//! simulator compares: each seat's choices, its final worth, and how long the
-//! game would take at the table.
+//! simulator compares: each seat's ways and habits, its final worth, and how
+//! long the game would take at the table.
 
+use super::board::FORKS;
 use super::bots::Bot;
-use super::rules::{Home, Rules};
-use super::turn::{Game, Opt, Question};
+use super::rules::Rules;
+use super::turn::{Game, Question};
 
 /// Seconds at the TV: a tap, the wheel, the car's walk per field, the field's
 /// news; a decision on a phone. Assumed until a test night measures them.
@@ -18,57 +19,46 @@ pub const DECIDE: f64 = 6.0;
 pub struct Record {
     pub worth: Vec<i64>,
     pub winner: usize,
-    /// Per seat, the branch taken at each fork (Start, Kinder, Kreuzung).
-    pub forks: Vec<[Option<u8>; 3]>,
-    pub home: Vec<Option<Home>>,
-    /// The career each seat retired from.
+    /// Per seat, the branch taken at each fork (`FORKS`).
+    pub ways: Vec<[Option<u8>; FORKS.len()]>,
+    /// The career each seat retired with.
     pub career: Vec<Option<usize>>,
-    pub insure: Vec<bool>,
-    pub stock: Vec<bool>,
+    pub invest: Vec<bool>,
+    pub house: Vec<bool>,
+    /// Turn spins (moves, the exam, Lebensmitte), and every spin.
+    pub turns: u32,
     pub spins: u32,
     pub seconds: f64,
-    /// Seats that end with less than nothing.
-    pub debt: usize,
-    /// Share of the game's spins gone when the token pile ran out.
-    pub pile_empty_at: Option<f64>,
+    /// Seats that took a loan they still had to pay back at the end.
+    pub loans: usize,
 }
 
 pub fn play(seed: u64, players: usize, rules: Rules) -> Record {
     let mut g = Game::new(players, rules, seed);
     let mut bots: Vec<Bot> = (0..players as u64).map(|i| Bot::new(seed.wrapping_mul(31).wrapping_add(i))).collect();
-    let mut r = Record { forks: vec![[None; 3]; players], home: vec![None; players], career: vec![None; players], ..Record::default() };
-    r.insure = bots.iter().map(|b| b.insure).collect();
-    r.stock = bots.iter().map(|b| b.stock).collect();
-    let mut empty_at = None;
+    let mut r = Record { invest: bots.iter().map(|b| b.invest).collect(), house: bots.iter().map(|b| b.house).collect(), ..Record::default() };
+    let mut loaned = vec![false; players];
     while let Some(ask) = g.ask().cloned() {
         let p = ask.player;
-        let choice = bots[p].answer(&g.table, &ask);
-        match (ask.question, ask.options[choice]) {
-            (Question::Turn, Opt::Spin) => r.spins += 1,
-            (Question::Turn, _) => r.seconds += DECIDE,
-            (Question::Fork, Opt::Branch(b)) => {
-                let name = g.table.board.fields[g.table.seats[p].field].name;
-                match ["Start", "Kinder", "Kreuzung"].iter().position(|&n| n == name) {
-                    Some(i) => r.forks[p][i] = Some(b),
-                    None => r.career[p] = g.table.seats[p].career,
-                }
-                r.seconds += DECIDE;
-            }
-            _ => r.seconds += DECIDE,
-        }
-        let before = g.table.seats[p].spins.len();
+        let choice = bots[p].answer(&g, &ask);
+        let (driven, spins) = (g.table.seats[p].driven, g.table.spins);
         g.answer(choice);
-        let spun: u32 = g.table.seats[p].spins[before..].iter().map(|&n| u32::from(n)).sum();
-        r.seconds += TAP + WHEEL + f64::from(spun) * PER_FIELD + NEWS;
-        if empty_at.is_none() && g.table.pile.is_empty() {
-            empty_at = Some(r.spins);
+        r.seconds += match ask.question {
+            Question::Turn => TAP + NEWS,
+            _ => DECIDE,
+        };
+        r.turns += u32::from(ask.question == Question::Turn);
+        r.seconds += f64::from(g.table.spins - spins) * WHEEL + f64::from(g.table.seats[p].driven - driven) * PER_FIELD;
+        for (l, s) in loaned.iter_mut().zip(&g.table.seats) {
+            *l |= s.loans > 0;
         }
-        assert!(r.spins < 20_000, "seed {seed}: the game does not end");
+        assert!(r.turns < 20_000, "seed {seed}: the game does not end");
     }
-    r.home = g.table.seats.iter().map(|s| s.retired).collect();
+    r.spins = g.table.spins;
+    r.ways = g.table.seats.iter().map(|s| s.ways).collect();
+    r.career = g.table.seats.iter().map(|s| s.career).collect();
     r.worth = (0..players).map(|p| g.table.worth(p)).collect();
     r.winner = (0..players).max_by_key(|&p| (r.worth[p], std::cmp::Reverse(p))).unwrap_or(0);
-    r.debt = g.table.seats.iter().filter(|s| s.cash < 0).count();
-    r.pile_empty_at = empty_at.map(|s| f64::from(s) / f64::from(r.spins.max(1)));
+    r.loans = loaned.iter().filter(|&&l| l).count();
     r
 }
