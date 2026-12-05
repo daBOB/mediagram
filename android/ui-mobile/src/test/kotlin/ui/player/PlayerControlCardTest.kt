@@ -63,6 +63,7 @@ class PlayerControlCardTest {
         upNext: UpNextUiState = UpNextUiState(),
         hasEpisodes: Boolean = false,
         playing: Float = choices.speed,
+        soundOffered: Boolean = false,
     ) {
         val player =
             mockk<Player>(relaxed = true) {
@@ -87,6 +88,7 @@ class PlayerControlCardTest {
                                 onToggleStats = { pressed += "stats" },
                                 onEpisodes = { pressed += "episodes" },
                                 onEnterPip = null,
+                                soundOffered = soundOffered,
                             ),
                         onScrubbingChanged = {},
                     )
@@ -146,6 +148,15 @@ class PlayerControlCardTest {
         show(subtitled)
 
         compose.onNodeWithContentDescription("Audio").assertDoesNotExist()
+    }
+
+    @Test
+    fun theSoundChoicesOpenAudioEvenWithOneTrack() {
+        show(subtitled, soundOffered = true)
+
+        compose.onNodeWithContentDescription("Audio").performClick()
+
+        assertEquals(listOf("menu:${CardMenu.Audio}"), pressed)
     }
 
     @Test

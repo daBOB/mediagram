@@ -86,7 +86,7 @@ internal fun CardToolsRow(
                 modifier = actions.openerFor(CardMenu.Speed),
                 state = expanded(CardMenu.Speed),
             )
-            if (choices.audioOptions.isNotEmpty()) {
+            if (choices.audioOptions.isNotEmpty() || actions.soundOffered) {
                 LabelButton(
                     label = "Audio",
                     description = "Audio",

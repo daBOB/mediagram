@@ -139,6 +139,15 @@ class CastRemoteScreenTest {
         assertEquals(listOf("audio:a2"), pressed)
     }
 
+    @Test
+    fun theRemoteNeverOffersTheSoundChoices() {
+        show(remote(audio = listOf(english, Track("a2", "Japanese"))))
+        compose.onNodeWithContentDescription("Audio").performClick()
+
+        compose.onNodeWithText("Japanese").assertExists()
+        compose.onNodeWithText("Clear voices").assertDoesNotExist()
+    }
+
     /** One opener, as on the web: CC is announced as opening a list, not as on or off. */
     @Test
     fun theSubtitlesMenuListsOffAndTheTvsTracks() {

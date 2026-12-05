@@ -78,6 +78,8 @@ internal class PlayerCardActions(
     val drivesTv: Boolean = false,
     /** Stop, where picture-in-picture sits: set only on the TV box's remote, which stops the box's player. */
     val onStop: (() -> Unit)? = null,
+    /** The sound choices live in the Audio menu, so it opens even for a film with one track. */
+    val soundOffered: Boolean = false,
 )
 
 /** What the card reads, beside the player itself. */

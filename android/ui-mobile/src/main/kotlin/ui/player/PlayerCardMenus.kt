@@ -19,6 +19,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,8 +35,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import data.settings.SoundMode
 import designsystem.Spacing
 import playback.AudioOption
+import kotlinx.coroutines.flow.StateFlow
 import playback.Framing
 import player.PlayerChoices
 import ui.common.player.cardMenuOffset
@@ -50,6 +53,9 @@ private val MENU_MAX_WIDTH = 320.dp
 /** Past this a menu scrolls — a file can carry a dozen subtitle languages. */
 private val MENU_MAX_HEIGHT = 360.dp
 
+/** This device's sound choice, offered in the Audio menu only where this device plays the sound. */
+internal class SoundMenu(val mode: StateFlow<SoundMode>, val onChosen: (SoundMode) -> Unit)
+
 /** What choosing in a card menu does — one bundle, as [PlayerMarksActions] is for the marks. */
 internal class CardMenuActions(
     val onSpeed: (Float) -> Unit,
@@ -61,6 +67,8 @@ internal class CardMenuActions(
     val onResetOffset: () -> Unit,
     val onFraming: (Framing) -> Unit,
     val onDeinterlace: (Boolean) -> Unit,
+    /** Null on the TV remote: the sound is chosen on the device that plays it. */
+    val sound: SoundMenu? = null,
 )
 
 /**
@@ -100,7 +108,13 @@ internal fun CardMenuPanel(
         ) {
             when (menu) {
                 CardMenu.Speed -> SpeedSection(speed = choices.speed, onChosen = { actions.onSpeed(it); onDone() })
-                CardMenu.Audio -> AudioSection(options = choices.audioOptions, onChosen = { actions.onAudio(it); onDone() })
+                CardMenu.Audio -> {
+                    if (choices.audioOptions.isNotEmpty()) {
+                        AudioSection(options = choices.audioOptions, onChosen = { actions.onAudio(it); onDone() })
+                    }
+                    // A sound choice stays open: it is judged by ear against the film.
+                    actions.sound?.let { SoundSection(mode = it.mode.collectAsState().value, onChosen = it.onChosen) }
+                }
                 CardMenu.Framing ->
                     FramingSection(
                         framing = choices.framing,
