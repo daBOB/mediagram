@@ -135,6 +135,20 @@ class PlayerFactoryTest {
             }
         }
 
+    /** A later change of the sound choice has to make the player pick its audio track again. */
+    @Test
+    fun theTrackSelectorCanReselect() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+
+        val player = buildPlayer(context, PlaybackCounters()) { FakeCore() }
+
+        try {
+            assertTrue(player.trackSelector is SoundTrackSelector)
+        } finally {
+            player.release()
+        }
+    }
+
     /**
      * This app's subtitles are the index's own VTT text, drawn by
      * `SubtitleLayer` — never a container's embedded track. Disabling the

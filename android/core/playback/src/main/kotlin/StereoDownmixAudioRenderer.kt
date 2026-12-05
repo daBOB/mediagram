@@ -4,8 +4,12 @@ import android.content.Context
 import android.media.MediaFormat
 import android.os.Build
 import android.os.Handler
+import androidx.media3.common.C
 import androidx.media3.common.Format
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.decoder.ffmpeg.FfmpegLibrary
+import androidx.media3.exoplayer.RendererCapabilities
 import androidx.media3.exoplayer.audio.AudioCapabilities
 import androidx.media3.exoplayer.audio.AudioRendererEventListener
 import androidx.media3.exoplayer.audio.AudioSink
@@ -13,6 +17,7 @@ import androidx.media3.exoplayer.audio.MediaCodecAudioRenderer
 import androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import data.isTelevision
+import data.settings.SoundMode
 
 /**
  * The platform audio renderer, except that it asks the decoder for a stereo
@@ -37,6 +42,11 @@ import data.isTelevision
  *
  * The choice is made when the decoder is configured, so a route change in the
  * middle of a title takes effect with the next one.
+ *
+ * With a sound choice other than the original mix, the processor in the sink
+ * needs every channel, so the cap is not applied; and Dolby tracks FFmpeg can
+ * decode are declined here, so FFmpeg takes them: the platform decoder may
+ * downmix on its own, and only this renderer passes Dolby through untouched.
  */
 @UnstableApi
 internal class StereoDownmixAudioRenderer(
@@ -47,6 +57,7 @@ internal class StereoDownmixAudioRenderer(
     eventHandler: Handler?,
     eventListener: AudioRendererEventListener?,
     private val sink: AudioSink,
+    private val soundMode: () -> SoundMode = { SoundMode.ORIGINAL },
 ) : MediaCodecAudioRenderer(context, codecAdapterFactory, mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, sink) {
     private val television = isTelevision(context)
 
@@ -59,12 +70,32 @@ internal class StereoDownmixAudioRenderer(
     ): MediaFormat {
         val mediaFormat = super.getMediaFormat(format, codecMimeType, codecMaxInputSize, codecOperatingRate)
         // The key is the platform's from API 32; older decoders don't read it.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S_V2 && !television && !playsSurround(sink.audioCapabilities)) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S_V2 && soundMode() == SoundMode.ORIGINAL && !television && !playsSurround(sink.audioCapabilities)) {
             mediaFormat.setInteger(MediaFormat.KEY_MAX_OUTPUT_CHANNEL_COUNT, 2)
         }
         return mediaFormat
     }
+
+    override fun supportsFormat(
+        mediaCodecSelector: MediaCodecSelector,
+        format: Format,
+    ): Int =
+        if (handsToFfmpeg(soundMode(), format.sampleMimeType, FfmpegLibrary::supportsFormat)) {
+            RendererCapabilities.create(C.FORMAT_UNSUPPORTED_SUBTYPE)
+        } else {
+            super.supportsFormat(mediaCodecSelector, format)
+        }
 }
+
+/** Whether a Dolby track goes to FFmpeg: any sound choice but the original, and only if FFmpeg can decode that type. */
+internal fun handsToFfmpeg(
+    mode: SoundMode,
+    mimeType: String?,
+    ffmpegDecodes: (String) -> Boolean,
+): Boolean =
+    mode != SoundMode.ORIGINAL &&
+        (mimeType == MimeTypes.AUDIO_AC3 || mimeType == MimeTypes.AUDIO_E_AC3 || mimeType == MimeTypes.AUDIO_E_AC3_JOC) &&
+        ffmpegDecodes(mimeType)
 
 /** Whether the current output renders more than two channels itself, as media3 reads it; unknown counts as stereo. */
 @UnstableApi
