@@ -17,4 +17,5 @@ tasks.named<Test>("test") {
     inputs.file(rootProject.file("../web/test/fixtures/watch-state/daily-limit.json"))
     inputs.file(rootProject.file("../web/test/fixtures/watch-state/household-rules.json"))
     inputs.dir(rootProject.file("../web/test/fixtures/together"))
+    inputs.file(rootProject.file("../scripts/funstation/doctor/tests/fixtures/status-example.json"))
 }
