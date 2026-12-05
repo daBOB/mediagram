@@ -78,4 +78,14 @@ class SoundTuningTest {
         tuningFile("voice=0.8")
         assertEquals(0.8f, source.current().voice)
     }
+
+    @Test
+    fun makeUpOverridesAreReadWithinRangeOnly() {
+        val ok = readSoundTuning(tuningFile("clear_makeup_db=6\nnight_makeup_db=30\n"))
+        assertEquals(6f, ok.clearMakeupDb)
+        assertEquals(30f, ok.nightMakeupDb)
+        val bad = readSoundTuning(tuningFile("clear_makeup_db=-1\nnight_makeup_db=31\n"))
+        assertNull(bad.clearMakeupDb)
+        assertNull(bad.nightMakeupDb)
+    }
 }

@@ -15,6 +15,9 @@ private const val TAG = "SoundTuning"
  * values; a tuning build can override any of them from [SOUND_TUNING_FILE]
  * so they can be judged by ear on a real box without a rebuild.
  *
+ * [clearMakeupDb] and [nightMakeupDb] replace the make-up gain that the
+ * threshold and ratio imply, so the boost can be lowered by ear.
+ *
  * [sixChannels] forces the 5.1 layout on or off when set, and leaves the
  * decision to the stream when null.
  */
@@ -28,6 +31,8 @@ data class SoundTuning(
     val attackMs: Float = 10f,
     val releaseMs: Float = 250f,
     val ceilingDb: Float = -1f,
+    val clearMakeupDb: Float? = null,
+    val nightMakeupDb: Float? = null,
     val sixChannels: Boolean? = null,
 )
 
@@ -64,6 +69,10 @@ private fun readSoundTuning(file: File, onUnreadable: (Exception) -> Unit): Soun
         val aboveMin = if (minExclusive) value > min else value >= min
         return if (value.isFinite() && aboveMin && value <= max) value else fallback
     }
+    fun makeup(key: String): Float? {
+        val value = number(key, Float.NaN, 0f, 30f)
+        return if (value.isNaN()) null else value
+    }
     return SoundTuning(
         voice = number("voice", start.voice, 0f, 2f),
         surround = number("surround", start.surround, 0f, 2f),
@@ -74,6 +83,8 @@ private fun readSoundTuning(file: File, onUnreadable: (Exception) -> Unit): Soun
         attackMs = number("attack_ms", start.attackMs, 0f, 2000f, minExclusive = true),
         releaseMs = number("release_ms", start.releaseMs, 0f, 2000f, minExclusive = true),
         ceilingDb = number("ceiling_db", start.ceilingDb, -20f, 0f),
+        clearMakeupDb = makeup("clear_makeup_db"),
+        nightMakeupDb = makeup("night_makeup_db"),
         sixChannels = when (props.getProperty("six_channels")?.trim()?.lowercase()) {
             "true" -> true
             "false" -> false
