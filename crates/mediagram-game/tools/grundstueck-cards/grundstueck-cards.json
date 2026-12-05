@@ -1,0 +1,269 @@
+{
+ "defaults": {
+  "model": "nano-banana-2",
+  "aspect_ratio": "3:2",
+  "resolution": "1K",
+  "style": "town-photo"
+ },
+ "styles": {
+  "town-photo": "Editorial photograph of a scene in a small Central European town of today, landscape format. Natural light of a late-summer afternoon unless the scene says otherwise, warm natural colours, sharp focus on the subject, real people with natural faces and everyday clothes. No text, no letters, no numbers, no logos, no brand names anywhere: signs, papers, screens, banknotes, tickets and packaging show no writing, a sign shows a picture or an arrow only. Vehicles and machines carry no markings or maker's badges. No border, no frame, no caption."
+ },
+ "jobs": [
+  {
+   "id": "ereignis-01-bausparvertrag",
+   "deck": "Ereignis",
+   "title": "Bausparvertrag",
+   "story": "Dein Bausparvertrag ist zuteilungsreif.",
+   "effect": "+1 500",
+   "scene": "A young couple at a kitchen table smiling over an open savings book and a small wooden model of a house, two coffee cups, afternoon light through the window."
+  },
+  {
+   "id": "ereignis-02-erbschaft",
+   "deck": "Ereignis",
+   "title": "Erbschaft",
+   "story": "Tante Hilde hinterlässt dir ihr Sparbuch.",
+   "effect": "+2 000",
+   "scene": "An old-fashioned living room with a wing chair and a lace doily; on the side table a framed photo of an elderly lady in a hat, an old key and an open savings book, dust dancing in a sunbeam."
+  },
+  {
+   "id": "ereignis-03-vorgarten",
+   "deck": "Ereignis",
+   "title": "Schönster Vorgarten",
+   "story": "Die Jury des Heimatvereins kürt deinen Vorgarten.",
+   "effect": "+500",
+   "scene": "A small town house's front garden in full bloom, roses, lavender and hollyhocks along a gravel path, a white garden gate with a big rosette ribbon tied to it, a proud gardener with a watering can."
+  },
+  {
+   "id": "ereignis-04-steuerrueckzahlung",
+   "deck": "Ereignis",
+   "title": "Steuerrückzahlung",
+   "story": "Das Finanzamt hat sich verrechnet – zu deinen Gunsten.",
+   "effect": "+800",
+   "scene": "A man in a cardigan at his hallway sideboard holding an opened letter and laughing in surprise, a little pile of coins beside the envelope."
+  },
+  {
+   "id": "ereignis-05-gutachten",
+   "deck": "Ereignis",
+   "title": "Gutes Gutachten",
+   "story": "Der Gutachter schätzt deinen Boden höher als gedacht.",
+   "effect": "+1 000",
+   "scene": "A land surveyor in a high-visibility vest looking through a tripod instrument on an empty grass plot marked with red-tipped survey stakes, nodding with approval, town houses behind, no cars in the street."
+  },
+  {
+   "id": "ereignis-06-flohmarkt",
+   "deck": "Ereignis",
+   "title": "Flohmarkt",
+   "story": "Du räumst den Dachboden und verkaufst alles.",
+   "effect": "+300",
+   "scene": "A flea market table in front of an open garage: old lamps, a record player, books, crockery, a wooden rocking horse, a neighbour haggling over a vase."
+  },
+  {
+   "id": "ereignis-07-sparbuch",
+   "deck": "Ereignis",
+   "title": "Zinsen",
+   "story": "Die Sparkasse schreibt dir Zinsen gut.",
+   "effect": "+400",
+   "scene": "A glass jar full of coins on a sunny windowsill, a small green sprout growing out of the coins, a geranium beside it."
+  },
+  {
+   "id": "ereignis-08-filmteam",
+   "deck": "Ereignis",
+   "title": "Filmteam",
+   "story": "Ein Filmteam dreht eine Woche lang in deinem Garten.",
+   "effect": "+700",
+   "scene": "A small film crew in the back garden of a town house: a camera on a short dolly track, a boom microphone, a white reflector, a folding director's chair with a plain dark canvas back, the owner watching from the terrace."
+  },
+  {
+   "id": "ereignis-09-nachbarschaftsfest",
+   "deck": "Ereignis",
+   "title": "Nachbarschaftsfest",
+   "story": "Du grillst für alle. Jeder Mitspieler gibt dir 200.",
+   "effect": "+200 von jedem",
+   "scene": "A neighbourhood barbecue in a back garden at golden hour: a grill full of sausages, a long table with salads and bread, paper lanterns, neighbours laughing with drinks."
+  },
+  {
+   "id": "ereignis-10-einweihung",
+   "deck": "Ereignis",
+   "title": "Einweihung",
+   "story": "Alle kommen zur Einweihung und bringen Geld mit.",
+   "effect": "+100 von jedem",
+   "scene": "A housewarming at the front door of a freshly painted new house: guests arriving with bread and salt, flowers and wrapped presents, bunting over the door."
+  },
+  {
+   "id": "ereignis-11-rohrbruch",
+   "deck": "Ereignis",
+   "title": "Wasserrohrbruch",
+   "story": "Die Leitungen sind alt.",
+   "effect": "−300 je Haus, −1 000 je Hotel",
+   "scene": "A burst water main in a quiet residential street: a fountain of water shooting up through broken asphalt, the street flooding, traffic cones and a red-and-white barrier, a small yellow excavator with no markings waiting."
+  },
+  {
+   "id": "ereignis-12-sturm",
+   "deck": "Ereignis",
+   "title": "Sturm",
+   "story": "Ein Gewitter deckt Dächer ab.",
+   "effect": "−200 je Haus, −800 je Hotel",
+   "scene": "A thunderstorm over a small town street: dark clouds, rain lashing, a gust lifting roof tiles off a house, a garden tree bending, a lightning bolt in the distance."
+  },
+  {
+   "id": "ereignis-13-grundsteuer",
+   "deck": "Ereignis",
+   "title": "Grundsteuer",
+   "story": "Der Bescheid ist da.",
+   "effect": "−100 je Grundstück",
+   "scene": "A stack of plain official envelopes lying on a doormat inside a front door, the letterbox flap still swinging, a cat sniffing at them, morning light."
+  },
+  {
+   "id": "ereignis-14-knoellchen",
+   "deck": "Ereignis",
+   "title": "Knöllchen",
+   "story": "Falsch geparkt vor dem Rathaus.",
+   "effect": "−100",
+   "scene": "A small car without badges parked on the cobbles in front of a town hall with a clock tower, a parking ticket tucked under its windscreen wiper, a traffic warden walking away."
+  },
+  {
+   "id": "ereignis-15-stadtfest",
+   "deck": "Ereignis",
+   "title": "Stadtfest",
+   "story": "Du spendest für das Feuerwerk.",
+   "effect": "−500",
+   "scene": "Fireworks bursting over a small town's market square at dusk, a carousel and festival stalls with fairy lights below, a crowd looking up."
+  },
+  {
+   "id": "ereignis-16-schornsteinfeger",
+   "deck": "Ereignis",
+   "title": "Schornsteinfeger",
+   "story": "Er kommt zur Messung.",
+   "effect": "−150",
+   "scene": "A chimney sweep in a black uniform and top hat standing on a tiled roof beside a chimney with his brushes and a coil of rope, blue sky, rooftops of the town behind."
+  },
+  {
+   "id": "ereignis-17-gartenzaun",
+   "deck": "Ereignis",
+   "title": "Neuer Zaun",
+   "story": "Der Zaun ist morsch und muss neu.",
+   "effect": "−400",
+   "scene": "A garden with an old wooden picket fence leaning and rotting, half of it already replaced with fresh planks, a saw, a hammer and a box of nails on the grass."
+  },
+  {
+   "id": "ereignis-18-nachbarstreit",
+   "deck": "Ereignis",
+   "title": "Nachbarstreit",
+   "story": "Die Hecke war zu hoch. Der Anwalt will bezahlt sein.",
+   "effect": "−600",
+   "scene": "Two neighbours arguing over a towering garden hedge, one up a ladder with hedge shears, the other pointing at it from his lawn, a garden gnome between them."
+  },
+  {
+   "id": "ereignis-19-runde",
+   "deck": "Ereignis",
+   "title": "Runde ausgeben",
+   "story": "Du gibst im Gasthaus einen aus. Zahle jedem Mitspieler 150.",
+   "effect": "−150 an jeden",
+   "scene": "A cosy village inn with dark wooden panelling: friends around a table raising glasses of beer in a toast, warm lamplight."
+  },
+  {
+   "id": "ereignis-20-rathaus",
+   "deck": "Ereignis",
+   "title": "Zum Rathaus",
+   "story": "Der Bürgermeister bittet zum Empfang.",
+   "effect": "Ziehe zum Rathaus",
+   "scene": "A town hall with a clock tower and a green copper spire, a red carpet on its stone steps, a mayor with a chain of office shaking hands with arriving guests."
+  },
+  {
+   "id": "ereignis-21-bahnhof",
+   "deck": "Ereignis",
+   "title": "Zum Bahnhof",
+   "story": "Du holst Besuch vom Zug ab.",
+   "effect": "Ziehe zum Bahnhof",
+   "scene": "A small-town railway platform under an old iron canopy, a regional train without markings arriving, a woman waving with a bunch of flowers."
+  },
+  {
+   "id": "ereignis-22-stadtpark",
+   "deck": "Ereignis",
+   "title": "Spaziergang",
+   "story": "Ein Sonntag im Stadtpark.",
+   "effect": "Ziehe zum Stadtpark",
+   "scene": "A Sunday in a town park: a bandstand with a green copper roof, a brass band playing, families on benches, ducks on a round pond, old trees."
+  },
+  {
+   "id": "ereignis-23-notar",
+   "deck": "Ereignis",
+   "title": "Beim Notar",
+   "story": "Du hast einen Termin beim Notar.",
+   "effect": "Ziehe zum Notar",
+   "scene": "A notary's office: a heavy oak desk, a fountain pen lying on a contract with a red wax seal, leather chairs, bookshelves, a brass desk lamp."
+  },
+  {
+   "id": "ereignis-24-baumarkt",
+   "deck": "Ereignis",
+   "title": "Großeinkauf",
+   "story": "Der Baumarkt hat Rabattwoche.",
+   "effect": "Ziehe zum Baumarkt",
+   "scene": "Inside a builders' merchant: a flatbed trolley loaded with bricks, bags of cement and timber, high shelves of paint tins and tools, a customer pushing it towards the exit."
+  },
+  {
+   "id": "ereignis-25-finanzamt",
+   "deck": "Ereignis",
+   "title": "Vorladung",
+   "story": "Das Finanzamt möchte dich sprechen.",
+   "effect": "Ziehe zum Finanzamt",
+   "scene": "A long, plain government office corridor with closed doors and a row of plastic chairs, a single nervous man waiting with a folder on his knees."
+  },
+  {
+   "id": "ereignis-26-umleitung",
+   "deck": "Ereignis",
+   "title": "Umleitung",
+   "story": "Die Straße ist aufgerissen.",
+   "effect": "Gehe 3 Felder zurück",
+   "scene": "A residential street dug up for roadworks, red-and-white barriers, a sign with a big detour arrow, a small road roller without markings, workers in orange."
+  },
+  {
+   "id": "ereignis-27-gruene-welle",
+   "deck": "Ereignis",
+   "title": "Grüne Welle",
+   "story": "Alle Ampeln stehen auf Grün.",
+   "effect": "Gehe 4 Felder vor",
+   "scene": "A small-town main street with a row of traffic lights all showing a plain round green light with no symbol in it, a cyclist riding through with a big smile on the empty street, no cars, late-afternoon sun."
+  },
+  {
+   "id": "ereignis-28-besichtigung",
+   "deck": "Ereignis",
+   "title": "Besichtigung",
+   "story": "Der Makler zeigt dir ein freies Grundstück.",
+   "effect": "Ziehe vor bis zum nächsten freien Grundstück und kaufe es, wenn du willst",
+   "scene": "An estate agent with a rolled-up plan showing a young family an empty grass plot marked with survey stakes, the father pointing where the house will stand, town houses behind."
+  },
+  {
+   "id": "ereignis-29-richtfest",
+   "deck": "Ereignis",
+   "title": "Richtfest",
+   "story": "Die Zimmerleute helfen umsonst.",
+   "effect": "Baue eine Stufe gratis",
+   "scene": "A topping-out ceremony: a small birch tree decorated with coloured ribbons on top of a new timber roof frame, carpenters in traditional black corduroy clothes raising glasses up on the beams."
+  },
+  {
+   "id": "ereignis-30-bauamt",
+   "deck": "Ereignis",
+   "title": "Schnelle Genehmigung",
+   "story": "Das Bauamt winkt deinen Antrag durch.",
+   "effect": "Baue eine Stufe zum halben Preis",
+   "scene": "A smiling planning official pressing a rubber stamp onto architectural drawings spread across his desk, rolled-up plans in a stand, a happy couple across the desk."
+  },
+  {
+   "id": "ereignis-31-lotto",
+   "deck": "Ereignis",
+   "title": "Lotto",
+   "story": "Drei Richtige.",
+   "effect": "+600",
+   "scene": "A man in a kitchen jumping for joy with both arms raised, a small radio on the table, coffee spilling from a knocked cup, his wife laughing."
+  },
+  {
+   "id": "ereignis-32-hagel",
+   "deck": "Ereignis",
+   "title": "Hagel",
+   "story": "Hagel zerbeult alle Gewächshäuser.",
+   "effect": "−300",
+   "scene": "Hailstones the size of marbles covering a back garden, a small greenhouse with cracked and dented panes, white hail heaped on the lawn and vegetable beds."
+  }
+ ]
+}
