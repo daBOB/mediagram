@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "checked_at": 1796500000,
+  "checks": [
+    {
+      "id": "android-sound",
+      "state": "ok",
+      "summary": "Android's sound is working",
+      "details": [
+        "Last sound written 3 s ago"
+      ],
+      "fix": "Restart Android"
+    },
+    {
+      "id": "wifi",
+      "state": "ok",
+      "summary": "Good signal (-56 dBm), no drops today",
+      "details": [
+        "HOMELAB · 5220 MHz"
+      ],
+      "fix": "Reconnect Wi-Fi"
+    },
+    {
+      "id": "tv-sound",
+      "state": "unknown",
+      "summary": "Run the sound test to check",
+      "details": [],
+      "fix": "Send the TV a fresh audio signal"
+    }
+  ],
+  "history": [
+    {
+      "at": 1796265704,
+      "check": "android-sound",
+      "what": "Android's sound was stuck",
+      "did": "Restarted Android",
+      "worked": true,
+      "auto": true
+    }
+  ],
+  "sound_test": null
+}

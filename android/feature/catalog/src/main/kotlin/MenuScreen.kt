@@ -19,4 +19,12 @@ enum class MenuScreen {
      * a direct section link rather than the general index [Settings] opens.
      */
     Storage,
+
+    /**
+     * Settings opened straight to its Troubleshooting section — the
+     * funstation doctor reopening its page after a restart the page asked
+     * for, the same direct-section shape as [Storage]. A phone has no
+     * doctor, so it opens Settings instead.
+     */
+    Troubleshooting,
 }

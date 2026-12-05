@@ -1,0 +1,13 @@
+Output thread 0x7f1f3e838770, name AudioOut_D, tid 342, type 0 (MIXER):
+  I/O handle: 13
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 1024
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Last write occurred (msecs): 79604470
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Total writes: 3409647
+  Delayed writes: 0
+  Blocked in write: yes
+  Suspend count: 0
+  Standby delay ns=3000000000

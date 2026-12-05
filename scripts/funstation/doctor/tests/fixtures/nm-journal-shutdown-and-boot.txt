@@ -1,0 +1,8 @@
+Dec 02 22:44:43 funstation kernel: wlan0: deauthenticating from 86:8a:20:b8:fe:74 by local choice (Reason: 3=DEAUTH_LEAVING)
+Dec 02 22:44:43 funstation wpa_supplicant[621]: wlan0: CTRL-EVENT-DISCONNECTED bssid=86:8a:20:b8:fe:74 reason=3 locally_generated=1
+Dec 02 22:44:43 funstation NetworkManager[541]: <info>  [1796247883.7443] device (wlan0): state change: activated -> deactivating (reason 'unmanaged', managed-type: 'full')
+Dec 02 22:44:43 funstation NetworkManager[541]: <info>  [1796247883.7486] device (wlan0): state change: deactivating -> unmanaged (reason 'unmanaged-quitting', managed-type: 'full')
+Dec 03 03:40:58 funstation NetworkManager[543]: <info>  [1796265658.7302] device (wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 03 03:40:59 funstation NetworkManager[543]: <info>  [1796265659.6628] device (wlan0): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+Dec 03 03:41:03 funstation NetworkManager[543]: <info>  [1796265663.3007] device (wlan0): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 03 03:41:04 funstation NetworkManager[543]: <info>  [1796265664.6989] device (wlan0): state change: secondaries -> activated (reason 'none', managed-type: 'full')

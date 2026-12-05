@@ -16,6 +16,9 @@ class HomeLaunchTest {
     fun pickProfileNeedsNoSetId() = assertEquals(HomeLaunch.PickProfile, homeLaunchOf(ACTION_PICK_PROFILE, null))
 
     @Test
+    fun troubleshootingNeedsNoSetId() = assertEquals(HomeLaunch.Troubleshooting, homeLaunchOf(ACTION_OPEN_TROUBLESHOOTING, null))
+
+    @Test
     fun resumeWithoutASetIdIsNothing() {
         assertNull(homeLaunchOf(ACTION_RESUME, null))
         assertNull(homeLaunchOf(ACTION_OPEN, " "))
@@ -29,6 +32,7 @@ class HomeLaunchTest {
         assertEquals("com.mediagram.android.action.RESUME", ACTION_RESUME)
         assertEquals("com.mediagram.android.action.OPEN", ACTION_OPEN)
         assertEquals("com.mediagram.android.action.PICK_PROFILE", ACTION_PICK_PROFILE)
+        assertEquals("com.mediagram.android.action.OPEN_TROUBLESHOOTING", ACTION_OPEN_TROUBLESHOOTING)
         assertEquals("set_id", EXTRA_SET_ID)
     }
 }

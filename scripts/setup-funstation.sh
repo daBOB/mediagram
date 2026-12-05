@@ -602,6 +602,11 @@ EOF
 systemctl --user daemon-reload 2>/dev/null || true
 systemctl --user enable funstation-remote-battery.service
 
+step "the doctor that fixes stuck sound and Wi-Fi, and reports to mediagram"
+# Stuck sound and a dropped Wi-Fi link both need a fix on this host, which Android cannot make
+# for itself; the doctor watches for them, repairs them and tells mediagram what it did.
+bash "$REPO/scripts/funstation/install-funstation-doctor.sh"
+
 step "Bluetooth on the USB stick, when there is one"
 # The remote and controllers pair on a USB Bluetooth stick (the user's choice). With the
 # built-in Realtek radio on as well, a pairing could land on either and be lost with it.

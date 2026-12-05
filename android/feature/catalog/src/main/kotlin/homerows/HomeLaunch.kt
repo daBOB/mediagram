@@ -12,6 +12,9 @@ const val ACTION_OPEN = "com.mediagram.android.action.OPEN"
 /** Who's watching, in a mode that hands the remote back to the home screen once someone is picked. */
 const val ACTION_PICK_PROFILE = "com.mediagram.android.action.PICK_PROFILE"
 
+/** Settings' Troubleshooting page, sent by the funstation doctor after a restart the page asked for. */
+const val ACTION_OPEN_TROUBLESHOOTING = "com.mediagram.android.action.OPEN_TROUBLESHOOTING"
+
 /** The title a resume or an open is for. */
 const val EXTRA_SET_ID = "set_id"
 
@@ -26,6 +29,8 @@ sealed interface HomeLaunch {
     ) : HomeLaunch
 
     data object PickProfile : HomeLaunch
+
+    data object Troubleshooting : HomeLaunch
 }
 
 /** The launch an intent's [action] and [setId] extra ask for; `null` for an ordinary start or a request missing its title. */
@@ -38,6 +43,7 @@ fun homeLaunchOf(
         ACTION_RESUME -> id?.let(HomeLaunch::Resume)
         ACTION_OPEN -> id?.let(HomeLaunch::Open)
         ACTION_PICK_PROFILE -> HomeLaunch.PickProfile
+        ACTION_OPEN_TROUBLESHOOTING -> HomeLaunch.Troubleshooting
         else -> null
     }
 }
@@ -57,7 +63,7 @@ fun HomeLaunch.targetIn(shelves: List<Shelf>): LaunchTarget? {
     return when (this) {
         is HomeLaunch.Resume -> held(setId)?.let { LaunchTarget(it, play = true) }
         is HomeLaunch.Open -> held(setId)?.let { LaunchTarget(it, play = false) }
-        HomeLaunch.PickProfile -> null
+        HomeLaunch.PickProfile, HomeLaunch.Troubleshooting -> null
     }
 }
 

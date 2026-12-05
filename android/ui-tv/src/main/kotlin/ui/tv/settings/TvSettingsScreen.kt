@@ -57,6 +57,8 @@ internal fun TvSettingsScreen(initial: SettingsSection) {
     val systemViewModel: SystemViewModel = hiltViewModel()
     val systemState by systemViewModel.state.collectAsStateWithLifecycle()
     val systemFailure by systemViewModel.failure.collectAsStateWithLifecycle()
+    val funstation = rememberFunstationStatus()
+    val staleClock = rememberStaleClock()
 
     var section by rememberSaveable { mutableStateOf(initial) }
     // Always false on a fresh open: even the System shortcut lands on its
@@ -105,9 +107,10 @@ internal fun TvSettingsScreen(initial: SettingsSection) {
                 SettingsSection.APPEARANCE to IndexStatus("${appearance.style.label} · ${appearance.accent.label} · ${appearance.backdrop.label}"),
                 SettingsSection.PROFILES to profilesStatus(profile),
                 SettingsSection.SYSTEM to IndexStatus(systemStatus(systemState, systemFailure)),
-            )
+            ) + listOfNotNull(funstation?.let { SettingsSection.TROUBLESHOOTING to troubleshootingStatus(it, staleClock) })
         TvSettingsPanes(
-            section = section,
+            // Troubleshooting asked for before the box ever reported has no row to land on.
+            section = section.takeIf { it in statuses } ?: SettingsSection.SYSTEM,
             statuses = statuses,
             focusInContent = focusInContent,
             onSelectSection = { section = it },
@@ -161,6 +164,7 @@ internal fun TvSettingsScreen(initial: SettingsSection) {
                     )
                 SettingsSection.PROFILES ->
                     TvProfilesPage(profile, entered, returningFrom = lastPanel, entryRequester, onOpen = open)
+                SettingsSection.TROUBLESHOOTING -> funstation?.let { TvTroubleshootingSection(it, staleClock, entered, entryRequester) }
             }
         }
     }

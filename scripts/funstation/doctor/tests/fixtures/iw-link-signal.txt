@@ -1,0 +1,3 @@
+	signal: -56 dBm
+	rx bitrate: 180.0 MBit/s VHT-MCS 9 40MHz VHT-NSS 1
+	tx bitrate: 200.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 1
