@@ -1,0 +1,82 @@
+.pad-stick {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pad-zone {
+  flex: 1;
+  position: relative;
+}
+.pad-ring,
+.pad-knob {
+  position: fixed;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.pad-ring {
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+.pad-knob {
+  width: 22vh;
+  height: 22vh;
+  background: rgba(255, 255, 255, 0.35);
+}
+.pad-buttons {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6vh;
+}
+.pad-btn {
+  width: 28vh;
+  height: 28vh;
+  border-radius: 50%;
+  border: 0;
+  font: inherit;
+  font-size: 9vh;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  touch-action: none;
+}
+.pad-btn-held {
+  background: rgba(255, 255, 255, 0.5);
+}
+.pad-wheel,
+.pad-throw,
+.pad-aim,
+.pad-calibration {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pad-wheel {
+  gap: 6vh;
+}
+.pad-hint {
+  margin: 0;
+  padding: 0 8vw;
+  text-align: center;
+  font-size: 5vw;
+  color: rgba(255, 255, 255, 0.8);
+}
+.pad-reset {
+  position: absolute;
+  bottom: 6vh;
+  font: inherit;
+  padding: 1.2em 2em;
+  border: 0;
+  border-radius: 2em;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+}

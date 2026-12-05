@@ -31,6 +31,7 @@ struct GameWebView: UIViewRepresentable {
         view.scrollView.minimumZoomScale = 1
         view.scrollView.maximumZoomScale = 1
         view.scrollView.contentInsetAdjustmentBehavior = .never
+        coordinator.webView = view
         view.load(URLRequest(url: URL(string: url)!))
         board.send = { [weak view] act in
             guard let script = boardReceiveScript(for: act) else { return }
@@ -53,6 +54,7 @@ struct GameWebView: UIViewRepresentable {
         view.configuration.userContentController.removeScriptMessageHandler(forName: "mediagramApp")
         // a re-created page shows the board again itself; until then no stale board
         coordinator.board?.hide()
+        coordinator.motion.stop()
     }
 
     final class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
@@ -60,14 +62,19 @@ struct GameWebView: UIViewRepresentable {
         var onFailed: (String) -> Void = { _ in }
         var board: BoardModel?
         weak var content: WKUserContentController?
+        weak var webView: WKWebView?
         private let buzzer = Buzzer()
+        /// Samples reach the page as one call per batch; the page installs `mediagramMotion` when it wants them.
+        lazy var motion = MotionSource { [weak self] json in
+            self?.webView?.evaluateJavaScript("globalThis.mediagramMotion&&globalThis.mediagramMotion.receive('\(json)')", completionHandler: nil)
+        }
 
         /// `window.mediagramApp` as the page expects it: the same three calls as on Android, and on an iPad the board.
         /// The page's memory is written into the script, so it is current for every page load.
         func installBridge() {
             guard let content else { return }
             content.removeAllUserScripts()
-            let source = bridgeScript(memory: PageMemory.load(), board: UIDevice.current.userInterfaceIdiom == .pad)
+            let source = bridgeScript(memory: PageMemory.load(), board: UIDevice.current.userInterfaceIdiom == .pad, motion: motion.support)
             let script = WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true)
             content.addUserScript(script)
         }
@@ -81,6 +88,13 @@ struct GameWebView: UIViewRepresentable {
             }
             if let json = body["showBoard"] as? String { showBoard(json) }
             if body["hideBoard"] != nil { board?.hide() }
+            if let json = body["startMotion"] as? String { startMotion(json) }
+            if body["stopMotion"] != nil { motion.stop() }
+        }
+
+        private func startMotion(_ json: String) {
+            guard let ask = try? JSONDecoder().decode(MotionAsk.self, from: Data(json.utf8)) else { return }
+            motion.start(orientation: ask.orientation, rate: ask.rate)
         }
 
         private func showBoard(_ json: String) {
@@ -95,11 +109,13 @@ struct GameWebView: UIViewRepresentable {
         // a page that reloads shows the board again itself, with its drawing resynced
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
             board?.hide()
+            motion.stop()
         }
 
         // a crashed page must not leave the board up on its last screen
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
             board?.hide()
+            motion.stop()
         }
 
         // a link or redirect off the box would take the bridge with it
@@ -141,7 +157,7 @@ enum PageMemory {
     }
 }
 
-private func bridgeScript(memory: [String: String], board: Bool) -> String {
+private func bridgeScript(memory: [String: String], board: Bool, motion: String) -> String {
     let data = (try? JSONSerialization.data(withJSONObject: memory)) ?? Data("{}".utf8)
     let json = String(data: data, encoding: .utf8) ?? "{}"
     return """
@@ -156,8 +172,16 @@ private func bridgeScript(memory: [String: String], board: Bool) -> String {
       board: \(board),
       showBoard(j) { webkit.messageHandlers.mediagramApp.postMessage({ showBoard: j }) },
       hideBoard() { webkit.messageHandlers.mediagramApp.postMessage({ hideBoard: true }) },
+      motionSupport() { return "\(motion)" },
+      startMotion(j) { webkit.messageHandlers.mediagramApp.postMessage({ startMotion: j }) },
+      stopMotion() { webkit.messageHandlers.mediagramApp.postMessage({ stopMotion: true }) },
     };
     """
+}
+
+private struct MotionAsk: Decodable {
+    let orientation: String
+    let rate: Int
 }
 
 /// WKUserContentController holds its handlers strongly; this keeps the coordinator collectable.

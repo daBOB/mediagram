@@ -65,6 +65,7 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     sized: true,
     kids: Kids::Barred,
     board: false,
+    pads: false,
     needs: Need::Nothing,
     start: |_, ctx, settings| {
         let cfg = NachtwacheConfig::default().at(settings.speed).sized(settings.length);

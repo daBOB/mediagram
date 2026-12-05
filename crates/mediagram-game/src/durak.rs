@@ -40,7 +40,7 @@ impl Default for DurakConfig {
 pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // Durak deals 36 cards, six each.
     name: "Durak", seats: Seats::Range(2, 6), timed: false, sized: false,
-    kids: Kids::Plays, board: false, needs: Need::Nothing,
+    kids: Kids::Plays, board: false, pads: false, needs: Need::Nothing,
     start: |_, ctx, _| Box::new(DurakGame::new(DurakConfig::default(), ctx.players, ctx.now)),
 };
 

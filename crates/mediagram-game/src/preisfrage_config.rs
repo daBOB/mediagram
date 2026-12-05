@@ -54,7 +54,7 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // Everyone guesses for themselves, so one player can play alone.
     name: "Preisfrage", seats: Seats::Range(1, ROOM_CAP), timed: true, sized: true,
     // Its gag-gift searches bring articles nobody checked for children.
-    kids: Kids::Barred, board: false, needs: Need::Articles, start,
+    kids: Kids::Barred, board: false, pads: false, needs: Need::Articles, start,
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {

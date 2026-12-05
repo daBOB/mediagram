@@ -71,7 +71,7 @@ impl QuizConfig {
 
 pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     name: "Buzzer-Quiz", seats: Seats::AnyRoom, timed: true, sized: true,
-    kids: Kids::FilmsOnly, board: false, needs: Need::Nothing, start,
+    kids: Kids::FilmsOnly, board: false, pads: false, needs: Need::Nothing, start,
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {

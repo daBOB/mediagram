@@ -1,0 +1,46 @@
+{
+ "wiesenlauf": {
+  "hash": "91021e8c7abc1ae197daf0f3f9150cacc6cc6bd5efcb231726809bb50e68dafc",
+  "key": "wiesenlauf-18fecdcc-1219-4a9a-8e1a-3297b3fa8cb6",
+  "gen": "gen_SxrZuoyrTCmywfY2wu5tCLsr",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "wiesenlauf.png",
+  "url": "https://r2.flux1.ai/api-results/gen_SxrZuoyrTCmywfY2wu5tCLsr/output"
+ },
+ "kraehenschreck": {
+  "hash": "89dae1bc3d6097763a036398f198130debdd7f5a57a74f80bbead30c636d4b74",
+  "key": "kraehenschreck-5ccdd31d-ea1e-463d-aea3-50c9b236ced0",
+  "gen": "gen_mWVwKwckGzTxbF0ZThSqjvJz",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "kraehenschreck.png",
+  "url": "https://r2.flux1.ai/api-results/gen_mWVwKwckGzTxbF0ZThSqjvJz/output"
+ },
+ "hufeisen": {
+  "hash": "fa068ef35061ae7d3d686c10d683a1e9965da8e0b650104a8a2b8225b9896d12",
+  "key": "hufeisen-51a5478f-4ce9-4406-8d9a-71dab63d1df3",
+  "gen": "gen_3AvWxNhb58yBv0qWX5Fk316p",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "hufeisen.png",
+  "url": "https://r2.flux1.ai/api-results/gen_3AvWxNhb58yBv0qWX5Fk316p/output"
+ },
+ "seifenkiste": {
+  "hash": "c804b7c1b77471ed3baa9320974fb76cb5cc3ee7ba7aedb48d9456ac22ab8227",
+  "key": "seifenkiste-1569218a-ae0e-41a6-b44a-f4bc3f492f6a",
+  "gen": "gen_LUHxiMA0FMTcWfZ135XjG6n8",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "seifenkiste.png",
+  "url": "https://r2.flux1.ai/api-results/gen_LUHxiMA0FMTcWfZ135XjG6n8/output"
+ }
+}

@@ -1,6 +1,6 @@
 use super::*;
 use crate::game::{ActionError, ViewCtx};
-use crate::protocol::{PhoneScreen, TvScene};
+use crate::protocol::{PadSupport, PhoneScreen, TvScene};
 use crate::room_seats::{LOBBY_GRACE_MS, MAX_NAME_CHARS, clean_name};
 use crate::room_settings::Readiness;
 
@@ -51,8 +51,12 @@ pub(crate) fn decode(json: &str) -> ServerMsg {
 }
 
 pub(crate) fn hello(room: &mut Room, conn: ConnId, name: &str, token: Option<&str>) -> ServerMsg {
+    hello_with_pad(room, conn, name, token, None)
+}
+
+pub(crate) fn hello_with_pad(room: &mut Room, conn: ConnId, name: &str, token: Option<&str>, pad: Option<PadSupport>) -> ServerMsg {
     room.connect(conn, false);
-    let msg = ClientMsg::Hello { role: Role::Phone, name: Some(name.into()), token: token.map(Into::into), avatar: None };
+    let msg = ClientMsg::Hello { role: Role::Phone, name: Some(name.into()), token: token.map(Into::into), avatar: None, pad };
     let out = room.handle(conn, &serde_json::to_string(&msg).unwrap(), 0.0);
     decode(&out[0].1)
 }

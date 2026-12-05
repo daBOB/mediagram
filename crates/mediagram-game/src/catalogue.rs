@@ -49,6 +49,7 @@ pub const CATALOGUE: &[GameEntry] = &[
     GameEntry::of(GameKind::Schwimmen),
     GameEntry::of(GameKind::Durak),
     GameEntry::of(GameKind::TienLen),
+    GameEntry::of(GameKind::Spielwiese),
 ];
 
 /// Everything the room knows of one game: what the lobby shows, what keeps it from starting, how it starts.
@@ -64,6 +65,8 @@ pub(crate) struct CatalogueEntry {
     pub kids: Kids,
     /// One draws on the drawing board, so the game waits for it.
     pub board: bool,
+    /// Every seated phone must be an app phone with a gyroscope.
+    pub pads: bool,
     pub needs: Need,
     /// Builds the game from the lobby settings and the night's material.
     pub start: fn(&mut Night, &mut GameCtx, &LobbySettings) -> Box<dyn Game>,
@@ -120,6 +123,7 @@ pub(crate) const fn entry(kind: GameKind) -> CatalogueEntry {
         GameKind::Schwimmen => crate::schwimmen_config::ENTRY,
         GameKind::Durak => crate::durak::ENTRY,
         GameKind::TienLen => crate::tienlen::ENTRY,
+        GameKind::Spielwiese => crate::spielwiese_config::ENTRY,
     }
 }
 

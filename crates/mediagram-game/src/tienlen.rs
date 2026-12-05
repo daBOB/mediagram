@@ -37,7 +37,7 @@ impl Default for TienLenConfig {
 pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // One pack deals 13 cards to four players at most.
     name: "Tiến Lên", seats: Seats::Range(2, 4), timed: false, sized: false,
-    kids: Kids::Plays, board: false, needs: Need::Nothing,
+    kids: Kids::Plays, board: false, pads: false, needs: Need::Nothing,
     start: |_, ctx, _| Box::new(TienLenGame::new(TienLenConfig::default(), ctx.players, ctx.now)),
 };
 

@@ -1,0 +1,10 @@
+.tv-sw { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; }
+.tv-sw-title { font-size: 6vmin; margin: 0 0 3vmin; }
+.tv-sw-sub, .tv-sw-count { font-size: 5vmin; margin: 0; }
+.tv-sw-count { font-size: 24vmin; font-weight: 800; }
+.tv-sw-games, .tv-sw-places, .tv-sw-ready { list-style: none; padding: 0; margin: 0 0 3vmin; font-size: 5vmin; line-height: 1.5; }
+.tv-sw-points { margin-left: 3vmin; opacity: 0.85; }
+.tv-sw-corner { position: fixed; width: 12vmin; height: 12vmin; border-radius: 50%; background: #ffe14d; box-shadow: 0 0 0 1.5vmin #fff, 0 0 6vmin #ffe14d; }
+.tv-sw-corner-tl { top: 3vmin; left: 3vmin; }
+.tv-sw-corner-br { bottom: 3vmin; right: 3vmin; }
+.tv-sw-readout { position: fixed; bottom: 2vmin; left: 0; right: 0; font-size: 3vmin; opacity: 0.7; margin: 0; }

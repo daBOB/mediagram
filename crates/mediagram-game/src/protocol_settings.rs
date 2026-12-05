@@ -41,6 +41,8 @@ pub enum GameKind {
     LetztesWort,
     /// Nachtwache: real-time hosted horror board game (Spuknacht 12+ & Blutnacht 18+).
     Nachtwache,
+    /// Spielwiese: minigames with the phone as a motion controller.
+    Spielwiese,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]

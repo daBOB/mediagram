@@ -26,8 +26,8 @@ import { simplifyFavouringFaceAndHands } from './simplify-favouring-face-and-han
 const here = (p) => new URL(p, import.meta.url).pathname;
 const opt = (name, dflt) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? dflt;
 const IN_DIR = opt('in', here('../../../assets/game-night/avatars/')).replace(/\/?$/, '/');
-// The podium's five, then Zündstoff's throw, catch, miss, pick-up and blast.
-const KEEP = opt('clips', 'Idle_15,victory,Happy_Jump,Cheer_With_One_Hand_Up,Shrug,Over_Shoulder_Throw,Leap_Right_And_Catch,Jump_To_Catch_And_Fall,Male_Bend_Over_Pick_Up,Falling_Down').split(',');
+// The podium's five, then Zündstoff's throw, catch, miss, pick-up and blast, then Spielwiese's run and cart steering.
+const KEEP = opt('clips', 'Idle_15,victory,Happy_Jump,Cheer_With_One_Hand_Up,Shrug,Over_Shoulder_Throw,Leap_Right_And_Catch,Jump_To_Catch_And_Fall,Male_Bend_Over_Pick_Up,Falling_Down,Run_03,Sit_Steer').split(',');
 const TRIS = Number(opt('tris', Infinity));
 // texels between charts; 4 at 2048 lets the charts cover 64% of the map instead of 43% at 6 (block-aligned for KTX2)
 const PADDING = Number(opt('padding', 6));

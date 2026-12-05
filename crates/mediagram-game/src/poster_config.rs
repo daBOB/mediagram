@@ -65,7 +65,7 @@ impl PosterConfig {
 
 pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     name: "Poster-Raten", seats: Seats::AnyRoom, timed: true, sized: true,
-    kids: Kids::Plays, board: false, needs: Need::Posters, start,
+    kids: Kids::Plays, board: false, pads: false, needs: Need::Posters, start,
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {

@@ -6,6 +6,7 @@ use crate::room_board::action_reply;
 use crate::room_seats::{Conn, LOBBY_GRACE_MS, Player};
 use crate::room_settings::{Readiness, initial_settings};
 
+pub use crate::room_pad::Handled;
 pub type ConnId = u64;
 
 /// Serialized messages to send, addressed by connection.
@@ -75,16 +76,6 @@ impl Room {
         self.conns.remove(&conn);
     }
 
-    /// Handles one raw text frame. Returns direct replies (welcome, pong,
-    /// errors). Views go out through [`Room::flush`].
-    pub fn handle(&mut self, conn: ConnId, text: &str, now: ServerTime) -> Outbox {
-        let reply = match serde_json::from_str::<ClientMsg>(text) {
-            Ok(msg) => self.handle_msg(conn, msg, now),
-            Err(_) => Some(error(ErrorCode::BadMessage, "Nachricht nicht lesbar.".into())),
-        };
-        reply.map(|m| vec![(conn, encode(&m))]).unwrap_or_default()
-    }
-
     pub fn tick(&mut self, now: ServerTime) {
         if let Some(game) = self.game.as_mut() {
             let mut ctx = GameCtx { now, players: &mut self.players };
@@ -94,7 +85,7 @@ impl Room {
         }
     }
 
-    fn handle_msg(&mut self, conn: ConnId, msg: ClientMsg, now: ServerTime) -> Option<ServerMsg> {
+    pub(crate) fn handle_msg(&mut self, conn: ConnId, msg: ClientMsg, now: ServerTime) -> Option<ServerMsg> {
         match msg {
             ClientMsg::Ping { t0 } => Some(ServerMsg::Pong { t0, now }),
             ClientMsg::Hello { role: Role::Tv, .. } => {
@@ -110,9 +101,9 @@ impl Room {
                 Some(ServerMsg::Welcome { player: None, token: None, now })
             }
             ClientMsg::Hello { role: Role::Board, token, .. } => Some(self.seat_board(conn, token, now)),
-            ClientMsg::Hello { role: Role::Phone, name, token, avatar } => {
+            ClientMsg::Hello { role: Role::Phone, name, token, avatar, pad } => {
                 self.release(conn, now);
-                Some(match self.seat_phone(conn, name, token, avatar) {
+                Some(match self.seat_phone(conn, name, token, avatar, pad) {
                     Ok(id) => {
                         let token = self.player(id).map(|p| p.token.clone());
                         ServerMsg::Welcome { player: Some(id), token, now }
@@ -121,6 +112,9 @@ impl Room {
                 })
             }
             ClientMsg::Action { action } => self.handle_action(conn, action, now).err(),
+            // `handle_frame` relays pads before they get here: they change no
+            // view, so they must not trigger a flush.
+            ClientMsg::Pad { .. } => None,
         }
     }
 
@@ -128,7 +122,6 @@ impl Room {
     fn handle_action(&mut self, conn: ConnId, action: Action, now: ServerTime) -> Result<(), ServerMsg> {
         let c = self.conns.get(&conn).ok_or_else(not_allowed)?;
         let is_tv = c.role == Some(Role::Tv);
-        let is_board = c.role == Some(Role::Board);
         let player = c.player;
         let is_leader = player.is_some() && player == self.leader();
         match action {
@@ -149,8 +142,12 @@ impl Room {
                 self.back_to_lobby();
                 Ok(())
             }
-            Action::Board { act } if is_board => self.board_act(&act, now),
+            Action::Board { act } if c.role == Some(Role::Board) => self.board_act(&act, now),
             Action::Board { .. } => Err(not_allowed()),
+            Action::MinigameResult { .. } => {
+                let game = self.game.as_mut().filter(|_| is_tv).ok_or_else(not_allowed)?;
+                action_reply(game.on_tv(&mut GameCtx { now, players: &mut self.players }, &action))
+            }
             other => {
                 let (Some(player), Some(game)) = (player, self.game.as_mut()) else {
                     return Err(not_allowed());
@@ -197,3 +194,7 @@ mod kritzelei_tests;
 #[cfg(test)]
 #[path = "room_avatar_tests.rs"]
 mod avatar_tests;
+
+#[cfg(test)]
+#[path = "room_pad_tests.rs"]
+mod pad_tests;

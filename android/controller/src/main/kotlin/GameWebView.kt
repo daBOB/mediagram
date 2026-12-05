@@ -1,6 +1,7 @@
 package com.mediagram.controller
 
 import android.annotation.SuppressLint
+import android.graphics.Bitmap
 import android.view.View
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -22,10 +23,14 @@ fun GameWebView(
     url: String,
     bridge: AppBridge,
     onFailed: (String) -> Unit,
+    onWebView: (WebView) -> Unit,
+    onPageStarted: () -> Unit,
+    onReleased: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val box by rememberUpdatedState(url)
     val failed by rememberUpdatedState(onFailed)
+    val pageStarted by rememberUpdatedState(onPageStarted)
     AndroidView(
         modifier = modifier,
         factory = { context ->
@@ -46,6 +51,13 @@ fun GameWebView(
                             request: WebResourceRequest,
                         ) = !sameBox(box, request.url.toString())
 
+                        // a fresh page has not asked for motion, so nothing of the last one may linger
+                        override fun onPageStarted(
+                            view: WebView,
+                            url: String?,
+                            favicon: Bitmap?,
+                        ) = pageStarted()
+
                         override fun onReceivedError(
                             view: WebView,
                             request: WebResourceRequest,
@@ -54,6 +66,7 @@ fun GameWebView(
                             if (request.isForMainFrame) failed(box)
                         }
                     }
+                onWebView(this)
                 tag = url
                 loadUrl(url)
             }
@@ -65,6 +78,10 @@ fun GameWebView(
                 view.loadUrl(url)
             }
         },
-        onRelease = { it.destroy() },
+        onRelease = {
+            // leaving the page for any reason must let go of the sensors and the screen lock
+            onReleased()
+            it.destroy()
+        },
     )
 }

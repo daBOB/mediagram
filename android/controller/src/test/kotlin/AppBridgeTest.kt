@@ -16,7 +16,27 @@ class AppBridgeTest {
             .getSharedPreferences("bridge-test", Context.MODE_PRIVATE)
     private val buzzes = mutableListOf<String>()
 
-    private fun bridge() = AppBridge(prefs) { buzzes += it }
+    private val motion = FakeMotion()
+
+    private fun bridge() = AppBridge(prefs, { buzzes += it }, motion)
+
+    private class FakeMotion : MotionControl {
+        var starts = mutableListOf<Pair<String, Int>>()
+        var stops = 0
+
+        override fun support() = "no_gyro"
+
+        override fun start(
+            orientation: String,
+            rate: Int,
+        ) {
+            starts += orientation to rate
+        }
+
+        override fun stop() {
+            stops++
+        }
+    }
 
     @Test
     fun emptyMemoryIsAnEmptyObject() {
@@ -53,5 +73,33 @@ class AppBridgeTest {
         bridge().vibrate("won")
 
         assertEquals(listOf("won"), buzzes)
+    }
+
+    @Test
+    fun start_motion_reads_orientation_and_rate() {
+        bridge().startMotion("""{"orientation":"landscape","rate":60}""")
+
+        assertEquals(listOf("landscape" to 60), motion.starts)
+    }
+
+    @Test
+    fun bad_json_starts_nothing() {
+        val bridge = bridge()
+        bridge.startMotion("nope")
+        bridge.startMotion("{}")
+
+        assertEquals(emptyList(), motion.starts)
+    }
+
+    @Test
+    fun motion_support_is_passed_through() {
+        assertEquals("no_gyro", bridge().motionSupport())
+    }
+
+    @Test
+    fun stop_motion_is_passed_through() {
+        bridge().stopMotion()
+
+        assertEquals(1, motion.stops)
     }
 }

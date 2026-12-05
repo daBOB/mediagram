@@ -27,6 +27,11 @@ class Buzzer(
                 "turn" -> longArrayOf(0, 60, 80, 60)
                 "wrong" -> longArrayOf(0, 300)
                 "won" -> longArrayOf(0, 80, 60, 80, 60, 250)
+                "hit" -> longArrayOf(0, 25)
+                "bump" -> longArrayOf(0, 40)
+                "crash" -> longArrayOf(0, 120, 60, 120)
+                "throw" -> longArrayOf(0, 35)
+                "miss" -> longArrayOf(0, 15, 40, 15)
                 else -> return
             }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

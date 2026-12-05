@@ -4,6 +4,7 @@
 import type { FluechtigBoard } from "../../protocol/FluechtigBoard";
 import { area, centroid, inset, inside, polygonPath, streetBlocks, type Pt } from "./city-blocks";
 import { riverY } from "./fluechtig-river";
+import { seeded } from "../seeded";
 
 const DISTRICTS = ["NORDEND", "ALTSTADT", "DOMVIERTEL", "VILLENBERG", "HAFEN", "MÜHLENVIERTEL", "SÜDSTADT", "MESSE"];
 /** Landmark signs, drawn as outlines about 20 wide: church, works, hall, mast, castle, wheel, arena. */
@@ -30,17 +31,6 @@ export type StadtplanArt = {
   /** Where the river names its ferry, if the city has one. */
   ferryName: Pt | null;
 };
-
-/** A small seeded generator. */
-function seeded(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(a ^ (a >>> 15), a | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** Fields are drawn as large as the closest pair allows, within what a TV still reads. */
 export function fieldRadius(spots: Pt[]) {

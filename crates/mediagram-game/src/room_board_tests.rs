@@ -16,7 +16,7 @@ fn a_board_gets_a_token_and_no_seat() {
 fn a_phone_that_becomes_the_board_gives_up_its_seat() {
     let (mut r, _) = sketch_room();
     hello(&mut r, 1, "Ana", None);
-    let msg = ClientMsg::Hello { role: Role::Board, name: None, token: None, avatar: None };
+    let msg = ClientMsg::Hello { role: Role::Board, name: None, token: None, avatar: None, pad: None };
     r.handle(1, &serde_json::to_string(&msg).unwrap(), 5.0);
     assert_eq!(r.players()[0].conn, None);
     assert!(r.players()[0].left_at.is_some());

@@ -83,13 +83,13 @@ pub(super) fn line() -> DrawOp {
 
 pub(super) fn board_hello(r: &mut Room, conn: ConnId, token: Option<&str>) -> ServerMsg {
     r.connect(conn, false);
-    let msg = ClientMsg::Hello { role: Role::Board, name: None, token: token.map(Into::into), avatar: None };
+    let msg = ClientMsg::Hello { role: Role::Board, name: None, token: token.map(Into::into), avatar: None, pad: None };
     decode(&r.handle(conn, &serde_json::to_string(&msg).unwrap(), 0.0)[0].1)
 }
 
 pub(super) fn tv_hello(r: &mut Room, conn: ConnId) {
     r.connect(conn, true);
-    let msg = ClientMsg::Hello { role: Role::Tv, name: None, token: None, avatar: None };
+    let msg = ClientMsg::Hello { role: Role::Tv, name: None, token: None, avatar: None, pad: None };
     r.handle(conn, &serde_json::to_string(&msg).unwrap(), 0.0);
 }
 
