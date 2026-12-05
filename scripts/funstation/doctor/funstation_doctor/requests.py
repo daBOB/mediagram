@@ -1,4 +1,4 @@
-"""Request files the app writes. They are untrusted input: anything off-contract is deleted without action.
+"""Request files the app writes. They are untrusted input: a name or content outside the patterns below is deleted without action.
 
 The folder lives in Android's media storage and needs sudo, so the caller
 injects how to list, read and delete.

@@ -28,7 +28,7 @@ class HistoryEntry:
 
 def status_json(checked_at: int, checks: list[Check],
                 history: list[HistoryEntry], sound_test: dict | None) -> str:
-    # Dict order is the contract's key order; dataclass fields follow it too.
+    # Dict order is the key order the app reads; dataclass fields follow it too.
     return json.dumps({
         "version": 1,
         "checked_at": checked_at,

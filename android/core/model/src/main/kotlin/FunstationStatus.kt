@@ -63,7 +63,7 @@ fun parseFunstationStatus(json: String): FunstationStatus? =
     try {
         val root = Json.parseToJsonElement(json) as? JsonObject
         val parsed = (root?.get("checks") as? JsonArray)?.mapNotNull { parseCheck(it) }
-        // Unknown extra checks are ignored; the known ones come back in contract order.
+        // Unknown extra checks are ignored; the known ones come back in the order the page shows them.
         val checks = parsed?.let { all -> CHECK_IDS.map { id -> all.firstOrNull { it.id == id } } }
         if (root.long("version") != 1L || checks == null || checks.any { it == null }) {
             null

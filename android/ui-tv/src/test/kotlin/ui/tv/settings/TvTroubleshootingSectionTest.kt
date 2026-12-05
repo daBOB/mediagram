@@ -80,7 +80,7 @@ class TvTroubleshootingSectionTest {
     @Test
     fun aReportedStatusAddsTheSection() {
         openSettings()
-        report(statusJson())
+        report(funstationStatusJson())
         troubleshootingRow().assertExists()
         compose.onNode(hasText("Troubleshooting") and hasText("Android's sound is working")).assertExists()
 
@@ -92,7 +92,7 @@ class TvTroubleshootingSectionTest {
     @Test
     fun aFixButtonWritesItsRequest() {
         openSettings()
-        report(statusJson(android = BROKEN_ANDROID_SOUND))
+        report(funstationStatusJson(android = BROKEN_ANDROID_SOUND))
         press(troubleshootingRow())
 
         press(compose.onNodeWithText("Restart Android"))
@@ -105,7 +105,7 @@ class TvTroubleshootingSectionTest {
     @Test
     fun historyShowsWhatTheBoxDid() {
         openSettings()
-        report(statusJson())
+        report(funstationStatusJson())
         press(troubleshootingRow())
         compose.onNodeWithText("Android's sound was stuck — Restarted Android").assertExists()
     }
@@ -113,29 +113,42 @@ class TvTroubleshootingSectionTest {
     @Test
     fun staleStatusSaysWhenItLastReported() {
         openSettings()
-        report(statusJson(checkedAt = nowSeconds() - 20 * 60))
+        report(funstationStatusJson(checkedAt = nowSeconds() - 20 * 60))
         press(troubleshootingRow())
         // The check asked for on opening has its ten seconds to answer before the page calls the box silent.
         compose.mainClock.advanceTimeBy(11_000)
         compose.waitForIdle()
-        compose.onNodeWithText("The box hasn't reported since", substring = true).assertExists()
+        // The page's own banner; the index row beside it says the same.
+        compose.onNode(hasText("The box hasn't reported since", substring = true) and !hasClickAction()).assertExists()
+    }
+
+    @Test
+    fun aSilentBoxTurnsTheIndexLineIntoWhenItLastReported() {
+        openSettings()
+        report(funstationStatusJson(checkedAt = nowSeconds() - 20 * 60))
+        back()
+        openSettings()
+        compose.mainClock.advanceTimeBy(11_000)
+        compose.waitForIdle()
+        compose.onNode(hasText("Troubleshooting") and hasText("The box hasn't reported since", substring = true)).assertExists()
+        compose.onNodeWithText("Android's sound is working").assertDoesNotExist()
     }
 
     @Test
     fun theSoundTestAsksWhetherItWasHeardAndAFinishedTestTheBoxClearsGoesIdle() {
         openSettings()
-        report(statusJson())
+        report(funstationStatusJson())
         press(troubleshootingRow())
 
         press(compose.onNodeWithText("Run the sound test"))
         val id = requests().single { it.name.endsWith("-sound-test") }.readText()
         assertEquals(true, Regex("^[a-z0-9]{1,16}$").matches(id), "a test id the helper accepts: $id")
 
-        report(statusJson(soundTest = """{"id": "$id", "phase": "heard?", "box_ok": true, "failed_step": null, "level_db": -14.2, "retried": false, "verdict": null}"""))
+        report(funstationStatusJson(soundTest = """{"id": "$id", "phase": "heard?", "box_ok": true, "failed_step": null, "level_db": -14.2, "retried": false, "verdict": null}"""))
         press(compose.onNodeWithText("Yes, I heard it"))
         assertEquals(id, requests().single { it.name.endsWith("-heard-yes") }.readText())
 
-        report(statusJson(soundTest = "null"))
+        report(funstationStatusJson(soundTest = "null"))
         compose.mainClock.advanceTimeBy(11_000)
         compose.waitForIdle()
         compose.onNodeWithText("The box isn't answering").assertDoesNotExist()
@@ -170,30 +183,4 @@ class TvTroubleshootingSectionTest {
     }
 
     private fun nowSeconds() = System.currentTimeMillis() / 1000
-
-    /** The contract's own example status, with the parts a test changes. */
-    private fun statusJson(
-        checkedAt: Long = nowSeconds(),
-        android: String = OK_ANDROID_SOUND,
-        soundTest: String = "null",
-    ) = """
-        {
-          "version": 1,
-          "checked_at": $checkedAt,
-          "checks": [
-            $android,
-            {"id": "wifi", "state": "ok", "summary": "Good signal (-56 dBm), no drops today", "details": ["HOMELAB · 5220 MHz"], "fix": "Reconnect Wi-Fi"},
-            {"id": "tv-sound", "state": "unknown", "summary": "Run the sound test to check", "details": [], "fix": "Send the TV a fresh audio signal"}
-          ],
-          "history": [
-            {"at": 1796265704, "check": "android-sound", "what": "Android's sound was stuck", "did": "Restarted Android", "worked": true, "auto": true}
-          ],
-          "sound_test": $soundTest
-        }
-    """.trimIndent()
-
-    private companion object {
-        const val OK_ANDROID_SOUND = """{"id": "android-sound", "state": "ok", "summary": "Android's sound is working", "details": ["Last sound written 3 s ago"], "fix": "Restart Android"}"""
-        const val BROKEN_ANDROID_SOUND = """{"id": "android-sound", "state": "broken", "summary": "Android's sound is stuck", "details": [], "fix": "Restart Android"}"""
-    }
 }

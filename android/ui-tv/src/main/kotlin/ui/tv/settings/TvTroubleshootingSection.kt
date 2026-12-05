@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -19,11 +18,9 @@ import androidx.tv.material3.Text
 import designsystem.LocalCatalogueTones
 import designsystem.Spacing
 import designsystem.TvType
-import kotlinx.coroutines.delay
 import model.CheckState
 import model.FunstationCheck
 import model.FunstationStatus
-import model.NO_ANSWER_AFTER_MILLIS
 import model.isStale
 import ui.common.settings.IndexStatus
 import ui.tv.TvTextRow
@@ -40,32 +37,23 @@ import java.util.Locale
  * stop for the remote, the first [entryFocusRequester]'s, so entering always lands on a line and
  * the remote can step down a page longer than the screen.
  *
- * The stale banner waits out the `check` asked for when Settings opened: a status stored from an
- * earlier visit is old by nature, and only a box that stays silent past that is worth a banner.
+ * [nowMillis] is the hub's [rememberStaleClock], shared with the index line, so both call the
+ * box silent at the same moment.
  */
 @Composable
 internal fun TvTroubleshootingSection(
     status: FunstationStatus,
+    nowMillis: Long,
     focusInContent: Boolean,
     entryFocusRequester: FocusRequester,
 ) {
     val context = LocalContext.current
     LaunchedEffect(focusInContent) { if (focusInContent) entryFocusRequester.requestFocus() }
-    var now by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(Unit) {
-        delay(NO_ANSWER_AFTER_MILLIS)
-        while (true) {
-            now = System.currentTimeMillis()
-            delay(60_000)
-        }
-    }
     var fixSentAt by remember { mutableStateOf<Long?>(null) }
     val fixUnanswered = rememberUnanswered(fixSentAt, status.checkedAt)
 
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.large)) {
-        if (now > 0 && status.isStale(now / 1000)) {
-            Text("The box hasn't reported since ${Clock.format(zoned(status.checkedAt))}", style = TvType.bodyMedium, color = MaterialTheme.colorScheme.error)
-        }
+        if (status.silentAt(nowMillis)) Text(silentSince(status), style = TvType.bodyMedium, color = MaterialTheme.colorScheme.error)
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             status.checks.forEachIndexed { i, check ->
                 TvCheckLine(check, if (i == 0) Modifier.focusRequester(entryFocusRequester) else Modifier) {
@@ -104,12 +92,21 @@ private fun TvCheckLine(
     }
 }
 
-/** The index line: the worst check's summary, held while every check is fine or skipped. */
-internal fun troubleshootingStatus(status: FunstationStatus): IndexStatus {
-    // Unknown ranks with ok: tv-sound stays unknown until someone runs the sound test.
+/**
+ * The index line: the worst check's summary, held unless a check is broken, being fixed or
+ * needs someone — unknown is neutral, as tv-sound is until someone runs the sound test. A silent
+ * box says since when instead, never held: an old "all good" is not news.
+ */
+internal fun troubleshootingStatus(status: FunstationStatus, nowMillis: Long): IndexStatus {
+    if (status.silentAt(nowMillis)) return IndexStatus(silentSince(status))
     val worst = status.checks.maxBy { severity(it.state) }
-    return IndexStatus(worst.summary, held = status.checks.all { it.state == CheckState.OK || it.state == CheckState.SKIPPED })
+    return IndexStatus(worst.summary, held = status.checks.none { severity(it.state) > 0 })
 }
+
+/** Whether the box has gone quiet, by [rememberStaleClock]'s [nowMillis] — never while it still reads 0. */
+private fun FunstationStatus.silentAt(nowMillis: Long) = nowMillis > 0 && isStale(nowMillis / 1000)
+
+private fun silentSince(status: FunstationStatus) = "The box hasn't reported since ${Clock.format(zoned(status.checkedAt))}"
 
 private fun severity(state: CheckState): Int =
     when (state) {

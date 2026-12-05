@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -92,6 +93,24 @@ internal fun writeFunstationRequest(context: Context, kind: String, testId: Stri
 }
 
 /**
+ * The wall clock the stale rule reads, `0` for the first [NO_ANSWER_AFTER_MILLIS] of a Settings
+ * visit and then re-read every minute. A stored status is old by nature when Settings opens, and
+ * the `check` asked for then has that long to answer before the box is called silent.
+ */
+@Composable
+internal fun rememberStaleClock(): Long {
+    var now by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(Unit) {
+        delay(NO_ANSWER_AFTER_MILLIS)
+        while (true) {
+            now = System.currentTimeMillis()
+            delay(60_000)
+        }
+    }
+    return now
+}
+
+/**
  * True once the request written at [sentAt] has waited [NO_ANSWER_AFTER_MILLIS] and no status sent
  * since has come ([checkedAt], the latest status's own whole seconds, is older than the request).
  */
@@ -106,5 +125,5 @@ internal fun rememberUnanswered(sentAt: Long?, checkedAt: Long): Boolean {
     return waited && sentAt != null && checkedAt < sentAt / 1000
 }
 
-/** What the page says when a request goes unanswered, in the contract's words. */
+/** What the page says when a request has waited [NO_ANSWER_AFTER_MILLIS] without a status. */
 internal const val BOX_NOT_ANSWERING = "The box isn't answering"
