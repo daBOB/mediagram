@@ -97,6 +97,24 @@ class WifiPolicyTest(unittest.TestCase):
         self.assertEqual(p.observe(False, 10), WifiStep.NONE)
         self.assertEqual(p.observe(True, 20), WifiStep.RECONNECT)
 
+    def test_flapping_keeps_reload_spacing(self):
+        p = WifiPolicy()
+        steps = {t: p.observe(True, t) for t in (0, 60, 120)}
+        self.assertEqual(steps[120], WifiStep.RELOAD_DRIVER)
+        p.observe(False, 125)
+        got = [(t, p.observe(True, t)) for t in range(130, 2000, 10)]
+        self.assertNotIn(WifiStep.RELOAD_DRIVER, [s for t, s in got if t < 1920])
+        self.assertEqual(got[0][1], WifiStep.RECONNECT)
+
+    def test_long_gap_gives_one_attempt_then_waits(self):
+        p = WifiPolicy()
+        for t in (0, 60, 120, 300, 600):
+            p.observe(True, t)
+        self.assertNotEqual(p.observe(True, 20000), WifiStep.NONE)
+        later = [p.observe(True, 20000 + d) for d in range(30, 1800, 30)]
+        self.assertEqual(set(later), {WifiStep.NONE})
+        self.assertNotEqual(p.observe(True, 21800), WifiStep.NONE)
+
     def test_unreadable_does_nothing(self):
         self.assertEqual(WifiPolicy().observe(None, 0), WifiStep.NONE)
 

@@ -100,12 +100,18 @@ class WifiPolicy:
         if broken is None:
             return WifiStep.NONE
         if not broken:
-            self.__init__()
+            # Only the episode ends; last_reload stays so flapping cannot beat the reload spacing.
+            self.first_broken = None
+            self.attempts = 0
             return WifiStep.NONE
         if self.first_broken is None:
             self.first_broken = now
-        if now < self._due():
+        due = self._due()
+        if now < due:
             return WifiStep.NONE
+        # A late observation (stalled loop, old saved state) shifts the schedule instead of
+        # replaying the missed slots one reading apart.
+        self.first_broken += now - due
         self.attempts += 1
         if self.attempts == 1:
             return WifiStep.RECONNECT
