@@ -4,6 +4,7 @@ The folder lives in Android's media storage and needs sudo, so the caller
 injects how to list, read and delete.
 """
 import re
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
@@ -45,9 +46,14 @@ def take_requests(folder: Path, read: Callable[[Path], str],
         path = folder / name
         try:
             req = _parse(name, read(path)) if NAME.match(name) else None
-        except (OSError, UnicodeDecodeError):
+        except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
+            # sudo-backed callables fail with CalledProcessError, not OSError;
+            # one bad file must not drop the requests already taken.
             req = None
-        delete(path)
+        try:
+            delete(path)
+        except (OSError, subprocess.SubprocessError):
+            pass  # it will be listed again next poll; this call still handles it once
         if req is None:
             continue
         if req.kind.startswith("fix-"):

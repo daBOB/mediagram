@@ -1,3 +1,4 @@
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -56,3 +57,34 @@ class TakeRequestsTest(unittest.TestCase):
                             lambda _f: ["1796500000000-check"])
         self.assertEqual(got, [])
         self.assertEqual(deleted, ["1796500000000-check"])
+
+    def test_failing_delete_keeps_the_other_requests(self):
+        files = {"1796500000000-check": "", "1796500000001-fix-wifi": "",
+                 "1796500000002-fix-tv-sound": ""}
+
+        def delete(p):
+            if p.name.endswith("fix-wifi"):
+                raise subprocess.CalledProcessError(1, "sudo")
+        got = take_requests(FOLDER, lambda p: files[p.name], delete,
+                            lambda _f: list(files))
+        self.assertEqual([r.kind for r in got],
+                         ["check", "fix-wifi", "fix-tv-sound"])
+
+    def test_failing_read_keeps_the_other_requests(self):
+        files = {"1796500000000-check": "", "1796500000001-fix-wifi": "",
+                 "1796500000002-fix-tv-sound": ""}
+
+        def read(p):
+            if p.name.endswith("fix-wifi"):
+                raise subprocess.CalledProcessError(1, "sudo")
+            return files[p.name]
+        deleted = []
+        got = take_requests(FOLDER, read, lambda p: deleted.append(p.name),
+                            lambda _f: list(files))
+        self.assertEqual([r.kind for r in got], ["check", "fix-tv-sound"])
+        self.assertEqual(len(deleted), 3)
+
+    def test_different_fix_kinds_both_survive(self):
+        got, _ = run({"1796500000000-fix-wifi": "",
+                      "1796500000001-fix-android-sound": ""})
+        self.assertEqual([r.kind for r in got], ["fix-wifi", "fix-android-sound"])
