@@ -156,6 +156,9 @@ suspend fun buildPlayer(
  * exists and FFmpeg only picks up what nothing else can. `PREFER` would put
  * FFmpeg first and software-decode AAC, AC-3 and E-AC-3 too, for no gain.
  *
+ * The audio sink carries the sound processor, and the platform renderer declines Dolby while Clear
+ * voices or Night is on (see [StereoDownmixAudioRenderer]).
+ *
  * `internal` so a test can see which renderers it builds.
  */
 internal fun renderersFactory(

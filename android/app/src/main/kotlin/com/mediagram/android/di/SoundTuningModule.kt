@@ -19,5 +19,9 @@ object SoundTuningModule {
     @Singleton
     fun soundTuning(
         @ApplicationContext context: Context,
-    ): SoundTuningSource = soundTuningSource(context.resources.getBoolean(R.bool.sound_tuning), context.getExternalFilesDir(null))
+    ): SoundTuningSource {
+        val enabled = context.resources.getBoolean(R.bool.sound_tuning)
+        // getExternalFilesDir can create the folder, so only a tuning build asks for it.
+        return soundTuningSource(enabled, if (enabled) context.getExternalFilesDir(null) else null)
+    }
 }

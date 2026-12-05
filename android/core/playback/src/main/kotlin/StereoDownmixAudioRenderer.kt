@@ -70,7 +70,8 @@ internal class StereoDownmixAudioRenderer(
     ): MediaFormat {
         val mediaFormat = super.getMediaFormat(format, codecMimeType, codecMaxInputSize, codecOperatingRate)
         // The key is the platform's from API 32; older decoders don't read it.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S_V2 && soundMode() == SoundMode.ORIGINAL && !television && !playsSurround(sink.audioCapabilities)) {
+        // The cap stays for layouts the processor does not fold, as in Original.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S_V2 && !liftsDownmixCap(soundMode(), format.channelCount) && !television && !playsSurround(sink.audioCapabilities)) {
             mediaFormat.setInteger(MediaFormat.KEY_MAX_OUTPUT_CHANNEL_COUNT, 2)
         }
         return mediaFormat
@@ -80,20 +81,34 @@ internal class StereoDownmixAudioRenderer(
         mediaCodecSelector: MediaCodecSelector,
         format: Format,
     ): Int =
-        if (handsToFfmpeg(soundMode(), format.sampleMimeType, FfmpegLibrary::supportsFormat)) {
+        if (handsToFfmpeg(soundMode(), format.sampleMimeType, format.channelCount, FfmpegLibrary::supportsFormat)) {
             RendererCapabilities.create(C.FORMAT_UNSUPPORTED_SUBTYPE)
         } else {
             super.supportsFormat(mediaCodecSelector, format)
         }
 }
 
-/** Whether a Dolby track goes to FFmpeg: any sound choice but the original, and only if FFmpeg can decode that type. */
+/** The channel counts the sound processor folds to stereo; any other layout plays as in Original. */
+private fun foldedByProcessor(channelCount: Int) = channelCount in intArrayOf(1, 2, 6, 8)
+
+/** Whether the decoder may output more than two channels: only where the processor folds them itself. */
+internal fun liftsDownmixCap(
+    mode: SoundMode,
+    channelCount: Int,
+): Boolean = mode != SoundMode.ORIGINAL && (channelCount == 6 || channelCount == 8)
+
+/**
+ * Whether a Dolby track goes to FFmpeg: any sound choice but the original, only for a channel count
+ * the processor folds (or an unknown one), and only if FFmpeg can decode that type.
+ */
 internal fun handsToFfmpeg(
     mode: SoundMode,
     mimeType: String?,
+    channelCount: Int,
     ffmpegDecodes: (String) -> Boolean,
 ): Boolean =
     mode != SoundMode.ORIGINAL &&
+        (channelCount == Format.NO_VALUE || foldedByProcessor(channelCount)) &&
         (mimeType == MimeTypes.AUDIO_AC3 || mimeType == MimeTypes.AUDIO_E_AC3 || mimeType == MimeTypes.AUDIO_E_AC3_JOC) &&
         ffmpegDecodes(mimeType)
 

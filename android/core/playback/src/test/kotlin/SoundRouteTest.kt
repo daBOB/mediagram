@@ -78,4 +78,20 @@ class SoundRouteTest {
         assertFalse(shouldRestartAudio(audioTracks(selected = true), off))
         assertFalse(shouldRestartAudio(audioTracks(selected = false), on))
     }
+
+    @Test
+    fun restoreKeepsOtherParameterChanges() {
+        val player = ExoPlayer.Builder(context).build()
+        player.trackSelectionParameters =
+            player.trackSelectionParameters.buildUpon()
+                .setPreferredAudioLanguage("de")
+                .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true)
+                .build()
+
+        player.restoreAudio()
+
+        assertEquals("de", player.trackSelectionParameters.preferredAudioLanguages.first())
+        assertFalse(C.TRACK_TYPE_AUDIO in player.trackSelectionParameters.disabledTrackTypes)
+        player.release()
+    }
 }

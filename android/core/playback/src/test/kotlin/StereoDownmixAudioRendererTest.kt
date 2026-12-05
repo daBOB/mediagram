@@ -52,14 +52,18 @@ class StereoDownmixAudioRendererTest {
     private val surroundAac =
         Format.Builder().setSampleMimeType(MimeTypes.AUDIO_AAC).setChannelCount(6).setSampleRate(48_000).build()
 
-    private fun maxOutputChannels(capabilities: AudioCapabilities, mode: SoundMode = SoundMode.ORIGINAL): Int {
+    private fun maxOutputChannels(
+        capabilities: AudioCapabilities,
+        mode: SoundMode = SoundMode.ORIGINAL,
+        track: Format = surroundAac,
+    ): Int {
         val sink =
             object : ForwardingAudioSink(DefaultAudioSink.Builder(context).build()) {
                 override fun getAudioCapabilities() = capabilities
             }
         val renderer =
             StereoDownmixAudioRenderer(context, MediaCodecAdapter.Factory.getDefault(context), MediaCodecSelector.DEFAULT, false, null, null, sink) { mode }
-        val mediaFormat = renderer.getMediaFormat(surroundAac, MimeTypes.AUDIO_AAC, 0, -1f)
+        val mediaFormat = renderer.getMediaFormat(track, MimeTypes.AUDIO_AAC, 0, -1f)
         renderer.release()
         return mediaFormat.getInteger(MediaFormat.KEY_MAX_OUTPUT_CHANNEL_COUNT)
     }
@@ -108,24 +112,40 @@ class StereoDownmixAudioRendererTest {
         assertTrue(maxOutputChannels(capabilities, SoundMode.CLEAR_VOICES) >= 6)
     }
 
+    /** The processor folds only 6 and 8 channels; any other layout must stay capped as in Original. */
+    @Test
+    fun aFiveChannelTrackStaysCappedWithClearVoices() {
+        val capabilities = routedTo(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, AudioFormat.CHANNEL_OUT_STEREO)
+        val fiveChannel = surroundAac.buildUpon().setChannelCount(5).build()
+
+        assertEquals(2, maxOutputChannels(capabilities, SoundMode.CLEAR_VOICES, fiveChannel))
+    }
+
+    @Test
+    fun dolbyWithAnUnfoldedLayoutStaysOnThePlatform() {
+        assertFalse(handsToFfmpeg(SoundMode.CLEAR_VOICES, MimeTypes.AUDIO_AC3, channelCount = 5) { true })
+        assertTrue(handsToFfmpeg(SoundMode.CLEAR_VOICES, MimeTypes.AUDIO_AC3, channelCount = 6) { true })
+        assertTrue(handsToFfmpeg(SoundMode.CLEAR_VOICES, MimeTypes.AUDIO_AC3, channelCount = Format.NO_VALUE) { true })
+    }
+
     @Test
     fun dolbyGoesToFfmpegWithClearVoices() {
         for (mode in listOf(SoundMode.CLEAR_VOICES, SoundMode.NIGHT)) {
             for (type in listOf(MimeTypes.AUDIO_AC3, MimeTypes.AUDIO_E_AC3, MimeTypes.AUDIO_E_AC3_JOC)) {
-                assertTrue(handsToFfmpeg(mode, type) { true }, "$type in $mode")
+                assertTrue(handsToFfmpeg(mode, type, 6) { true }, "$type in $mode")
             }
         }
     }
 
     @Test
-    fun originalKeepsDolbyOnThePlatform() = assertFalse(handsToFfmpeg(SoundMode.ORIGINAL, MimeTypes.AUDIO_AC3) { true })
+    fun originalKeepsDolbyOnThePlatform() = assertFalse(handsToFfmpeg(SoundMode.ORIGINAL, MimeTypes.AUDIO_AC3, 6) { true })
 
     @Test
     fun dolbyStaysOnThePlatformWhenFfmpegCannotDecodeIt() =
-        assertFalse(handsToFfmpeg(SoundMode.CLEAR_VOICES, MimeTypes.AUDIO_AC3) { false })
+        assertFalse(handsToFfmpeg(SoundMode.CLEAR_VOICES, MimeTypes.AUDIO_AC3, 6) { false })
 
     @Test
-    fun aacIsNeverHandedOver() = assertFalse(handsToFfmpeg(SoundMode.CLEAR_VOICES, MimeTypes.AUDIO_AAC) { true })
+    fun aacIsNeverHandedOver() = assertFalse(handsToFfmpeg(SoundMode.CLEAR_VOICES, MimeTypes.AUDIO_AAC, 6) { true })
 
     @Test
     fun anHdmiReceiverThatTakesSurroundGetsEveryChannel() {

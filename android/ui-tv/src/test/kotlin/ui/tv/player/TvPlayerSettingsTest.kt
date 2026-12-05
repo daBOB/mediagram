@@ -40,13 +40,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/**
- * The Speed, Audio and Framing menus on a title with one audio track and no
- * subtitles: each opens just above its tool, inside the controls' width,
- * with the remote on the value already chosen; keeps its keys to itself;
- * holds the controls up; and closes on a choice, or on Back — only itself,
- * onto the tool that opened it.
- */
 private fun audioGroup(language: String, selected: Boolean) =
     Tracks.Group(
         TrackGroup(Format.Builder().setSampleMimeType(MimeTypes.AUDIO_AAC).setLanguage(language).setChannelCount(2).build()),
@@ -55,6 +48,13 @@ private fun audioGroup(language: String, selected: Boolean) =
         booleanArrayOf(selected),
     )
 
+/**
+ * The Speed, Audio and Framing menus on a title with one audio track and no
+ * subtitles: each opens just above its tool, inside the controls' width,
+ * with the remote on the value already chosen; keeps its keys to itself;
+ * holds the controls up; and closes on a choice, or on Back — only itself,
+ * onto the tool that opened it.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w960dp-h540dp")
 class TvPlayerSettingsTest : TvPlayerScreenHarness() {

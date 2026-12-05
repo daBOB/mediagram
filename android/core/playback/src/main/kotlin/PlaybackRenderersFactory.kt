@@ -20,6 +20,8 @@ import data.settings.SoundMode
 /**
  * [DefaultRenderersFactory] whose audio sink refuses DTS and TrueHD passthrough — see [NoLosslessPassthroughSink] —
  * and whose platform audio renderer downmixes surround for outputs that can't play it — see [StereoDownmixAudioRenderer].
+ * Its sink carries the sound processor, and while Clear voices or Night is on the platform renderer
+ * declines Dolby that FFmpeg can decode, so the processor sees every channel.
  * It builds two video renderers, one that takes effects and one that does not — see [routeVideo].
  */
 internal class PlaybackRenderersFactory(

@@ -88,10 +88,12 @@ internal class ClearSoundProcessor(
             }
         }
         val frames = inputBuffer.remaining() / inputAudioFormat.bytesPerFrame
+        val inBytes = frames * inputAudioFormat.bytesPerFrame
         val out = replaceOutputBuffer(frames * outputAudioFormat.bytesPerFrame)
         if (share == 0f && target == 0f) {
             // Original fully faded in: the bytes go out as they came, and the box skips the work.
-            flip(out.put(inputBuffer))
+            flip(out.put(inputBuffer.slice().limit(inBytes) as ByteBuffer))
+            inputBuffer.position(inputBuffer.position() + inBytes)
             return
         }
         val channels = inputAudioFormat.channelCount

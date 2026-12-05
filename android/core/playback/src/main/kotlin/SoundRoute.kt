@@ -1,3 +1,6 @@
+// player.trackSelector is media3's @UnstableApi surface; see PlayerFactory for why the opt-in is androidx's.
+@file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+
 package playback
 
 import android.content.Context
@@ -47,27 +50,30 @@ suspend fun followSoundMode(
     }
 }
 
-/**
- * Not while audio is already disabled: a restart in flight owns the saved parameters,
- * and a second one would save the disabled set and leave audio off for good.
- */
+/** Not while audio is already disabled: a restart in flight would otherwise be restarted again. */
 internal fun shouldRestartAudio(
     tracks: Tracks,
     parameters: TrackSelectionParameters,
 ): Boolean = tracks.isTypeSelected(C.TRACK_TYPE_AUDIO) && C.TRACK_TYPE_AUDIO !in parameters.disabledTrackTypes
 
-/** Drops the audio renderer's track, then restores the parameters once media3 reports it deselected. */
+/**
+ * Drops the audio renderer's track, then re-enables audio once media3 reports it deselected.
+ * Only the flag is restored, so a selection made in between (a pinned audio language) survives.
+ */
 internal fun ExoPlayer.restartAudio() {
     if (!shouldRestartAudio(currentTracks, trackSelectionParameters)) return
-    val remembered = trackSelectionParameters
     addListener(
         object : Player.Listener {
             override fun onTracksChanged(tracks: Tracks) {
                 if (tracks.isTypeSelected(C.TRACK_TYPE_AUDIO)) return
                 removeListener(this)
-                trackSelectionParameters = remembered
+                restoreAudio()
             }
         },
     )
-    trackSelectionParameters = remembered.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true).build()
+    trackSelectionParameters = trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true).build()
+}
+
+internal fun ExoPlayer.restoreAudio() {
+    trackSelectionParameters = trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, false).build()
 }

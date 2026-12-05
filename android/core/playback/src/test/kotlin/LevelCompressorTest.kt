@@ -111,6 +111,21 @@ class LevelCompressorTest {
         assertSmoothSwitch(night, clear, -10.0)
     }
 
+    /** A second switch while the first ramp is still running must not drop the gain still owed. */
+    @Test
+    fun aSwitchDuringARampDoesNotStep() {
+        val c = compressor(clear)
+        run(c, -37.0, 0, rate)
+        c.setCurve(night)
+        val first = peaksPerMs(c, -37.0, rate, 20)
+        c.setCurve(clear)
+        val second = peaksPerMs(c, -37.0, rate + 20 * ms, 300)
+        val peaks = first + second
+        for (i in 1 until peaks.size) {
+            assertTrue(abs(peaks[i] - peaks[i - 1]) < 1.0, "step of ${peaks[i] - peaks[i - 1]} dB at $i ms")
+        }
+    }
+
     @Test
     fun loudPassagesAreReducedByTheRatio() {
         for ((curve, expected) in listOf(clear to -5.0, night to -2.5)) {

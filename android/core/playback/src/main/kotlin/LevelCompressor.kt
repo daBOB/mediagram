@@ -66,7 +66,7 @@ internal class LevelCompressor(private val sampleRate: Int) {
         val old = this.curve
         this.curve = curve
         if (old == null) return
-        val oldTotal = old.makeupDb + reductionDb
+        val oldTotal = old.makeupDb + reductionDb + offsetDb
         reductionDb = old.levelFor(reductionDb)?.let(curve::reductionAt) ?: 0f
         offsetDb = oldTotal - (curve.makeupDb + reductionDb)
         offsetFramesLeft = rampFrames
