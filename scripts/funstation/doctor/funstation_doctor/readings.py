@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 OLD_WRITE_MS = 30000
 STREAM_APP = "Waydroid"
+FRONT_MARK = "funstation-doctor-front:"  # what the KWin one-shot script prints before the window class
 
 
 @dataclass(frozen=True)
@@ -67,13 +68,17 @@ def mixer_threads(dumpsys_text: str) -> list[MixerThread]:
     return threads
 
 
+def has_android_stream(sink_inputs_text: str) -> bool:
+    return f'application.name = "{STREAM_APP}"' in sink_inputs_text
+
+
 def audio_stuck_signs(threads: list[MixerThread], sink_inputs_text: str) -> AudioSigns:
     return AudioSigns(
         blocked=any(t.blocked for t in threads),
         # Same thread as the blocked sign: an idle offload thread's old write says nothing.
         old_write=any(t.blocked and t.last_write_ms is not None and t.last_write_ms > OLD_WRITE_MS
                       for t in threads),
-        no_stream=f'application.name = "{STREAM_APP}"' not in sink_inputs_text,
+        no_stream=not has_android_stream(sink_inputs_text),
         readable=bool(threads),
     )
 
@@ -109,12 +114,20 @@ def wifi_drops(nm_journal_text: str) -> int:
     return sum(1 for m in _DROP.finditer(nm_journal_text) if m.group(1) not in ("unmanaged", "sleeping"))
 
 
-def ethernet_connected(nmcli_device_text: str) -> bool:
+def _device_connected(nmcli_device_text: str, kind: str) -> bool:
     for line in nmcli_device_text.splitlines():
         parts = line.split(":")
-        if len(parts) >= 3 and parts[1] == "ethernet" and parts[2].startswith("connected"):
+        if len(parts) >= 3 and parts[1] == kind and parts[2].startswith("connected"):
             return True
     return False
+
+
+def ethernet_connected(nmcli_device_text: str) -> bool:
+    return _device_connected(nmcli_device_text, "ethernet")
+
+
+def wifi_connected(nmcli_device_text: str) -> bool:
+    return _device_connected(nmcli_device_text, "wifi")
 
 
 def peak_db(raw_s16le: bytes) -> float:
@@ -122,3 +135,23 @@ def peak_db(raw_s16le: bytes) -> float:
     samples.frombytes(raw_s16le[: len(raw_s16le) // 2 * 2])
     peak = max((abs(s) for s in samples), default=0)
     return 20 * math.log10(peak / 32768) if peak else float("-inf")
+
+
+def top_package(activities_text: str) -> str | None:
+    m = re.search(r"topResumedActivity=ActivityRecord\{\S+ u\d+ ([\w.]+)/", activities_text)
+    return m.group(1) if m else None
+
+
+def front_is_android(kwin_journal_text: str) -> bool | None:
+    lines = [line for line in kwin_journal_text.splitlines() if FRONT_MARK in line]
+    return lines[-1].split(FRONT_MARK, 1)[1].strip() == "Waydroid" if lines else None
+
+
+def hdmi_sink_name(sinks_short_text: str) -> str | None:
+    hdmi = [cols for cols in (line.split("\t") for line in sinks_short_text.splitlines())
+            if len(cols) >= 5 and cols[1].startswith("alsa_output.") and "hdmi" in cols[1]]
+    for state in ("RUNNING", "IDLE", "SUSPENDED"):
+        for cols in hdmi:
+            if cols[4] == state:
+                return cols[1]
+    return None

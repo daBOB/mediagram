@@ -5,14 +5,22 @@ from pathlib import Path
 from funstation_doctor.readings import (
     audio_stuck_signs,
     ethernet_connected,
+    front_is_android,
+    has_android_stream,
     hal_registered,
+    hdmi_sink_name,
     mixer_threads,
     peak_db,
+    top_package,
     wifi_drops,
+    wifi_connected,
     wifi_link,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures"
+SINKS = ("50\talsa_output.pci-0000_00_1f.3.analog-stereo\tPipeWire\ts32le 2ch 48000Hz\tRUNNING\n"
+         "51\talsa_output.pci-0000_01_00.1.hdmi-stereo-extra1\tPipeWire\ts32le 2ch 48000Hz\tSUSPENDED\n"
+         "52\talsa_output.pci-0000_01_00.1.hdmi-stereo\tPipeWire\ts32le 2ch 48000Hz\tRUNNING\n")
 
 
 def fixture(name):
@@ -111,9 +119,34 @@ class ReadingsTest(unittest.TestCase):
         self.assertFalse(ethernet_connected("wlan0:wifi:connected\nenp3s0:ethernet:unavailable\n"))
         self.assertFalse(ethernet_connected("enp3s0:ethernet:disconnected\n"))
 
+    def test_wifi_connected(self):
+        self.assertTrue(wifi_connected("p2p-dev-wlan0:wifi-p2p:disconnected\nwlan0:wifi:connected\n"))
+        self.assertFalse(wifi_connected("wlan0:wifi:connecting (getting IP configuration)\n"))
+        self.assertFalse(wifi_connected("enp3s0:ethernet:connected\n"))
+
+    def test_android_stream(self):
+        self.assertTrue(has_android_stream(fixture("sink-inputs-waydroid.txt")))
+        self.assertFalse(has_android_stream(""))
+
     def test_peak_db(self):
         self.assertAlmostEqual(peak_db(array("h", [0, 16384, -8192, 0]).tobytes()), -6.02, delta=0.01)
         self.assertEqual(peak_db(bytes(8)), float("-inf"))
+
+
+    def test_top_package(self):
+        text = "  topResumedActivity=ActivityRecord{6c1f2a0 u0 com.mediagram.android/.MainActivity t14}\n"
+        self.assertEqual(top_package(text), "com.mediagram.android")
+        self.assertIsNone(top_package(""))
+
+    def test_hdmi_sink_prefers_the_running_one(self):
+        self.assertEqual(hdmi_sink_name(SINKS), "alsa_output.pci-0000_01_00.1.hdmi-stereo")
+        self.assertEqual(hdmi_sink_name(SINKS.splitlines()[1]), "alsa_output.pci-0000_01_00.1.hdmi-stereo-extra1")
+        self.assertIsNone(hdmi_sink_name(SINKS.splitlines()[0]))
+
+    def test_front_window(self):
+        self.assertIs(front_is_android("js: funstation-doctor-front: Waydroid\n"), True)
+        self.assertIs(front_is_android("js: funstation-doctor-front: org.kde.plasmashell\n"), False)
+        self.assertIsNone(front_is_android("kwin: something else\n"))
 
 
 if __name__ == "__main__":
