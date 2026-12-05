@@ -59,8 +59,8 @@ internal fun TvToolGroup(
 /**
  * The card's tools, in the web's order: CC, which turns subtitles on or off
  * in one press, and ▾ beside it for the languages and their style; then
- * Speed, Audio — only with more than one track to choose from — and
- * Framing, each opening a short menu of the rest above itself. Speed names
+ * Speed, Audio — always, since the sound choice is there even with one
+ * track — and Framing, each opening a short menu of the rest above itself. Speed names
  * the [speed] playing, as the web's does: in watch together it can be
  * another screen's while the menu marks this viewer's choice. Audio and
  * Framing name what is chosen. CC with no regular track is drawn but dimmed, still there
@@ -107,9 +107,7 @@ internal fun TvCardTools(
         )
     }
     TvMenuTool(speedLabel(speed), "Speed", each.focusRequester(focus.speed).opens(bands, TvCardMenu.Speed)) { extras.onOpenMenu(TvCardMenu.Speed) }
-    if (choices.audioOptions.isNotEmpty()) {
-        TvMenuTool("Audio", "Audio", each.focusRequester(focus.audio).opens(bands, TvCardMenu.Audio)) { extras.onOpenMenu(TvCardMenu.Audio) }
-    }
+    TvMenuTool("Audio", "Audio", each.focusRequester(focus.audio).opens(bands, TvCardMenu.Audio)) { extras.onOpenMenu(TvCardMenu.Audio) }
     if (choices.framingOffered) {
         TvMenuTool(choices.framing.label, "Framing", each.focusRequester(focus.framing).opens(bands, TvCardMenu.Framing)) { extras.onOpenMenu(TvCardMenu.Framing) }
     }

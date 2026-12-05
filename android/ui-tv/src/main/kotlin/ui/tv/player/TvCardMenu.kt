@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -37,6 +38,7 @@ import designsystem.Spacing
 import player.PlayerChoices
 import player.PlayerViewModel
 import player.chooseAudioTrack
+import player.chooseSound
 import player.chooseDeinterlace
 import player.chooseFraming
 import player.chooseSubtitleLanguage
@@ -45,6 +47,7 @@ import player.resetSubtitleOffset
 import player.setSpeed
 import player.setSubtitleBacking
 import player.setSubtitleSize
+import player.soundMode
 import ui.common.player.cardMenuOffset
 import ui.common.player.playerCard
 import ui.tv.rememberStableRequester
@@ -72,9 +75,10 @@ private val MenuGap = 8.dp
  * skips the film. Choosing closes it ([onClose]); Back closes it without
  * choosing — the player screen answers that, from the key table.
  *
- * Subtitle style is the one menu that stays open while it is used: size,
- * backing and sync are three settings judged together against the
- * picture, not one value to pick.
+ * Subtitle style and the Audio menu's sound choices stay open while used:
+ * size, backing and sync are three settings judged together against the
+ * picture, and Original, Clear voices and Night are compared by switching
+ * between them while the film plays. An audio track closes it.
  */
 @Composable
 internal fun BoxScope.TvCardMenuOverlay(
@@ -114,7 +118,7 @@ internal fun BoxScope.TvCardMenuOverlay(
     ) {
         when (menu) {
             TvCardMenu.Speed -> TvSpeedSection(speed = choices.speed, onChosen = { viewModel.setSpeed(it); onClose() }, current = current)
-            TvCardMenu.Audio -> TvAudioSection(options = choices.audioOptions, onChosen = { viewModel.chooseAudioTrack(it); onClose() }, current = current)
+            TvCardMenu.Audio -> TvAudioMenu(choices, viewModel, current, onClose)
             TvCardMenu.Framing ->
                 TvFramingSection(
                     framing = choices.framing,
@@ -137,6 +141,24 @@ internal fun BoxScope.TvCardMenuOverlay(
                 )
         }
     }
+}
+
+/**
+ * Audio: the tracks, if any (choosing one closes the menu), then the sound
+ * choices, which keep it open. The remote lands on the chosen track, or
+ * on the chosen sound without tracks.
+ */
+@Composable
+private fun TvAudioMenu(
+    choices: PlayerChoices,
+    viewModel: PlayerViewModel,
+    current: FocusRequester,
+    onClose: () -> Unit,
+) {
+    val tracks = choices.audioOptions.isNotEmpty()
+    if (tracks) TvAudioSection(options = choices.audioOptions, onChosen = { viewModel.chooseAudioTrack(it); onClose() }, current = current)
+    val mode by viewModel.soundMode.collectAsStateWithLifecycle()
+    TvSoundSection(mode = mode, onChosen = viewModel::chooseSound, current = current.takeUnless { tracks })
 }
 
 /**

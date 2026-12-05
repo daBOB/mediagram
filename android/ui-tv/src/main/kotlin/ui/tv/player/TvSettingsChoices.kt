@@ -1,6 +1,7 @@
 package ui.tv.player
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -17,10 +18,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import designsystem.Spacing
+import data.settings.SoundMode
 import playback.AudioOption
 import playback.Framing
 import player.PLAYBACK_SPEEDS
 import player.SubtitleOption
+import player.hint
+import player.label
 import player.speedLabel
 import ui.tv.rememberStableRequester
 
@@ -60,6 +64,18 @@ internal fun TvAudioSection(
     val landing = options.firstOrNull { it.selected } ?: options.firstOrNull()
     for (option in options) {
         TvChoiceRow(label = option.text, selected = option.selected, onClick = { onChosen(option) }, focusRequester = current?.takeIf { option == landing })
+    }
+}
+
+/** Original, Clear voices and Night, each with its line beneath: three ways to hear the same film, told apart by that line. */
+@Composable
+internal fun TvSoundSection(
+    mode: SoundMode,
+    onChosen: (SoundMode) -> Unit,
+    current: FocusRequester? = null,
+) {
+    for (option in SoundMode.entries) {
+        TvChoiceRow(label = option.label, detail = option.hint, selected = option == mode, onClick = { onChosen(option) }, focusRequester = current?.takeIf { option == mode })
     }
 }
 
@@ -116,6 +132,8 @@ internal fun TvChoiceRow(
     selected: Boolean,
     onClick: () -> Unit,
     focusRequester: FocusRequester? = null,
+    /** A quieter second line under the label. */
+    detail: String? = null,
 ) {
     TvOverlaySurface(
         onClick = onClick,
@@ -137,7 +155,10 @@ internal fun TvChoiceRow(
             // The mark is the selected state drawn, which the row already
             // says as a radio button; read aloud it would be noise.
             Text(text = if (selected) CHOSEN else NOT_CHOSEN, style = TvPlayerType.body, modifier = Modifier.clearAndSetSemantics {})
-            Text(text = label, style = TvPlayerType.body)
+            Column {
+                Text(text = label, style = TvPlayerType.body)
+                if (detail != null) Text(text = detail, style = TvPlayerType.figures)
+            }
         }
     }
 }
