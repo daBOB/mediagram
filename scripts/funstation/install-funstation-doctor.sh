@@ -5,6 +5,9 @@ set -euo pipefail
 src="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/doctor/funstation_doctor"
 lib=~/.local/lib/funstation-doctor
 
+# Checked first: a missing package must not cost the install that is working now.
+compgen -G "$src/*.py" >/dev/null || { echo "install-funstation-doctor: no package at $src" >&2; exit 1; }
+
 # Replaced whole, so a module dropped from a newer version does not linger beside it.
 rm -rf "$lib/funstation_doctor"
 mkdir -p "$lib/funstation_doctor" ~/.config/systemd/user
@@ -26,7 +29,11 @@ WantedBy=graphical-session.target
 UNIT
 
 # No user session yet (a first setup) is fine: the unit starts with the graphical session.
-systemctl --user daemon-reload 2>/dev/null || true
-systemctl --user enable funstation-doctor.service 2>/dev/null || true
-# enable --now leaves a running old version alone, so restart it to pick up the new files.
-systemctl --user restart funstation-doctor.service 2>/dev/null || true
+if systemctl --user show-environment >/dev/null 2>&1; then
+  systemctl --user daemon-reload
+  systemctl --user enable funstation-doctor.service
+  # enable --now leaves a running old version alone, so restart it to pick up the new files.
+  systemctl --user restart funstation-doctor.service
+else
+  echo "no user session: the doctor starts with the next graphical session"
+fi
