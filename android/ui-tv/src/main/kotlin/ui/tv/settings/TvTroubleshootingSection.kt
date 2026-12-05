@@ -2,6 +2,7 @@ package ui.tv.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -36,7 +37,9 @@ import java.util.Locale
  * Settings › Troubleshooting, on a funstation: each of the doctor's checks in its own words with
  * the button for its fix, the sound test, and what the box fixed on its own. Every summary is a
  * stop for the remote, the first [entryFocusRequester]'s, so entering always lands on a line and
- * the remote can step down a page longer than the screen.
+ * the remote can step down a page longer than the screen. Every stop is full width: the remote's
+ * search weighs how far a stop's centre sits to the side, so a short button between two
+ * full-width lines lost to the line below it and Down skipped it.
  *
  * [nowMillis] is the hub's [rememberStaleClock], shared with the index line, so both call the
  * box silent at the same moment.
@@ -92,7 +95,7 @@ private fun TvCheckLine(
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.extraSmall)) {
         TvInfoBlock(heading = check.summary, rows = emptyList(), modifier = modifier, focusable = true)
         for (line in check.details) Text(line, style = TvType.bodySmall, color = LocalCatalogueTones.current.quiet)
-        (check.fix ?: label)?.let { TvTextRow(text = it, onClick = onFix, enabled = check.fix != null) }
+        (check.fix ?: label)?.let { TvTextRow(text = it, onClick = onFix, modifier = Modifier.fillMaxWidth(), enabled = check.fix != null) }
     }
 }
 

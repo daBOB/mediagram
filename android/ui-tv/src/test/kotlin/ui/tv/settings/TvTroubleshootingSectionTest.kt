@@ -2,15 +2,20 @@ package ui.tv.settings
 
 import android.content.Intent
 import android.os.Looper
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.pressKey
 import androidx.hilt.lifecycle.viewmodel.HiltViewModelFactory
 import io.mockk.every
 import io.mockk.mockkStatic
@@ -108,6 +113,20 @@ class TvTroubleshootingSectionTest {
     }
 
     @Test
+    fun theRemoteStepsDownThroughEachCheckAndItsFix() {
+        openSettings()
+        report(funstationStatusJson())
+        press(troubleshootingRow())
+        // The page's line, not the index row beside it that repeats the summary.
+        compose.onNode(hasText("Android's sound is working") and !hasClickAction()).assertIsFocused()
+
+        for (next in listOf("Restart Android", "Good signal (-56 dBm), no drops today", "Reconnect Wi-Fi", "Run the sound test to check", "Send the TV a fresh audio signal", "Run the sound test", "What the box fixed on its own")) {
+            press(Key.DirectionDown)
+            compose.onNodeWithText(next).assertIsFocused()
+        }
+    }
+
+    @Test
     fun historyShowsWhatTheBoxDidAndWhenItDidNotHelp() {
         openSettings()
         report(funstationStatusJson(history = "$RESTART_WORKED, ${RESTART_WORKED.replace("\"worked\": true", "\"worked\": false")}"))
@@ -182,6 +201,11 @@ class TvTroubleshootingSectionTest {
 
     private fun press(node: SemanticsNodeInteraction) {
         node.performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+    }
+
+    private fun press(key: Key) {
+        compose.onNode(isFocused()).performKeyInput { pressKey(key) }
         compose.waitForIdle()
     }
 

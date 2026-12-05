@@ -2,6 +2,7 @@ package ui.tv.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -94,13 +95,15 @@ internal fun TvSoundTestBlock(test: FunstationSoundTest?, checkedAt: Long) {
         if (answerUnanswered && ui != SoundTestUi.NoAnswer) TvQuietLine(BOX_NOT_ANSWERING)
         if (asking || answersFocused) {
             Column(Modifier.onFocusChanged { answersFocused = it.hasFocus }) {
-                TvTextRow(text = "Yes, I heard it", onClick = { answer(true) }, focusRequester = yes, enabled = asking)
-                TvTextRow(text = "No sound", onClick = { answer(false) }, enabled = asking)
+                TvTextRow(text = "Yes, I heard it", onClick = { answer(true) }, modifier = Modifier.fillMaxWidth(), focusRequester = yes, enabled = asking)
+                TvTextRow(text = "No sound", onClick = { answer(false) }, modifier = Modifier.fillMaxWidth(), enabled = asking)
             }
         }
         TvTextRow(
             text = "Run the sound test",
             onClick = start,
+            // Full width like every stop on the page, or Down from the line above skips it.
+            modifier = Modifier.fillMaxWidth(),
             focusRequester = run,
             enabled = ui == SoundTestUi.Idle || ui == SoundTestUi.NoAnswer || ui is SoundTestUi.Done,
         )
