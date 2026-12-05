@@ -1,0 +1,1377 @@
+{
+  "meta": {
+    "game": "Nachtwache",
+    "version": 1,
+    "editions": {
+      "teen": {
+        "id": "teen",
+        "name": "Spuknacht",
+        "age_rating": "12+",
+        "tagline": "Düsterer Gothic-Grusel gegen den Nachtwächter und die ablaufende Uhr."
+      },
+      "adult": {
+        "id": "adult",
+        "name": "Blutnacht",
+        "age_rating": "18+",
+        "tagline": "Gnadenloser Splatter- und Kreaturenhorror – Blut, Knochen und keine Gnade."
+      }
+    },
+    "art_styles": {
+      "teen": "Dark gothic tabletop miniature diorama photographed with moody moonlit rim lighting, misty weathered stone textures, theatrical classic horror color accents, matte painted resin and aged parchment feel, rich dramatic shadows, no text, no letters, no borders.",
+      "adult": "Grim hyper-detailed survival-horror diorama photograph, wet black basalt stone, glistening crimson blood splatters, exposed bone and rotting fabric, harsh flickering candlelight and deep abyssal shadows, grotesque creature craftsmanship, no text, no letters, no borders."
+    }
+  },
+  "realms": [
+    {
+      "id": 0,
+      "color": "purple",
+      "hex": "#8b5cf6",
+      "teen": {
+        "realm_name": "Spiegelkammer",
+        "character_name": "Spukkind Lotta",
+        "archetype": "Der Poltergeist",
+        "tagline": "Niemand verlässt mein Spielzimmer, bevor die Spieluhr schweigt.",
+        "bio": "Lotta kichert hinter beschlagenen Spiegeln. Wo sie auftaucht, fliegen Würfel von allein und Türen fallen ins Schloss.",
+        "gravestone": "Gesprungene Spieluhr mit schwebenden Würfeln",
+        "art_prompt": "Translucent Victorian phantom girl floating over cracked floorboards in a moonlit mirror hall, holding a glowing cracked wind-up music box while purple glass marbles orbit her"
+      },
+      "adult": {
+        "realm_name": "Puppenkeller",
+        "character_name": "Die Puppenmutter",
+        "archetype": "Das Kriechkind",
+        "tagline": "Deine Augen passen genau in meine neue Puppe.",
+        "bio": "Rückwärts auf verdrehten Gelenken kriecht sie aus dem feuchten Keller. Hinter ihrer zerbrochenen Porzellanmaske zucken nackte Sehnen und rostige Nadeln.",
+        "gravestone": "Aufgebrochener Porzellankopf mit gekreuzten Nähnadeln",
+        "art_prompt": "Terrifying spider-limbed horror entity crawling backwards in a wet cellar, cracked antique porcelain doll face stitched over raw exposed sinew, hollow black eye sockets leaking dark resin, rusted needles protruding from elongated fingers, dim violet glow"
+      }
+    },
+    {
+      "id": 1,
+      "color": "orange",
+      "hex": "#f97316",
+      "teen": {
+        "realm_name": "Aschenhain",
+        "character_name": "Aschenhexe Maren",
+        "archetype": "Die Hexe",
+        "tagline": "Aus Glut wurde ich geboren – und in Asche endet dein Zug.",
+        "bio": "Maren trägt einen Mantel aus verbranntem Samt und eine eiserne Glutlaterne. Ihr Rabe sieht jeden Schlüssel, den du versteckst.",
+        "gravestone": "Schmiedeeiserne Glutlaterne mit Rabenfeder",
+        "art_prompt": "Sharp-eyed gothic moorland witch in a charred velvet cloak holding a crooked staff with a glowing amber ember lantern, a black raven with glowing orange eyes perched on her shoulder"
+      },
+      "adult": {
+        "realm_name": "Scheiterhaufen",
+        "character_name": "Die Verbrannte",
+        "archetype": "Die Aschenhexe des Kults",
+        "tagline": "Riechst du das Wachs und die Asche? Gleich brennst du mit mir.",
+        "bio": "Mit einer Krone aus verkohlten Dornenzweigen und tropfenden Talgkerzen schleicht die rußgeschwärzte Hexe durch die Glut. Aus ihrem Eisengefäß stieben brennende Funken.",
+        "gravestone": "Verkohlter Dornenkranz mit tropfenden Blutkerzen",
+        "art_prompt": "Terrifying eerie dark cult witch hag emerging from swirling ash and glowing orange embers, soot-smudged pale human face, singed white hair, glowing amber eyes under a crown of blackened barbed twigs and dripping red-orange tallow candles, swinging rusted iron fire censer"
+      }
+    },
+    {
+      "id": 2,
+      "color": "blue",
+      "hex": "#3b82f6",
+      "teen": {
+        "realm_name": "Nebelforst",
+        "character_name": "Der Nebelwolf",
+        "archetype": "Der Werwolf",
+        "tagline": "Hörst du das Heulen? Dann bin ich längst hinter dir.",
+        "bio": "Bei eisigem Mondlicht streift die Bestie durch die alten Kiefern. Wer stehen bleibt, verliert mehr als nur einen Zug.",
+        "gravestone": "Heulender Wolf vor kaltem Halbmond",
+        "art_prompt": "Towering silver-furred gothic werewolf stepping out of icy blue pine fog under a full moon, gleaming pale claws and fierce amber eyes"
+      },
+      "adult": {
+        "realm_name": "Schlachtgrund",
+        "character_name": "Der Knochenhäuter",
+        "archetype": "Das Jagdbiest",
+        "tagline": "Deine Haut ist warm. Ich ziehe sie mir über.",
+        "bio": "Ein gehäutetes Raubtier mit umgedrehten Gelenken, dessen gespaltener Brustkorb wie ein zweites Gebiss zuschnappt. Es hinterlässt eine Spur aus Blut und Kieferknochen.",
+        "gravestone": "Gehäuteter Bestienschädel mit zackigem Geweih",
+        "art_prompt": "Skinless sinew-stripped monstrous hound predator standing on frost-crusted bloodstained stones, inverted jagged limbs, elongated ribcage splitting open like secondary jaws, dripping crimson blood under cold blue moonlight"
+      }
+    },
+    {
+      "id": 3,
+      "color": "yellow",
+      "hex": "#eab308",
+      "teen": {
+        "realm_name": "Sandgruft",
+        "character_name": "Gruftkönig Ramseth",
+        "archetype": "Die Mumie",
+        "tagline": "Wer mein Siegel bricht, gehört für tausend Jahre dem Sand.",
+        "bio": "In verwitterte Goldbinden gehüllt, wandelt der alte Grabwächter ruhelos umher – und nimmt jeden Grabräuber mit hinab.",
+        "gravestone": "Geflügelte Totenmaske mit goldenem Skarabäus",
+        "art_prompt": "Ancient bandaged gothic tomb king draped in tarnished ochre linen and cracked gold funerary mask, glowing eyes, clutching a cursed golden scarab in swirling sand"
+      },
+      "adult": {
+        "realm_name": "Beinhaus",
+        "character_name": "Der Eingemauerte",
+        "archetype": "Der Knochenpriester",
+        "tagline": "Ziegel für Ziegel – drinnen ist noch Platz für dich.",
+        "bio": "Lebendig hinter Gruftziegeln verscharrt, riss er sich mit bloßen Knochen frei. Rostiger Eisendraht spannt sein Grinsen auf, während schwarzer Eiter aus den Rissen tropft.",
+        "gravestone": "Drahtvernähter Schädel zwischen zerbrochenen Gruftziegeln",
+        "art_prompt": "Desiccated mummified crypt zealot bursting out of a broken stone tomb wall, rusted iron wire stitching his jaw into a wide grotesque grin, black ichor weeping through brittle yellow parchment skin, clutching a severed skeletal reliquary hand"
+      }
+    },
+    {
+      "id": 4,
+      "color": "red",
+      "hex": "#ef4444",
+      "teen": {
+        "realm_name": "Blutsaal",
+        "character_name": "Gräfin Vespera",
+        "archetype": "Die Vampir-Lady",
+        "tagline": "Schönheit vergeht – doch mein Durst ist ewig.",
+        "bio": "In zerschlissenem Purpursamt gleitet Vespera durch den zerfallenen Ballsaal. Wer ihr zu nah kommt, spürt nur noch Kälte am Hals.",
+        "gravestone": "Fledermauswappen über einem silbernen Kelch",
+        "art_prompt": "Regal gothic vampire countess in tattered crimson velvet standing in a candlelit ruined ballroom, pale silver skin, sharp fangs, dark bats swirling around her"
+      },
+      "adult": {
+        "realm_name": "Adergewölbe",
+        "character_name": "Die Blutbraut",
+        "archetype": "Das Aderweib",
+        "tagline": "Bis dass der Tod uns scheidet? Mein Schatz, der Tod fängt erst an.",
+        "bio": "Ihr Spitzenschleier trieft vor schwerem, geronnenem Blut. Die linke Hälfte ihres Gesichts ist zerbrochenes Porzellan, darunter rohes Muskelfleisch und eine rostige Brautschere.",
+        "gravestone": "Zersprungene Brautmaske, aus der Blut in einen Kelch tropft",
+        "art_prompt": "Horrifying spectral bride in a blood-soaked tattered lace wedding veil, half her face a shattered porcelain mask revealing flayed crimson muscle and glistening jagged teeth, holding rusted blood-dripping iron shears in a crimson-lit vault"
+      }
+    },
+    {
+      "id": 5,
+      "color": "green",
+      "hex": "#22c55e",
+      "teen": {
+        "realm_name": "Moorfriedhof",
+        "character_name": "Moorwächter Jakob",
+        "archetype": "Der Untote",
+        "tagline": "Ein frisches Grab ist immer schnell geschaufelt, Freundchen!",
+        "bio": "Mit schiefem Hut, eiserner Schaufel und irrlichterndem Grinsen hebt Jakob Gräber für all jene aus, die zu langsam würfeln.",
+        "gravestone": "Gekreuzte Grabschaufel und krumme Laterne",
+        "art_prompt": "Grinning moss-covered gothic graveyard revenant rising from emerald swamp mist, battered bowler hat, rusted iron spade over shoulder, glowing green will-o-the-wisps floating around him"
+      },
+      "adult": {
+        "realm_name": "Leichengrube",
+        "character_name": "Das Leichengeflecht",
+        "archetype": "Die Moor-Ausgeburt",
+        "tagline": "Wir sind schon zu fünft unter diesem Schlamm – komm dazu!",
+        "bio": "Aufgedunsen, durchnässt und von bleichen Pilzen und Sumpfwurzeln durchwuchert kriecht es aus der Grube. Aus seinen nassen Lumpen greifen fremde bleiche Hände nach jedem Schritt.",
+        "gravestone": "Von Sumpfwurzeln umklammerte bleiche Hände",
+        "art_prompt": "Grotesque waterlogged swamp-plague horror abomination rising from toxic emerald bog mist, fleshy pale bloated humanoid wrapped in soaked burlap and marsh roots, ghostly mushrooms, wide staring milky cataract eyes, extra pale clutching hands pushing through wet rags"
+      }
+    }
+  ],
+  "host_phases": [
+    {
+      "phase": 1,
+      "pct_high": 100,
+      "pct_low": 70,
+      "title": "Der Empfang (Im Mantel)",
+      "teen": {
+        "name": "Der Nachtwächter",
+        "look": "Gehörnter Gruftwächter tief in einen schweren, zerfetzten dunklen Mantel gehüllt – gewaltige geschwungene Hörner ragen über die Kapuze, glühende Augen und 6 farbige Schlüssel am Ring",
+        "sample_line": "Willkommen in meiner Nacht! Wer nicht spurt, landet schneller im Loch, als er ‚Gnade‘ flüstern kann!"
+      },
+      "adult": {
+        "name": "Der Gehörnte Wächter",
+        "look": "Dämonische Krampus-Gestalt zu Beginn tief in einen bodenlangen, zerfetzten schwarzen Mantel gehüllt – nur die gigantischen geriffelten Hörner, glühend rote Augen, zottiger Bart und die Eisenkette mit 6 Schlüsseln treten hervor",
+        "sample_line": "Eure Angst riecht frisch. Noch trage ich meinen Mantel – doch die Uhr läuft bereits gegen euch."
+      }
+    },
+    {
+      "phase": 2,
+      "pct_high": 70,
+      "pct_low": 40,
+      "title": "Die Jagd (Der Mantel fällt)",
+      "teen": {
+        "name": "Der Nachtwächter",
+        "look": "Die Kapuze fällt zurück – breite dunkle Schultern, knurrendes gehörntes Gesicht im kalten blauen Nebel",
+        "sample_line": "Zu langsam, ihr kleinen Maden! Nummer X – antworte mir sofort!"
+      },
+      "adult": {
+        "name": "Der Gehörnte Wächter",
+        "look": "Er wirft den schweren schwarzen Mantel von seinen massigen, dunkel behaarten Dämonenschultern; Reißzähne blitzen, rote Glut steigt von unten empor",
+        "sample_line": "Stillgestanden! Wer jetzt zuckt, den schleife ich persönlich ins Schwarze Loch!"
+      }
+    },
+    {
+      "phase": 3,
+      "pct_high": 40,
+      "pct_low": 15,
+      "title": "Der Zorn (Entfesselt)",
+      "teen": {
+        "name": "Der Nachtwächter",
+        "look": "Der Mantel flattert in Fetzen im Sturm, die Augen lodern feuerrot, Blitze zucken hinter der Pforte",
+        "sample_line": "Die Hälfte der Nacht ist tot! Her mit euren Schlüsseln!"
+      },
+      "adult": {
+        "name": "Der Gehörnte Wächter",
+        "look": "In zerrissenem Mantel beugt sich die riesige gehörnte Bestie brüllend nach vorn, Klauen ausgestreckt zwischen eisigem Nebel und lodernden Flammen",
+        "sample_line": "Hört ihr die Ketten rasseln? Eure Zeit verbrennt Sekunde um Sekunde!"
+      }
+    },
+    {
+      "phase": 4,
+      "pct_high": 15,
+      "pct_low": 0,
+      "title": "Die letzte Stunde (Ohne Mantel)",
+      "teen": {
+        "name": "Der Nachtwächter",
+        "look": "Vollständige gehörnte Schattengestalt im lodernden Gruftfeuer, füllt die gesamte Pforte aus",
+        "sample_line": "Gleich schlägt es Null! Niemand entkommt meiner Nachtwache!"
+      },
+      "adult": {
+        "name": "Der Gehörnte Wächter",
+        "look": "Der Mantel ist fort – der kolossale, entfesselte gehörnte Dämon füllt den gesamten Bildschirm in Flammen und Abgrundnebel",
+        "sample_line": "NULL! Die Pforte schließt sich – und diese Nacht gehört für immer mir!"
+      }
+    }
+  ],
+  "fate_cards": [
+    {
+      "id": "fate_01",
+      "kind": "escape_black_hole",
+      "keep": true,
+      "pass_after": "discard",
+      "teen": {
+        "title": "Befreit",
+        "text": "Mit dieser Karte entkommst du sofort aus dem Schwarzen Loch.",
+        "scene": "A glowing silver skeleton key unlocking an iron cellar grate as ethereal mist clears"
+      },
+      "adult": {
+        "title": "Aus der Grube gekrochen",
+        "text": "Reiß dich aus dem Schwarzen Loch frei – blutig, aber wieder im Spiel.",
+        "scene": "Bloody scraped hands clawing up out of a dark bone-filled pit into harsh candlelight"
+      }
+    },
+    {
+      "id": "fate_02",
+      "kind": "escape_black_hole",
+      "keep": true,
+      "pass_after": "discard",
+      "teen": {
+        "title": "Spalt im Dunkel",
+        "text": "Mit dieser Karte entkommst du sofort aus dem Schwarzen Loch.",
+        "scene": "A thin beam of moonlight breaking through a cracked crypt stone door"
+      },
+      "adult": {
+        "title": "Riss im Fleisch",
+        "text": "Mit dieser Karte befreist du dich sofort aus dem Schwarzen Loch.",
+        "scene": "A rusted surgical saw cutting through thick iron prison chains splattered with blood"
+      }
+    },
+    {
+      "id": "fate_03",
+      "kind": "escape_black_hole",
+      "keep": true,
+      "pass_after": "right",
+      "teen": {
+        "title": "Befreit II",
+        "text": "Du entkommst dem Schwarzen Loch. Gib die Karte danach deinem rechten Nachbarn.",
+        "scene": "Two lantern-lit hands passing a glowing rope over a dark stone abyss"
+      },
+      "adult": {
+        "title": "Blutige Flucht",
+        "text": "Entkomme dem Schwarzen Loch und reiche diese Karte danach nach rechts weiter.",
+        "scene": "A blood-soaked knotted rope hanging out of an abyssal pit with a severed finger tied to the knot"
+      }
+    },
+    {
+      "id": "fate_04",
+      "kind": "immunity",
+      "keep": true,
+      "pass_after": "left",
+      "teen": {
+        "title": "Schutzsiegel",
+        "text": "Wehre jederzeit eine Strafe ab. Gib die Karte danach deinem linken Nachbarn.",
+        "scene": "An ancient glowing ward amulet deflecting purple shadow lightning on a stone altar"
+      },
+      "adult": {
+        "title": "Knochentalisman",
+        "text": "Wehre jederzeit eine Strafe ab. Gib die Karte danach deinem linken Nachbarn.",
+        "scene": "A grisly talisman made of wired finger bones and crimson wax deflecting a rusted cleaver"
+      }
+    },
+    {
+      "id": "fate_05",
+      "kind": "counter_steal",
+      "target_realm": 0,
+      "keep": true,
+      "secret": true,
+      "teen": {
+        "title": "Spiegeltrick (Geheim)",
+        "text": "Nicht vorlesen! Will dir Spukkind Lotta einen Schlüssel stehlen, dreh den Spieß um: Behalte deinen und nimm ihr einen weg!",
+        "scene": "A hand mirror shattering to reflect a startled ghostly shadow backwards"
+      },
+      "adult": {
+        "title": "Zersplittertes Porzellan (Geheim)",
+        "text": "Nicht vorlesen! Greift die Puppenmutter nach deinem Schlüssel, zerschmetterst du ihren Griff – behalte deinen und reiß ihr einen weg!",
+        "scene": "A cracked porcelain doll hand pinned to a bloody wooden board by a heavy iron spike"
+      }
+    },
+    {
+      "id": "fate_06",
+      "kind": "counter_steal",
+      "target_realm": 1,
+      "keep": true,
+      "secret": true,
+      "teen": {
+        "title": "Kalte Asche (Geheim)",
+        "text": "Nicht vorlesen! Will dir Aschenhexe Maren einen Schlüssel stehlen, behalte deinen und nimm ihr stattdessen einen weg!",
+        "scene": "A sudden bucket of icy water dousing an orange witch lantern in clouds of steam"
+      },
+      "adult": {
+        "title": "Erstickte Glut (Geheim)",
+        "text": "Nicht vorlesen! Will dir die Verbrannte einen Schlüssel entreißen, behalte deinen und brich ihr einen aus den verkohlten Fingern!",
+        "scene": "Dark blood pouring over glowing charred embers and a blackened skeletal wrist"
+      }
+    },
+    {
+      "id": "fate_07",
+      "kind": "counter_steal",
+      "target_realm": 2,
+      "keep": true,
+      "secret": true,
+      "teen": {
+        "title": "Silberfalle (Geheim)",
+        "text": "Nicht vorlesen! Will dir der Nebelwolf einen Schlüssel stehlen, behalte deinen und schnapp dir einen von ihm!",
+        "scene": "A silver snare trap snapping shut in blue moonlit fog"
+      },
+      "adult": {
+        "title": "Bärenfalle (Geheim)",
+        "text": "Nicht vorlesen! Greift der Knochenhäuter nach deinem Schlüssel, schnappt die Falle zu – behalte deinen und nimm ihm einen weg!",
+        "scene": "A rusted iron bear trap clamping down on a bloody bone-white claw on wet basalt"
+      }
+    },
+    {
+      "id": "fate_08",
+      "kind": "counter_steal",
+      "target_realm": 3,
+      "keep": true,
+      "secret": true,
+      "teen": {
+        "title": "Lose Binden (Geheim)",
+        "text": "Nicht vorlesen! Will dir Gruftkönig Ramseth einen Schlüssel stehlen, behalte deinen und nimm ihm einen weg!",
+        "scene": "Unraveling golden mummy bandages tangling around a tomb key in swirling sand"
+      },
+      "adult": {
+        "title": "Gerissener Draht (Geheim)",
+        "text": "Nicht vorlesen! Will dir der Eingemauerte einen Schlüssel nehmen, behalte deinen und reiß ihm einen aus der Gruft!",
+        "scene": "Snapped bloody iron wire coiled around broken crypt bricks and a tarnished key"
+      }
+    },
+    {
+      "id": "fate_09",
+      "kind": "counter_steal",
+      "target_realm": 4,
+      "keep": true,
+      "secret": true,
+      "teen": {
+        "title": "Knoblauchkranz (Geheim)",
+        "text": "Nicht vorlesen! Will dir Gräfin Vespera einen Schlüssel stehlen, behalte deinen und nimm ihr einen weg!",
+        "scene": "A silver mirror and braided garlic glowing against a retreating crimson shadow"
+      },
+      "adult": {
+        "title": "Holzpflock (Geheim)",
+        "text": "Nicht vorlesen! Greift die Blutbraut nach deinem Schlüssel, treibst du sie zurück – behalte deinen und nimm ihr einen weg!",
+        "scene": "A blood-drenched jagged wooden stake driven through a torn red lace wedding veil"
+      }
+    },
+    {
+      "id": "fate_10",
+      "kind": "counter_steal",
+      "target_realm": 5,
+      "keep": true,
+      "secret": true,
+      "teen": {
+        "title": "Schaufelbruch (Geheim)",
+        "text": "Nicht vorlesen! Will dir Moorwächter Jakob einen Schlüssel stehlen, behalte deinen und nimm ihm einen weg!",
+        "scene": "A broken wooden grave shovel lying in glowing green bog mist beside a key"
+      },
+      "adult": {
+        "title": "Aufgetrennte Naht (Geheim)",
+        "text": "Nicht vorlesen! Will dir das Leichengeflecht einen Schlüssel rauben, behalte deinen und reiß ihm einen aus den Rippen!",
+        "scene": "A rusted scalpel slicing open thick black surgical stitches oozing dark green bile"
+      }
+    },
+    {
+      "id": "fate_11",
+      "kind": "social_startle_steal_key",
+      "keep": true,
+      "secret": true,
+      "social": true,
+      "teen": {
+        "title": "BUH! (Geheim)",
+        "text": "Nicht vorlesen! Wenn du einen Mitspieler im Raum richtig erschreckst, darfst du ihm sofort einen Schlüssel wegnehmen!",
+        "scene": "A playful shadowy phantom jumping out behind a velvet curtain in a candlelit parlor"
+      },
+      "adult": {
+        "title": "TODESSCHREI! (Geheim)",
+        "text": "Nicht vorlesen! Wenn ein Mitspieler im Raum durch deinen Schrei zusammenzuckt, reißt du ihm sofort einen Schlüssel weg!",
+        "scene": "A screaming pale face lunging out of pitch-black darkness inches from a flickering match"
+      }
+    },
+    {
+      "id": "fate_12",
+      "kind": "gravestone_steal_time",
+      "target_realm": 0,
+      "keep": true,
+      "teen": {
+        "title": "Spiegelgeflüster",
+        "text": "Landet Spukkind Lotta auf deinem Grabstein, gehören alle ihre Zeitkarten dir.",
+        "scene": "Floating hourglass cards drifting out of a violet mirror toward a gravestone"
+      },
+      "adult": {
+        "title": "Puppenfalle",
+        "text": "Betritt die Puppenmutter deinen Grabstein, entreißt du ihr alle Zeitkarten.",
+        "scene": "Porcelain doll arms snared in barbed wire across a bloodied tombstone"
+      }
+    },
+    {
+      "id": "fate_13",
+      "kind": "gravestone_steal_time",
+      "target_realm": 1,
+      "keep": true,
+      "teen": {
+        "title": "Hexenfluch",
+        "text": "Landet Aschenhexe Maren auf deinem Grabstein, gehören alle ihre Zeitkarten dir.",
+        "scene": "Orange embers swirling around stolen clock cards on a mossy headstone"
+      },
+      "adult": {
+        "title": "Aschenraub",
+        "text": "Betritt die Verbrannte deinen Grabstein, raubst du ihr alle Zeitkarten.",
+        "scene": "Smoldering blackened cards pinned beneath a scorched iron chain on a grave slab"
+      }
+    },
+    {
+      "id": "fate_14",
+      "kind": "gravestone_steal_time",
+      "target_realm": 2,
+      "keep": true,
+      "teen": {
+        "title": "Wolfsgeheul",
+        "text": "Landet der Nebelwolf auf deinem Grabstein, gehören alle ihre/seine Zeitkarten dir.",
+        "scene": "Deep claw marks scratched across a frosty blue gravestone scattered with clock cards"
+      },
+      "adult": {
+        "title": "Blutspur am Grab",
+        "text": "Betritt der Knochenhäuter deinen Grabstein, gehören alle seine Zeitkarten dir.",
+        "scene": "A trail of crimson blood and torn cartilage leading across a frost-cracked tomb"
+      }
+    },
+    {
+      "id": "fate_15",
+      "kind": "gravestone_steal_time",
+      "target_realm": 3,
+      "keep": true,
+      "teen": {
+        "title": "Sanduhr der Gruft",
+        "text": "Landet Gruftkönig Ramseth auf deinem Grabstein, gehören alle seine Zeitkarten dir.",
+        "scene": "Golden sand pouring over a cracked pocket watch on an ochre stone grave"
+      },
+      "adult": {
+        "title": "Gruftgebet",
+        "text": "Betritt der Eingemauerte deinen Grabstein, nimmst du ihm alle Zeitkarten ab.",
+        "scene": "Bony wired fingers clutching a cracked bloodstained pocket watch in crypt dust"
+      }
+    },
+    {
+      "id": "fate_16",
+      "kind": "gravestone_steal_time",
+      "target_realm": 4,
+      "keep": true,
+      "teen": {
+        "title": "Mitternachtsbiss",
+        "text": "Landet Gräfin Vespera auf deinem Grabstein, gehören alle ihre Zeitkarten dir.",
+        "scene": "Bats swooping down over a crimson gravestone to snatch glowing time cards"
+      },
+      "adult": {
+        "title": "Aderlass am Stein",
+        "text": "Betritt die Blutbraut deinen Grabstein, entreißt du ihr alle Zeitkarten.",
+        "scene": "Fresh crimson blood pooling over an inscribed marble tombstone and cracked hourglass"
+      }
+    },
+    {
+      "id": "fate_17",
+      "kind": "gravestone_steal_time",
+      "target_realm": 5,
+      "keep": true,
+      "teen": {
+        "title": "Moornebel",
+        "text": "Landet Moorwächter Jakob auf deinem Grabstein, gehören alle seine Zeitkarten dir.",
+        "scene": "Green swamp mist curling around a lantern and stolen cards on a sunken grave"
+      },
+      "adult": {
+        "title": "Leichenfledderer",
+        "text": "Betritt das Leichengeflecht deinen Grabstein, plünderst du alle seine Zeitkarten.",
+        "scene": "Rotting green-lit grave soil torn open with iron hooks gripping clock cards"
+      }
+    },
+    {
+      "id": "fate_18",
+      "kind": "number_bonus_turns",
+      "player_number": 1,
+      "turns": 1,
+      "teen": {
+        "title": "Glück gehabt (#1)",
+        "text": "Wenn du die Nummer 1 bist, erhältst du 1 freien Zug!",
+        "scene": "A glowing numeral one carved on a lucky silver stone"
+      },
+      "adult": {
+        "title": "Blutglück (#1)",
+        "text": "Bist du Nummer 1, gönnt dir die Finsternis 1 freien Zug.",
+        "scene": "A single bloody tally mark scratched into wet obsidian stone"
+      }
+    },
+    {
+      "id": "fate_19",
+      "kind": "number_bonus_turns",
+      "player_number": 2,
+      "turns": 2,
+      "teen": {
+        "title": "Glück gehabt (#2)",
+        "text": "Wenn du die Nummer 2 bist, erhältst du 2 freie Züge!",
+        "scene": "Two glowing candle flames illuminating a dark stone path"
+      },
+      "adult": {
+        "title": "Blutglück (#2)",
+        "text": "Bist du Nummer 2, hetzt du mit 2 freien Zügen weiter.",
+        "scene": "Two deep bloody claw gouges across an altar slab"
+      }
+    },
+    {
+      "id": "fate_20",
+      "kind": "number_bonus_turns",
+      "player_number": 3,
+      "turns": 3,
+      "teen": {
+        "title": "Ziemliches Glück (#3)",
+        "text": "Wenn du die Nummer 3 bist, erhältst du 3 freie Züge!",
+        "scene": "Three spectral dice floating in warm amber moonlight"
+      },
+      "adult": {
+        "title": "Fieberhetze (#3)",
+        "text": "Bist du Nummer 3, rasen deine Schritte: 3 freie Züge!",
+        "scene": "Three severed bone dice rolling across dark crimson stone"
+      }
+    },
+    {
+      "id": "fate_21",
+      "kind": "number_bonus_turns",
+      "player_number": 4,
+      "turns": 4,
+      "teen": {
+        "title": "Ziemliches Glück (#4)",
+        "text": "Wenn du die Nummer 4 bist, erhältst du 4 freie Züge!",
+        "scene": "Four glowing rune lanterns lighting a shortcut bridge"
+      },
+      "adult": {
+        "title": "Blutrausch (#4)",
+        "text": "Bist du Nummer 4, treibt dich der Rausch voran: 4 freie Züge!",
+        "scene": "Four bloody bootprints sprinting along a wet stone crypt corridor"
+      }
+    },
+    {
+      "id": "fate_22",
+      "kind": "number_bonus_turns",
+      "player_number": 5,
+      "turns": 5,
+      "teen": {
+        "title": "Riesenglück (#5)",
+        "text": "Wenn du die Nummer 5 bist, erhältst du 5 freie Züge!",
+        "scene": "Five golden spectral keys orbiting a glowing moonlit chalice"
+      },
+      "adult": {
+        "title": "Unheiliger Segen (#5)",
+        "text": "Bist du Nummer 5, gehört die Nacht dir: 5 freie Züge!",
+        "scene": "Five blackened ritual candles blazing crimson over an open iron gate"
+      }
+    },
+    {
+      "id": "fate_23",
+      "kind": "number_bonus_turns",
+      "player_number": 6,
+      "turns": 6,
+      "teen": {
+        "title": "Riesenglück (#6)",
+        "text": "Wenn du die Nummer 6 bist, erhältst du 6 freie Züge!",
+        "scene": "Six swirling spirit trails racing around an ancient stone circle"
+      },
+      "adult": {
+        "title": "Pakt des Bösen (#6)",
+        "text": "Bist du Nummer 6, bricht die Hölle los: 6 freie Züge!",
+        "scene": "Six cracked skulls arranged in a blazing crimson pentagram on wet stone"
+      }
+    },
+    {
+      "id": "fate_24",
+      "kind": "all_return_realm_key",
+      "target_realm": 0,
+      "skip_if_missing": 2,
+      "teen": {
+        "title": "Lila Schlüssel zurück",
+        "text": "Jeder legt 1 lila Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "A violet key vanishing back into a cracked mirror frame"
+      },
+      "adult": {
+        "title": "Tribut des Puppenkellers",
+        "text": "Jeder opfert 1 lila Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "A violet key dragged into a dark hole by pale porcelain fingers"
+      }
+    },
+    {
+      "id": "fate_25",
+      "kind": "all_return_realm_key",
+      "target_realm": 1,
+      "skip_if_missing": 2,
+      "teen": {
+        "title": "Oranger Schlüssel zurück",
+        "text": "Jeder legt 1 orangen Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "An amber iron key melting back into glowing witch embers"
+      },
+      "adult": {
+        "title": "Tribut des Scheiterhaufens",
+        "text": "Jeder opfert 1 orangen Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "A white-hot glowing key dropped onto smoking charred bones"
+      }
+    },
+    {
+      "id": "fate_26",
+      "kind": "all_return_realm_key",
+      "target_realm": 2,
+      "skip_if_missing": 2,
+      "teen": {
+        "title": "Blauer Schlüssel zurück",
+        "text": "Jeder legt 1 blauen Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "A frost-covered blue key sinking back into icy pine mist"
+      },
+      "adult": {
+        "title": "Tribut des Schlachtgrunds",
+        "text": "Jeder opfert 1 blauen Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "A frostbitten blue key resting inside a split animal ribcage in bloodstained snow"
+      }
+    },
+    {
+      "id": "fate_27",
+      "kind": "all_return_realm_key",
+      "target_realm": 3,
+      "skip_if_missing": 2,
+      "teen": {
+        "title": "Gelber Schlüssel zurück",
+        "text": "Jeder legt 1 gelben Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "A golden tomb key slipping beneath shifting desert crypt sand"
+      },
+      "adult": {
+        "title": "Tribut des Beinhauses",
+        "text": "Jeder opfert 1 gelben Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "A yellowed bone key sealed behind wet mortar and cracked skulls"
+      }
+    },
+    {
+      "id": "fate_28",
+      "kind": "all_return_realm_key",
+      "target_realm": 4,
+      "skip_if_missing": 2,
+      "teen": {
+        "title": "Roter Schlüssel zurück",
+        "text": "Jeder legt 1 roten Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "A ruby key carried away by bats into a red gothic archway"
+      },
+      "adult": {
+        "title": "Bluttribut",
+        "text": "Jeder opfert 1 roten Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "A crimson key sinking deep into an overflowing iron basin of thick dark blood"
+      }
+    },
+    {
+      "id": "fate_29",
+      "kind": "all_return_realm_key",
+      "target_realm": 5,
+      "skip_if_missing": 2,
+      "teen": {
+        "title": "Grüner Schlüssel zurück",
+        "text": "Jeder legt 1 grünen Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "An emerald key sinking into bubbling mossy graveyard mist"
+      },
+      "adult": {
+        "title": "Tribut der Leichengrube",
+        "text": "Jeder opfert 1 grünen Schlüssel zurück aufs Brett. Wer keinen hat, setzt 2 Züge aus.",
+        "scene": "A tarnished green key swallowed by dark oozing plague mud and writhing worms"
+      }
+    },
+    {
+      "id": "fate_30",
+      "kind": "number_roulette",
+      "picker": "right",
+      "variant": 1,
+      "teen": {
+        "title": "Nummer wählen I",
+        "text": "Dein rechter Nachbar wählt 1–6: 1 Schwarzes Loch · 2 Ungerade würfeln · 3 Zum Grabstein · 4 Links Schlüssel stehlen · 5 1× aussetzen · 6 1 Schlüssel zurück.",
+        "scene": "A shadowy fortune wheel with six carved stone skulls spinning in candlelight"
+      },
+      "adult": {
+        "title": "Schlachtlotterie I",
+        "text": "Dein rechter Nachbar nennt eine Zahl 1–6 – das Schicksal vollstreckt das Urteil an diesem Opfer!",
+        "scene": "A blood-spattered rusted iron torture wheel with six bone spikes"
+      }
+    },
+    {
+      "id": "fate_31",
+      "kind": "number_roulette",
+      "picker": "left",
+      "variant": 2,
+      "teen": {
+        "title": "Nummer wählen II",
+        "text": "Dein linker Nachbar wählt 1–6: 1 2× aussetzen · 2 Schwarzes Loch · 3 Schlüssel stehlen · 4 Schlüssel zurück · 5 Zum Grabstein · 6 Eigene Zahl für 1 Schlüssel würfeln.",
+        "scene": "Six ominous stone doors numbered by flickering lantern flames"
+      },
+      "adult": {
+        "title": "Schlachtlotterie II",
+        "text": "Dein linker Nachbar nennt 1–6 – der Auserkorene zahlt den Preis!",
+        "scene": "Six hanging meat hooks dangling over dark basalt stone under flickering red light"
+      }
+    },
+    {
+      "id": "fate_32",
+      "kind": "number_roulette",
+      "picker": "right",
+      "variant": 3,
+      "teen": {
+        "title": "Nummer wählen III",
+        "text": "Dein rechter Nachbar wählt 1–6: 1 Zum entferntesten Duellfeld · 2 W6 Züge aussetzen · 3 Zum nächsten Grabstein links · 4 W6 freie Züge · 5 Schwarzes Loch · 6 Schlüssel stehlen.",
+        "scene": "A cursed hourglass balanced on six bone dice over a gothic altar"
+      },
+      "adult": {
+        "title": "Schlachtlotterie III",
+        "text": "Dein rechter Nachbar nennt 1–6 – Gnade gibt es nur für die Glücklichen!",
+        "scene": "Six bloody iron keys suspended over a glowing abyssal furnace"
+      }
+    },
+    {
+      "id": "fate_33",
+      "kind": "burn_keys_each_player",
+      "teen": {
+        "title": "Schlüsselraub",
+        "text": "Nimm jedem Mitspieler 1 Schlüssel weg und entferne diese Schlüssel aus dem Spiel.",
+        "scene": "A ghostly shadow hand sweeping iron keys into a bottomless stone well"
+      },
+      "adult": {
+        "title": "Ausgeplündert",
+        "text": "Reiß jedem Mitspieler 1 Schlüssel aus den Fingern und vernichte ihn für immer.",
+        "scene": "A blood-caked iron gauntlet crushing rusted keys into shattered splinters"
+      }
+    },
+    {
+      "id": "fate_34",
+      "kind": "burn_keys_each_realm",
+      "teen": {
+        "title": "Versiegelt",
+        "text": "Entferne aus jedem der 6 Bereiche 1 Schlüssel dauerhaft aus dem Spiel.",
+        "scene": "Six glowing padlocks snapping shut over stone coffers in the dark"
+      },
+      "adult": {
+        "title": "Verriegelte Gruft",
+        "text": "Vernichte aus jedem der 6 Bereiche 1 Schlüssel dauerhaft aus dem Vorrat.",
+        "scene": "Six keys melting into pools of molten iron and blood on an obsidian slab"
+      }
+    },
+    {
+      "id": "fate_35",
+      "kind": "return_one_player_key",
+      "teen": {
+        "title": "Verloren!",
+        "text": "Nimm einem beliebigen Mitspieler 1 Schlüssel weg und lege ihn zurück aufs Brett.",
+        "scene": "A lantern key tumbling from a startled traveler's cloak into mossy leaves"
+      },
+      "adult": {
+        "title": "Abgetrennt",
+        "text": "Reiß einem beliebigen Mitspieler 1 Schlüssel weg und wirf ihn zurück aufs Brett.",
+        "scene": "A rusted key slipping from a pale severed hand onto blood-slick stone"
+      }
+    },
+    {
+      "id": "fate_36",
+      "kind": "curse_plague",
+      "keep": true,
+      "teen": {
+        "title": "Die Seuche",
+        "text": "Infiziert! Du darfst nicht mehr fliegen und nur mit 1 Würfel ziehen. Heile dich, indem du auf demselben Stein wie ein Mitspieler landest und sie weitergibst.",
+        "scene": "Swirling sickly green fog clinging to a cracked apothecary bottle on wet stone"
+      },
+      "adult": {
+        "title": "Blutpest",
+        "text": "Verseucht! Kein Fliegen, nur 1 Würfel. Nur wer einen anderen berührt (gleiches Feld), schmiert ihm die Pest weiter.",
+        "scene": "Oozing black boils and crimson-stained medical bandages on a dark stone table"
+      }
+    },
+    {
+      "id": "fate_37",
+      "kind": "curse_no_fly_right",
+      "keep": true,
+      "teen": {
+        "title": "Abgestürzt",
+        "text": "Dein rechter Nachbar verliert seine Macht zu fliegen und darf für den Rest des Spiels keine Flugfelder nutzen.",
+        "scene": "A dark stone gargoyle wing cracked and fallen onto mossy paving stones"
+      },
+      "adult": {
+        "title": "Gestutzte Flügel",
+        "text": "Dein rechter Nachbar verliert seine Flügel – keine Flugfelder mehr bis zum Ende der Nacht!",
+        "scene": "Torn bloody raven wings nailed to a rotting black wooden post"
+      }
+    },
+    {
+      "id": "fate_38",
+      "kind": "bounty_mark",
+      "keep": true,
+      "teen": {
+        "title": "Harte Strafe",
+        "text": "Markiere einen Mitspieler deiner Wahl: Jeder, der ihm Schaden zufügt, erhält 1 freien Zug!",
+        "scene": "A glowing crimson hunter's sigil burned onto a stone doorway"
+      },
+      "adult": {
+        "title": "Blutjagd",
+        "text": "Brande einen Mitspieler deiner Wahl als Freiwild: Jeder, der ihn verletzt oder bestiehlt, erhält 1 freien Zug!",
+        "scene": "A glowing hot iron brand scorching a jagged mark into dark leather and blood"
+      }
+    },
+    {
+      "id": "fate_39",
+      "kind": "pass_black_key_inner",
+      "keep": true,
+      "teen": {
+        "title": "Der Fluch",
+        "text": "Hast du den schwarzen Schlüssel, gib ihn einem Spieler auf dem inneren Rundweg!",
+        "scene": "A smoking black iron skull-key flying across a circular stone bridge"
+      },
+      "adult": {
+        "title": "Schwarzes Mal",
+        "text": "Trägst du den schwarzen Schlüssel, zwinge ihn sofort einem Spieler auf dem inneren Rundweg auf!",
+        "scene": "A barbed black iron key dripping black tar hurled across bone-lined stones"
+      }
+    },
+    {
+      "id": "fate_40",
+      "kind": "all_to_duel",
+      "teen": {
+        "title": "Duell-Ruf",
+        "text": "Alle Spieler ziehen sofort gegen den Uhrzeigersinn auf das Duellfeld ihres Bereichs und dürfen sich sofort duellieren.",
+        "scene": "Two crossed antique rapiers gleaming under dramatic moonlit lightning"
+      },
+      "adult": {
+        "title": "Blutarena",
+        "text": "Alle Spieler werden auf das Duellfeld ihres Bereichs geschleift – sofortige Duelle um Leben und Schlüssel!",
+        "scene": "Two jagged blood-drenched butcher blades crossed over a pile of skulls"
+      }
+    },
+    {
+      "id": "fate_41",
+      "kind": "left_neighbors_duel",
+      "teen": {
+        "title": "Wurm gegen Wurm",
+        "text": "Die beiden links neben dir sitzenden Spieler müssen sich sofort duellieren!",
+        "scene": "Two ghostly silhouettes clashing swords inside a ring of flickering lanterns"
+      },
+      "adult": {
+        "title": "Fleisch gegen Fleisch",
+        "text": "Die beiden links neben dir sitzenden Spieler zerfleischen sich sofort im Duell!",
+        "scene": "Two rusted bone daggers clashing in a shower of sparks and dark blood"
+      }
+    },
+    {
+      "id": "fate_42",
+      "kind": "right_and_left",
+      "teen": {
+        "title": "Rechts & Links",
+        "text": "Dein linker Nachbar wird ins nächste Schwarze Loch verbannt; dein rechter kehrt zu seinem Grabstein zurück.",
+        "scene": "A forked shadow crossroads splitting toward a swirling vortex and a lonely tombstone"
+      },
+      "adult": {
+        "title": "Zerrissen",
+        "text": "Dein linker Nachbar stürzt ins nächste Schwarze Loch; dein rechter wird zurück auf seinen Grabstein geschleift.",
+        "scene": "Two rusted chains pulling in opposite directions over a blood-soaked crypt floor"
+      }
+    },
+    {
+      "id": "fate_43",
+      "kind": "banish_any",
+      "teen": {
+        "title": "Fiese Sache",
+        "text": "Schicke einen beliebigen Mitspieler sofort ins nächste Schwarze Loch.",
+        "scene": "A trapdoor swinging open beneath dark flagstones into a violet void"
+      },
+      "adult": {
+        "title": "Hinab in die Grube",
+        "text": "Stoße einen beliebigen Mitspieler gnadenlos ins nächste Schwarze Loch!",
+        "scene": "A gaping dark abyss lined with jagged bone teeth swallowing a flickering lantern"
+      }
+    },
+    {
+      "id": "fate_44",
+      "kind": "banish_self",
+      "teen": {
+        "title": "Verbannt!",
+        "text": "Gehe sofort in das nächste Schwarze Loch.",
+        "scene": "A dark swirling stone whirlpool opening right beneath a startled pawn"
+      },
+      "adult": {
+        "title": "Verschlungen!",
+        "text": "Der Boden bricht auf – du fällst sofort ins nächste Schwarze Loch!",
+        "scene": "Skeletal arms bursting through cracked blood-slick stone to drag a victim down"
+      }
+    },
+    {
+      "id": "fate_45",
+      "kind": "all_back_steps",
+      "steps": 7,
+      "teen": {
+        "title": "Rückwärts!",
+        "text": "Jeder Spieler zieht mit seiner Figur 7 Felder zurück.",
+        "scene": "A giant antique clock spinning rapidly backwards in eerie blue mist"
+      },
+      "adult": {
+        "title": "Zurückgeschleift!",
+        "text": "Unsichtbare Klauen zerren alle Spieler 7 Felder rückwärts über den Stein!",
+        "scene": "Long bloody fingernail drag marks carved backward across dark stone slabs"
+      }
+    },
+    {
+      "id": "fate_46",
+      "kind": "choice_all_penalty",
+      "variant": "gravestone_or_key",
+      "teen": {
+        "title": "Qual der Wahl",
+        "text": "Alle entscheiden: Zurück zum eigenen Grabstein (und eigene Zahl würfeln) ODER 1 Schlüssel zurück aufs Brett legen.",
+        "scene": "A gothic balance scale weighing a glowing tomb key against a dark gravestone"
+      },
+      "adult": {
+        "title": "Blutige Wahl",
+        "text": "Alle wählen: Zurück zum Grabstein und um Freilassung würfeln ODER 1 Schlüssel opfern!",
+        "scene": "A rusted meat scale weighing a blood-soaked key against a cracked skull"
+      }
+    },
+    {
+      "id": "fate_47",
+      "kind": "choice_all_penalty",
+      "variant": "reveal_or_roll_keys",
+      "teen": {
+        "title": "Offene Karten",
+        "text": "Alle entscheiden: Schlüssel für den Rest des Spiels offen zeigen ODER 1 Würfel werfen und so viele Schlüssel zurücklegen.",
+        "scene": "An open iron key rack illuminated by a spotlight in a shadowy crypt"
+      },
+      "adult": {
+        "title": "Entblößt",
+        "text": "Alle wählen: Schlüssel für immer offenlegen ODER würfeln und so viele Schlüssel ins Blut werfen!",
+        "scene": "A splayed open ribcage displaying six tarnished keys under harsh white candlelight"
+      }
+    },
+    {
+      "id": "fate_48",
+      "kind": "dice_trial",
+      "variant": "two_dice_seven",
+      "teen": {
+        "title": "Beide Würfel!",
+        "text": "Wirf 2 Würfel: Bei 7 oder mehr nimmst du 1 Schlüssel; unter 7 wirst du ins Schwarze Loch verbannt!",
+        "scene": "Two ivory gothic dice tumbling over the rim of a glowing stone chasm"
+      },
+      "adult": {
+        "title": "Knochenwurf",
+        "text": "Wirf 2 Würfel: 7+ bringt dir 1 Schlüssel – unter 7 verschlingt dich das Schwarze Loch!",
+        "scene": "Two carved human-bone dice skittering across a blood-slick cliff edge"
+      }
+    },
+    {
+      "id": "fate_49",
+      "kind": "dice_trial",
+      "variant": "odd_even",
+      "teen": {
+        "title": "Ungerade oder Gerade",
+        "text": "Wirf 1 Würfel: Ungerade = 2 freie Züge! Gerade = 2 Züge aussetzen.",
+        "scene": "A single moonlit die resting half in silver light and half in deep shadow"
+      },
+      "adult": {
+        "title": "Glück oder Qual",
+        "text": "Wirf 1 Würfel: Ungerade = 2 freie Züge! Gerade = 2 Züge qualvoll aussetzen.",
+        "scene": "A blood-stained iron die split between a glowing crimson pip and cracked bone"
+      }
+    },
+    {
+      "id": "fate_50",
+      "kind": "dice_trial",
+      "variant": "roll_own_for_key",
+      "teen": {
+        "title": "Schlüsselwurf",
+        "text": "Wirf 1 Würfel: Würfelst du deine eigene Nummer, darfst du dir sofort 1 Schlüssel nehmen!",
+        "scene": "A glowing key hovering above a single lucky die on a velvet cushion"
+      },
+      "adult": {
+        "title": "Blutwürfel",
+        "text": "Wirf 1 Würfel: Triffst du deine Zahl, entreißt du der Dunkelheit sofort 1 Schlüssel!",
+        "scene": "A bone die soaking in a shallow crimson pool beside a jagged iron key"
+      }
+    }
+  ],
+  "time_cards": [
+    {
+      "id": "time_01",
+      "trigger": { "type": "at_pct", "pct": 98 },
+      "effect": "take_current_realm_key",
+      "teen": { "title": "Erster Fund", "text": "Nimm dir sofort 1 Schlüssel aus dem Bereich, in dem du gerade stehst.", "scene": "A gleaming brass key resting on damp moonlit flagstones at dusk" },
+      "adult": { "title": "Frische Beute", "text": "Reiß dir sofort 1 Schlüssel aus dem Bereich, in dem du stehst.", "scene": "A wet bloody iron key half-buried in freshly dug grave dirt" }
+    },
+    {
+      "id": "time_02",
+      "trigger": { "type": "at_pct", "pct": 96 },
+      "effect": "bonus_turns",
+      "amount": 2,
+      "teen": { "title": "Frischer Wind", "text": "Schnapp dir die Würfel! Du hast sofort 2 freie Züge.", "scene": "Swirling autumn leaves lifting two stone dice above a graveyard wall" },
+      "adult": { "title": "Kalter Schweiß", "text": "Renn, solange du noch kannst! Du hast sofort 2 freie Züge.", "scene": "Rapid bloody footprints echoing down a dark wet basement stair" }
+    },
+    {
+      "id": "time_03",
+      "trigger": { "type": "at_pct", "pct": 95 },
+      "effect": "social_scream_key",
+      "social": true,
+      "teen": { "title": "STOPP! (Ruf)", "text": "Du schreist laut „STOPP!“ – wenn du jemanden erschreckst, nimm 1 Schlüssel aus deinem aktuellen Bereich!", "scene": "A theatrical phantom hand bursting through velvet drapes beside a pocket watch" },
+      "adult": { "title": "BLUTSCHREI! (Ruf)", "text": "Brüll „STOPP!“ in den Raum – zuckt jemand zusammen, reißt du dir 1 Schlüssel aus deinem Bereich!", "scene": "A jagged screaming mouth erupting from pitch shadows over a cracked stopwatch" }
+    },
+    {
+      "id": "time_04",
+      "trigger": { "type": "at_pct", "pct": 94 },
+      "effect": "social_giggle_banish",
+      "social": true,
+      "teen": { "title": "Irres Kichern", "text": "Fang sofort an, verrückt zu kichern! Fragt dich jemand warum, wird er ins Schwarze Loch verbannt!", "scene": "A grinning jester mask giggling behind a cracked gothic mirror" },
+      "adult": { "title": "Wahnsinnslachen", "text": "Kichere wie besessen! Wer dich fragt warum, stürzt sofort ins Schwarze Loch!", "scene": "A wide stitched grin laughing hysterically in harsh crimson strobe light" }
+    },
+    {
+      "id": "time_05",
+      "trigger": { "type": "at_pct", "pct": 93 },
+      "effect": "freeze_even_player",
+      "duration_pct": 3,
+      "teen": { "title": "Erstarrt", "text": "Wähle einen Mitspieler mit gerader Nummer: Er darf eine kurze Zeitspanne nicht weiterspielen!", "scene": "Frost creeping over an antique clock face and iron chains" },
+      "adult": { "title": "Gelähmt", "text": "Lähme einen Spieler mit gerader Nummer – er darf erst nach Ablauf des Fensters weiterziehen!", "scene": "A pale hand paralyzed under rusted surgical clamps on dark stone" }
+    },
+    {
+      "id": "time_06",
+      "trigger": { "type": "at_pct", "pct": 91 },
+      "effect": "banish_player_on_time_tile",
+      "teen": { "title": "Zeitfalle", "text": "Steht ein Mitspieler gerade auf einem Zeitfeld, wird er ins Schwarze Loch verbannt!", "scene": "A giant pocket watch opening like a trapdoor into darkness" },
+      "adult": { "title": "Zerquetschte Zeit", "text": "Wer gerade auf einem Zeitfeld steht, wird gnadenlos ins Schwarze Loch gerissen!", "scene": "Shattered bloody watch gears sinking into a flesh-rimmed pit" }
+    },
+    {
+      "id": "time_07",
+      "trigger": { "type": "at_pct", "pct": 90 },
+      "effect": "banish_player_on_key_tile",
+      "teen": { "title": "Gier bestraft", "text": "Steht ein Mitspieler gerade auf einem Schlüsselfeld, verbanne ihn ins Schwarze Loch!", "scene": "A glowing key stone crumbling away into purple mist" },
+      "adult": { "title": "Diebeshand", "text": "Steht jemand auf einem Schlüsselfeld, stürzt er sofort ins Schwarze Loch!", "scene": "A snapped bone wrist caught inside an iron key-hole trap" }
+    },
+    {
+      "id": "time_08",
+      "trigger": { "type": "at_pct", "pct": 89 },
+      "effect": "steal_duel_winner_key",
+      "teen": { "title": "Nicht so schnell!", "text": "Hat ein Mitspieler gerade ein Duell gewonnen, schnappst du ihm den gewonnenen Schlüssel weg!", "scene": "A shadowy cloak intercepting a golden key tossed through the air" },
+      "adult": { "title": "Aasgeier", "text": "Hat jemand gerade ein Duell gewonnen, reißt du ihm die blutige Beute direkt aus der Hand!", "scene": "A dark hooked claw snatching a bloody key off crossed butcher blades" }
+    },
+    {
+      "id": "time_09",
+      "trigger": { "type": "window_pct", "high": 88, "low": 85 },
+      "effect": "social_distract_numbers",
+      "social": true,
+      "teen": { "title": "Zahlen-Wirrwarr", "text": "Versucht jemand seine Zahl zu würfeln, rufst du schnell wirre Zahlen (22, 13, 9, 55, 16) dazwischen!", "scene": "Floating glowing numbers swirling chaotically around a tumbling die" },
+      "adult": { "title": "Stimmen im Kopf", "text": "Will jemand seine Zahl würfeln, flüsterst und brüllst du wilde Zahlen dazwischen, bis er patzt!", "scene": "Bloody scratched numbers covering every inch of a dark padded cell wall" }
+    },
+    {
+      "id": "time_10",
+      "trigger": { "type": "at_pct", "pct": 84 },
+      "effect": "banish_any",
+      "teen": { "title": "Abwärts!", "text": "Wähle einen Mitspieler: Er wird sofort ins Schwarze Loch verbannt!", "scene": "A dark spiral shadow opening beneath a gothic stone arch" },
+      "adult": { "title": "In den Abgrund", "text": "Wähle ein Opfer: Es stürzt sofort ins Schwarze Loch!", "scene": "Skeletal fingers dragging a lantern down a bloody stone shaft" }
+    },
+    {
+      "id": "time_11",
+      "trigger": { "type": "window_pct", "high": 84, "low": 80 },
+      "effect": "social_middle_name_draw",
+      "social": true,
+      "teen": { "title": "Geheimer Name", "text": "Entlockst du jemandem seinen zweiten Vornamen, lachst du laut los und ziehst 1 Bonus-Zeitkarte!", "scene": "An ancient leather register glowing with fading ink signatures" },
+      "adult": { "title": "Bluttaufe", "text": "Verrät ein Opfer seinen zweiten Vornamen, schreibst du ihn ins Totenbuch – ziehe sofort 1 Zeitkarte!", "scene": "A quill dipped in fresh blood scratching names onto skin parchment" }
+    },
+    {
+      "id": "time_12",
+      "trigger": { "type": "at_pct", "pct": 78 },
+      "effect": "steal_chosen_time_cards",
+      "teen": { "title": "Entmachtet", "text": "Nimm dem Auserwählten sofort alle seine Zeitkarten weg!", "scene": "A silver crown tilting off a dark velvet pillow while cards blow away" },
+      "adult": { "title": "Gestürzter Günstling", "text": "Plündere den Auserwählten – alle seine Zeitkarten gehören jetzt dir!", "scene": "A rusted iron crown cracked in half in a dark crimson puddle" }
+    },
+    {
+      "id": "time_13",
+      "trigger": { "type": "at_pct", "pct": 76 },
+      "effect": "social_scream_time_cards",
+      "social": true,
+      "teen": { "title": "STOPP! – Karten her!", "text": "Du schreist laut „STOPP!“ – jeder, den du erschreckst, gibt dir alle seine Zeitkarten!", "scene": "Scattered clock cards fluttering through a startled parlor" },
+      "adult": { "title": "PANIK! – Alles her!", "text": "Schrei „STOPP!“ – jeder, der zuckt, überlässt dir zitternd alle Zeitkarten!", "scene": "Blood-speckled cards exploding across a dark cellar table" }
+    },
+    {
+      "id": "time_14",
+      "trigger": { "type": "at_pct", "pct": 75 },
+      "effect": "skip_chosen_two",
+      "teen": { "title": "Zwangspause", "text": "Der Auserwählte muss sofort 2 Züge aussetzen!", "scene": "Heavy iron chains draping gently over a velvet throne" },
+      "adult": { "title": "Angekettet", "text": "Der Auserwählte wird gefesselt und setzt 2 Züge aus!", "scene": "Bloodied shackles bolted tightly around a dark stone pillar" }
+    },
+    {
+      "id": "time_15",
+      "trigger": { "type": "window_pct", "high": 74, "low": 71 },
+      "effect": "realm_spotlight_roll",
+      "target_realm": 0,
+      "teen": { "title": "Ruf der Spiegelkammer", "text": "Erscheint die Spiegelkammer auf dem TV, wirf 1 Würfel: Würfelst du Lottas Nummer, nimm 1 lila Schlüssel!", "scene": "A violet mirror portal flaring open above a glowing key" },
+      "adult": { "title": "Ruf des Puppenkellers", "text": "Zeigt der TV den Puppenkeller, wirf 1 Würfel: Triffst du die Nummer der Puppenmutter, nimm 1 lila Schlüssel!", "scene": "A grotesque violet cellar door creaking open to reveal a key hanging on twine" }
+    },
+    {
+      "id": "time_16",
+      "trigger": { "type": "window_pct", "high": 74, "low": 71 },
+      "effect": "realm_spotlight_roll",
+      "target_realm": 1,
+      "teen": { "title": "Ruf des Aschenhains", "text": "Erscheint der Aschenhain auf dem TV, wirf 1 Würfel: Würfelst du Marens Nummer, nimm 1 orangen Schlüssel!", "scene": "Glowing orange embers opening a fiery keyhole in dark trees" },
+      "adult": { "title": "Ruf des Scheiterhaufens", "text": "Zeigt der TV den Scheiterhaufen, wirf 1 Würfel: Triffst du die Nummer der Verbrannten, nimm 1 orangen Schlüssel!", "scene": "Molten orange flames licking around an iron key on charred timber" }
+    },
+    {
+      "id": "time_17",
+      "trigger": { "type": "window_pct", "high": 74, "low": 71 },
+      "effect": "realm_spotlight_roll",
+      "target_realm": 2,
+      "teen": { "title": "Ruf des Nebelforsts", "text": "Erscheint der Nebelforst auf dem TV, wirf 1 Würfel: Würfelst du die Nummer des Nebelwolfs, nimm 1 blauen Schlüssel!", "scene": "Silver moonlight illuminating a blue key hung from a frozen pine branch" },
+      "adult": { "title": "Ruf des Schlachtgrunds", "text": "Zeigt der TV den Schlachtgrund, wirf 1 Würfel: Triffst du die Nummer des Knochenhäuters, nimm 1 blauen Schlüssel!", "scene": "A frost-rimmed blue key hanging from a jagged antler in crimson snow" }
+    },
+    {
+      "id": "time_18",
+      "trigger": { "type": "window_pct", "high": 74, "low": 71 },
+      "effect": "realm_spotlight_roll",
+      "target_realm": 3,
+      "teen": { "title": "Ruf der Sandgruft", "text": "Erscheint die Sandgruft auf dem TV, wirf 1 Würfel: Würfelst du Ramseths Nummer, nimm 1 gelben Schlüssel!", "scene": "Golden sand parting to reveal a glowing yellow scarab key" },
+      "adult": { "title": "Ruf des Beinhauses", "text": "Zeigt der TV das Beinhaus, wirf 1 Würfel: Triffst du die Nummer des Eingemauerten, nimm 1 gelben Schlüssel!", "scene": "A yellowed key protruding from the wired jaws of an ancient skull" }
+    },
+    {
+      "id": "time_19",
+      "trigger": { "type": "window_pct", "high": 74, "low": 71 },
+      "effect": "realm_spotlight_roll",
+      "target_realm": 4,
+      "teen": { "title": "Ruf des Blutsaals", "text": "Erscheint der Blutsaal auf dem TV, wirf 1 Würfel: Würfelst du Vesperas Nummer, nimm 1 roten Schlüssel!", "scene": "Candlelight gleaming off a ruby key inside a silver goblet" },
+      "adult": { "title": "Ruf des Adergewölbes", "text": "Zeigt der TV das Adergewölbe, wirf 1 Würfel: Triffst du die Nummer der Blutbraut, nimm 1 roten Schlüssel!", "scene": "A crimson key rising out of a dark arterial pool beneath jagged shears" }
+    },
+    {
+      "id": "time_20",
+      "trigger": { "type": "window_pct", "high": 74, "low": 71 },
+      "effect": "realm_spotlight_roll",
+      "target_realm": 5,
+      "teen": { "title": "Ruf des Moorfriedhofs", "text": "Erscheint der Moorfriedhof auf dem TV, wirf 1 Würfel: Würfelst du Jakobs Nummer, nimm 1 grünen Schlüssel!", "scene": "An emerald lantern hovering over a mossy green iron key" },
+      "adult": { "title": "Ruf der Leichengrube", "text": "Zeigt der TV die Leichengrube, wirf 1 Würfel: Triffst du die Nummer des Leichengeflechts, nimm 1 grünen Schlüssel!", "scene": "A corroded green key clutched by skeletal fingers rising from dark bile" }
+    },
+    {
+      "id": "time_21",
+      "trigger": { "type": "at_pct", "pct": 68 },
+      "effect": "escape_black_hole",
+      "teen": { "title": "Schattenbrücke", "text": "Sitzt du gerade im Schwarzen Loch, kommst du jetzt sofort frei!", "scene": "A ghostly rope ladder unrolling down into a misty stone pit" },
+      "adult": { "title": "Ausbruch", "text": "Sitzt du im Schwarzen Loch, brichst du jetzt die Eisenstäbe auf!", "scene": "Bent bloodied iron bars torn wide open over a dark crypt pit" }
+    },
+    {
+      "id": "time_22",
+      "trigger": { "type": "at_pct", "pct": 66 },
+      "effect": "banish_chosen",
+      "teen": { "title": "Sturz des Auserwählten", "text": "Der Auserwählte wird sofort ins Schwarze Loch verbannt!", "scene": "A golden lantern tumbling down stone steps into purple mist" },
+      "adult": { "title": "Verrat am Auserwählten", "text": "Der Auserwählte wird kopfüber ins Schwarze Loch geworfen!", "scene": "A shattered iron crown falling into a gaping crimson pit" }
+    },
+    {
+      "id": "time_23",
+      "trigger": { "type": "at_pct", "pct": 65 },
+      "effect": "swap_out_black_hole",
+      "teen": { "title": "Platztausch!", "text": "Sitzt du im Schwarzen Loch, tauscht ein beliebiger Mitspieler sofort den Platz mit dir!", "scene": "Two opposite shadowy pawns trading places in a flash of moonlight" },
+      "adult": { "title": "Opfertausch", "text": "Sitzt du im Schwarzen Loch, zerrst du einen anderen hinunter und kletterst über ihn hinaus!", "scene": "A pale hand pushing another victim backward into a dark bone pit" }
+    },
+    {
+      "id": "time_24",
+      "trigger": { "type": "at_pct", "pct": 62 },
+      "effect": "jump_to_time_tile",
+      "teen": { "title": "Zeitsprung", "text": "Ziehe sofort auf das nächste Zeitfeld und ziehe 1 neue Zeitkarte.", "scene": "A shimmering blue hourglass teleporting a pawn across flagstones" },
+      "adult": { "title": "Zeitriss", "text": "Spring sofort auf das nächste Zeitfeld und greif dir eine neue Zeitkarte.", "scene": "A jagged crimson tear in reality hovering over a carved stone clock" }
+    },
+    {
+      "id": "time_25",
+      "trigger": { "type": "at_pct", "pct": 58 },
+      "effect": "give_black_key_if_on_board",
+      "teen": { "title": "Fluch weitergegeben", "text": "Liegt der schwarze Schlüssel noch auf dem Brett, gibst du ihn sofort einem Mitspieler deiner Wahl!", "scene": "A dark smoky skull-key floating menacingly toward an unsuspecting player" },
+      "adult": { "title": "Schwarzes Geschenk", "text": "Liegt der schwarze Schlüssel noch frei, rammst du ihn einem Opfer deiner Wahl ins Gepäck!", "scene": "A barbed black iron key dripping pitch laid onto a bloodied wooden board" }
+    },
+    {
+      "id": "time_26",
+      "trigger": { "type": "at_pct", "pct": 56 },
+      "effect": "social_scream_banish",
+      "social": true,
+      "teen": { "title": "STOPP! – Ins Loch!", "text": "Du schreist laut „STOPP!“ – jeder Mitspieler, den du erschreckst, landet im Schwarzen Loch!", "scene": "A lantern flaring brilliantly as shadows scatter into a stone vortex" },
+      "adult": { "title": "TODESSTILLE! (Ruf)", "text": "Schrei „STOPP!“ – jeder, der vor Schreck zuckt, wird sofort ins Schwarze Loch geschleift!", "scene": "A roaring shadowy skull erupting from a flickering screen toward terrified hands" }
+    },
+    {
+      "id": "time_27",
+      "trigger": { "type": "window_pct", "high": 55, "low": 51 },
+      "effect": "block_key_gain_window",
+      "teen": { "title": "Wie gewonnen …", "text": "Gewinnt ein Mitspieler in diesem Zeitfenster einen Schlüssel, legst du ihn sofort zurück aufs Brett!", "scene": "A ghostly gust blowing a newly won silver key off a player's hook" },
+      "adult": { "title": "Zerronnen im Blut", "text": "Ergattert jemand in diesem Zeitfenster einen Schlüssel, schlägst du ihn zurück aufs Brett!", "scene": "A bloody rusted hook yanking a key away into dark stone cracks" }
+    },
+    {
+      "id": "time_28",
+      "trigger": { "type": "at_pct", "pct": 47 },
+      "effect": "banish_rich_player",
+      "min_keys": 6,
+      "teen": { "title": "Hochmut!", "text": "Hat ein Mitspieler 6 oder mehr Schlüssel, wird er sofort ins Schwarze Loch verbannt!", "scene": "An overloaded golden key rack collapsing through dark wooden floorboards" },
+      "adult": { "title": "Zu gierig!", "text": "Wer 6 oder mehr Schlüssel hortet, wird sofort ins Schwarze Loch gezerrt!", "scene": "Six blood-slick keys dragging a chained figure down into pitch darkness" }
+    },
+    {
+      "id": "time_29",
+      "trigger": { "type": "at_pct", "pct": 43 },
+      "effect": "escape_black_hole",
+      "teen": { "title": "Mondlicht-Pfad", "text": "Sitzt du gerade im Schwarzen Loch, bist du sofort wieder frei!", "scene": "Silver moonlight illuminating stone steps leading out of an abyss" },
+      "adult": { "title": "Wiederauferstanden", "text": "Sitzt du im Schwarzen Loch, kriechst du jetzt blutig wieder ans Licht!", "scene": "Mud-and-blood-caked fingers gripping the wet rim of an open grave" }
+    },
+    {
+      "id": "time_30",
+      "trigger": { "type": "at_pct", "pct": 41 },
+      "effect": "expose_rack_roll",
+      "teen": { "title": "Entlarvt!", "text": "Wirf 1 Würfel: Der Spieler mit dieser Nummer muss seine Schlüssel für den Rest des Spiels offen zeigen!", "scene": "A spotlight beam illuminating hidden keys behind a wooden screen" },
+      "adult": { "title": "Aufgedeckt!", "text": "Wirf 1 Würfel: Der Spieler mit dieser Zahl muss seine Schlüssel bis zum Ende offen vor allen zeigen!", "scene": "A torn burlap sack spilling glistening bloody keys across a stone table" }
+    },
+    {
+      "id": "time_31",
+      "trigger": { "type": "at_pct", "pct": 38 },
+      "effect": "social_counter_scream_banish",
+      "social": true,
+      "teen": { "title": "Schreihals-Falle", "text": "Schreit gerade ein Mitspieler im Raum, drehst du es um – ER wird ins Schwarze Loch verbannt!", "scene": "A glowing rune padlock clamping over a laughing ghost's mouth" },
+      "adult": { "title": "Maulkorb", "text": "Brüllt jemand im Raum herum, schnappt deine Falle zu – ER stürzt ins Schwarze Loch!", "scene": "A rusted iron muzzle clamping shut over a screaming skull" }
+    },
+    {
+      "id": "time_32",
+      "trigger": { "type": "at_pct", "pct": 35 },
+      "effect": "bonus_turns",
+      "amount": 2,
+      "teen": { "title": "Nachtspurt", "text": "Bei deinem nächsten Zug hast du 2 freie Züge!", "scene": "Ghostly footsteps sprinting swiftly across moonlit cobbles" },
+      "adult": { "title": "Todeshetze", "text": "Bei deinem nächsten Zug treibt dich die Angst voran: 2 freie Züge!", "scene": "Frantic smeared bloodstains racing along narrow stone corridors" }
+    },
+    {
+      "id": "time_33",
+      "trigger": { "type": "at_pct", "pct": 31 },
+      "effect": "leader_returns_key",
+      "teen": { "title": "Spitzenreiter zahlt", "text": "Der Mitspieler mit den meisten Schlüsseln legt sofort 1 Schlüssel zurück aufs Brett!", "scene": "A heavy key dropping from a tall stack back onto a weathered stone" },
+      "adult": { "title": "Kopf ab!", "text": "Wer die meisten Schlüssel hält, blutet sofort 1 Schlüssel zurück aufs Brett!", "scene": "A rusted guillotine blade slicing a key chain cleanly in half" }
+    },
+    {
+      "id": "time_34",
+      "trigger": { "type": "at_pct", "pct": 27 },
+      "effect": "steal_highest_number_time",
+      "teen": { "title": "Keine Zeit zu verlieren!", "text": "Nimm dem Mitspieler mit der höchsten Nummer alle seine Zeitkarten weg!", "scene": "An iron crow swooping down to grab a stack of antique clock cards" },
+      "adult": { "title": "Ausgeweidet", "text": "Reiß dem Spieler mit der höchsten Nummer sofort alle Zeitkarten aus den Händen!", "scene": "A skeletal talon ripping time cards from a trembling gloved hand" }
+    },
+    {
+      "id": "time_35",
+      "trigger": { "type": "at_pct", "pct": 25 },
+      "effect": "freeze_inner_ring",
+      "duration_pct": 4,
+      "teen": { "title": "Pforte versperrt", "text": "Wähle einen Spieler auf dem inneren Rundweg: Er friert kurzfristig ein und darf nicht weiterziehen!", "scene": "Heavy spectral portcullis bars slamming down over the inner stone ring" },
+      "adult": { "title": "Im Netz gefangen", "text": "Blockiere einen Spieler auf dem inneren Rundweg – er bleibt gefesselt bis die Sperre endet!", "scene": "Barbed iron chains wrapping tightly around a stone bridge toward the Gate" }
+    },
+    {
+      "id": "time_36",
+      "trigger": { "type": "at_pct", "pct": 21 },
+      "effect": "bonus_turns",
+      "amount": 3,
+      "teen": { "title": "Endspurt!", "text": "Bei deinem nächsten Zug hast du 3 freie Züge!", "scene": "Three blazing lanterns racing along the circular stone walkway" },
+      "adult": { "title": "Letztes Aufbäumen", "text": "Adrenalin im Blut – bei deinem nächsten Zug hast du 3 freie Züge!", "scene": "Three jagged crimson lightning strikes illuminating the inner crypt" }
+    },
+    {
+      "id": "time_37",
+      "trigger": { "type": "at_pct", "pct": 18 },
+      "effect": "social_scream_time_cards",
+      "social": true,
+      "teen": { "title": "KREISCH! (Spät)", "text": "Du schreist laut auf – jeder, der sich erschreckt, gibt dir alle seine Zeitkarten!", "scene": "A shadowy portrait leaping out of its frame over glowing cards" },
+      "adult": { "title": "MARKERSCHÜTTERND! (Ruf)", "text": "Kreisch los – jeder, der zusammenzuckt, wirft dir alle seine Zeitkarten vor die Füße!", "scene": "A hollow-eyed banshee screaming in flickering red cellar light" }
+    },
+    {
+      "id": "time_38",
+      "trigger": { "type": "at_pct", "pct": 14 },
+      "effect": "take_realm_key",
+      "target_realm": 0,
+      "teen": { "title": "Lila Schlüssel!", "text": "Nimm dir sofort 1 lila Schlüssel direkt vom Spielbrett.", "scene": "A gleaming purple mirror key rising smoothly from stone" },
+      "adult": { "title": "Schlüssel des Kellers", "text": "Greif dir sofort 1 lila Schlüssel direkt vom Brett.", "scene": "A purple key pulled from inside a cracked porcelain doll head" }
+    },
+    {
+      "id": "time_39",
+      "trigger": { "type": "at_pct", "pct": 12 },
+      "effect": "take_realm_key",
+      "target_realm": 2,
+      "teen": { "title": "Blauer Schlüssel!", "text": "Nimm dir sofort 1 blauen Schlüssel direkt vom Spielbrett.", "scene": "A frosty blue wolf key gleaming in moonlight" },
+      "adult": { "title": "Schlüssel der Jagd", "text": "Greif dir sofort 1 blauen Schlüssel direkt vom Brett.", "scene": "A cold blue key pried from a frostbitten beast skull" }
+    },
+    {
+      "id": "time_40",
+      "trigger": { "type": "at_pct", "pct": 11 },
+      "effect": "take_realm_key",
+      "target_realm": 5,
+      "teen": { "title": "Grüner Schlüssel!", "text": "Nimm dir sofort 1 grünen Schlüssel direkt vom Spielbrett.", "scene": "An emerald graveyard key shining through bog mist" },
+      "adult": { "title": "Schlüssel der Grube", "text": "Greif dir sofort 1 grünen Schlüssel direkt vom Brett.", "scene": "A corroded green key lifted from bubbling dark swamp bile" }
+    },
+    {
+      "id": "time_41",
+      "trigger": { "type": "at_pct", "pct": 9 },
+      "effect": "take_realm_key",
+      "target_realm": 4,
+      "teen": { "title": "Roter Schlüssel!", "text": "Nimm dir sofort 1 roten Schlüssel direkt vom Spielbrett.", "scene": "A crimson vampire key glinting on velvet stone" },
+      "adult": { "title": "Schlüssel der Adern", "text": "Greif dir sofort 1 roten Schlüssel direkt vom Brett.", "scene": "A crimson key dripping fresh blood over a dark iron chalice" }
+    },
+    {
+      "id": "time_42",
+      "trigger": { "type": "at_pct", "pct": 7 },
+      "effect": "take_realm_key",
+      "target_realm": 1,
+      "teen": { "title": "Oranger Schlüssel!", "text": "Nimm dir sofort 1 orangen Schlüssel direkt vom Spielbrett.", "scene": "A warm glowing amber key suspended in witch sparks" },
+      "adult": { "title": "Schlüssel der Glut", "text": "Greif dir sofort 1 orangen Schlüssel direkt vom Brett.", "scene": "A glowing charred key pulled from smoking iron tongs" }
+    },
+    {
+      "id": "time_43",
+      "trigger": { "type": "at_pct", "pct": 5 },
+      "effect": "take_realm_key",
+      "target_realm": 3,
+      "teen": { "title": "Gelber Schlüssel!", "text": "Nimm dir sofort 1 gelben Schlüssel direkt vom Spielbrett.", "scene": "A golden desert tomb key shining in warm torchlight" },
+      "adult": { "title": "Schlüssel der Knochen", "text": "Greif dir sofort 1 gelben Schlüssel direkt vom Brett.", "scene": "A yellowed bone key snapped from an ancient crypt lock" }
+    },
+    {
+      "id": "time_44",
+      "trigger": { "type": "window_pct", "high": 10, "low": 0 },
+      "effect": "escape_black_hole",
+      "teen": { "title": "Letzte Rettung", "text": "Im Endspurt (unter 10% Zeit) befreit dich diese Karte jederzeit aus dem Schwarzen Loch!", "scene": "A bright lantern beam cutting straight into a dark pit as the clock nears midnight" },
+      "adult": { "title": "Letzter Atemzug", "text": "In den letzten Minuten (unter 10% Zeit) reißt dich diese Karte jederzeit aus dem Schwarzen Loch!", "scene": "A bloodied iron chain hauling a survivor upward as crimson alarm sparks fly" }
+    },
+    {
+      "id": "time_45",
+      "trigger": { "type": "window_pct", "high": 8, "low": 0 },
+      "effect": "trade_key_willing",
+      "teen": { "title": "Pakt vor Mitternacht", "text": "Du darfst mit einem willigen Mitspieler 1 Schlüssel tauschen!", "scene": "Two hands shaking across a candlelit stone table, swapping colored keys" },
+      "adult": { "title": "Blutpakt", "text": "Schließe einen verzweifelten Pakt: Tausche 1 Schlüssel mit einem willigen Mitspieler!", "scene": "Two blood-smeared palms clasping tightly over two rusted iron keys" }
+    },
+    {
+      "id": "time_46",
+      "trigger": { "type": "at_pct", "pct": 6 },
+      "effect": "send_runner_to_gravestone",
+      "teen": { "title": "Zurück ans Ende!", "text": "Ein Mitspieler mit allen 6 Schlüsseln muss sofort zurück zu seinem Grabstein!", "scene": "The central bronze Gate slamming shut as a runner is blown backwards" },
+      "adult": { "title": "Kurz vor dem Ziel!", "text": "Reiß einen Spieler mit allen 6 Schlüsseln von der Pforte weg zurück auf seinen Grabstein!", "scene": "Iron spikes erupting before the central Gate, hurling a figure back into the dark" }
+    },
+    {
+      "id": "time_47",
+      "trigger": { "type": "at_pct", "pct": 4 },
+      "effect": "steal_any_key",
+      "teen": { "title": "Letzter Raubzug", "text": "Nimm einem beliebigen Mitspieler sofort 1 Schlüssel weg!", "scene": "A shadowy gauntlet snatching a glowing key right before midnight" },
+      "adult": { "title": "Todesraub", "text": "Entreiß einem beliebigen Mitspieler gnadenlos 1 Schlüssel!", "scene": "A blood-slick hand tearing a key off a rival's belt in panic" }
+    },
+    {
+      "id": "time_48",
+      "trigger": { "type": "anytime" },
+      "effect": "swap_out_black_hole",
+      "teen": { "title": "Jederzeit: Tausch!", "text": "Bist du im Schwarzen Loch, darfst du jederzeit den Platz mit einem Mitspieler tauschen!", "scene": "An ethereal hourglass glowing bright silver in total darkness" },
+      "adult": { "title": "Jederzeit: Verrat!", "text": "Sitzt du im Schwarzen Loch, tauschst du jederzeit deinen Platz mit einem Opfer deiner Wahl!", "scene": "A crimson-glowing dagger wedged into a dark stone lock" }
+    }
+  ]
+}

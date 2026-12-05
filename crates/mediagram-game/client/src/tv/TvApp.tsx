@@ -12,6 +12,7 @@ import { TvKopfnuss } from "./TvKopfnuss";
 import { TvFluechtig } from "./TvFluechtig";
 import { TvGrandAllee } from "./TvGrandAllee";
 import { TvLobby } from "./TvLobby";
+import { TvNachtwache } from "./TvNachtwache";
 import { TvPoster } from "./TvPoster";
 import { TvCards } from "./TvCards";
 import { TvPreisfrage } from "./TvPreisfrage";
@@ -56,6 +57,9 @@ const SCREENS: { [K in Kind]: Draw<K> } = {
   fluechtig: ({ scene }, view, conn) => <TvFluechtig scene={scene} players={view.players} ranking={view.ranking} conn={conn} />,
   grand_allee: ({ scene }, view, conn) => (
     <TvGrandAllee key={scene.seats.map((s) => s.player).join()} scene={scene} players={view.players} ranking={view.ranking} conn={conn} />
+  ),
+  nachtwache: ({ scene }, view, conn) => (
+    <TvNachtwache key={scene.seats.map((s) => s.player).join()} scene={scene} players={view.players} ranking={view.ranking} conn={conn} />
   ),
   preisfrage: ending(({ scene }, view, conn) => <TvPreisfrage scene={scene} players={view.players} conn={conn} />),
   kritzelei: ending(({ scene }, view, conn, ink) => <TvKritzelei scene={scene} players={view.players} conn={conn} ink={ink} />),

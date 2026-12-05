@@ -10,6 +10,7 @@ import { OutcomeScreen } from "./OutcomeScreen";
 import { PhoneFluechtig } from "./PhoneFluechtig";
 import { PhoneLobby } from "./PhoneLobby";
 import { PhoneLetztesWort } from "./PhoneLetztesWort";
+import { PhoneNachtwache } from "./PhoneNachtwache";
 import { PhonePriceKeypad } from "./PhonePriceKeypad";
 import { PhoneSheet } from "./PhoneSheet";
 import { buzz, memory as store } from "./app-bridge";
@@ -169,6 +170,8 @@ function Screen({ view, conn, onBecomeBoard }: { view: PhoneView; conn: Connecti
       return <PhonePriceKeypad key={screen.keypad.opens_at} keypad={screen.keypad} conn={conn} />;
     case "letztes_wort":
       return <PhoneLetztesWort phone={screen.phone} conn={conn} />;
+    case "nachtwache":
+      return <PhoneNachtwache phone={screen.phone} conn={conn} />;
     case "outcome":
       return <OutcomeScreen screen={screen} score={me.score} />;
     case "final":

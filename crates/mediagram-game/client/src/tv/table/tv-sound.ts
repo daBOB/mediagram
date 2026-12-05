@@ -59,14 +59,17 @@ export class TvSound<N extends string> {
     if (this.music.paused && this.music.src) this.music.play().catch(() => {});
   };
 
-  constructor(private readonly effects: Effects<N>) {}
+  constructor(
+    private readonly effects: Effects<N>,
+    private readonly musicFiles: readonly string[] = MUSIC,
+  ) {}
 
   async load(): Promise<this> {
     this.master.gain.value = effectsGain(getSettings());
     this.master.connect(this.ctx.destination);
     const entries = Object.entries(this.effects) as [N, { files: string[] }][];
     await Promise.all(entries.map(async ([name, e]) => this.buffers.set(name, await Promise.all(e.files.map((f) => this.decode(f))))));
-    const tracks = await Promise.all(MUSIC.map(async (m) => URL.createObjectURL(await (await this.fetchFile(m)).blob())));
+    const tracks = await Promise.all(this.musicFiles.map(async (m) => URL.createObjectURL(await (await this.fetchFile(m)).blob())));
     // the board may have gone while this loaded (Back while building): free, add nothing
     if (this.disposed) {
       tracks.forEach((t) => URL.revokeObjectURL(t));
@@ -80,6 +83,7 @@ export class TvSound<N extends string> {
 
   /** Fades the music in and keeps it going, track after track. */
   startMusic() {
+    if (this.tracks.length === 0) return;
     this.music.volume = 0;
     this.music.onended = () => {
       this.track = (this.track + 1) % this.tracks.length;

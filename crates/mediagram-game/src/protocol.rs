@@ -34,6 +34,10 @@ pub use crate::protocol_choice::{AnswerColor, BidRange, ChoiceOption, ChoiceStat
 pub use crate::protocol_poster::{PosterScene, PosterStage};
 pub use crate::protocol_zuendstoff::{ZuendstoffScene, ZuendstoffSeat, ZuendstoffStage};
 pub use crate::protocol_letztes_wort::{HostAnswer, LetztesWortPhone, LetztesWortScene, LetztesWortStage};
+pub use crate::protocol_nachtwache::{
+    NachtwacheBanner, NachtwacheDiceRoll, NachtwachePhone, NachtwachePhoneCard, NachtwacheScene,
+    NachtwacheStage, NachtwacheTvSeat,
+};
 pub use crate::protocol_preisfrage::{ArticleView, PreisfrageScene, PreisfrageStage, PriceKeypad, PriceRow, PriceStanding};
 pub use crate::protocol_quiz::{QuizQuestionView, QuizResult, QuizScene, QuizStage};
 pub use crate::protocol_race::{RaceCapture, RaceMove, RaceScene, RaceSeat, RaceStage};
@@ -176,6 +180,10 @@ pub enum PhoneScreen {
     /// Letztes Wort: a player's buzzer, the stick, or the round host's desk.
     LetztesWort {
         phone: LetztesWortPhone,
+    },
+    /// Nachtwache: private 6-color key rack, adaptive Time cards & Host obedience.
+    Nachtwache {
+        phone: Box<NachtwachePhone>,
     },
     Final {
         rank: u8,

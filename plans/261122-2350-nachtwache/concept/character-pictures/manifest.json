@@ -1,0 +1,189 @@
+{
+ "teen-00-spukkind-lotta": {
+  "hash": "da4a43ee3ce97a14b4d5552be7b9950aa116ce02328086cf044d3b546f2666d1",
+  "key": "teen-00-spukkind-lotta-16981308-2ad5-4273-bc8e-a9c524c050da",
+  "gen": "gen_fu4ZB0tktPjzxQj3Ym5nv52T",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "teen-00-spukkind-lotta.png",
+  "url": "https://r2.flux1.ai/api-results/gen_fu4ZB0tktPjzxQj3Ym5nv52T/output"
+ },
+ "teen-01-aschenhexe-maren": {
+  "hash": "8dc900db8956a420ef776974537472dfe8f5c98ac5a4be8c40a7487de370dda8",
+  "key": "teen-01-aschenhexe-maren-990d2232-3b24-4273-982b-d5faf92c31df",
+  "gen": "gen_tYbw3BhsCmNWe7EiWnJ2Fjud",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "teen-01-aschenhexe-maren.png",
+  "url": "https://r2.flux1.ai/api-results/gen_tYbw3BhsCmNWe7EiWnJ2Fjud/output"
+ },
+ "teen-02-nebelwolf": {
+  "hash": "07d34ebb2a83de9e51e27133f2f90e55306e62c3be8da3b903f8ee3a17c85284",
+  "key": "teen-02-nebelwolf-6fb02440-4671-4fec-9452-d1a4c2c4809d",
+  "gen": "gen_U7t7sQmhB4mChtZqAMaGZRIK",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "teen-02-nebelwolf.png",
+  "url": "https://r2.flux1.ai/api-results/gen_U7t7sQmhB4mChtZqAMaGZRIK/output"
+ },
+ "teen-03-gruftkoenig-ramseth": {
+  "hash": "e7fee13accdc2dd4ce9503a74c946ca9f22be5bc9e9d3e2ff7ccff4eb2831e10",
+  "key": "teen-03-gruftkoenig-ramseth-6b395408-6310-427a-8670-21287dcdfb95",
+  "gen": "gen_vN1qhV3Cv5LWN4WGA2KptOEB",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "teen-03-gruftkoenig-ramseth.png",
+  "url": "https://r2.flux1.ai/api-results/gen_vN1qhV3Cv5LWN4WGA2KptOEB/output"
+ },
+ "teen-04-graefin-vespera": {
+  "hash": "f59bca65fc0f553cd5a18e4f3e592ed7d1b54f44acbcf55c9ebb18a8c2833a99",
+  "key": "teen-04-graefin-vespera-85ee09e5-1a94-4ba0-904f-459317177e59",
+  "gen": "gen_5mtQDdcIbPFDRdb3pfSuaYKQ",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "teen-04-graefin-vespera.png",
+  "url": "https://r2.flux1.ai/api-results/gen_5mtQDdcIbPFDRdb3pfSuaYKQ/output"
+ },
+ "teen-05-moorwaechter-jakob": {
+  "hash": "0d8c08a7199ad371966873b8d789fd48552ce584973a74bc0d23d141e7a5cb52",
+  "key": "teen-05-moorwaechter-jakob-55c27ef2-8069-481f-849a-ae1b3e44fa0c",
+  "gen": "gen_FtMdt6qXYMQIn7rEzvHgr9HZ",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "teen-05-moorwaechter-jakob.png",
+  "url": "https://r2.flux1.ai/api-results/gen_FtMdt6qXYMQIn7rEzvHgr9HZ/output"
+ },
+ "teen-host-nachtwaechter": {
+  "hash": "3baec4c40d638d5676cbdee94d8425c90f79c66653deeecef1eedda8cb3460e9",
+  "key": "teen-host-nachtwaechter-51ecf8a7-33d2-4881-a38d-ea073261cb94",
+  "gen": "gen_4d7lvQTubKf9jY57ap0ws3Bn",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "teen-host-nachtwaechter.png",
+  "url": "https://r2.flux1.ai/api-results/gen_4d7lvQTubKf9jY57ap0ws3Bn/output"
+ },
+ "adult-00-puppenmutter": {
+  "hash": "94e4ef96970327d56bbb0f0f065d0841cc33688a3f17caf76e6150d1b8d8855c",
+  "key": "adult-00-puppenmutter-5c850231-9496-4937-90de-ab3b80893644",
+  "gen": "gen_iPWH79NJVZIruZemilloop4s",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "adult-00-puppenmutter.png",
+  "url": "https://r2.flux1.ai/api-results/gen_iPWH79NJVZIruZemilloop4s/output"
+ },
+ "adult-01-verbrannte": {
+  "hash": "fde61a922c67f4573e853bbed403cfdf01eb2dd63bd8044432a5a288f583dc89",
+  "key": "adult-01-verbrannte-2482eba2-7e18-4a4a-b1db-657ea2a5eaa6",
+  "gen": "gen_xQB1oHbVDod2t4XjF1BdzQUm",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "adult-01-verbrannte.png",
+  "url": "https://r2.flux1.ai/api-results/gen_xQB1oHbVDod2t4XjF1BdzQUm/output"
+ },
+ "adult-02-knochenhaeuter": {
+  "hash": "0f0d2084fc84a42acd57226debfd4e371da5ae20d70277599fa6eef8be782e98",
+  "key": "adult-02-knochenhaeuter-af483693-bcb8-452d-85f6-cfbe8ba39b0a",
+  "gen": "gen_vpxzgedLn6sOghgfNBbf036J",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "adult-02-knochenhaeuter.png",
+  "url": "https://r2.flux1.ai/api-results/gen_vpxzgedLn6sOghgfNBbf036J/output"
+ },
+ "adult-03-eingemauerte": {
+  "hash": "4b52e35f53cb19f0e9e762747cb6c6332d66ae9d205d6ee6997756040b804c9f",
+  "key": "adult-03-eingemauerte-a10ad235-0506-4fd6-985c-f27310ac77a4",
+  "gen": "gen_ZrY6JgvuQyKXT4FWZkN799FR",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "adult-03-eingemauerte.png",
+  "url": "https://r2.flux1.ai/api-results/gen_ZrY6JgvuQyKXT4FWZkN799FR/output"
+ },
+ "adult-04-blutbraut": {
+  "hash": "dc06116210056bf771b5da6d4313b06b215aa52217ba8d2be5fb9d1208e2472a",
+  "key": "adult-04-blutbraut-7bcd0c1b-332f-4e05-b80b-eef539e47ad5",
+  "gen": "gen_Bc4G9xcQI6yfuw7e8qhnBnWZ",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "adult-04-blutbraut.png",
+  "url": "https://r2.flux1.ai/api-results/gen_Bc4G9xcQI6yfuw7e8qhnBnWZ/output"
+ },
+ "adult-05-leichengeflecht": {
+  "hash": "5202ddd5c7a19cd396ce115b274c6ccca126902d7625588aaf3fea09e984f414",
+  "key": "adult-05-leichengeflecht-7104a7a7-ebb9-4815-a5a2-6716e9b6d7bf",
+  "gen": "gen_Kr2fFBG52RTgnb5uHYjqCvDP",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "adult-05-leichengeflecht.png",
+  "url": "https://r2.flux1.ai/api-results/gen_Kr2fFBG52RTgnb5uHYjqCvDP/output"
+ },
+ "adult-host-waechter-der-gruft": {
+  "hash": "edce5e2cd6066e05bf86c00f9c9fea2a76cde94ce23addbbad5dd8e5cc9a305d",
+  "key": "adult-host-waechter-der-gruft-ce951468-3665-4cfe-90e3-6cabd036c6f1",
+  "gen": "gen_zbNaa9ImsRr789rlJzdZaL7e",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "adult-host-waechter-der-gruft.png",
+  "url": "https://r2.flux1.ai/api-results/gen_zbNaa9ImsRr789rlJzdZaL7e/output"
+ },
+ "adult-host-phase2-uncloaked": {
+  "hash": "f6ae8819c47761fc30f8f68ec1e2aee81a2d6003e3346c4e90ff21330ac0cd8d",
+  "key": "adult-host-phase2-uncloaked-efa01f23-4dde-4451-b7cf-460cfd9f70b8",
+  "gen": "gen_nw8A1smODAobXd8Wgj8t4PLo",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "adult-host-phase2-uncloaked.png",
+  "url": "https://r2.flux1.ai/api-results/gen_nw8A1smODAobXd8Wgj8t4PLo/output"
+ },
+ "adult-host-phase3-wrath": {
+  "hash": "2b1c1f3632124df875d10b9204de7ad7e7257ae1ab54ea7f454b02bce30f6196",
+  "key": "adult-host-phase3-wrath-dc470b89-4457-44b4-b540-3e58dee3022e",
+  "gen": "gen_cgrdx8PlGQPnqgoIC4jKkwzw",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "adult-host-phase3-wrath.png",
+  "url": "https://r2.flux1.ai/api-results/gen_cgrdx8PlGQPnqgoIC4jKkwzw/output"
+ },
+ "adult-host-phase4-finale": {
+  "hash": "1ff3dbc73534640561307583afb04a1bf8b1ec7f4b58d36f4c18d03cb476af41",
+  "key": "adult-host-phase4-finale-9d6be711-0f86-44c2-8247-7ec8e6794b8c",
+  "gen": "gen_Q2PtPYcZheKMgcVPUKYWbzlP",
+  "status": "succeeded",
+  "credits": 10,
+  "model": "nano-banana-2",
+  "refunded": false,
+  "file": "adult-host-phase4-finale.png",
+  "url": "https://r2.flux1.ai/api-results/gen_Q2PtPYcZheKMgcVPUKYWbzlP/output"
+ }
+}
