@@ -1,0 +1,4 @@
+Output thread 0x7f69c3b58770, name AudioOut_D, tid 336, type 0 (MIXER):
+  Standby: yes
+  Last write occurred (msecs): 3868
+  Blocked in write: no

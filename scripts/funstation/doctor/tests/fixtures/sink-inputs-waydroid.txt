@@ -1,0 +1,8 @@
+Sink Input #968
+	Sink: 851
+	Corked: no
+	Mute: no
+	Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB
+		application.name = "Waydroid"
+		media.name = "ALSA Playback"
+		module-stream-restore.id = "sink-input-by-application-name:Waydroid"

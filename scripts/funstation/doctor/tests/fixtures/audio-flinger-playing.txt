@@ -1,0 +1,8 @@
+Output thread 0x7f69c3b58770, name AudioOut_D, tid 336, type 0 (MIXER):
+  Standby: no
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Last write occurred (msecs): 29
+  Master volume: 1.000000
+  Master mute: off
+  Total writes: 7026
+  Blocked in write: yes
