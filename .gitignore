@@ -47,3 +47,6 @@ web/graft/
 
 # Claude Code hooks write their session audit log here
 /production/
+
+# pi agent task logs, one folder per session
+/.pi/

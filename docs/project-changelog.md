@@ -5,6 +5,15 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.207.1 (media) and 0.208.1 (Spieltisch) — security updates
+
+### Fixed
+- Ten RustSec advisories closed by updating rustls (to 0.23.47; 0.23.48 deprecates the `ring` provider the core chooses), rustls-webpki, webpki-roots, webpki-root-certs, tokio, url, rustix, ctutils, and rusqlite 0.41 for its patched SQLite. The workspace now declares Rust 1.89, which rusqlite 0.41 needs.
+
+### Changed
+- `scripts/check.sh` runs `cargo audit` first, so the push gate fails on a new advisory (skipped when cargo-audit is not installed).
+- The one-off upload scripts for single shows (`scripts/upload_*.py`) are gone; git history keeps them.
+
 ## 0.208.0 — Nachtwache and Spielwiese on the shelf
 
 ### Added

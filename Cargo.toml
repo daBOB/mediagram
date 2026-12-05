@@ -3,10 +3,10 @@ resolver = "3"
 members = ["crates/mlib-spec", "crates/mediagram", "crates/mediagram-tmdb", "crates/mediagram-core", "crates/mediagram-cache", "crates/mediagram-game", "crates/spieltisch-core"]
 
 [workspace.package]
-version = "0.207.0"
+version = "0.207.1"
 edition = "2024"
 license = "MIT"
-rust-version = "1.88"
+rust-version = "1.89"
 repository = "https://github.com/daBOB/mediagram"
 readme = "README.md"
 keywords = ["telegram", "media", "video", "library"]
@@ -49,7 +49,7 @@ grammers-tl-types = "0.10"
 # features it uses.
 # `fallible_uint` reads a size or count column straight into `u64`, refusing
 # a negative one instead of wrapping it.
-rusqlite = { version = "0.40.2", features = ["fallible_uint"] }
+rusqlite = { version = "0.41", features = ["fallible_uint"] }
 reqwest = { version = "0.13.5", default-features = false }
 tar = "0.4.46"
 tempfile = "3.27.0"

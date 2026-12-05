@@ -17,6 +17,15 @@ export CARGO_INCREMENTAL=0
 
 step() { printf '\n\033[1m==> %s\033[0m\n' "$1"; }
 
+step "cargo audit (RustSec advisories)"
+# A vulnerability fails; unmaintained and yanked crates only warn. Skipped rather than failed when the tool is
+# not installed, like the other tool-dependent steps below.
+if command -v cargo-audit >/dev/null; then
+  cargo audit
+else
+  echo "skipping: cargo-audit is not installed (run 'cargo install cargo-audit')"
+fi
+
 step "clippy (warnings are errors)"
 cargo clippy --all-targets --all-features -- -D warnings
 
