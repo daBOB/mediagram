@@ -5,6 +5,14 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.207.0 — the funstation looks after itself
+
+### Added
+- `funstation-doctor`, a helper on each funstation (a user service, installed by `scripts/setup-funstation.sh`), checks every 30 seconds whether Android's sound is stuck (WayDroid's audio deadlock) and restarts Android's session when all three signs show on two checks in a row (the mixer blocked in a write, its last write over 30 seconds old, no Waydroid stream in PipeWire), at most once per 10 minutes, and stops after 3 restarts that did not help and says the box needs you.
+- It nurses Wi-Fi back by reconnecting, switching the radio off and on, and reloading the driver (at most every 30 minutes), backing off 1, 2, 5 and 10 minutes and then every 30 minutes without ever giving up; it skips a box on a cable and says when the router is not answering.
+- A sound test plays a tone while the helper measures each step (Android's mixer, the PipeWire stream, the HDMI output level), names the failing step, fixes what it can (a fresh HDMI audio signal for the TV, a restart only when the stuck signature shows) and asks whether the tone was heard, retrying once with a fresh signal.
+- TV Settings has a Troubleshooting section with the three checks and their fix buttons, what the box fixed on its own, and the sound test; it appears only on boxes whose helper reports, and says when a box has stopped reporting.
+
 ## 0.206.0 — insider questions about the series and films in the library
 
 ### Added
