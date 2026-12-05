@@ -9,19 +9,23 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import data.CoreProvider
 import data.di.MainThreadScope
+import data.settings.SoundSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import playback.DefaultSubtitleTrackSource
 import playback.DefaultSummarySource
 import playback.LanCacheRuntime
 import playback.PlaybackCounters
 import playback.SubtitleTrackSource
+import playback.SoundTuningSource
 import playback.SummarySource
 import playback.UpstreamTraffic
 import playback.buildPlayer
+import playback.followSoundMode
 import player.AndroidPlaybackServiceController
 import player.DefaultPlayerHandle
 import player.PlaybackServiceController
@@ -68,6 +72,8 @@ object PlaybackModule {
         counters: PlaybackCounters,
         lan: LanCacheRuntime,
         traffic: UpstreamTraffic,
+        sound: SoundSettings,
+        tuning: SoundTuningSource,
         @MainThreadScope scope: CoroutineScope,
     ): @JvmSuppressWildcards Deferred<ExoPlayer> =
         scope.async {
@@ -75,7 +81,13 @@ object PlaybackModule {
             // been set up, then read per data source rather than captured: the
             // player outlives a start-over, the core it reads through does not.
             coreProvider.awaitCore()
-            buildPlayer(context, counters, lan, traffic) { coreProvider.core.value }
+            val player =
+                buildPlayer(context, counters, lan, traffic, soundMode = { sound.mode.value }, soundTuning = tuning) {
+                    coreProvider.core.value
+                }
+            // Same scope, so ExoPlayer is only ever called on main.
+            scope.launch { followSoundMode(context, player, sound.mode) }
+            player
         }
 
     @Provides

@@ -19,6 +19,8 @@ android {
         versionCode = versionCodeOf(versionName!!)
         // Only a release build updates itself; debug and benchmark builds are installed by adb.
         resValue("bool", "self_update", "false")
+        // Only a build made with -Pmediagram.soundTuning=true reads the sound tuning file.
+        resValue("bool", "sound_tuning", providers.gradleProperty("mediagram.soundTuning").orElse("false").get())
     }
 
     buildFeatures { resValues = true }
