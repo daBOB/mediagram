@@ -391,11 +391,10 @@ impl GameState {
     }
 
     pub fn set_fear_text(&mut self, seat: usize, text: String) {
-        if let Some(s) = self.seats.get_mut(seat) {
-            if !text.trim().is_empty() {
+        if let Some(s) = self.seats.get_mut(seat)
+            && !text.trim().is_empty() {
                 s.fear_text = text.trim().to_string();
             }
-        }
     }
 
     pub fn remaining_pct(&self) -> u8 {
@@ -419,21 +418,19 @@ impl GameState {
         self.remaining_secs = self.remaining_secs.saturating_sub(elapsed_secs);
 
         // Expire global block_key_gain window
-        if let Some(until) = self.block_key_gain_until {
-            if self.remaining_secs < until {
+        if let Some(until) = self.block_key_gain_until
+            && self.remaining_secs < until {
                 self.block_key_gain_until = None;
             }
-        }
 
         // Unfreeze seats whose freeze clock expired & prune expired Time cards from hands
         let rem = self.remaining_secs;
         let tot = self.config.total_secs;
         for s in &mut self.seats {
-            if let Some(until) = s.frozen_until_rem_secs {
-                if rem <= until {
+            if let Some(until) = s.frozen_until_rem_secs
+                && rem <= until {
                     s.frozen_until_rem_secs = None;
                 }
-            }
             s.time_hand.retain(|&idx| !DECK.time_cards[idx].trigger.is_expired(rem, tot));
         }
 
@@ -446,11 +443,10 @@ impl GameState {
         }
 
         // Only trigger a new Host interruption when not already inside a Host Obedience check
-        if !matches!(self.pending, Some(PendingDecision::HostObedience { .. })) {
-            if let Some(beat) = self.host.poll(self.remaining_secs, self.config.total_secs) {
+        if !matches!(self.pending, Some(PendingDecision::HostObedience { .. }))
+            && let Some(beat) = self.host.poll(self.remaining_secs, self.config.total_secs) {
                 self.trigger_host_beat(beat);
             }
-        }
     }
 
     fn trigger_host_beat(&mut self, beat: &'static HostBeat) {
@@ -527,12 +523,10 @@ impl GameState {
                     .iter()
                     .find(|s| s.number == number && !s.in_black_hole)
                     .map(|s| s.seat)
-                {
-                    if !self.consume_immunity(target) {
+                    && !self.consume_immunity(target) {
                         affected.push(target as u8);
                         self.banish_seat(target, None);
                     }
-                }
             }
             HostEventKind::RealmSpotlight { realm } => {
                 // Anyone standing in `realm` (or its home character if empty) gets 1 key of `realm`!
@@ -554,11 +548,10 @@ impl GameState {
                     .filter(|s| !s.in_black_hole && self.board.tile(s.tile).realm == Some(realm))
                     .map(|s| s.seat)
                     .collect();
-                if recipients.is_empty() {
-                    if let Some(owner) = self.seats.iter().find(|s| s.realm == realm).map(|s| s.seat) {
+                if recipients.is_empty()
+                    && let Some(owner) = self.seats.iter().find(|s| s.realm == realm).map(|s| s.seat) {
                         recipients.push(owner);
                     }
-                }
                 for r_seat in recipients {
                     if self.grant_key_from_supply(r_seat, realm) {
                         affected.push(r_seat as u8);
@@ -574,11 +567,10 @@ impl GameState {
                     .map(|s| s.seat)
                     .collect();
                 for u_seat in underdogs {
-                    if let Some(r_idx) = (0..6).find(|&r| self.seats[u_seat].keys[r] == 0 && self.key_supply[r] > 0) {
-                        if self.grant_key_from_supply(u_seat, Realm::from_index(r_idx).unwrap()) {
+                    if let Some(r_idx) = (0..6).find(|&r| self.seats[u_seat].keys[r] == 0 && self.key_supply[r] > 0)
+                        && self.grant_key_from_supply(u_seat, Realm::from_index(r_idx).unwrap()) {
                             affected.push(u_seat as u8);
                         }
-                    }
                 }
             }
             HostEventKind::ChosenOneBanish => {
@@ -607,11 +599,10 @@ impl GameState {
                 return;
             }
             HostEventKind::LeaderKeyTax => {
-                if let Some(leader) = self.key_leader_seat() {
-                    if !self.consume_immunity(leader) && self.return_one_key_from(leader).is_some() {
+                if let Some(leader) = self.key_leader_seat()
+                    && !self.consume_immunity(leader) && self.return_one_key_from(leader).is_some() {
                         affected.push(leader as u8);
                     }
-                }
             }
             HostEventKind::PassTheCurse => {
                 let n = self.seats.len();
@@ -964,9 +955,9 @@ impl GameState {
                 }
             }
             "swap_out_black_hole" => {
-                if self.seats[seat].in_black_hole {
-                    if let Some(t) = fallback_target {
-                        if !self.seats[t].in_black_hole && !self.consume_immunity(t) {
+                if self.seats[seat].in_black_hole
+                    && let Some(t) = fallback_target
+                        && !self.seats[t].in_black_hole && !self.consume_immunity(t) {
                             let bh = self.seats[seat].tile;
                             let target_tile = self.seats[t].tile;
                             self.seats[seat].in_black_hole = false;
@@ -977,15 +968,12 @@ impl GameState {
                             self.events.push(GameEvent::EscapedBlackHole { seat, reason: "swap" });
                             self.events.push(GameEvent::Banished { seat: t, to: bh });
                         }
-                    }
-                }
             }
             "banish_any" | "social_scream_banish" | "social_giggle_banish" | "social_counter_scream_banish" => {
-                if let Some(t) = fallback_target {
-                    if !self.consume_immunity(t) {
+                if let Some(t) = fallback_target
+                    && !self.consume_immunity(t) {
                         self.banish_seat(t, Some(seat));
                     }
-                }
             }
             "banish_chosen" => {
                 let t = self.chosen_one;
@@ -999,11 +987,9 @@ impl GameState {
                     .iter()
                     .find(|s| s.seat != seat && self.board.tile(s.tile).kind == TileKind::Key)
                     .map(|s| s.seat)
-                {
-                    if !self.consume_immunity(t) {
+                    && !self.consume_immunity(t) {
                         self.banish_seat(t, Some(seat));
                     }
-                }
             }
             "banish_player_on_time_tile" => {
                 if let Some(t) = self
@@ -1011,11 +997,9 @@ impl GameState {
                     .iter()
                     .find(|s| s.seat != seat && self.board.tile(s.tile).kind == TileKind::Time)
                     .map(|s| s.seat)
-                {
-                    if !self.consume_immunity(t) {
+                    && !self.consume_immunity(t) {
                         self.banish_seat(t, Some(seat));
                     }
-                }
             }
             "banish_rich_player" => {
                 if let Some(t) = self
@@ -1023,11 +1007,9 @@ impl GameState {
                     .iter()
                     .find(|s| s.seat != seat && s.total_keys() >= min_keys)
                     .map(|s| s.seat)
-                {
-                    if !self.consume_immunity(t) {
+                    && !self.consume_immunity(t) {
                         self.banish_seat(t, Some(seat));
                     }
-                }
             }
             "block_key_gain_window" => {
                 let dur_secs = (self.config.total_secs * u32::from(duration_pct)) / 100;
@@ -1046,11 +1028,9 @@ impl GameState {
                     .iter()
                     .find(|s| s.seat != seat && s.number % 2 == 0)
                     .map(|s| s.seat)
-                {
-                    if !self.consume_immunity(t) {
+                    && !self.consume_immunity(t) {
                         self.seats[t].frozen_until_rem_secs = Some(until);
                     }
-                }
             }
             "freeze_inner_ring" => {
                 let dur = (self.config.total_secs * u32::from(duration_pct)) / 100;
@@ -1066,20 +1046,17 @@ impl GameState {
                             )
                     })
                     .map(|s| s.seat)
-                {
-                    if !self.consume_immunity(t) {
+                    && !self.consume_immunity(t) {
                         self.seats[t].frozen_until_rem_secs = Some(until);
                     }
-                }
             }
             "give_black_key_if_on_board" => {
-                if self.black_key_on_board {
-                    if let Some(t) = fallback_target {
+                if self.black_key_on_board
+                    && let Some(t) = fallback_target {
                         self.black_key_on_board = false;
                         self.seats[t].has_black_key = true;
                         self.events.push(GameEvent::BlackKeyTaken { seat: t });
                     }
-                }
             }
             "jump_to_time_tile" => {
                 if let Some(tile) = self
@@ -1095,11 +1072,10 @@ impl GameState {
                 }
             }
             "leader_returns_key" => {
-                if let Some(leader) = self.key_leader_seat() {
-                    if !self.consume_immunity(leader) {
+                if let Some(leader) = self.key_leader_seat()
+                    && !self.consume_immunity(leader) {
                         self.return_one_key_from(leader);
                     }
-                }
             }
             "realm_spotlight_roll" => {
                 if let Some(r) = target_realm {
@@ -1122,15 +1098,13 @@ impl GameState {
                     .find(|s| s.seat != seat && s.distinct_key_colors() >= 5)
                     .map(|s| s.seat)
                     .or(fallback_target)
-                {
-                    if !self.consume_immunity(t) {
+                    && !self.consume_immunity(t) {
                         let grav = self.board.gravestone(self.seats[t].realm);
                         let from = self.seats[t].tile;
                         self.seats[t].tile = grav;
                         self.seats[t].at_gate_ready = false;
                         self.events.push(GameEvent::Moved { seat: t, from, to: grav });
                     }
-                }
             }
             "skip_chosen_two" => {
                 let t = self.chosen_one;
@@ -1768,8 +1742,8 @@ impl GameState {
 
     fn transfer_random_key(&mut self, winner: usize, loser: usize) {
         let mut pool: Vec<Option<Realm>> = Vec::new();
-        for r in 0..6 {
-            for _ in 0..self.seats[loser].keys[r] {
+        for (r, &count) in self.seats[loser].keys.iter().enumerate().take(6) {
+            for _ in 0..count {
                 pool.push(Some(Realm::from_index(r).unwrap()));
             }
         }
@@ -1805,11 +1779,10 @@ impl GameState {
     }
 
     fn grant_key_from_supply(&mut self, seat: usize, realm: Realm) -> bool {
-        if let Some(until) = self.block_key_gain_until {
-            if self.remaining_secs >= until {
+        if let Some(until) = self.block_key_gain_until
+            && self.remaining_secs >= until {
                 return false;
             }
-        }
         let idx = realm.index();
         if self.key_supply[idx] == 0 {
             return false;
@@ -1843,11 +1816,10 @@ impl GameState {
         self.seats[seat].at_gate_ready = false;
         self.seats[seat].black_hole_trips += 1;
         self.events.push(GameEvent::Banished { seat, to: bh });
-        if let Some(att) = attacker {
-            if att != seat && self.seats[seat].bounty {
+        if let Some(att) = attacker
+            && att != seat && self.seats[seat].bounty {
                 self.seats[att].bonus_turns = self.seats[att].bonus_turns.saturating_add(1);
             }
-        }
     }
 
     fn consume_immunity(&mut self, seat: usize) -> bool {

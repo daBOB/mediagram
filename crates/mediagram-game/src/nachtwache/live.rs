@@ -273,8 +273,8 @@ impl NachtwacheGame {
                 }
                 GameEvent::FateDrawn { seat, card_id } => {
                     let pname = name(players, self.player_of(seat));
-                    if let Some(card) = DECK.fate_cards.iter().find(|c| c.id == card_id) {
-                        if !card.secret {
+                    if let Some(card) = DECK.fate_cards.iter().find(|c| c.id == card_id)
+                        && !card.secret {
                             let skin = card.skin(ed);
                             self.set_banner(
                                 now,
@@ -284,7 +284,6 @@ impl NachtwacheGame {
                                 Some(card_id),
                             );
                         }
-                    }
                 }
                 GameEvent::TimePlayed { seat, card_id } => {
                     let pname = name(players, self.player_of(seat));
@@ -362,7 +361,7 @@ impl NachtwacheGame {
                 (s.seat, u8::from(won), s.distinct_key_colors(), s.total_keys())
             })
             .collect();
-        order.sort_by(|a, b| (b.1, b.2, b.3).cmp(&(a.1, a.2, a.3)));
+        order.sort_by_key(|&(_, won, colors, keys)| std::cmp::Reverse((won, colors, keys)));
         self.ranking = Some(Ranking::in_order(
             order.into_iter().map(|(s, _, _, _)| self.player_of(s)),
         ));
@@ -644,16 +643,14 @@ impl Game for NachtwacheGame {
         }
 
         // Clear expired TV banners and finished Host portal appearances
-        if let Some((_, until)) = &self.banner {
-            if ctx.now >= *until {
+        if let Some((_, until)) = &self.banner
+            && ctx.now >= *until {
                 self.banner = None;
             }
-        }
-        if let Some((ev, until)) = &self.active_host_event {
-            if !ev.requires_obedience && ctx.now >= *until {
+        if let Some((ev, until)) = &self.active_host_event
+            && !ev.requires_obedience && ctx.now >= *until {
                 self.active_host_event = None;
             }
-        }
 
         if self.choosing_edition {
             if self.edition_ask.is_some_and(|a| a.house_decides(ctx)) {
@@ -680,25 +677,23 @@ impl Game for NachtwacheGame {
         }
 
         // Handle Host Obedience deadline
-        if let Some(deadline) = self.obedience_closes_at {
-            if ctx.now >= deadline {
+        if let Some(deadline) = self.obedience_closes_at
+            && ctx.now >= deadline {
                 let _ = self.state.apply_decision(Decision::FinishHostObedience);
                 self.active_host_event = None;
                 self.ingest_events(ctx.now, ctx.players);
                 self.sync_ask(ctx.now + self.cfg.chain_ms);
                 return;
             }
-        }
 
         // Handle absent-player grace or ask clock expiry via cautious House bot
-        if self.ask.is_some_and(|a| a.house_decides(ctx)) {
-            if self.state.pending.is_some() {
+        if self.ask.is_some_and(|a| a.house_decides(ctx))
+            && self.state.pending.is_some() {
                 let dec = decide(&self.state, BotStyle::Cautious);
                 let _ = self.state.apply_decision(dec);
                 self.ingest_events(ctx.now, ctx.players);
                 self.sync_ask(ctx.now + self.cfg.chain_ms);
             }
-        }
     }
 
     fn phone_screen(&self, view: &ViewCtx, player: PlayerId) -> PhoneScreen {
@@ -868,11 +863,10 @@ impl Game for NachtwacheGame {
 
     fn phone_buzz(&self, _view: &ViewCtx, player: PlayerId) -> Option<Buzz> {
         let seat = self.seat_of(player)?;
-        if let Some(PendingDecision::HostObedience { pending_seats, .. }) = &self.state.pending {
-            if pending_seats.contains(&seat) {
+        if let Some(PendingDecision::HostObedience { pending_seats, .. }) = &self.state.pending
+            && pending_seats.contains(&seat) {
                 return Some(Buzz::Turn);
             }
-        }
         None
     }
 }

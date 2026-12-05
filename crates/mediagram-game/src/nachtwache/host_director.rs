@@ -211,11 +211,10 @@ impl HostDirector {
         let pct = remaining_pct(remaining_secs, total_secs);
         self.current_phase = host_phase_for_pct(pct);
 
-        if let Some((_, until)) = self.active_spotlight {
-            if remaining_secs < until {
+        if let Some((_, until)) = self.active_spotlight
+            && remaining_secs < until {
                 self.active_spotlight = None;
             }
-        }
 
         let beat = HOST_SCHEDULE.get(self.next_beat)?;
         if pct <= beat.pct {

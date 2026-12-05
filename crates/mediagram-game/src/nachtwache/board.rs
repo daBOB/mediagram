@@ -271,7 +271,7 @@ impl Board {
         let spoke_radii = [0.73_f32, 0.61_f32, 0.49_f32];
         for spoke in 0..SPOKE_COUNT {
             let angle = (-120.0 + (spoke as f32) * 60.0).to_radians();
-            for step in 0..SPOKE_STEPS {
+            for (step, &radius) in spoke_radii.iter().enumerate().take(SPOKE_STEPS) {
                 let id = SPOKE_START + spoke * SPOKE_STEPS + step;
                 let inward = if step + 1 < SPOKE_STEPS {
                     TileId((id + 1) as u8)
@@ -283,8 +283,8 @@ impl Board {
                     zone: Zone::Spoke(spoke as u8),
                     realm: None,
                     kind: TileKind::Blank,
-                    x: spoke_radii[step] * angle.cos(),
-                    y: spoke_radii[step] * angle.sin(),
+                    x: radius * angle.cos(),
+                    y: radius * angle.sin(),
                     next_cw: None,
                     next_ccw: None,
                     inward: Some(inward),
@@ -449,16 +449,14 @@ impl Board {
                         // Exact roll is NOT required: landing on Gate Threshold stops the move immediately.
                         results.insert(GATE_THRESHOLD_ID);
                     }
-                    if dir != InnerDir::Ccw {
-                        if let Some(cw) = t.next_cw {
+                    if dir != InnerDir::Ccw
+                        && let Some(cw) = t.next_cw {
                             queue.push_back((cw, rem - 1, InnerDir::Cw));
                         }
-                    }
-                    if dir != InnerDir::Cw {
-                        if let Some(ccw) = t.next_ccw {
+                    if dir != InnerDir::Cw
+                        && let Some(ccw) = t.next_ccw {
                             queue.push_back((ccw, rem - 1, InnerDir::Ccw));
                         }
-                    }
                 }
                 Zone::GateThreshold => {
                     // Already waiting at the Gate Threshold.

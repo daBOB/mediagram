@@ -80,13 +80,11 @@ pub fn decide(state: &GameState, style: BotStyle) -> Decision {
                         if let Some(nxt) = state.board.tile(cur).next_cw {
                             cur = nxt;
                             let t = state.board.tile(cur);
-                            if t.kind == TileKind::Key {
-                                if let Some(r) = t.realm {
-                                    if s.keys[r.index()] == 0 && state.key_supply[r.index()] > 0 {
+                            if t.kind == TileKind::Key
+                                && let Some(r) = t.realm
+                                    && s.keys[r.index()] == 0 && state.key_supply[r.index()] > 0 {
                                         sc += 60 - d * 6;
                                     }
-                                }
-                            }
                         }
                     }
                     sc
@@ -221,11 +219,10 @@ fn score_tile(state: &GameState, seat: usize, tid: TileId, style: BotStyle) -> i
 
     match tile.kind {
         TileKind::Key => {
-            if let Some(r) = tile.realm {
-                if state.key_supply[r.index()] > 0 {
+            if let Some(r) = tile.realm
+                && state.key_supply[r.index()] > 0 {
                     score += if s.keys[r.index()] == 0 { 1_600 } else { 220 };
                 }
-            }
         }
         TileKind::Fly if !s.no_fly && !s.plague => score += 950,
         TileKind::Time => score += match style {
@@ -301,11 +298,10 @@ pub fn simulate_game(seed: u64, player_count: usize, config: RulesConfig) -> Sim
                     && (c.effect != "escape_black_hole" || state.seats[seat_idx].in_black_hole)
                     && (c.effect != "swap_out_black_hole" || state.seats[seat_idx].in_black_hole)
             });
-            if let Some(hidx) = playable {
-                if state.play_time_card(seat_idx, hidx, None).is_ok() {
+            if let Some(hidx) = playable
+                && state.play_time_card(seat_idx, hidx, None).is_ok() {
                     time_cards_played += 1;
                 }
-            }
         }
 
         // Advance realistic turn time when starting a new RollOrEscape (approx 11–18s per player turn,
