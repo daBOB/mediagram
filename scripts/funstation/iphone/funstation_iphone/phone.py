@@ -57,7 +57,8 @@ def install_error(output: str) -> str:
     low = output.lower()
     if any(w in low for w in ("password protected", "passcode", "device is locked")):
         return LOCKED
-    if any(w in low for w in ("not found", "no device", "disconnected", "could not connect")):
+    # "device", not just "not found": a missing tool ("zip is not found") is no missing iPhone
+    if any(w in low for w in ("device not found", "no device", "disconnected", "could not connect")):
         return NO_DEVICE
     return FAILED
 

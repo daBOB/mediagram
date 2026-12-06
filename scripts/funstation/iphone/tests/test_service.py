@@ -186,6 +186,9 @@ class ServiceTest(ServiceCase):
 class ParseTest(unittest.TestCase):
     def test_install_error_words(self):
         self.assertEqual(install_error("Error: Device not found"), "Kein iPhone gefunden")
+        # seen on funstation: a missing tool is not a missing iPhone
+        self.assertEqual(install_error('Error: Executable "zip" is not found or cannot be executed.'),
+                         "Installieren hat nicht geklappt – Kabel neu einstecken")
         self.assertEqual(install_error("Device is password protected"), "iPhone ist gesperrt – entsperren")
         self.assertEqual(install_error("Could not connect to lockdownd: Password protected (-17)"),
                          "iPhone ist gesperrt – entsperren")

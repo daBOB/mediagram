@@ -611,7 +611,8 @@ step "the iPhone controller service: installs and re-signs Spieltisch on househo
 # A free Apple ID signs the controller for 7 days; this service re-signs it whenever a phone is
 # plugged into funstation's USB cable, and Spieltisch's settings guide a first install. Android
 # cannot see a USB phone, so it runs here. The Spieltisch release copies the app it installs.
-sudo pacman -S --needed --noconfirm usbmuxd libimobiledevice
+# zip: xtool packs the signed app with it before installing (seen failing on funstation without it)
+sudo pacman -S --needed --noconfirm usbmuxd libimobiledevice zip
 XTOOL_VERSION=1.24.0
 XTOOL_SHA256=dbfd9d7216f077c84c171b688c4173c37c23ca76bf7fd185d1a9ae8a53dab59f
 if ! echo "$XTOOL_SHA256  $HOME/.local/bin/xtool" | sha256sum -c --quiet 2>/dev/null; then
