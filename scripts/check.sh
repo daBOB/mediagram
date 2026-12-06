@@ -69,6 +69,9 @@ step "funstation doctor tests"
 # Standard library only, so nothing to install first.
 (cd scripts/funstation/doctor && python3 -m unittest discover -s tests)
 
+step "funstation iPhone tests"
+(cd scripts/funstation/iphone && python3 -m unittest discover -s tests)
+
 step "game client typecheck and tests"
 if [ -d crates/mediagram-game/client/node_modules ]; then
   (cd crates/mediagram-game/client && bun run typecheck && bun test)
