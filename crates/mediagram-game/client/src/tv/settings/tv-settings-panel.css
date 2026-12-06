@@ -64,3 +64,73 @@
   opacity: 0.65;
   font-size: 1.3rem;
 }
+
+/* The iPhone-Controller guide: the same card, a little wider for the steps' text, and opaque:
+   it is tall enough to cover the join code, which would show through the panel's 4 %. */
+.tv-iph {
+  width: 46vw;
+  background: rgb(10, 52, 42);
+}
+
+.tv-iph-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tv-iph-step {
+  display: flex;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  line-height: 1.35;
+  opacity: 0.7;
+}
+
+.tv-iph-step.is-working,
+.tv-iph-step.is-done {
+  opacity: 1;
+}
+
+.tv-iph-mark {
+  flex: 0 0 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--felt-line);
+  font-weight: 700;
+  text-align: center;
+  line-height: 2.2rem;
+}
+
+.tv-iph-step.is-done .tv-iph-mark {
+  background: var(--yellow);
+  color: rgba(10, 52, 42, 1);
+}
+
+.tv-iph-step.is-working .tv-iph-mark {
+  outline: 3px solid var(--yellow);
+}
+
+.tv-iph-error {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 1rem;
+  border-radius: 0.8rem;
+  background: rgba(190, 60, 40, 0.85);
+}
+
+.tv-iph-devices {
+  margin: 1.2rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  list-style: none;
+}
+
+.tv-iph-devices li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0;
+}
+
+.tv-iph-devices li.is-short span:last-child {
+  color: var(--yellow);
+  font-weight: 700;
+}

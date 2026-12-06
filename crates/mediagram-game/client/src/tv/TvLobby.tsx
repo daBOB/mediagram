@@ -13,6 +13,7 @@ import { TablePanel } from "./lobby/TablePanel";
 import { initialPick } from "./lobby/initial-pick";
 import { useShelfPick } from "./lobby/use-shelf-pick";
 import { TvSettingsPanel } from "./settings/TvSettingsPanel";
+import { useIphoneStatus } from "./settings/iphone-setup";
 import "./lobby/tv-shelf.css";
 
 type Lobby = Extract<TvScene, { kind: "lobby" }>;
@@ -69,6 +70,7 @@ export function TvLobby({ view, scene, conn }: { view: TvView; scene: Lobby; con
   const switchTo = (group: ShelfGroup) => group !== item.group && pick(items.find((i) => i.group === group)!);
   const [zone, setZone] = useState<"row" | "tabs" | "settings">("row");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const iphoneProblem = useIphoneStatus()?.problem ?? undefined;
 
   // Registered afresh each render, so the keys act on what is on screen now.
   useEffect(() => {
@@ -123,6 +125,7 @@ export function TvLobby({ view, scene, conn }: { view: TvView; scene: Lobby; con
         onSettings={() => setSettingsOpen(true)}
         filmsAway={filmsAway}
         boardChip={game?.kind === "kritzelei" ? scene.board : undefined}
+        iphoneProblem={iphoneProblem}
       />
       <ShelfTabs group={item.group} focused={zone === "tabs" && !settingsOpen} onPick={switchTo} />
       <ShelfRow key={item.group} items={row} index={index} focused={zone === "row"} onPoster={pickOrStart} />

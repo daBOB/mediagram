@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { LEVELS, getSettings, subscribeSettings, updateSettings, type TvSettings } from "./tv-settings";
+import { IphoneSetupPage } from "./IphoneSetupPage";
+import { useIphoneStatus } from "./iphone-setup";
 import "./tv-settings-panel.css";
 
 declare global {
@@ -10,7 +12,8 @@ declare global {
 }
 
 const ROWS = ["muted", "music", "effects", "figures"] as const;
-const LABELS = { muted: "Ton", music: "Musik", effects: "Effekte", figures: "Spielfiguren" };
+type Row = (typeof ROWS)[number] | "iphone";
+const LABELS = { muted: "Ton", music: "Musik", effects: "Effekte", figures: "Spielfiguren", iphone: "iPhone-Controller" };
 
 /** Steps the focused row's value by `dir` (-1 / +1). */
 function step(row: (typeof ROWS)[number], dir: number, s: TvSettings) {
@@ -32,18 +35,28 @@ function useSettings() {
  */
 export function TvSettingsPanel({ onClose }: { onClose: () => void }) {
   const s = useSettings();
-  const [row, setRow] = useState(0);
+  // only funstation's iPhone service answers; elsewhere the row is not there at all
+  const rows: Row[] = useIphoneStatus() ? [...ROWS, "iphone"] : [...ROWS];
+  const [focus, setRow] = useState(0);
+  const row = Math.min(focus, rows.length - 1); // the iPhone row can vanish while focused
+  const [iphone, setIphone] = useState(false);
 
   useEffect(() => {
+    if (iphone) return; // the guide page has the remote now
+    const n = rows.length;
     const onKey = (e: KeyboardEvent) => {
       const dx = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+      const r = rows[row];
       if (e.key === "Escape" || e.key === "Backspace") onClose();
-      else if (e.key === "ArrowDown") setRow((r) => (r + 1) % ROWS.length);
-      else if (e.key === "ArrowUp") setRow((r) => (r + ROWS.length - 1) % ROWS.length);
-      else if (dx) step(ROWS[row], dx, getSettings());
+      else if (e.key === "ArrowDown") setRow((row + 1) % n);
+      else if (e.key === "ArrowUp") setRow((row + n - 1) % n);
+      else if (r === "iphone") {
+        if ((e.key === "Enter" && !e.repeat) || dx > 0) setIphone(true);
+        else if (!dx && e.key !== "Enter") return;
+      } else if (dx) step(r, dx, getSettings());
       // a held OK repeats: only the first press steps the value (and none flips sound on and off)
       else if (e.key === "Enter") {
-        if (!e.repeat) step(ROWS[row], 1, getSettings());
+        if (!e.repeat) step(r, 1, getSettings());
       } else return;
       // the page behind (a focused lobby button, the board) must not hear these
       e.preventDefault();
@@ -55,15 +68,18 @@ export function TvSettingsPanel({ onClose }: { onClose: () => void }) {
       window.removeEventListener("keydown", onKey, true);
       window.tvBack = () => false;
     };
-  }, [row, onClose]);
+  }, [row, onClose, iphone, rows.length]); // rows is rebuilt each render; its length is all that can change
 
+  if (iphone) return <IphoneSetupPage onClose={() => setIphone(false)} />;
   return (
     <div className="tv-set" role="dialog" aria-label="Einstellungen">
       <h2 className="tv-set-title">Einstellungen</h2>
-      {ROWS.map((r, i) => (
+      {rows.map((r, i) => (
         <div key={r} className={`tv-set-row${i === row ? " is-focus" : ""}`}>
           <span>{LABELS[r]}</span>
-          {r === "music" || r === "effects" ? (
+          {r === "iphone" ? (
+            <span className="tv-set-pill">Einrichten ▶</span>
+          ) : r === "music" || r === "effects" ? (
             <span className="tv-set-bar" aria-label={`${s[r]} von ${LEVELS}`}>
               {Array.from({ length: LEVELS }, (_, k) => (
                 <i key={k} className={k < s[r] ? "" : "off"} />

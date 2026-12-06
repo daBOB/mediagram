@@ -17,6 +17,7 @@ export function TablePanel({
   onSettings,
   filmsAway,
   boardChip,
+  iphoneProblem,
 }: {
   players: PlayerInfo[];
   joinUrl: string;
@@ -25,9 +26,11 @@ export function TablePanel({
   filmsAway: boolean;
   /** Set while Kritzelei is the picked game: whether the drawing board is connected. */
   boardChip?: boolean;
+  /** funstation's iPhone service: a device about to lapse, or a signed-out Apple ID. */
+  iphoneProblem?: string;
 }) {
   const empty = players.length === 0;
-  const crowded = isCrowded(players.length, filmsAway || boardChip !== undefined);
+  const crowded = isCrowded(players.length, filmsAway || boardChip !== undefined || !!iphoneProblem);
   return (
     <aside className={`table-panel${empty ? " is-empty" : ""}${crowded ? " is-crowded" : ""}`}>
       <figure className="table-qr">
@@ -51,6 +54,7 @@ export function TablePanel({
       )}
       {filmsAway && <p className="table-note">Die Filme der Mediathek sind gerade nicht erreichbar.</p>}
       {boardChip !== undefined && <p className="table-note">{boardChip ? "Zeichenbrett bereit" : "Zeichenbrett fehlt"}</p>}
+      {iphoneProblem && <p className="table-note">{iphoneProblem}</p>}
       <button className={`table-settings${settingsFocused ? " is-focused" : ""}`} tabIndex={-1} onClick={onSettings}>
         Einstellungen
       </button>
