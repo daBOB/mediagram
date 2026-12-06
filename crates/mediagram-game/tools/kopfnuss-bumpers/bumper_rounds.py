@@ -3,4 +3,7 @@ shows, and the module that builds its place. Plain data: importable without Blen
 
 ROUNDS = {
     "climb": ("Gipfelsturm", "place_climb"),
+    "questions": ("Fragerunde", "place_questions"),
+    "kritzelei": ("Kritzelei", "place_kritzelei"),
+    "hot-seat": ("Hot Seat", "place_hot_seat"),
 }
