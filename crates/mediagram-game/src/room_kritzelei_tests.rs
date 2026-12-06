@@ -44,3 +44,24 @@ fn a_room_with_a_board_plays_kritzelei_to_the_final_screen() {
     assert_eq!(stage(&mut r, 4), KritzeleiStage::Final);
     assert!(r.players().iter().all(|p| p.score > 0));
 }
+
+fn topic_of_started_game(kids_only: bool) -> Option<String> {
+    let mut r = kritzelei_room();
+    hello(&mut r, 1, "Ana", None);
+    hello(&mut r, 2, "Ben", None);
+    board_hello(&mut r, 3, None);
+    tv_hello(&mut r, 4);
+    let configure = Action::Configure { game: GameKind::Kritzelei, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only };
+    assert!(action(&mut r, 1, configure).is_empty());
+    assert!(action(&mut r, 4, Action::StartGame).is_empty());
+    match r.view_for(4, 0.0) {
+        Some(ServerMsg::Tv { view: TvView { scene: TvScene::Kritzelei { scene }, .. } }) => scene.topic,
+        other => panic!("expected the Kritzelei scene, got {other:?}"),
+    }
+}
+
+#[test]
+fn a_normal_game_plays_one_topic_and_a_kids_game_none() {
+    assert!(topic_of_started_game(false).is_some_and(|t| crate::kritzelei_topics::TOPICS.iter().any(|(n, _)| *n == t)));
+    assert_eq!(topic_of_started_game(true), None);
+}

@@ -6,7 +6,7 @@ use rand::rngs::StdRng;
 use crate::catalogue::{CatalogueEntry, Kids, Need, Seats};
 use crate::host::ROOM_CAP;
 use crate::kritzelei::KritzeleiGame;
-use crate::kritzelei_words::deck;
+use crate::kritzelei_words::{kids_deck, topic_deck};
 use crate::protocol::{GameLength, GameSpeed, ServerTime};
 
 #[derive(Debug, Clone)]
@@ -60,6 +60,9 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     kids: Kids::Plays, board: true, pads: false, needs: Need::Nothing,
     start: |_, ctx, settings| {
         let cfg = KritzeleiConfig::default().at(settings.speed).sized(settings.length);
-        Box::new(KritzeleiGame::new(cfg, deck(settings.kids_only, &mut StdRng::from_os_rng()), ctx.players, ctx.now))
+        let mut rng = StdRng::from_os_rng();
+        // Kids mode stays one mixed list of simple words; normal mode plays one topic.
+        let (topic, words) = if settings.kids_only { (None, kids_deck(&mut rng)) } else { let (t, w) = topic_deck(&mut rng); (Some(t), w) };
+        Box::new(KritzeleiGame::new(cfg, words, ctx.players, ctx.now).with_topic(topic))
     },
 };

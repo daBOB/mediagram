@@ -1,5 +1,8 @@
-//! Word pool for Kritzelei, the drawing game.
-use rand::{seq::SliceRandom, Rng};
+//! Word pool for Kritzelei, the drawing game: kids mode draws from the simple words here,
+//! normal mode from one topic of `kritzelei_topics`.
+use rand::{seq::{IndexedRandom, SliceRandom}, Rng};
+
+use crate::kritzelei_topics::TOPICS;
 
 /// Drawable German nouns; `true` = simple enough for kids mode.
 pub(crate) const WORDS: &[(&str, bool)] = &[
@@ -87,11 +90,19 @@ pub(crate) const WORDS: &[(&str, bool)] = &[
     ("Konfetti", false), ("Girlande", false), ("Partyhut", false),
 ];
 
-/// Every allowed word once, shuffled; only kid words when `kids_only`.
-pub(crate) fn deck(kids_only: bool, rng: &mut impl Rng) -> Vec<&'static str> {
-    let mut words: Vec<&'static str> = WORDS.iter().filter(|(_, kid)| *kid || !kids_only).map(|(w, _)| *w).collect();
+/// Every kid word once, shuffled.
+pub(crate) fn kids_deck(rng: &mut impl Rng) -> Vec<&'static str> {
+    let mut words: Vec<&'static str> = WORDS.iter().filter(|(_, kid)| *kid).map(|(w, _)| *w).collect();
     words.shuffle(rng);
     words
+}
+
+/// One random topic and its words, shuffled: a normal-mode game draws only from it.
+pub(crate) fn topic_deck(rng: &mut impl Rng) -> (&'static str, Vec<&'static str>) {
+    let (topic, words) = TOPICS.choose(rng).expect("topics are never empty");
+    let mut words = words.to_vec();
+    words.shuffle(rng);
+    (topic, words)
 }
 
 #[cfg(test)]
