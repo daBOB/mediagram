@@ -5,6 +5,14 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.211.0 (Spieltisch) — iPhone controller set up at funstation
+
+### Added
+- Spieltisch's TV settings have a row *iPhone-Controller* on funstation. It opens a four-step guide for a household iPhone or iPad plugged into funstation's USB cable: trust the computer, the controller app installs, switch on Developer Mode, trust the developer. The first two steps tick off by themselves, the third when funstation can read it; under the steps every device funstation knows is listed with its days left and "einstecken" when it runs short.
+- A service on the funstation host (`scripts/funstation/iphone`, installed by `install-funstation-iphone.sh` and `setup-funstation.sh`) installs on a phone it has never seen only while the guide is open, so a phone plugged in to charge is left alone. It re-signs a known device on every plug-in, which restarts its 7 days, but never while a game night runs. It talks to Spieltisch through a broadcast only root may send and a heartbeat file in Spieltisch's data folder; no port opens.
+- The lobby shows one line when a device has a day or less left, is expired, keeps failing, or the Apple ID on funstation is signed out.
+- `scripts/release-spieltisch.sh` copies the iOS controller app to both funstations (`scripts/funstation/push-ios-controller.sh`); `setup-funstation.sh` installs usbmuxd, libimobiledevice and xtool 1.24.0 (checksum-pinned). The Apple ID is signed in once per machine over ssh.
+
 ## 0.211.0 (media) — clear voices
 
 ### Added

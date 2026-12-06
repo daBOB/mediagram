@@ -89,3 +89,8 @@ fi
 # From source, so the command always matches this checkout (the installed
 # uploader can lag main).
 cargo run -q --release -p mediagram -- publish-app "$APK" ${PROFILE[@]+"${PROFILE[@]}"}
+
+# The iOS controller goes out with the same release: each funstation re-signs it onto the
+# household iPhones at their next plug-in. A failure here leaves the published APK alone.
+scripts/funstation/push-ios-controller.sh ||
+  echo "the iOS controller app was not pushed: run scripts/funstation/push-ios-controller.sh" >&2

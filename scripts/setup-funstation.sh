@@ -607,6 +607,27 @@ step "the doctor that fixes stuck sound and Wi-Fi, and reports to mediagram"
 # for itself; the doctor watches for them, repairs them and tells mediagram what it did.
 bash "$REPO/scripts/funstation/install-funstation-doctor.sh"
 
+step "the iPhone controller service: installs and re-signs Spieltisch on household iPhones"
+# A free Apple ID signs the controller for 7 days; this service re-signs it whenever a phone is
+# plugged into funstation's USB cable, and Spieltisch's settings guide a first install. Android
+# cannot see a USB phone, so it runs here. The Spieltisch release copies the app it installs.
+sudo pacman -S --needed --noconfirm usbmuxd libimobiledevice
+XTOOL_VERSION=1.24.0
+XTOOL_SHA256=dbfd9d7216f077c84c171b688c4173c37c23ca76bf7fd185d1a9ae8a53dab59f
+if ! echo "$XTOOL_SHA256  $HOME/.local/bin/xtool" | sha256sum -c --quiet 2>/dev/null; then
+  mkdir -p ~/.local/bin
+  tmp=$(mktemp)
+  curl -fsSL -o "$tmp" "https://github.com/xtool-org/xtool/releases/download/$XTOOL_VERSION/xtool-x86_64.AppImage"
+  # checked before it replaces anything: a wrong download must not become the signing tool
+  echo "$XTOOL_SHA256  $tmp" | sha256sum -c --quiet
+  install -m 755 "$tmp" ~/.local/bin/xtool
+  rm -f "$tmp"
+fi
+bash "$REPO/scripts/funstation/install-funstation-iphone.sh"
+if ! ~/.local/bin/xtool auth status 2>/dev/null </dev/null | grep -q "Logged in."; then
+  echo "no Apple ID on this machine yet: sign in once over ssh with  ssh -t $ME@<this host> ~/.local/bin/xtool auth login"
+fi
+
 step "Bluetooth on the USB stick, when there is one"
 # The remote and controllers pair on a USB Bluetooth stick (the user's choice). With the
 # built-in Realtek radio on as well, a pairing could land on either and be lost with it.
