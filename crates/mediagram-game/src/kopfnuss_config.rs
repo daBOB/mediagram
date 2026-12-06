@@ -46,6 +46,9 @@ pub struct KopfnussConfig {
     pub deck: usize,
     /// How long the winner stands on the summit before the ceremony.
     pub summit_ms: ServerTime,
+    /// How long the TV has for a bumper film: the film's 5.8 s and a moment for the page to start it.
+    /// Zero plays none.
+    pub bumper_ms: ServerTime,
     pub seed: Option<u64>,
 }
 
@@ -68,6 +71,7 @@ impl Default for KopfnussConfig {
             step_points: 100,
             deck: 30,
             summit_ms: 6_000.0,
+            bumper_ms: 6200.0,
             seed: None,
         }
     }

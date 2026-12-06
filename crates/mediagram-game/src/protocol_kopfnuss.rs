@@ -83,6 +83,13 @@ pub struct Climber {
 #[serde(tag = "stage", rename_all = "snake_case")]
 #[ts(export)]
 pub enum KopfnussStage {
+    /// The film that names the part of the show coming next. `film` is its file name without the
+    /// ending; `title` is what a TV that cannot play it shows instead.
+    Bumper {
+        film: String,
+        title: String,
+        ends_at: ServerTime,
+    },
     /// Phones vote a category and send a trick; votes stay secret.
     Pick {
         categories: Vec<String>,

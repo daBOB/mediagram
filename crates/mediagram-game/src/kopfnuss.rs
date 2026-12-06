@@ -17,16 +17,7 @@ use crate::quiz::Quiz;
 use crate::quiz_config::QuizConfig;
 use crate::room_seats::Player;
 
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) enum Stage {
-    Pick { closes_at: ServerTime },
-    Resolve { ends_at: ServerTime },
-    Question,
-    Climb,
-    /// The winner on top, before the ceremony.
-    Summit { ends_at: ServerTime },
-    Final,
-}
+pub(crate) use crate::kopfnuss_stage::{Bumper, Stage};
 
 pub struct KopfnussGame {
     pub(crate) cfg: KopfnussConfig,
@@ -73,8 +64,16 @@ impl KopfnussGame {
     fn start_round(&mut self, players: &[Player], now: ServerTime) {
         self.categories = self.supply.offer(&mut self.rng, self.cfg.offered, self.cfg.per_round);
         if self.round >= self.cfg.rounds || self.categories.is_empty() {
-            return self.start_climb(players, now);
+            return self.announce(Bumper::Climb, players, now);
         }
+        if self.round == 0 {
+            return self.announce(Bumper::Questions, players, now);
+        }
+        self.open_pick(players, now);
+    }
+
+    /// Hands out the vote sheets to whoever is here now.
+    pub(crate) fn open_pick(&mut self, players: &[Player], now: ServerTime) {
         let targets: Vec<PlayerId> = players.iter().filter(|p| p.connected()).map(|p| p.id).collect();
         self.sheets = players
             .iter()
@@ -123,7 +122,8 @@ impl KopfnussGame {
         self.start_round(players, now);
     }
 
-    fn start_climb(&mut self, players: &[Player], now: ServerTime) {
+    /// The climb's clock starts with it, so it is made only now.
+    pub(crate) fn enter_climb(&mut self, players: &[Player], now: ServerTime) {
         let deck = self.supply.deck(self.cfg.deck, &mut self.rng);
         self.climb = Some(Climb::new(&self.cfg, deck, &mut self.rng, players, now));
         self.stage = Stage::Climb;
@@ -148,6 +148,7 @@ impl Game for KopfnussGame {
     fn on_tick(&mut self, ctx: &mut GameCtx) {
         let now = ctx.now;
         match self.stage {
+            Stage::Bumper { film, ends_at } if now >= ends_at => self.enter(film, ctx.players, now),
             Stage::Pick { closes_at } => {
                 let all_done = ctx
                     .players
@@ -195,4 +196,4 @@ impl Game for KopfnussGame {
 
 #[cfg(test)]
 #[path = "kopfnuss_tests.rs"]
-mod tests;
+pub(crate) mod tests;
