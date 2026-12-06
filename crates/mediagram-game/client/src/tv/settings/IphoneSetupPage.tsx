@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { deviceLine, setGuideOpen, useIphoneStatus, type Step } from "./iphone-setup";
 
 const STEPS = [
-  "iPhone ans Kabel stecken, entsperren, „Vertrauen“ tippen",
+  // the funstation's USB-C port gives power but no data (seen on funstation 1)
+  "iPhone ans Kabel stecken (USB-A-Anschluss der Funstation), entsperren, „Vertrauen“ tippen",
   "Spieltisch wird installiert …",
   "Entwicklermodus einschalten (Einstellungen → Datenschutz & Sicherheit → Entwicklermodus; das iPhone startet neu, dann „Einschalten“ tippen)",
   "Entwickler vertrauen (Einstellungen → Allgemein → VPN & Geräteverwaltung)",

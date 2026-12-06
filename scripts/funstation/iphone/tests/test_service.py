@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from funstation_iphone.phone import install_error, parse_devmode
+from funstation_iphone.phone import JUST_REGISTERED, install_error, parse_devmode
 from funstation_iphone.rules import Known, Seen
 from funstation_iphone.service import Service
 from funstation_iphone.store import Store
@@ -55,6 +55,25 @@ class ServiceTest(ServiceCase):
         self.phone.devices = [Seen("A", True)]
         self.tick(svc)
         self.assertFalse(self.phone.sent[-1]["new_device"])
+
+    def test_first_install_tries_again_once_apple_knows_the_phone(self):
+        # seen on funstation: the first try registers a new phone and Apple answers 409 for that same try
+        answers = [JUST_REGISTERED, None]
+        installs = []
+
+        def install(udid, ipa):
+            installs.append(self.clock.now())
+            return answers.pop(0)
+
+        self.phone.install = install
+        svc = self.service()
+        self.phone.devices = [Seen("A", True)]
+        self.phone.guide_open(self.clock)
+        svc.tick()
+        self.assertEqual(len(installs), 2)
+        self.assertGreaterEqual(installs[1] - installs[0], 10)
+        self.assertIn("A", self.store.load())
+        self.assertIsNone(self.phone.sent[-1]["guide"]["error"])
 
     def test_guide_installs_pairs_and_records(self):
         svc = self.service()
@@ -186,6 +205,8 @@ class ServiceTest(ServiceCase):
 class ParseTest(unittest.TestCase):
     def test_install_error_words(self):
         self.assertEqual(install_error("Error: Device not found"), "Kein iPhone gefunden")
+        self.assertEqual(install_error('detail: "There are no current IOS devices on this team matching the provided '
+                                       'device IDs."'), JUST_REGISTERED)
         # seen on funstation: a missing tool is not a missing iPhone
         self.assertEqual(install_error('Error: Executable "zip" is not found or cannot be executed.'),
                          "Installieren hat nicht geklappt – Kabel neu einstecken")

@@ -2,11 +2,14 @@
 import logging
 from pathlib import Path
 
+from .phone import JUST_REGISTERED
 from .rules import CLOSED, Heartbeat, Known, Plug, Seen, due, read_heartbeat, to_pair
 from .status import guide, status_json
 from .store import Store
 
 AUTH_EVERY_S = 600
+# How long Apple took to know a phone the first try had just registered (seen on funstation: under 20 s)
+REGISTER_WAIT_S = 10
 # Spieltisch hears nothing until the next send after it starts (it is not asked while no phone is
 # plugged in), so this is how long its settings row may be missing after a night starts.
 RESEND_S = 30
@@ -48,6 +51,10 @@ class Service:
         name = self._name(udid)
         self._send(usb, beat, udid)
         error = self.phone.install(udid, self.ipa)
+        if error == JUST_REGISTERED:
+            # once more in this same pass: a new phone must not wait 5 minutes for its first install
+            self.clock.sleep(REGISTER_WAIT_S)
+            error = self.phone.install(udid, self.ipa)
         now = int(self.clock.now())
         if error is None:
             log.info("installed on %s", name)
