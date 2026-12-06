@@ -2,7 +2,9 @@
 import type { BoardScreen } from "./BoardScreen";
 import type { DrawOp } from "./DrawOp";
 import type { ErrorCode } from "./ErrorCode";
+import type { PadThrow } from "./PadThrow";
 import type { PhoneView } from "./PhoneView";
+import type { RumbleKind } from "./RumbleKind";
 import type { TvView } from "./TvView";
 
-export type ServerMsg = { "t": "welcome", player: number | null, token: string | null, now: number, } | { "t": "pong", t0: number, now: number, } | { "t": "phone", view: PhoneView, } | { "t": "tv", view: TvView, } | { "t": "board", screen: BoardScreen, } | { "t": "draw", turn: number, from: number, ops: Array<DrawOp>, } | { "t": "error", code: ErrorCode, message: string, };
+export type ServerMsg = { "t": "welcome", player: number | null, token: string | null, now: number, } | { "t": "pong", t0: number, now: number, } | { "t": "phone", view: PhoneView, } | { "t": "tv", view: TvView, } | { "t": "board", screen: BoardScreen, } | { "t": "draw", turn: number, from: number, ops: Array<DrawOp>, } | { "t": "error", code: ErrorCode, message: string, } | { "t": "pad", player: number, seq: number, at: number, x: number, y: number, buttons: number, throw: PadThrow | null, } | { "t": "rumble", kind: RumbleKind, };

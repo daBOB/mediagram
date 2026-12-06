@@ -12,22 +12,25 @@ import { TvKopfnuss } from "./TvKopfnuss";
 import { TvFluechtig } from "./TvFluechtig";
 import { TvGrandAllee } from "./TvGrandAllee";
 import { TvLobby } from "./TvLobby";
+import { TvNachtwache } from "./TvNachtwache";
 import { TvPoster } from "./TvPoster";
 import { TvCards } from "./TvCards";
 import { TvPreisfrage } from "./TvPreisfrage";
 import { TvQuiz } from "./TvQuiz";
 import { TvRace } from "./TvRace";
+import { TvSpielwiese } from "./TvSpielwiese";
+import { PadState } from "./spielwiese/pad-state";
 
 type Kind = TvScene["kind"];
 type SceneOf<K extends Kind> = Extract<TvScene, { kind: K }>;
-type Draw<K extends Kind> = (scene: SceneOf<K>, view: TvView, conn: Connection, ink: InkLog) => ReactNode;
+type Draw<K extends Kind> = (scene: SceneOf<K>, view: TvView, conn: Connection, ink: InkLog, pad: PadState) => ReactNode;
 
 /** A game that does not cheer its winner first gives way to the awards ceremony once the room ranks it; it stays mounted underneath. */
 const ending =
   <K extends Kind>(draw: Draw<K>): Draw<K> =>
-  (scene, view, conn, ink) => (
+  (scene, view, conn, ink, pad) => (
     <>
-      {draw(scene, view, conn, ink)}
+      {draw(scene, view, conn, ink, pad)}
       {view.ranking && <TvFinal ranking={view.ranking} players={view.players} conn={conn} />}
     </>
   );
@@ -57,7 +60,11 @@ const SCREENS: { [K in Kind]: Draw<K> } = {
   grand_allee: ({ scene }, view, conn) => (
     <TvGrandAllee key={scene.seats.map((s) => s.player).join()} scene={scene} players={view.players} ranking={view.ranking} conn={conn} />
   ),
+  nachtwache: ({ scene }, view, conn) => (
+    <TvNachtwache key={scene.seats.map((s) => s.player).join()} scene={scene} players={view.players} ranking={view.ranking} conn={conn} />
+  ),
   preisfrage: ending(({ scene }, view, conn) => <TvPreisfrage scene={scene} players={view.players} conn={conn} />),
+  spielwiese: ending(({ scene }, view, conn, _ink, pad) => <TvSpielwiese scene={scene} pad={pad} players={view.players} conn={conn} />),
   kritzelei: ending(({ scene }, view, conn, ink) => <TvKritzelei scene={scene} players={view.players} conn={conn} ink={ink} />),
 };
 
@@ -68,11 +75,13 @@ const SCREENS: { [K in Kind]: Draw<K> } = {
 export function TvApp() {
   const [view, setView] = useState<TvView | null>(null);
   const ink = useRef(new InkLog()).current;
+  const pad = useRef(new PadState()).current;
   const { conn, status } = useConnection(
     () => ({ t: "hello", role: "tv", name: null, token: null }),
     (msg) => {
       if (msg.t === "tv") setView(msg.view);
       else if (msg.t === "draw") ink.apply(msg);
+      else if (msg.t === "pad") pad.apply(msg, conn.serverNow());
     },
   );
 
@@ -82,7 +91,7 @@ export function TvApp() {
         <p className="tv-wait">Verbinde mit dem Spieltisch …</p>
       ) : (
         // TypeScript cannot tie the kind it looks up to the scene it passes, so the lookup is widened once.
-        (SCREENS[view.scene.kind] as Draw<Kind>)(view.scene, view, conn, ink)
+        (SCREENS[view.scene.kind] as Draw<Kind>)(view.scene, view, conn, ink, pad)
       )}
       {status !== "open" && view && <p className="banner">Verbindung unterbrochen, verbinde neu …</p>}
     </main>

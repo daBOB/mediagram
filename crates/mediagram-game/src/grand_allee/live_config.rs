@@ -74,7 +74,7 @@ impl GrandAlleeConfig {
 pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // Grand Allee's round limit scales with the table, from two to eight.
     name: "Grand Allee", seats: Seats::Range(2, 8), timed: true, sized: true,
-    kids: Kids::Plays, board: false, needs: Need::Nothing,
+    kids: Kids::Plays, board: false, pads: false, needs: Need::Nothing,
     start: |_, ctx, settings| {
         let cfg = GrandAlleeConfig::default().at(settings.speed).sized(settings.length);
         Box::new(GrandAlleeGame::new(cfg, ctx.players, ctx.now))

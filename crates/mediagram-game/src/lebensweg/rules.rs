@@ -1,20 +1,23 @@
-//! Lebensweg's table: who has what (cash, loans, cards, family, tokens) and
-//! the money rules of the 2000 rulebook. The turn itself is `turn.rs`.
+//! Lebensweg's table: who has what (cash, loans, career, houses, pegs, the
+//! investment) and the money rules of the 2021 edition. The turn itself is
+//! `turn.rs`.
+
+use std::collections::VecDeque;
 
 use rand::rngs::StdRng;
-use rand::seq::{IndexedRandom, SliceRandom};
+use rand::seq::SliceRandom;
 use rand::{Rng, SeedableRng};
 
-use super::board::Board;
+use super::board::{Board, FORKS};
+use super::cards::CARDS;
 pub use super::numbers::Rules;
-use super::cards::{Perk, CAREERS, EXTRA_TOKENS, SALARIES, TOKENS};
 
+/// A Geldanlage card under a spinner number.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Home {
-    /// Villa am See: the richest there takes the set-aside tokens.
-    Villa,
-    /// Landhaus: one token more and nobody can take them.
-    Country,
+pub struct Invest {
+    pub number: u8,
+    /// Times it paid since it was put there: the next pay-out is level + 1's.
+    pub level: u8,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -22,63 +25,73 @@ pub struct Seat {
     pub field: usize,
     pub cash: i64,
     pub loans: u32,
+    /// Passed the Hochschule's exam: careers "Nur mit Studium" are open.
     pub degree: bool,
     pub career: Option<usize>,
-    /// Lehramt's perk: a second career for its perk only.
-    pub second_career: Option<usize>,
-    pub salary: Option<usize>,
-    pub house: Option<usize>,
-    pub home_insured: bool,
-    pub car_insured: bool,
-    pub stocks: Vec<u8>,
-    /// Indices into `Table::tokens`.
-    pub tokens: Vec<usize>,
+    pub houses: Vec<usize>,
     pub partner: bool,
     pub children: u8,
-    pub miss_turn: bool,
-    pub retired: Option<Home>,
-    /// This player's spins, latest last (Bühne's perk looks at two in a row).
-    pub spins: Vec<u8>,
+    pub pets: u8,
+    pub friends: u8,
+    pub invest: Option<Invest>,
+    /// The branch picked at the STOP the car stands on, for its next move.
+    pub way: Option<u8>,
+    /// The branch taken at each fork (`FORKS`), for the record.
+    pub ways: [Option<u8>; FORKS.len()],
+    /// Order of arrival at Ruhestand, 0 first.
+    pub retired: Option<usize>,
+    /// Fields driven, for the simulator's clock.
+    pub driven: u32,
+}
+
+impl Seat {
+    /// Pegs in the car besides the driver.
+    pub fn pegs(&self) -> i64 {
+        i64::from(self.partner) + i64::from(self.children) + i64::from(self.pets) + i64::from(self.friends)
+    }
 }
 
 pub struct Table {
     pub rules: Rules,
     pub board: Board,
     pub seats: Vec<Seat>,
-    /// The token pool: the original's 25, more on a stretched board.
-    pub tokens: Vec<super::cards::Token>,
-    pub pile: Vec<usize>,
-    pub estate: Vec<usize>,
-    pub careers: Vec<usize>,
-    pub salaries: Vec<usize>,
-    pub houses: Vec<usize>,
-    pub stocks: Vec<u8>,
+    /// Draw piles, top first; cards come back under them.
+    pub careers: VecDeque<usize>,
+    pub houses: VecDeque<usize>,
+    pub actions: VecDeque<usize>,
     pub rng: StdRng,
-    /// Spins to use before the wheel's own (tests, replays); None = between two numbers.
-    pub queued: std::collections::VecDeque<Option<u8>>,
+    /// Spins to use before the spinner's own (tests, replays).
+    pub queued: VecDeque<u8>,
     /// What happened, for the TV and the log: (player, text).
     pub news: Vec<(usize, String)>,
+    pub arrived: usize,
+    /// Spins so far, every kind (for the simulator's clock).
+    pub spins: u32,
+}
+
+/// The spinner's red numbers (the user's spinner: odd red, even black).
+pub fn red(n: u8) -> bool {
+    n % 2 == 1
 }
 
 impl Table {
     pub fn new(players: usize, rules: Rules, seed: u64) -> Self {
-        let board = Board::new(rules.more);
         let mut rng = StdRng::seed_from_u64(seed);
-        let count = ((TOKENS.len() as f64 * rules.more).floor() as usize).max(TOKENS.len());
-        let tokens: Vec<_> = TOKENS.iter().chain(EXTRA_TOKENS.iter()).copied().take(count).collect();
-        let mut pile: Vec<usize> = (0..tokens.len()).collect();
-        pile.shuffle(&mut rng);
-        let estate = pile.split_off(pile.len() - rules.once_count(rules.estate_tokens));
+        let mut pile = |n: usize| {
+            let mut v: Vec<usize> = (0..n).collect();
+            v.shuffle(&mut rng);
+            VecDeque::from(v)
+        };
+        let (careers, houses, actions) = (pile(CARDS.careers.len()), pile(CARDS.houses.len()), pile(CARDS.actions.len()));
         let seat = Seat { cash: rules.once(rules.start_cash), ..Seat::default() };
         Self {
+            board: Board::new(rules.more),
             seats: vec![seat; players],
-            careers: (0..CAREERS.len()).collect(),
-            salaries: (0..SALARIES.len()).collect(),
-            houses: (0..super::cards::HOUSES.len()).collect(),
-            stocks: super::cards::STOCKS.to_vec(),
-            board, tokens, pile, estate, rng, rules,
-            queued: Default::default(),
+            careers, houses, actions, rng, rules,
+            queued: VecDeque::new(),
             news: Vec::new(),
+            arrived: 0,
+            spins: 0,
         }
     }
 
@@ -96,7 +109,7 @@ impl Table {
         }
     }
 
-    /// Pays another player, or the bank when `to` is None or the payer itself.
+    /// Pays another player (borrowing if needed), or the bank when `to` is None.
     pub fn pay_to(&mut self, p: usize, to: Option<usize>, amount: i64) {
         if to == Some(p) {
             return;
@@ -107,58 +120,60 @@ impl Table {
         }
     }
 
-    /// Who holds the career with `perk`, as first or Lehramt's second career.
-    pub fn perk_owner(&self, perk: Perk) -> Option<usize> {
-        self.seats.iter().position(|s| [s.career, s.second_career].iter().flatten().any(|&c| CAREERS[c].perk == perk))
-    }
-
-    pub fn has_perk(&self, p: usize, perk: Perk) -> bool {
-        self.perk_owner(perk) == Some(p)
-    }
-
-    /// Draws `n` cards at random from a free deck (fewer if it runs short).
-    pub fn draw(&mut self, deck: Deck, n: usize, degree: bool) -> Vec<usize> {
-        let free: Vec<usize> = match deck {
-            Deck::Career => self.careers.iter().copied().filter(|&c| degree || !CAREERS[c].degree).collect(),
-            Deck::Salary => self.salaries.clone(),
-            Deck::House => self.houses.clone(),
-        };
-        free.choose_multiple(&mut self.rng, n).copied().collect()
-    }
-
-    /// Hands card `c` to `p`, returning the one it replaces to its deck.
-    pub fn take(&mut self, p: usize, deck: Deck, c: usize) {
-        let (free, slot) = match deck {
-            Deck::Career => (&mut self.careers, &mut self.seats[p].career),
-            Deck::Salary => (&mut self.salaries, &mut self.seats[p].salary),
-            Deck::House => (&mut self.houses, &mut self.seats[p].house),
-        };
-        free.retain(|&x| x != c);
-        if let Some(old) = slot.replace(c) {
-            free.push(old);
-        }
-    }
-
-    pub fn spin(&mut self) -> Option<u8> {
-        if let Some(s) = self.queued.pop_front() {
-            return s;
-        }
-        if self.rng.random_range(0..1_000) < self.rules.gap_per_mille {
-            None
+    /// Between two players: `q` pays `p` when `amount` is positive, `p` pays `q` when negative.
+    pub fn transfer(&mut self, p: usize, q: usize, amount: i64) {
+        if amount >= 0 {
+            self.pay_to(q, Some(p), amount);
         } else {
-            Some(self.rng.random_range(1..=10))
+            self.pay_to(p, Some(q), -amount);
         }
     }
 
-    /// Money plus the tokens' values: the final score once everyone retired.
-    pub fn worth(&self, p: usize) -> i64 {
-        self.seats[p].cash + self.seats[p].tokens.iter().map(|&t| self.tokens[t].value).sum::<i64>()
+    /// Receives `amount` from the bank, or pays it when negative.
+    pub fn bank(&mut self, p: usize, amount: i64) {
+        if amount >= 0 {
+            self.seats[p].cash += amount;
+        } else {
+            self.pay(p, -amount);
+        }
     }
-}
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Deck {
-    Career,
-    Salary,
-    House,
+    /// The spinner's number, 1 to 10 (no pay-outs: `Game::spin_for` pays them).
+    pub fn spin(&mut self) -> u8 {
+        self.spins += 1;
+        self.queued.pop_front().unwrap_or_else(|| self.rng.random_range(1..=10))
+    }
+
+    /// Draws `n` career cards from the top. Without a degree, cards "Nur mit
+    /// Studium" cannot be taken and go back under the pile; if none of the `n`
+    /// can be taken, more are drawn until one can (the booklet's start draw).
+    pub fn draw_careers(&mut self, n: usize, degree: bool) -> Vec<usize> {
+        let mut got = Vec::new();
+        for drawn in 0..self.careers.len() {
+            if drawn >= n && !got.is_empty() {
+                break;
+            }
+            let Some(c) = self.careers.pop_front() else { break };
+            if degree || !CARDS.careers[c].degree {
+                got.push(c);
+            } else {
+                self.careers.push_back(c);
+            }
+        }
+        got
+    }
+
+    pub fn draw_houses(&mut self, n: usize) -> Vec<usize> {
+        (0..n).map_while(|_| self.houses.pop_front()).collect()
+    }
+
+    /// Spinner numbers no investment stands on.
+    pub fn free_numbers(&self) -> Vec<u8> {
+        (1..=10).filter(|&n| self.seats.iter().all(|s| s.invest.is_none_or(|i| i.number != n))).collect()
+    }
+
+    /// The final count once everyone retired, else the cash so far.
+    pub fn worth(&self, p: usize) -> i64 {
+        self.seats[p].cash
+    }
 }

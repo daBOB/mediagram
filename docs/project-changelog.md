@@ -5,6 +5,29 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.208.2 (Spieltisch) — game-night assets on the home server
+
+### Changed
+- The game-night avatars and posters (about 5 GB of `.glb` and images) live on the home server instead of only in one checkout's git index. `scripts/sync-game-assets.sh pull` fills a checkout or release worktree, `push` sends new or changed assets back; neither side ever deletes. The binaries are git-ignored; the avatar tools beside them are not.
+
+## 0.207.1 (media) and 0.208.1 (Spieltisch) — security updates
+
+### Fixed
+- Ten RustSec advisories closed by updating rustls (to 0.23.47; 0.23.48 deprecates the `ring` provider the core chooses), rustls-webpki, webpki-roots, webpki-root-certs, tokio, url, rustix, ctutils, and rusqlite 0.41 for its patched SQLite. The workspace now declares Rust 1.89, which rusqlite 0.41 needs.
+
+### Changed
+- `scripts/check.sh` runs `cargo audit` first, so the push gate fails on a new advisory (skipped when cargo-audit is not installed).
+- The one-off upload scripts for single shows (`scripts/upload_*.py`) are gone; git history keeps them.
+
+## 0.208.0 — Nachtwache and Spielwiese on the shelf
+
+### Added
+- Nachtwache (2–6 players, not for kids): a gatekeeper on the TV hurries the players round a haunted board to gather all six keys before his clock runs out. Two editions, Spuknacht (12+) and Blutnacht (18+), each with its own Blender-made board, 17 character and host portraits and 200 card pictures; the TV shows the board, the host and the dice, each phone holds its key rack and Time cards. Lobby tempo and length scale its clocks and rounds. Not yet play-tested live.
+- Spielwiese: four minigames with the phone as a motion controller — Wiesenlauf (run), Krähenschreck (aim), Hufeisen (throw) and Seifenkiste (steer a cart) — with points per place. It waits until every seated phone is an app phone with a gyroscope; the Android and iOS controller apps send motion, lock the screen and rumble on hits.
+
+### Not on the shelf yet
+- Feldzug's rules engine, its map on the original's network and a bot balance simulator; Grundstück's board and card asset tools; Lebensweg's rules follow the 2021 edition, with the Lebensberg board made in Blender and a card picture generator.
+
 ## 0.207.0 — the funstation looks after itself
 
 ### Added

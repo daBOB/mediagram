@@ -38,10 +38,12 @@ const PLAYABLE: Record<GameKind, { blurb: string; group: ShelfGroup }> = {
   race: { group: "full", blurb: "Das Rennen ums Brett: vier Figuren, mit einer Sechs geht es los, und wer geschlagen wird, muss zurück nach Hause." },
   grand_allee: { group: "full", blurb: "Grundstücke kaufen, Hotels bauen, Eingänge setzen – und die Gäste zahlen. Der reichste Hotelier am Boulevard gewinnt." },
   fluechtig: { group: "full", blurb: "Einer flieht unsichtbar durch die Stadt, die anderen jagen ihn. Nur seine Tickets verraten, wie er fährt – und ab und zu taucht er auf." },
+  nachtwache: { group: "full", blurb: "Ein unheimlicher Wächter im Fernseher treibt euch an: Sammelt alle sechs Schlüssel vor Ablauf der Uhr – sonst gewinnt er. Spuknacht (12+) & Blutnacht (18+)." },
   mau_mau: { group: "full", blurb: "Farbe oder Wert bedienen: Sieben zieht zwei, Acht setzt aus, der Bube wünscht – und wer die vorletzte Karte legt, ruft „Mau!“." },
   schwimmen: { group: "full", blurb: "Drei Karten auf der Hand, drei in der Mitte: tauschen, klopfen, 31 sammeln. Wer am schwächsten bleibt, verliert ein Leben." },
   durak: { group: "full", blurb: "Angreifen, verteidigen, dazulegen. Wer am Ende noch Karten hält, ist der Durak." },
   tien_len: { group: "full", blurb: "Der vietnamesische Klassiker: Paare, Drillinge und Straßen höher legen als die anderen. Wer zuerst alle Karten los ist, gewinnt." },
+  spielwiese: { group: "full", blurb: "Vier Minispiele mit dem Handy als Controller: laufen, zielen, werfen, lenken. Die meisten Punkte gewinnen." },
 };
 
 /** The games in the works and the ones planned, in the order the shelf shows them within their half. */
@@ -50,7 +52,6 @@ export const UPCOMING: readonly ShelfItem[] = [
   { key: "lebensweg", name: "Lebensweg", min: 2, max: 6, group: "full", badge: "wip", blurb: "Mit dem Auto den Lebensberg hinauf: Ausbildung, Beruf, Familie und Haus. Wer oben am meisten erreicht hat, gewinnt." },
   { key: "wissensreise", name: "Wissensreise", min: 2, max: 6, group: "full", badge: "soon", blurb: "Würfeln, ziehen, Frage beantworten: In sechs Kategorien je einen Stein sammeln – wer zuerst alle hat, gewinnt die Reise." },
   { key: "grundstueck", name: "Grundstück", min: 2, max: 6, group: "full", badge: "soon", blurb: "Grundstücke in einer erfundenen Stadt kaufen, Häuser bauen und Miete kassieren, wenn die anderen bei dir landen." },
-  { key: "spielwiese", name: "Spielwiese", min: 2, max: 8, group: "full", badge: "soon", blurb: "Über die Wiese würfeln und auf jedem Feld ein schnelles Minispiel am Handy. Die meisten Punkte nach einer Runde gewinnen." },
   { key: "wortwerk", name: "Wortwerk", min: 2, max: 4, group: "full", badge: "soon", blurb: "Buchstabensteine legen, Wörter kreuzen, Bonusfelder nutzen. Die höchste Punktzahl gewinnt, wenn die Steine ausgehen." },
   { key: "neuland", name: "Neuland", min: 3, max: 4, group: "full", badge: "soon", blurb: "Eine neue Insel: Rohstoffe sammeln, tauschen, Straßen und Siedlungen bauen. Wer zuerst sein Bauziel erreicht, gewinnt." },
   { key: "feldzug", name: "Feldzug", min: 2, max: 6, group: "full", badge: "soon", blurb: "Gebiete auf einer erfundenen Karte erobern: Armeen setzen, mit Würfeln angreifen, Grenzen halten." },
@@ -58,7 +59,6 @@ export const UPCOMING: readonly ShelfItem[] = [
   { key: "pleitier", name: "Pleitier", min: 2, max: 4, group: "full", badge: "soon", blurb: "Alle starten mit einer Million – und müssen sie loswerden. Wer zuerst pleite ist, gewinnt." },
   { key: "radau", name: "Radau", min: 3, max: 6, group: "full", badge: "soon", blurb: "Würfeln, dann erklären, vorspielen, Geräusche machen oder zeichnen – gegen die Uhr. Richtig geraten bringt euch voran." },
   { key: "sprechstunde", name: "Sprechstunde", min: 3, max: 6, group: "full", badge: "soon", blurb: "Ehrliche Fragen über dich und die anderen, durch sechs Lebensabschnitte: Wie gut kennt ihr euch wirklich?" },
-  { key: "nachtwache", name: "Nachtwache", min: 2, max: 6, group: "full", badge: "soon", blurb: "Ein unheimlicher Wächter im Fernseher treibt euch an: Sammelt eure Schlüssel, bevor die Stunde um ist – sonst gewinnt er." },
   { key: "herz", name: "Herz", min: 4, max: 4, group: "full", badge: "soon", blurb: "Stiche vermeiden – vor allem Herzen und die Pik-Dame. Wenige Punkte gewinnen; wer alles einsammelt, dreht den Spieß um." },
   { key: "euchre", name: "Euchre", min: 4, max: 4, group: "full", badge: "soon", blurb: "Zwei gegen zwei: Trumpf wählen, die Buben stechen am höchsten. Drei von fünf Stichen bringen Punkte." },
   { key: "pikett", name: "Pikett", min: 2, max: 2, group: "full", badge: "soon", blurb: "Das alte französische Duell zu zweit: Blätter melden, Stiche machen, Punkte sammeln." },

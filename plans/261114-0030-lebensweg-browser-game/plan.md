@@ -1,6 +1,7 @@
 # Lebensweg — the playable game, first in the browser
 
-Branch `feat/lebensweg` (worktree `mediagram-lebensweg-game`, from `spieltisch-games` 0.182.0).
+Branch `feat/lebensweg-board-overhaul` (worktree `mediagram-lebensweg-board`, on `main` 0.195.3 since 2026-11-24).
+The 2000 edition's engine went to `main` from `feat/lebensweg` (`2452886f`); that branch and its worktree are gone.
 Look: prototype on `prototype/lebensweg` (`plans/261112-0055-lebensweg/`, commit `f157740e`).
 
 ## Decision (user, 2026-11-14)
@@ -22,10 +23,10 @@ game (would be a second build later).
 
 | # | Phase | Status |
 |---|---|---|
-| 1 | [Rules and numbers](phase-01-rules-and-numbers.md): the original's rules, money × 1.3, Rust rules module with tests | redo for 2013 |
-| 2 | [Balance with bots](phase-02-balance-with-bots.md): `lebensweg-sim`, original board vs ours | redo for 2013 |
-| 3 | [Fields](phase-03-fields.md): a title, story and tile look for every field; staging of the STOPs and forks | waits for the 2013 board |
-| 4 | [Cards](phase-04-cards.md): careers, salaries, houses, stocks, life tokens: texts, looks, where they show | pending |
+| 1 | [Rules and numbers](phase-01-rules-and-numbers.md): the original's rules, money × 1.3, Rust rules module with tests | built for 2021 (2026-11-22), open questions in the phase |
+| 2 | [Balance with bots](phase-02-balance-with-bots.md): `lebensweg-sim`, original board vs ours | done for 2021 (2026-11-25) |
+| 3 | [Fields](phase-03-fields.md): a title, story and tile look for every field; staging of the STOPs and forks | waits for the 2021 board |
+| 4 | [Cards](phase-04-cards.md): Aktion, Beruf, Haus, Geldanlage (2021 edition): texts, pictures, where they show. First draft of 86 cards with pictures: `concept/cards.md` | in progress |
 | 5 | [Event animations](phase-05-event-animations.md): a storyboard per event, key frames rendered, game length re-measured | pending |
 | 6 | [Screen mockups](phase-06-screen-mockups.md): TV and phone rendered, user picks before views are written | pending |
 | 7 | [TV board and wiring](phase-07-tv-board-and-wiring.md): prototype ported into modules, game registered | pending |
@@ -34,7 +35,16 @@ game (would be a second build later).
 Concept first (user, 2026-11-14): "We are still a long way from finishing the concept phase. We still need to
 define the fields and cards, as well as the event animations." Phases 3–5 are that concept; no views before it.
 
-The original is the 2013 German edition (user, 2026-11-14: "we need to get closer to Spiel des Lebens", with its
+**The original is the 2021 edition, the user's own copy (Hasbro F0800), since 2026-11-21.** The user sent a photo of
+its ending and photographed its cards; asked which edition to follow, they picked "2021, my board" over the 2013 plan
+and over today's rules. It has Aktion, Haustier, Geldanlage, Haus and Beruf fields, a "Vorruhestand?" STOP before one
+retirement house, and (user's pick) a bonus by order of arrival there. Research so far:
+`research/spiel-des-lebens-2021-rules.md` (Hasbro's booklet: bonus 200K, 100K, 50K, 10K) and
+`research/spiel-des-lebens-2021-ending-and-cards-from-photos.md` (the ending, all 86 cards) and
+`research/spiel-des-lebens-2021-board-from-photo.md` (the whole board: 117 fields, 5 STOPPs, one finish). The plan for the
+rules on this edition is at the top of phase 1 and waits for the user's OK.
+
+Before that, the original was the 2013 German edition (user, 2026-11-14: "we need to get closer to Spiel des Lebens", with its
 rules sheet). Phases 1–2 were done on the 2000 US edition: done there, to redo on the 2013 rules and board.
 Rules and what changes: `research/spiel-des-lebens-2013-rules.md`. Board: 151 spaces read from two board photos
 (`research/spiel-des-lebens-2013-board-from-photos.md`, ~30 rows partial). Cards: only the life tiles found
@@ -54,6 +64,5 @@ Rules and what changes: `research/spiel-des-lebens-2013-rules.md`. Board: 151 sp
 
 ## Open questions
 
-- Amounts: per-field amounts as the original, one-off amounts × 1.3 (bots: no further tuning needed).
-- Game length: bots at an assumed pace: 4 players 29 min (original 25), 6 players 47 (39).
-- Spinner gap: 5 % (IT-Beratung wins 1.34× its share) or 2 % (1.06×)?
+- Game length: bots at an assumed pace: 4 players 19 min (original 16), 6 players 29 (24). A test night measures it.
+- The amounts on the user's board, checked against the German booklet.

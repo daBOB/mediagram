@@ -47,3 +47,14 @@ web/graft/
 
 # Claude Code hooks write their session audit log here
 /production/
+
+# pi agent task logs, one folder per session
+/.pi/
+
+# Game-night binaries live on the home server (scripts/sync-game-assets.sh pull|push);
+# the avatar tools beside them stay in git.
+/game_poster/
+/assets/**/*.glb
+/assets/**/*.jpg
+/assets/**/*.png
+/assets/**/_backup-*/

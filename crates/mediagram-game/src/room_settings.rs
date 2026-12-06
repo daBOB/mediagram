@@ -4,7 +4,7 @@ use crate::articles::ArticleList;
 use crate::catalogue::{Kids, Need, Seats, entry};
 use crate::poster_config::poster_ready;
 use crate::preisfrage_draw::enough_articles;
-use crate::protocol::{GameKind, GameLength, GameSpeed, LobbySettings, QuizMode};
+use crate::protocol::{PadSupport, GameKind, GameLength, GameSpeed, LobbySettings, QuizMode};
 use crate::game::GameCtx;
 use crate::protocol::{ErrorCode, ServerMsg, ServerTime};
 use crate::quiz_config::QuizConfig;
@@ -146,6 +146,14 @@ impl Room {
         if game.board && !self.board_connected() {
             return Some(format!("{name} braucht das iPad als Zeichenbrett."));
         }
+        if game.pads
+            && let Some((p, pad)) = self.players.iter().filter_map(|p| Some((p, self.conns.get(&p.conn?)?.pad))).find(|(_, pad)| *pad != Some(PadSupport::Ok))
+        {
+            return Some(match pad {
+                None => format!("{} spielt im Browser – {name} braucht die Spieltisch-App.", p.name),
+                Some(_) => format!("{} Handy hat keinen Lagesensor – {name} braucht ein Handy mit Gyroskop.", genitive(&p.name)),
+            });
+        }
         let Seats::Range(min, max) = game.seats else { return None };
         let players = self.connected_count();
         if players < min {
@@ -156,6 +164,11 @@ impl Room {
             None
         }
     }
+}
+
+/// "Klaus'" and "Lenas": names ending in a sibilant take no second s.
+pub(crate) fn genitive(name: &str) -> String {
+    if name.ends_with(['s', 'ß', 'x', 'z']) { format!("{name}'") } else { format!("{name}s") }
 }
 
 #[cfg(test)]

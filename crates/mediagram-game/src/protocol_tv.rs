@@ -5,8 +5,9 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::protocol::{
-    CardsScene, DreifelderScene, FluechtigScene, GameEntry, GrandAlleeScene, KopfnussScene, KritzeleiScene, LobbySettings, PlayerId,
-    PlayerInfo, PosterScene, PreisfrageScene, QuizScene, RaceScene, ZuendstoffScene, LetztesWortScene,
+    CardsScene, DreifelderScene, FluechtigScene, GameEntry, GrandAlleeScene, KopfnussScene, KritzeleiScene,
+    LetztesWortScene, LobbySettings, NachtwacheScene, PlayerId, PlayerInfo, PosterScene, PreisfrageScene,
+    QuizScene, RaceScene, SpielwieseScene, ZuendstoffScene,
 };
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -62,4 +63,6 @@ pub enum TvScene {
     Kritzelei { scene: KritzeleiScene },
     Zuendstoff { scene: ZuendstoffScene },
     LetztesWort { scene: LetztesWortScene },
+    Nachtwache { scene: NachtwacheScene },
+    Spielwiese { scene: SpielwieseScene },
 }

@@ -61,7 +61,6 @@ fn the_only_row(conn: &Connection) -> Vec<(String, Value)> {
     let mut statement = conn.prepare("SELECT * FROM shows").expect("a select");
     let columns: Vec<String> = statement
         .column_names()
-        .into_iter()
         .map(str::to_string)
         .collect();
     let mut rows = statement.query([]).expect("a row set");

@@ -10,9 +10,12 @@ import { OutcomeScreen } from "./OutcomeScreen";
 import { PhoneFluechtig } from "./PhoneFluechtig";
 import { PhoneLobby } from "./PhoneLobby";
 import { PhoneLetztesWort } from "./PhoneLetztesWort";
+import { PhoneNachtwache } from "./PhoneNachtwache";
 import { PhonePriceKeypad } from "./PhonePriceKeypad";
 import { PhoneSheet } from "./PhoneSheet";
+import { PadScreen } from "./pad/PadScreen";
 import { buzz, memory as store } from "./app-bridge";
+import { motionSupport } from "./pad/motion";
 import { rememberAvatar, rememberedAvatar } from "./avatar-memory";
 import { buzzForView } from "./buzz-moments";
 import { goFullscreen } from "./phone-fullscreen";
@@ -51,6 +54,9 @@ export function PhoneApp() {
         }
         setView(msg.view);
         break;
+      case "rumble":
+        buzz(msg.kind);
+        break;
       case "error":
         if (msg.code === "name_required" || msg.code === "room_full") {
           store.set(TOKEN_KEY, null);
@@ -72,6 +78,7 @@ export function PhoneApp() {
             name: store.get(NAME_KEY),
             token: store.get(TOKEN_KEY),
             avatar: rememberedAvatar(),
+            pad: motionSupport() ?? undefined,
           }
         : null),
     onMessage,
@@ -169,6 +176,10 @@ function Screen({ view, conn, onBecomeBoard }: { view: PhoneView; conn: Connecti
       return <PhonePriceKeypad key={screen.keypad.opens_at} keypad={screen.keypad} conn={conn} />;
     case "letztes_wort":
       return <PhoneLetztesWort phone={screen.phone} conn={conn} />;
+    case "nachtwache":
+      return <PhoneNachtwache phone={screen.phone} conn={conn} />;
+    case "pad":
+      return <PadScreen screen={screen} conn={conn} />;
     case "outcome":
       return <OutcomeScreen screen={screen} score={me.score} />;
     case "final":

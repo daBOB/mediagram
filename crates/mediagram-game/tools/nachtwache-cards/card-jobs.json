@@ -1,0 +1,1615 @@
+{
+  "defaults": {
+    "model": "nano-banana-2",
+    "aspect_ratio": "3:2",
+    "resolution": "1K"
+  },
+  "styles": {
+    "spuknacht_card": "Cinematic dark gothic tabletop diorama photography for a classic 1990s horror board-game card, moody moonlit rim lighting, misty weathered limestone and antique brass craft textures, rich dramatic shadows, theatrical spooky atmosphere, 3:2 landscape composition centered cleanly, no text, no letters, no numbers, no words, no logos, no card frame, no border.",
+    "blutnacht_giger_card": "Grim hyper-detailed dark survival-horror diorama photograph infused with H.R. Giger biomechanical gothic sculpture, wet black obsidian chitin, ribbed skeletal conduits, corroded iron and glossy dark crimson liquid patina in deep crevices, harsh flickering crimson candlelight and cold steel-blue rim light, intensely creepy unsettling atmosphere, 3:2 landscape composition centered cleanly, no text, no letters, no numbers, no words, no logos, no card frame, no border.",
+    "spuknacht_back": "Symmetrical ornate gothic horror board-game card back design, carved weathered moonlit stone filigree, antique oxidized silver and deep velvet relief, dramatic candlelight vignette, 2:3 vertical symmetry, no text, no letters, no numbers, no words, no logos.",
+    "blutnacht_giger_back": "Symmetrical H.R. Giger biomechanical gothic horror card back design, interlocking wet obsidian skeletal ribs, corrugated metallic-organic conduits and sculpted bone filigree glowing with deep arterial crimson light from abyssal crevices, 2:3 vertical symmetry, no text, no letters, no numbers, no words, no logos."
+  },
+  "jobs": [
+    {
+      "id": "back-teen-fate",
+      "deck": "back",
+      "edition": "teen",
+      "aspect_ratio": "2:3",
+      "style": "spuknacht_back",
+      "scene": "Ornate gothic stone medallion centered with a carved antique silver skull surrounded by twisted thorny vines, violet crypt mist, and filigree corner ornaments."
+    },
+    {
+      "id": "back-teen-time",
+      "deck": "back",
+      "edition": "teen",
+      "aspect_ratio": "2:3",
+      "style": "spuknacht_back",
+      "scene": "Ornate antique brass gothic hourglass and moon-phase clockwork dial centered on dark weathered stone, glowing warm amber sand trickling inside, gothic iron filigree corners."
+    },
+    {
+      "id": "back-adult-fate",
+      "deck": "back",
+      "edition": "adult",
+      "aspect_ratio": "2:3",
+      "style": "blutnacht_giger_back",
+      "scene": "Monumental H.R. Giger biomechanical horned skull medallion nested inside curved dark obsidian rib-arches and corrugated metallic tubes, glowing deep crimson mist pulsing from behind."
+    },
+    {
+      "id": "back-adult-time",
+      "deck": "back",
+      "edition": "adult",
+      "aspect_ratio": "2:3",
+      "style": "blutnacht_giger_back",
+      "scene": "Monumental H.R. Giger biomechanical bone-and-obsidian hourglass gripped by curved skeletal rib-claws and braided dark pipes, glowing crimson sand pouring into a dark abyssal eye."
+    },
+    {
+      "id": "teen-fate_01",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_01",
+      "style": "spuknacht_card",
+      "scene": "A glowing silver skeleton key unlocking an iron cellar grate as ethereal mist clears"
+    },
+    {
+      "id": "adult-fate_01",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_01",
+      "style": "blutnacht_giger_card",
+      "scene": "dark crimson-stained scraped hands clawing up out of a dark bone-filled pit into harsh candlelight, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_02",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_02",
+      "style": "spuknacht_card",
+      "scene": "A thin beam of moonlight breaking through a cracked crypt stone door"
+    },
+    {
+      "id": "adult-fate_02",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_02",
+      "style": "blutnacht_giger_card",
+      "scene": "A rusted heavy rusted iron saw cutting through thick iron prison chains splattered with glossy dark crimson liquid, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_03",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_03",
+      "style": "spuknacht_card",
+      "scene": "Two lantern-lit hands passing a glowing rope over a dark stone abyss"
+    },
+    {
+      "id": "adult-fate_03",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_03",
+      "style": "blutnacht_giger_card",
+      "scene": "A deep crimson-drenched knotted rope suspended out of an abyssal pit with a detached antique bone finger tied to the knot, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_04",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_04",
+      "style": "spuknacht_card",
+      "scene": "An ancient glowing ward amulet deflecting purple shadow lightning on a stone altar"
+    },
+    {
+      "id": "adult-fate_04",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_04",
+      "style": "blutnacht_giger_card",
+      "scene": "A grisly talisman made of wired finger bones and crimson wax deflecting a rusted cleaver, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_05",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_05",
+      "style": "spuknacht_card",
+      "scene": "A hand mirror shattering to reflect a startled ghostly shadow backwards"
+    },
+    {
+      "id": "adult-fate_05",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_05",
+      "style": "blutnacht_giger_card",
+      "scene": "A cracked porcelain doll hand pinned to a dark crimson-stained wooden board by a heavy iron spike, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_06",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_06",
+      "style": "spuknacht_card",
+      "scene": "A sudden bucket of icy water dousing an orange witch lantern in clouds of steam"
+    },
+    {
+      "id": "adult-fate_06",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_06",
+      "style": "blutnacht_giger_card",
+      "scene": "Dark glossy dark crimson liquid pouring over glowing charred embers and a blackened skeletal wrist, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_07",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_07",
+      "style": "spuknacht_card",
+      "scene": "A silver snare trap snapping shut in blue moonlit fog"
+    },
+    {
+      "id": "adult-fate_07",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_07",
+      "style": "blutnacht_giger_card",
+      "scene": "A rusted iron bear trap snapping down on a dark crimson-stained bone-white claw on wet basalt, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_08",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_08",
+      "style": "spuknacht_card",
+      "scene": "Unraveling golden mummy bandages tangling around a tomb key in swirling sand"
+    },
+    {
+      "id": "adult-fate_08",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_08",
+      "style": "blutnacht_giger_card",
+      "scene": "Snapped dark crimson-stained iron wire coiled around broken crypt bricks and a tarnished key, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_09",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_09",
+      "style": "spuknacht_card",
+      "scene": "A silver mirror and braided garlic glowing against a retreating crimson shadow"
+    },
+    {
+      "id": "adult-fate_09",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_09",
+      "style": "blutnacht_giger_card",
+      "scene": "A glossy dark scarlet-drenched jagged wooden jagged charred wooden spear driven through a torn red lace wedding veil, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_10",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_10",
+      "style": "spuknacht_card",
+      "scene": "A broken wooden grave shovel lying in glowing green bog mist beside a key"
+    },
+    {
+      "id": "adult-fate_10",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_10",
+      "style": "blutnacht_giger_card",
+      "scene": "A rusted scalpel slicing open thick black heavy rusted iron stitches glistening with dark green glowing dark emerald sludge, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_11",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_11",
+      "style": "spuknacht_card",
+      "scene": "A playful shadowy phantom jumping out behind a velvet curtain in a candlelit parlor"
+    },
+    {
+      "id": "adult-fate_11",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_11",
+      "style": "blutnacht_giger_card",
+      "scene": "A screaming pale face lunging out of pitch-black darkness inches from a flickering match, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_12",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_12",
+      "style": "spuknacht_card",
+      "scene": "Floating hourglass cards drifting out of a violet mirror toward a gravestone"
+    },
+    {
+      "id": "adult-fate_12",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_12",
+      "style": "blutnacht_giger_card",
+      "scene": "Porcelain doll arms snared in barbed wire across a crimson-patinated tombstone, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_13",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_13",
+      "style": "spuknacht_card",
+      "scene": "Orange embers swirling around stolen clock cards on a mossy headstone"
+    },
+    {
+      "id": "adult-fate_13",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_13",
+      "style": "blutnacht_giger_card",
+      "scene": "Smoldering blackened cards pinned beneath a charred iron chain on a grave slab, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_14",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_14",
+      "style": "spuknacht_card",
+      "scene": "Deep claw marks scratched across a frosty blue gravestone scattered with clock cards"
+    },
+    {
+      "id": "adult-fate_14",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_14",
+      "style": "blutnacht_giger_card",
+      "scene": "A trail of crimson glossy dark crimson liquid and torn cartilage leading across a frost-cracked tomb, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_15",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_15",
+      "style": "spuknacht_card",
+      "scene": "Golden sand pouring over a cracked pocket watch on an ochre stone grave"
+    },
+    {
+      "id": "adult-fate_15",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_15",
+      "style": "blutnacht_giger_card",
+      "scene": "Bony wired fingers clutching a cracked dark crimson-stained pocket watch in crypt dust, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_16",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_16",
+      "style": "spuknacht_card",
+      "scene": "Bats swooping down over a crimson gravestone to snatch glowing time cards"
+    },
+    {
+      "id": "adult-fate_16",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_16",
+      "style": "blutnacht_giger_card",
+      "scene": "Fresh crimson glossy dark crimson liquid pooling over an inscribed marble tombstone and cracked hourglass, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_17",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_17",
+      "style": "spuknacht_card",
+      "scene": "Green swamp mist curling around a lantern and stolen cards on a sunken grave"
+    },
+    {
+      "id": "adult-fate_17",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_17",
+      "style": "blutnacht_giger_card",
+      "scene": "decayed mossy green-lit grave soil torn open with iron hooks gripping clock cards, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_18",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_18",
+      "style": "spuknacht_card",
+      "scene": "A glowing a single glowing rune mark carved on a lucky silver stone"
+    },
+    {
+      "id": "adult-fate_18",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_18",
+      "style": "blutnacht_giger_card",
+      "scene": "A single dark crimson-stained tally mark scratched into wet obsidian stone, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_19",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_19",
+      "style": "spuknacht_card",
+      "scene": "Two glowing candle flames illuminating a dark stone path"
+    },
+    {
+      "id": "adult-fate_19",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_19",
+      "style": "blutnacht_giger_card",
+      "scene": "Two deep dark crimson-stained claw gouges across an altar slab, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_20",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_20",
+      "style": "spuknacht_card",
+      "scene": "Three spectral dice floating in warm amber moonlight"
+    },
+    {
+      "id": "adult-fate_20",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_20",
+      "style": "blutnacht_giger_card",
+      "scene": "Three detached antique bone bone dice rolling across dark crimson stone, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_21",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_21",
+      "style": "spuknacht_card",
+      "scene": "Four glowing rune lanterns lighting a shortcut bridge"
+    },
+    {
+      "id": "adult-fate_21",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_21",
+      "style": "blutnacht_giger_card",
+      "scene": "Four dark crimson-stained bootprints sprinting along a wet stone crypt corridor, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_22",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_22",
+      "style": "spuknacht_card",
+      "scene": "Five golden spectral keys orbiting a glowing moonlit chalice"
+    },
+    {
+      "id": "adult-fate_22",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_22",
+      "style": "blutnacht_giger_card",
+      "scene": "Five blackened ritual candles blazing crimson over an open iron gate, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_23",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_23",
+      "style": "spuknacht_card",
+      "scene": "Six swirling spirit trails racing around an ancient stone circle"
+    },
+    {
+      "id": "adult-fate_23",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_23",
+      "style": "blutnacht_giger_card",
+      "scene": "Six cracked skulls arranged in a blazing crimson pentagram on wet stone, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_24",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_24",
+      "style": "spuknacht_card",
+      "scene": "A violet key vanishing back into a cracked mirror frame"
+    },
+    {
+      "id": "adult-fate_24",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_24",
+      "style": "blutnacht_giger_card",
+      "scene": "A violet key dragged into a dark hole by pale porcelain fingers, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_25",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_25",
+      "style": "spuknacht_card",
+      "scene": "An amber iron key melting back into glowing witch embers"
+    },
+    {
+      "id": "adult-fate_25",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_25",
+      "style": "blutnacht_giger_card",
+      "scene": "A white-hot glowing key dropped onto smoking charred bones, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_26",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_26",
+      "style": "spuknacht_card",
+      "scene": "A frost-covered blue key sinking back into icy pine mist"
+    },
+    {
+      "id": "adult-fate_26",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_26",
+      "style": "blutnacht_giger_card",
+      "scene": "A frostbitten blue key resting inside a split animal biomechanical curved bone rib-arch in dark crimson-stained snow, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_27",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_27",
+      "style": "spuknacht_card",
+      "scene": "A golden tomb key slipping beneath shifting desert crypt sand"
+    },
+    {
+      "id": "adult-fate_27",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_27",
+      "style": "blutnacht_giger_card",
+      "scene": "A yellowed bone key sealed behind wet mortar and cracked skulls, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_28",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_28",
+      "style": "spuknacht_card",
+      "scene": "A ruby key carried away by bats into a red gothic archway"
+    },
+    {
+      "id": "adult-fate_28",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_28",
+      "style": "blutnacht_giger_card",
+      "scene": "A crimson key sinking deep into an overflowing iron basin of thick dark glossy dark crimson liquid, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_29",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_29",
+      "style": "spuknacht_card",
+      "scene": "An emerald key sinking into bubbling mossy graveyard mist"
+    },
+    {
+      "id": "adult-fate_29",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_29",
+      "style": "blutnacht_giger_card",
+      "scene": "A tarnished green key swallowed by dark glistening with plague mud and writhing worms, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_30",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_30",
+      "style": "spuknacht_card",
+      "scene": "A shadowy fortune wheel with six carved stone skulls spinning in candlelight"
+    },
+    {
+      "id": "adult-fate_30",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_30",
+      "style": "blutnacht_giger_card",
+      "scene": "A dark scarlet-speckled rusted iron spiked rusted iron cathedral gear wheel with six bone spikes, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_31",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_31",
+      "style": "spuknacht_card",
+      "scene": "Six ominous stone doors numbered by flickering lantern flames"
+    },
+    {
+      "id": "adult-fate_31",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_31",
+      "style": "blutnacht_giger_card",
+      "scene": "Six suspended rusted antique crypt iron hooks suspended over dark basalt stone under flickering red light, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_32",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_32",
+      "style": "spuknacht_card",
+      "scene": "A cursed hourglass balanced on six bone dice over a gothic altar"
+    },
+    {
+      "id": "adult-fate_32",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_32",
+      "style": "blutnacht_giger_card",
+      "scene": "Six dark crimson-stained iron keys suspended over a glowing abyssal furnace, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_33",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_33",
+      "style": "spuknacht_card",
+      "scene": "A ghostly shadow hand sweeping iron keys into a bottomless stone well"
+    },
+    {
+      "id": "adult-fate_33",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_33",
+      "style": "blutnacht_giger_card",
+      "scene": "A dark crimson-encrusted iron gauntlet crushing rusted keys into shattered splinters, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_34",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_34",
+      "style": "spuknacht_card",
+      "scene": "Six glowing padlocks snapping shut over stone coffers in the dark"
+    },
+    {
+      "id": "adult-fate_34",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_34",
+      "style": "blutnacht_giger_card",
+      "scene": "Six keys melting into pools of molten iron and glossy dark crimson liquid on an obsidian slab, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_35",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_35",
+      "style": "spuknacht_card",
+      "scene": "A lantern key tumbling from a startled traveler's cloak into mossy leaves"
+    },
+    {
+      "id": "adult-fate_35",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_35",
+      "style": "blutnacht_giger_card",
+      "scene": "A rusted key slipping from a pale detached antique bone hand onto wet dark obsidian-crimson stone, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_36",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_36",
+      "style": "spuknacht_card",
+      "scene": "Swirling sickly green fog clinging to a cracked apothecary bottle on wet stone"
+    },
+    {
+      "id": "adult-fate_36",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_36",
+      "style": "blutnacht_giger_card",
+      "scene": "glistening with black dark gothic fungal blisters and crimson-stained medical bandages on a dark stone table, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_37",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_37",
+      "style": "spuknacht_card",
+      "scene": "A dark stone gargoyle wing cracked and fallen onto mossy paving stones"
+    },
+    {
+      "id": "adult-fate_37",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_37",
+      "style": "blutnacht_giger_card",
+      "scene": "Torn dark crimson-stained raven wings pinned to a decayed mossy black wooden post, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_38",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_38",
+      "style": "spuknacht_card",
+      "scene": "A glowing crimson hunter's sigil burned onto a stone doorway"
+    },
+    {
+      "id": "adult-fate_38",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_38",
+      "style": "blutnacht_giger_card",
+      "scene": "A glowing hot iron brand searing a jagged mark into dark leather and glossy dark crimson liquid, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_39",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_39",
+      "style": "spuknacht_card",
+      "scene": "A smoking black iron ornate gothic iron skull key flying across a circular stone bridge"
+    },
+    {
+      "id": "adult-fate_39",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_39",
+      "style": "blutnacht_giger_card",
+      "scene": "A barbed black iron key dripping black tar hurled across bone-lined stones, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_40",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_40",
+      "style": "spuknacht_card",
+      "scene": "Two crossed antique rapiers gleaming under dramatic moonlit lightning"
+    },
+    {
+      "id": "adult-fate_40",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_40",
+      "style": "blutnacht_giger_card",
+      "scene": "Two jagged glossy dark scarlet-drenched jagged rusted iron cleavers crossed over a pile of skulls, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_41",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_41",
+      "style": "spuknacht_card",
+      "scene": "Two ghostly silhouettes clashing swords inside a ring of flickering lanterns"
+    },
+    {
+      "id": "adult-fate_41",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_41",
+      "style": "blutnacht_giger_card",
+      "scene": "Two rusted bone daggers clashing in a shower of sparks and dark glossy dark crimson liquid, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_42",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_42",
+      "style": "spuknacht_card",
+      "scene": "A forked shadow crossroads splitting toward a swirling vortex and a lonely tombstone"
+    },
+    {
+      "id": "adult-fate_42",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_42",
+      "style": "blutnacht_giger_card",
+      "scene": "Two rusted chains pulling in opposite directions over a deep crimson-drenched crypt floor, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_43",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_43",
+      "style": "spuknacht_card",
+      "scene": "A trapdoor swinging open beneath dark flagstones into a violet void"
+    },
+    {
+      "id": "adult-fate_43",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_43",
+      "style": "blutnacht_giger_card",
+      "scene": "A gaping dark abyss lined with jagged bone teeth swallowing a flickering lantern, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_44",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_44",
+      "style": "spuknacht_card",
+      "scene": "A dark swirling stone whirlpool opening right beneath a startled pawn"
+    },
+    {
+      "id": "adult-fate_44",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_44",
+      "style": "blutnacht_giger_card",
+      "scene": "Skeletal arms bursting through cracked wet dark obsidian-crimson stone to drag a shadowy traveler down, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_45",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_45",
+      "style": "spuknacht_card",
+      "scene": "A giant antique clock spinning rapidly backwards in eerie blue mist"
+    },
+    {
+      "id": "adult-fate_45",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_45",
+      "style": "blutnacht_giger_card",
+      "scene": "Long dark crimson-stained deep iron claw scratch marks carved backward across dark stone slabs, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_46",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_46",
+      "style": "spuknacht_card",
+      "scene": "A gothic balance scale weighing a glowing tomb key against a dark gravestone"
+    },
+    {
+      "id": "adult-fate_46",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_46",
+      "style": "blutnacht_giger_card",
+      "scene": "A rusted rusted antique iron balance scale weighing a deep crimson-drenched key against a cracked skull, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_47",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_47",
+      "style": "spuknacht_card",
+      "scene": "An open iron key rack illuminated by a spotlight in a shadowy crypt"
+    },
+    {
+      "id": "adult-fate_47",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_47",
+      "style": "blutnacht_giger_card",
+      "scene": "A wide open open biomechanical curved bone rib-arch displaying six tarnished keys under harsh white candlelight, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_48",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_48",
+      "style": "spuknacht_card",
+      "scene": "Two ivory gothic dice tumbling over the rim of a glowing stone chasm"
+    },
+    {
+      "id": "adult-fate_48",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_48",
+      "style": "blutnacht_giger_card",
+      "scene": "Two carved carved ivory bone dice skittering across a wet dark obsidian-crimson cliff edge, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_49",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_49",
+      "style": "spuknacht_card",
+      "scene": "A single moonlit die resting half in silver light and half in deep shadow"
+    },
+    {
+      "id": "adult-fate_49",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_49",
+      "style": "blutnacht_giger_card",
+      "scene": "A dark crimson-patinated iron die split between a glowing crimson pip and cracked bone, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-fate_50",
+      "deck": "fate",
+      "edition": "teen",
+      "card_id": "fate_50",
+      "style": "spuknacht_card",
+      "scene": "A glowing key hovering above a single lucky die on a velvet cushion"
+    },
+    {
+      "id": "adult-fate_50",
+      "deck": "fate",
+      "edition": "adult",
+      "card_id": "fate_50",
+      "style": "blutnacht_giger_card",
+      "scene": "A bone die soaking in a shallow crimson pool beside a jagged iron key, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_01",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_01",
+      "style": "spuknacht_card",
+      "scene": "A gleaming brass key resting on damp moonlit flagstones at dusk"
+    },
+    {
+      "id": "adult-time_01",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_01",
+      "style": "blutnacht_giger_card",
+      "scene": "A wet dark crimson-stained iron key half-buried in freshly dug grave dirt, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_02",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_02",
+      "style": "spuknacht_card",
+      "scene": "Swirling autumn leaves lifting two stone dice above a graveyard wall"
+    },
+    {
+      "id": "adult-time_02",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_02",
+      "style": "blutnacht_giger_card",
+      "scene": "Rapid dark crimson-stained footprints echoing down a dark wet basement stair, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_03",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_03",
+      "style": "spuknacht_card",
+      "scene": "A theatrical phantom hand bursting through velvet drapes beside a pocket watch"
+    },
+    {
+      "id": "adult-time_03",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_03",
+      "style": "blutnacht_giger_card",
+      "scene": "A jagged screaming mouth erupting from pitch shadows over a cracked stopwatch, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_04",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_04",
+      "style": "spuknacht_card",
+      "scene": "A grinning jester mask giggling behind a cracked gothic mirror"
+    },
+    {
+      "id": "adult-time_04",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_04",
+      "style": "blutnacht_giger_card",
+      "scene": "A wide stitched grin laughing hysterically in harsh crimson strobe light, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_05",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_05",
+      "style": "spuknacht_card",
+      "scene": "Frost creeping over an antique clock face and iron chains"
+    },
+    {
+      "id": "adult-time_05",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_05",
+      "style": "blutnacht_giger_card",
+      "scene": "A pale hand paralyzed under rusted heavy rusted iron heavy iron clasps on dark stone, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_06",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_06",
+      "style": "spuknacht_card",
+      "scene": "A giant pocket watch opening like a trapdoor into darkness"
+    },
+    {
+      "id": "adult-time_06",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_06",
+      "style": "blutnacht_giger_card",
+      "scene": "Shattered dark crimson-stained watch gears sinking into a biomechanical chitin-rimmed pit, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_07",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_07",
+      "style": "spuknacht_card",
+      "scene": "A glowing key stone crumbling away into purple mist"
+    },
+    {
+      "id": "adult-time_07",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_07",
+      "style": "blutnacht_giger_card",
+      "scene": "A snapped bone wrist caught inside an iron key-hole trap, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_08",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_08",
+      "style": "spuknacht_card",
+      "scene": "A shadowy cloak intercepting a golden key tossed through the air"
+    },
+    {
+      "id": "adult-time_08",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_08",
+      "style": "blutnacht_giger_card",
+      "scene": "A dark hooked claw snatching a dark crimson-stained key off crossed jagged rusted iron cleavers, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_09",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_09",
+      "style": "spuknacht_card",
+      "scene": "Floating glowing numbers swirling chaotically around a tumbling die"
+    },
+    {
+      "id": "adult-time_09",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_09",
+      "style": "blutnacht_giger_card",
+      "scene": "dark crimson-stained scratched numbers covering every inch of a dark dark abandoned stone crypt wall, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_10",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_10",
+      "style": "spuknacht_card",
+      "scene": "A dark spiral shadow opening beneath a gothic stone arch"
+    },
+    {
+      "id": "adult-time_10",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_10",
+      "style": "blutnacht_giger_card",
+      "scene": "Skeletal fingers dragging a lantern down a dark crimson-stained stone shaft, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_11",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_11",
+      "style": "spuknacht_card",
+      "scene": "An ancient leather register glowing with fading ink signatures"
+    },
+    {
+      "id": "adult-time_11",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_11",
+      "style": "blutnacht_giger_card",
+      "scene": "A quill dipped in fresh glossy dark crimson liquid scratching names onto cracked ancient yellowed parchment, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_12",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_12",
+      "style": "spuknacht_card",
+      "scene": "A silver crown tilting off a dark velvet pillow while cards blow away"
+    },
+    {
+      "id": "adult-time_12",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_12",
+      "style": "blutnacht_giger_card",
+      "scene": "A rusted iron crown cracked in half in a dark crimson puddle, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_13",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_13",
+      "style": "spuknacht_card",
+      "scene": "Scattered clock cards fluttering through a startled parlor"
+    },
+    {
+      "id": "adult-time_13",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_13",
+      "style": "blutnacht_giger_card",
+      "scene": "dark scarlet-speckled cards exploding across a dark cellar table, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_14",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_14",
+      "style": "spuknacht_card",
+      "scene": "Heavy iron chains draping gently over a velvet throne"
+    },
+    {
+      "id": "adult-time_14",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_14",
+      "style": "blutnacht_giger_card",
+      "scene": "crimson-patinated heavy rusted iron rings bolted tightly around a dark stone pillar, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_15",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_15",
+      "style": "spuknacht_card",
+      "scene": "A violet mirror portal flaring open above a glowing key"
+    },
+    {
+      "id": "adult-time_15",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_15",
+      "style": "blutnacht_giger_card",
+      "scene": "A grotesque violet cellar door creaking open to reveal a key suspended on twine, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_16",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_16",
+      "style": "spuknacht_card",
+      "scene": "Glowing orange embers opening a fiery keyhole in dark trees"
+    },
+    {
+      "id": "adult-time_16",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_16",
+      "style": "blutnacht_giger_card",
+      "scene": "Molten orange flames licking around an iron key on charred timber, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_17",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_17",
+      "style": "spuknacht_card",
+      "scene": "Silver moonlight illuminating a blue key hung from a frozen pine branch"
+    },
+    {
+      "id": "adult-time_17",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_17",
+      "style": "blutnacht_giger_card",
+      "scene": "A frost-rimmed blue key suspended from a jagged antler in crimson snow, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_18",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_18",
+      "style": "spuknacht_card",
+      "scene": "Golden sand parting to reveal a glowing yellow scarab key"
+    },
+    {
+      "id": "adult-time_18",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_18",
+      "style": "blutnacht_giger_card",
+      "scene": "A yellowed key protruding from the wired jaws of an ancient skull, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_19",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_19",
+      "style": "spuknacht_card",
+      "scene": "Candlelight gleaming off a ruby key inside a silver goblet"
+    },
+    {
+      "id": "adult-time_19",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_19",
+      "style": "blutnacht_giger_card",
+      "scene": "A crimson key rising out of a dark deep glowing crimson pool beneath jagged shears, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_20",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_20",
+      "style": "spuknacht_card",
+      "scene": "An emerald lantern hovering over a mossy green iron key"
+    },
+    {
+      "id": "adult-time_20",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_20",
+      "style": "blutnacht_giger_card",
+      "scene": "A corroded green key clutched by skeletal fingers rising from dark glowing dark emerald sludge, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_21",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_21",
+      "style": "spuknacht_card",
+      "scene": "A ghostly rope ladder unrolling down into a misty stone pit"
+    },
+    {
+      "id": "adult-time_21",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_21",
+      "style": "blutnacht_giger_card",
+      "scene": "Bent crimson-patinated iron bars torn wide open over a dark crypt pit, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_22",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_22",
+      "style": "spuknacht_card",
+      "scene": "A golden lantern tumbling down stone steps into purple mist"
+    },
+    {
+      "id": "adult-time_22",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_22",
+      "style": "blutnacht_giger_card",
+      "scene": "A shattered iron crown falling into a gaping crimson pit, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_23",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_23",
+      "style": "spuknacht_card",
+      "scene": "Two opposite shadowy pawns trading places in a flash of moonlight"
+    },
+    {
+      "id": "adult-time_23",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_23",
+      "style": "blutnacht_giger_card",
+      "scene": "A pale hand pushing another shadowy traveler backward into a dark bone pit, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_24",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_24",
+      "style": "spuknacht_card",
+      "scene": "A shimmering blue hourglass teleporting a pawn across flagstones"
+    },
+    {
+      "id": "adult-time_24",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_24",
+      "style": "blutnacht_giger_card",
+      "scene": "A jagged crimson tear in reality hovering over a carved stone clock, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_25",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_25",
+      "style": "spuknacht_card",
+      "scene": "A dark smoky ornate gothic iron skull key floating menacingly toward an unsuspecting player"
+    },
+    {
+      "id": "adult-time_25",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_25",
+      "style": "blutnacht_giger_card",
+      "scene": "A barbed black iron key dripping pitch laid onto a crimson-patinated wooden board, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_26",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_26",
+      "style": "spuknacht_card",
+      "scene": "A lantern flaring brilliantly as shadows scatter into a stone vortex"
+    },
+    {
+      "id": "adult-time_26",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_26",
+      "style": "blutnacht_giger_card",
+      "scene": "A roaring shadowy skull erupting from a flickering screen toward terrified hands, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_27",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_27",
+      "style": "spuknacht_card",
+      "scene": "A ghostly gust blowing a newly won silver key off a player's hook"
+    },
+    {
+      "id": "adult-time_27",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_27",
+      "style": "blutnacht_giger_card",
+      "scene": "A dark crimson-stained rusted hook yanking a key away into dark stone cracks, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_28",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_28",
+      "style": "spuknacht_card",
+      "scene": "An overloaded golden key rack collapsing through dark wooden floorboards"
+    },
+    {
+      "id": "adult-time_28",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_28",
+      "style": "blutnacht_giger_card",
+      "scene": "Six wet dark obsidian-crimson keys dragging a bound in iron figure down into pitch darkness, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_29",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_29",
+      "style": "spuknacht_card",
+      "scene": "Silver moonlight illuminating stone steps leading out of an abyss"
+    },
+    {
+      "id": "adult-time_29",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_29",
+      "style": "blutnacht_giger_card",
+      "scene": "Mud-and-dark crimson-encrusted fingers gripping the wet rim of an open grave, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_30",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_30",
+      "style": "spuknacht_card",
+      "scene": "A spotlight beam illuminating hidden keys behind a wooden screen"
+    },
+    {
+      "id": "adult-time_30",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_30",
+      "style": "blutnacht_giger_card",
+      "scene": "A torn burlap sack spilling glistening dark crimson-stained keys across a stone table, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_31",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_31",
+      "style": "spuknacht_card",
+      "scene": "A glowing rune padlock snapping over a laughing ghost's mouth"
+    },
+    {
+      "id": "adult-time_31",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_31",
+      "style": "blutnacht_giger_card",
+      "scene": "A rusted iron rusted iron visor cage snapping shut over a screaming skull, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_32",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_32",
+      "style": "spuknacht_card",
+      "scene": "Ghostly footsteps sprinting swiftly across moonlit cobbles"
+    },
+    {
+      "id": "adult-time_32",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_32",
+      "style": "blutnacht_giger_card",
+      "scene": "Frantic smeared dark crimson liquid stains racing along narrow stone corridors, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_33",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_33",
+      "style": "spuknacht_card",
+      "scene": "A heavy key dropping from a tall stack back onto a weathered stone"
+    },
+    {
+      "id": "adult-time_33",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_33",
+      "style": "blutnacht_giger_card",
+      "scene": "A rusted heavy rusted iron drop-blade slicing a key chain cleanly in half, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_34",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_34",
+      "style": "spuknacht_card",
+      "scene": "An iron crow swooping down to grab a stack of antique clock cards"
+    },
+    {
+      "id": "adult-time_34",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_34",
+      "style": "blutnacht_giger_card",
+      "scene": "A skeletal talon ripping time cards from a trembling gloved hand, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_35",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_35",
+      "style": "spuknacht_card",
+      "scene": "Heavy spectral portcullis bars slamming down over the inner stone ring"
+    },
+    {
+      "id": "adult-time_35",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_35",
+      "style": "blutnacht_giger_card",
+      "scene": "Barbed iron chains wrapping tightly around a stone bridge toward the Gate, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_36",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_36",
+      "style": "spuknacht_card",
+      "scene": "Three blazing lanterns racing along the circular stone walkway"
+    },
+    {
+      "id": "adult-time_36",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_36",
+      "style": "blutnacht_giger_card",
+      "scene": "Three jagged crimson lightning strikes illuminating the inner crypt, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_37",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_37",
+      "style": "spuknacht_card",
+      "scene": "A shadowy portrait leaping out of its frame over glowing cards"
+    },
+    {
+      "id": "adult-time_37",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_37",
+      "style": "blutnacht_giger_card",
+      "scene": "A hollow-eyed banshee screaming in flickering red cellar light, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_38",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_38",
+      "style": "spuknacht_card",
+      "scene": "A gleaming purple mirror key rising smoothly from stone"
+    },
+    {
+      "id": "adult-time_38",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_38",
+      "style": "blutnacht_giger_card",
+      "scene": "A purple key pulled from inside a cracked porcelain doll head, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_39",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_39",
+      "style": "spuknacht_card",
+      "scene": "A frosty blue wolf key gleaming in moonlight"
+    },
+    {
+      "id": "adult-time_39",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_39",
+      "style": "blutnacht_giger_card",
+      "scene": "A cold blue key pried from a frostbitten beast skull, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_40",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_40",
+      "style": "spuknacht_card",
+      "scene": "An emerald graveyard key shining through bog mist"
+    },
+    {
+      "id": "adult-time_40",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_40",
+      "style": "blutnacht_giger_card",
+      "scene": "A corroded green key lifted from bubbling dark swamp glowing dark emerald sludge, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_41",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_41",
+      "style": "spuknacht_card",
+      "scene": "A crimson vampire key glinting on velvet stone"
+    },
+    {
+      "id": "adult-time_41",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_41",
+      "style": "blutnacht_giger_card",
+      "scene": "A crimson key dripping fresh glossy dark crimson liquid over a dark iron chalice, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_42",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_42",
+      "style": "spuknacht_card",
+      "scene": "A warm glowing amber key suspended in witch sparks"
+    },
+    {
+      "id": "adult-time_42",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_42",
+      "style": "blutnacht_giger_card",
+      "scene": "A glowing charred key pulled from smoking iron tongs, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_43",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_43",
+      "style": "spuknacht_card",
+      "scene": "A golden desert tomb key shining in warm torchlight"
+    },
+    {
+      "id": "adult-time_43",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_43",
+      "style": "blutnacht_giger_card",
+      "scene": "A yellowed bone key snapped from an ancient crypt lock, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_44",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_44",
+      "style": "spuknacht_card",
+      "scene": "A bright lantern beam cutting straight into a dark pit as the clock nears midnight"
+    },
+    {
+      "id": "adult-time_44",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_44",
+      "style": "blutnacht_giger_card",
+      "scene": "A crimson-patinated iron chain hauling a survivor upward as crimson alarm sparks fly, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_45",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_45",
+      "style": "spuknacht_card",
+      "scene": "Two hands shaking across a candlelit stone table, swapping colored keys"
+    },
+    {
+      "id": "adult-time_45",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_45",
+      "style": "blutnacht_giger_card",
+      "scene": "Two dark crimson-smeared palms clasping tightly over two rusted iron keys, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_46",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_46",
+      "style": "spuknacht_card",
+      "scene": "The central bronze Gate slamming shut as a runner is blown backwards"
+    },
+    {
+      "id": "adult-time_46",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_46",
+      "style": "blutnacht_giger_card",
+      "scene": "Iron spikes erupting before the central Gate, hurling a figure back into the dark, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_47",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_47",
+      "style": "spuknacht_card",
+      "scene": "A shadowy gauntlet snatching a glowing key right before midnight"
+    },
+    {
+      "id": "adult-time_47",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_47",
+      "style": "blutnacht_giger_card",
+      "scene": "A wet dark obsidian-crimson hand tearing a key off a rival's belt in panic, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    },
+    {
+      "id": "teen-time_48",
+      "deck": "time",
+      "edition": "teen",
+      "card_id": "time_48",
+      "style": "spuknacht_card",
+      "scene": "An ethereal hourglass glowing bright silver in total darkness"
+    },
+    {
+      "id": "adult-time_48",
+      "deck": "time",
+      "edition": "adult",
+      "card_id": "time_48",
+      "style": "blutnacht_giger_card",
+      "scene": "A crimson-glowing dagger wedged into a dark stone lock, surrounded by subtle H.R. Giger biomechanical ribbed obsidian textures and dark glistening crimson crevices."
+    }
+  ]
+}

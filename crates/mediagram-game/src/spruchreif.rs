@@ -51,7 +51,7 @@ pub fn spruchreif_config() -> QuizConfig {
 
 pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     name: "Spruchreif", seats: Seats::Range(1, ROOM_CAP), timed: true, sized: true,
-    kids: Kids::Plays, board: false, needs: Need::Nothing, start,
+    kids: Kids::Plays, board: false, pads: false, needs: Need::Nothing, start,
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {

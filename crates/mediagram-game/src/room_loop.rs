@@ -8,7 +8,7 @@ use tokio::sync::{mpsc, oneshot};
 use tokio::time::MissedTickBehavior;
 
 use crate::game_log::append_log;
-use crate::room::{ConnId, Room};
+use crate::room::{ConnId, Handled, Room};
 
 const TICK: Duration = Duration::from_millis(50);
 
@@ -31,6 +31,8 @@ pub(crate) async fn room_loop(mut room: Room, mut rx: mpsc::UnboundedReceiver<Ev
     ticker.set_missed_tick_behavior(MissedTickBehavior::Skip);
 
     loop {
+        // A pad frame never changes a view, so it skips the flush.
+        let mut relay = false;
         let replies = tokio::select! {
             ev = rx.recv() => match ev {
                 None | Some(Event::Stop) => return,
@@ -39,7 +41,13 @@ pub(crate) async fn room_loop(mut room: Room, mut rx: mpsc::UnboundedReceiver<Ev
                     room.connect(id, local);
                     Vec::new()
                 }
-                Some(Event::Text(id, text)) => room.handle(id, &text, now()),
+                Some(Event::Text(id, text)) => match room.handle_frame(id, &text, now()) {
+                    Handled::Reply(out) => out,
+                    Handled::Relay(out) => {
+                        relay = true;
+                        out
+                    }
+                },
                 Some(Event::Disconnect(id)) => {
                     senders.remove(&id);
                     room.disconnect(id, now());
@@ -58,7 +66,8 @@ pub(crate) async fn room_loop(mut room: Room, mut rx: mpsc::UnboundedReceiver<Ev
         if let (Some(path), Some(game)) = (&log, room.game.as_mut()) {
             append_log(path, game.take_log());
         }
-        for (id, json) in replies.into_iter().chain(room.flush(now())) {
+        let views = if relay { Vec::new() } else { room.flush(now()) };
+        for (id, json) in replies.into_iter().chain(views) {
             if let Some(tx) = senders.get(&id) {
                 let _ = tx.send(json);
             }

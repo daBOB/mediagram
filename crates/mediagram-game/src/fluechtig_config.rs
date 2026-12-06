@@ -31,6 +31,6 @@ impl Default for FluechtigConfig {
 pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // One runs, the rest share four hunter pieces (five at six players).
     name: "Flüchtig", seats: Seats::Range(2, 6), timed: false, sized: false,
-    kids: Kids::Plays, board: false, needs: Need::Nothing,
+    kids: Kids::Plays, board: false, pads: false, needs: Need::Nothing,
     start: |_, ctx, _| Box::new(FluechtigGame::new(FluechtigConfig::default(), ctx.players, ctx.now)),
 };

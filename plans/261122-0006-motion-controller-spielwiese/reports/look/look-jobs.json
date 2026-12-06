@@ -1,0 +1,30 @@
+{
+ "defaults": {
+  "model": "nano-banana-2",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "style": "spielwiese",
+  "refs": ["board-look-reference.jpg", "avatar-figures-reference.jpg"]
+ },
+ "styles": {
+  "spielwiese": "Macro photograph of a handmade tabletop diorama with the craft of a model railway: static-grass meadows, model trees, wooden fences and props with visible craft texture. Tilt-shift look with a shallow depth of field, soft warm daylight as from a studio lamp, natural colours, a sunny day in late spring. Wide picture for a TV screen, seen from a high three-quarter camera as in a video game, the whole play area in view with some room to every edge. The players are the glossy cartoon toy figures of the second reference picture, with their own shapes and colours (a fox in a red hoodie, a frog with 3D glasses, a panda, a bear in a yellow hoodie, a ghost, a granny, a white robot, a pink bunny), standing on the diorama like painted vinyl collectibles; the diorama is built to their size, a fence reaches their hips and a flower their knees. The first reference photo shows the model world this scene belongs to: use the same kind of model trees, ground and light, but show only the new scene, in spring and without snow. That photo also shows pieces of a board game, which never appear in the picture: no round coloured discs, no STOP disc, no tokens, no round signs on posts, no road. No text, no letters, no numbers, no logos, no labels under the figures, no aiming marks or game markers, no border, no frame."
+ },
+ "jobs": [
+  {
+   "id": "wiesenlauf",
+   "scene": "A fenced meadow: an oval of bright green static grass about ten figures wide, ringed by a low weathered wooden rail fence, with blossoming fruit trees and a few bushes outside the fence. Six of the player figures run across the grass in different directions, one in a quick dash with a puff of grass behind it. Clusters of wild flowers pop up out of the grass here and there: red poppies, white daisies, blue cornflowers, one golden flower shining a little brighter than the rest. The camera looks down from one end of the meadow at about 50 degrees."
+  },
+  {
+   "id": "kraehenschreck",
+   "scene": "The edge of a ripe golden wheat field. Six of the player figures stand in a row on a grass strip along the near edge, seen from behind and slightly above, each pointing one arm out at the field. Across the field black crows rise and flap out of the wheat, some high, some just lifting off, one tumbling away startled with a few feathers in the air. A wooden scarecrow in old clothes leans in the middle of the field; a hedge and two trees close the far edge. The camera looks over the figures' heads across the whole field."
+  },
+  {
+   "id": "hufeisen",
+   "scene": "A horseshoe pitch on a village green: a rectangular sand pit framed by old wooden planks, a short iron post standing in the middle of the sand. Six of the player figures stand side by side behind a white chalk line on the grass, one in the middle of a throw over the shoulder, another one just letting go. Horseshoes fly in arcs toward the post, each painted a different bright colour; a few lie in the sand, one is ringed around the post. A wooden bench and a lime tree at the side. The camera is behind and above the throwers, the post in the upper middle of the picture."
+  },
+  {
+   "id": "seifenkiste",
+   "scene": "A long meadow hill falling away from the camera: a winding dirt track between static-grass slopes, hay bales at the bends, a few fence posts and wild flowers. Six home-made wooden soapbox carts roll down the track, each cart painted a different bright colour, each with one of the player figures sitting in it holding a steering wheel and leaning into the bend; one cart has bumped a hay bale and tips sideways with straw flying. A chequered flag is strung across the track at the bottom of the hill. The camera is high behind the carts at the top of the hill."
+  }
+ ]
+}

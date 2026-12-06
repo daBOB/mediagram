@@ -48,6 +48,8 @@ export interface StageGame<S, N extends string, A> {
   name: string;
   canvasClass: string;
   sounds: Effects<N>;
+  /** Optional custom music track list; empty array disables the default race/board music. */
+  music?: readonly string[];
   /** The HUD font's weights the game draws with: canvas text in a font not loaded yet falls back. */
   fontWeights: string[];
   /** Loads the avatars' standing figures too, not only their heads. */
@@ -103,7 +105,7 @@ export async function startStage<S extends { seats: { player: number }[] }, N ex
   canvas.className = game.canvasClass;
   container.prepend(canvas);
   // loads beside the board and joins when ready: slow or failed sound never holds the board back
-  const sound = new TvSound(game.sounds);
+  const sound = new TvSound(game.sounds, game.music);
   let soundReady = false, disposed = false;
   const soundLoad = sound.load().then(() => { soundReady = true; }, (e) => console.warn(`${game.name} sound`, e));
   const first = live(), byId = new Map(first.players.map((p) => [p.id, p]));

@@ -1,0 +1,85 @@
+//! The outer ring's eight stones per realm, in clockwise order as on the physical board.
+
+use super::board::{Realm, TileKind};
+
+/// Exact clockwise outer-ring sequences transcribed from `PXL_20261122_211151879.jpg`.
+pub(super) const REALM_SEQUENCES: [(Realm, [TileKind; 8]); 6] = [
+    (
+        Realm::Purple,
+        [
+            TileKind::Fly,
+            TileKind::Key,
+            TileKind::Blank,
+            TileKind::Time,
+            TileKind::Gravestone,
+            TileKind::Duel,
+            TileKind::Blank,
+            TileKind::Blank,
+        ],
+    ),
+    (
+        Realm::Orange,
+        [
+            TileKind::Fly,
+            TileKind::Blank,
+            TileKind::Fate,
+            TileKind::Gravestone,
+            TileKind::Duel,
+            TileKind::Key,
+            TileKind::Time,
+            TileKind::Blank,
+        ],
+    ),
+    (
+        Realm::Blue,
+        [
+            TileKind::BlackHole,
+            TileKind::Fly,
+            TileKind::Blank,
+            TileKind::Key,
+            TileKind::Gravestone,
+            TileKind::Time,
+            TileKind::Duel,
+            TileKind::Blank,
+        ],
+    ),
+    (
+        Realm::Yellow,
+        [
+            TileKind::Fly,
+            TileKind::Fate,
+            TileKind::Key,
+            TileKind::Blank,
+            TileKind::Gravestone,
+            TileKind::Duel,
+            TileKind::Time,
+            TileKind::Blank,
+        ],
+    ),
+    (
+        Realm::Red,
+        [
+            TileKind::Fly,
+            TileKind::Duel,
+            TileKind::Blank,
+            TileKind::Gravestone,
+            TileKind::Key,
+            TileKind::Time,
+            TileKind::Blank,
+            TileKind::BlackHole,
+        ],
+    ),
+    (
+        Realm::Green,
+        [
+            TileKind::Fate,
+            TileKind::Key,
+            TileKind::Fly,
+            TileKind::Gravestone,
+            TileKind::Time,
+            TileKind::Blank,
+            TileKind::Duel,
+            TileKind::Blank,
+        ],
+    ),
+];

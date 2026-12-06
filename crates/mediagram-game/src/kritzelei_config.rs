@@ -57,7 +57,7 @@ impl KritzeleiConfig {
 pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // One draws, at least one guesses.
     name: "Kritzelei", seats: Seats::Range(2, ROOM_CAP), timed: true, sized: true,
-    kids: Kids::Plays, board: true, needs: Need::Nothing,
+    kids: Kids::Plays, board: true, pads: false, needs: Need::Nothing,
     start: |_, ctx, settings| {
         let cfg = KritzeleiConfig::default().at(settings.speed).sized(settings.length);
         Box::new(KritzeleiGame::new(cfg, deck(settings.kids_only, &mut StdRng::from_os_rng()), ctx.players, ctx.now))

@@ -2,6 +2,9 @@
 
 Status: draft for the user's review · 2026-11-14 · Phase 3
 
+**To redo (2026-11-21):** Lebensweg now follows the 2021 edition, the user's own board (Hasbro F0800). The fields below are
+the 2000 edition's; the tone, the text rules and the places on the mountain stay. The ending is decided, see "STOPs and forks".
+
 Every field keeps the effect and amount the bots balanced (phase 2). This document decides what a field says and
 how it looks. Tone (user, 2026-11-14): **warm, set on the mountain**. Everyday moments, and where it fits naturally the
 story happens at the place on the Lebensberg where the field lies.
@@ -49,17 +52,74 @@ road and ends in a pond at the foot.
 The game code knows only 7 kinds today (career fields, taxes and damage count as "pay"); the tiles need career,
 damage and special as their own kinds.
 
-## STOPs and forks
+## STOPs and forks (2021 board; proposal 2026-11-22, user's question "how do we cover the life decisions")
 
-| Where | Age | Place | What happens |
-|---|---|---|---|
-| Start | 18 | schoolyard at the foot, by the pond | First choice: **Studium** (uni, the fees of 52,000 as loans, the degree opens Buchhaltung and Medizin) or **Ausbildung** (workshop, career and salary drawn at once). |
-| Berufswahl | 22 | job fair at the end of the uni street | Three career cards, keep one; three salary cards, keep one. Cars from the Ausbildung already have a career and drive through. |
-| Hochzeit | 27 | chapel | The partner gets into the car; a life token. |
-| Hauskauf | 31 | building plot | A house card is drawn and paid; the player decides on home insurance. Where the house then stands is part of the cards phase. |
-| Fork after Kinder | 37 | family square | **Familienweg** (house with garden, more children, damage to the house) or **Abenteuerweg** (campsite, outdoors, a stock tip). |
-| Fork after Kreuzung | — | village edge | **Riskanter Weg** (the mine: big wins, big costs) or **Sicherer Weg** (the village: calm, steady). |
-| Villa am See / Landhaus | 67 | summit | **Villa am See**: once everyone has retired, the richest player at the villa takes the set-aside life tokens. **Landhaus**: one more life token now, nothing to win or lose later. |
+Every decision is a red STOP disc on the road with two lanes after it. Every car halts there, even with steps left.
+Lanes as on the user's board (letters: A Aktion, Z Zahltag, H Haus, B Beruf, G Geldanlage, F Freund, P Haustier,
+Y Baby, T Zwillinge), each × 1.3 on ours. "Mitfahrer" (the original's peg) is a figure in the car, worth 50,000 at the end.
+Amounts are the 2021 booklet's; the rules phase sets ours.
+
+| STOP | Age | Who decides | Ja | Nein |
+|---|---|---|---|---|
+| Start | 18 | player | **Studium**: pay 100,000, uni lane AFAFAFA to the exam | **Ausbildung**: draw two career cards, keep one; a card with "Nur mit Studium" cannot be taken, and if both have it, draw on until one without (booklet, checked 2026-11-22); lane ZAGAFABAZ |
+| Examensprüfung | 22 | spinner | 1–2: failed, the turn ends, try again next turn | 3+: four career cards, keep one; the turn ends |
+| Hochzeit? | 27 | player | pay 50,000, the partner gets in; spin again; lane AAAZAHAG (5 Aktion, Zahltag, Haus, Geldanlage) | spin again; lane BAZAG (a Beruf field to change jobs, Zahltag, Geldanlage) |
+| Nachwuchs? | 31 | player | pay 50,000, a child gets in; spin again; lane AYAZAHATAPAAYA (two babies, twins, a pet: up to five more Mitfahrer) | spin again; lane ABAZAGPA (Beruf, Zahltag, Geldanlage, a pet) |
+| Lebensmitte | 45 | **the spinner's colour**, no choice (as in the original; user, 2026-11-22: "midlife crisis decided by the spinner"); move the number spun | red: Krise, GABAHAZAPAGA (12 fields: two Geldanlage, Beruf, Haus, pet) | black: Freie Fahrt, AZAFA (5 fields) |
+| Vorruhestand? | 62 | player | the ramp straight up: ZA, there first, the bigger arrival bonus | keep working: the full circle round the mountain, ABGPAZAHAPAZA (two Zahltage, Beruf, Haus, Geldanlage, two pets) |
+| Ruhestand | 67 | — | One retirement house, the finish for everyone (user, 2026-11-21): a palace. Bonus by order of arrival (user's pick): 200,000, 100,000, 50,000, 10,000 in the booklet; 5th and 6th car open. | |
+
+Each choice is a trade, which is what makes it a decision: Ja to marriage or children costs 50,000 now and pays in
+Mitfahrer at the end; Nein keeps the money and offers a job change and an investment; the early retirement trades a
+Zahltag and eleven fields for a better place at the house.
+
+**How a decision plays** (the TV and the phones):
+1. The car brakes at the STOP; the other phones show "Mia entscheidet".
+2. TV: the focus camera shows the fork, both lanes light up with their field icons, the decision card turns over
+   (picture of the place, the question, one line per answer).
+3. Mia's phone: two big buttons, each with its consequence ("Ja · 50.000 zahlen, Partner steigt ein" /
+   "Nein · allein weiter"). Bots answer by a rule the balance phase sets.
+4. The answer plays out: the partner or the child climbs into the car, the money flies off the chip, the lane glows.
+   Then Mia spins again at once and drives into her lane.
+5. Lebensmitte has no buttons: Mia's phone shows "Drehen", the wheel's colour turns the car into its lane, and it
+   drives the number spun.
+
+**The decision screen** (user, 2026-11-22: "create to each life decision a game screen created by same graphic style we
+used for the cards. i imagine a 1:1 screen where we can choose and then accept"): a square, two picture cards in the
+cards' diorama look, tap one, then "Annehmen". Under each answer: what it costs or brings, and its lane as a row of
+dots in the board's field colours. Mockup `concept/life-decision-screens-mockup.html` (?d=start|hochzeit|nachwuchs|
+lebensmitte|vorruhestand), sheet `reports/lebensweg-life-decision-screens-mockup.jpg`, pictures from the deck
+"Entscheidung" in the card list. **Look approved** (user, 2026-11-22: "yes looks good"). Not decided: whether the square is the player's phone, a panel on the TV, or both.
+
+**The job choice** follows on the same kind of screen (user, 2026-11-22: "when i remember correctly you get 2 job cards
+and decice which you can use"): the Ausbildung gets two job cards at the start, a passed exam four; a degree job the
+player cannot take is shown greyed, "Nur mit Studium · nicht für dich". `?d=beruf&path=ausbildung|studium&cards=…`,
+sheet `reports/lebensweg-job-choice-screens-mockup.jpg`, pictures `concept/job-card-pictures/` (the Beruf cards).
+
+**Lebensmitte is spun, not chosen** (user, 2026-11-22: "midlife crisis decided by the spinner"; booklet: red = Krise,
+black = Freie Fahrt). Its square shows both lanes with a ROT and a SCHWARZ tag, nothing to tap, and one button,
+"Drehen"; the result rings the lane and the button turns its colour: "7 · Rot: Midlife-Krise"
+(`?d=lebensmitte&farbe=rot|schwarz&zahl=7`, on the decision sheet).
+The start (Studium or Ausbildung) has the same screen with a START disc (?d=start), added 2026-11-22.
+
+**The spinner** (user, 2026-11-22, with a photo of their 2021 spinner: "we show the spinner on the controller app and
+speed and duration if that spinning depends on players swipe. on TV we show a spinner as overlay to see the rotation
+and the result"):
+- Numbers 1–10; **red the odd ones, black the even ones** (read off the user's photo: the inner ring alternates under
+  1 to 10). The colour counts at Lebensmitte, at house sales and on action cards that say "red or black".
+- **Phone (controller app):** the wheel follows the finger; letting go spins it with the finger's speed over the last
+  0.1 s (clamped to 700–2,400° a second; under 250 it asks for a harder swipe). A faster swipe turns faster and longer
+  (about 2.6 to 6.4 s). A peg at every edge ticks the flap, and the phone vibrates with each tick.
+- **TV:** the same wheel as an overlay beside the board, turning in step with the phone, then "Mia dreht eine 7".
+- **The number is the server's**, drawn as now (`turn.rs` `spin`); the swipe only shapes the motion, which is
+  stretched to stop inside the drawn number. So no swipe can aim, and phone and TV need only the start angle, the swipe
+  speed and direction, and the number. The server's "stops between two numbers" (5 %) can play as the wheel landing
+  on a peg, then a second swipe.
+- Our look, not the original's rainbow ring: plain red and black segments with paper-coloured numbers, a cream rim
+  with pegs, a gold flap; 6 and 9 carry a bar under the digit.
+- Mockup `concept/spinner-phone-and-tv-mockup.html` (`?view=phone|tv&ctx=zug|lebensmitte`; two tabs of one browser
+  play a swipe on the phone on the TV), sheet `reports/lebensweg-spinner-phone-and-tv-mockup.jpg`.
+  **Approved** (user, 2026-11-22: "yes looks good").
 
 ## Open points
 

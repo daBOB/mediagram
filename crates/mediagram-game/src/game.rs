@@ -53,6 +53,11 @@ pub enum ActionError {
 pub trait Game: Send {
     fn on_action(&mut self, ctx: &mut GameCtx, player: PlayerId, action: &Action) -> Result<(), ActionError>;
 
+    /// An act only the TV may send; anything else is ignored.
+    fn on_tv(&mut self, _ctx: &mut GameCtx, _action: &Action) -> Result<(), ActionError> {
+        Err(ActionError::Ignored)
+    }
+
     /// Called roughly every 50 ms. Drive timers from `ctx.now`, never from a
     /// wall clock, so games stay deterministic and testable.
     fn on_tick(&mut self, ctx: &mut GameCtx);
@@ -72,6 +77,11 @@ pub trait Game: Send {
     /// How the game placed its players once it is over; `None` while it runs. It ranks everyone
     /// seated when it ended, absent players too: the final screen's "of" counts them.
     fn ranking(&self, players: &[Player]) -> Option<Ranking>;
+
+    /// Pad frames are relayed to the TV only while this is true.
+    fn takes_pads(&self) -> bool {
+        false
+    }
 
     /// An act from the drawing board.
     fn on_board(&mut self, _ctx: &mut GameCtx, _act: &BoardAct) -> Result<(), ActionError> {

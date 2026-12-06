@@ -98,7 +98,7 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // Kopfnuss needs someone to send a trick to; any room size plays.
     name: "Kopfnuss", seats: Seats::Range(2, ROOM_CAP), timed: true, sized: true,
     // It asks the general pack, which is not checked for children.
-    kids: Kids::Barred, board: false, needs: Need::Nothing, start,
+    kids: Kids::Barred, board: false, pads: false, needs: Need::Nothing, start,
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {

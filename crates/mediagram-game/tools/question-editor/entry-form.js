@@ -11,6 +11,7 @@ const LABELS = {
   source: "Quelle", lang: "Sprache", tier: "Stufe", start: "Anfang", end: "Ende", type: "Typ", clues: "Hinweise", shown: "Gezeigt",
   answer: "Antwort", rule: "Regel", items: "Einträge", groups: "Gruppen",
   image: "Bild (Datei in client/public/fragen; zeigt nie die Antwort)", image_source: "Bildquelle", origin: "Herkunft",
+  kind: "Art", also: "Auch richtig", unit: "Einheit",
 };
 
 // The local date as YYYY-MM-DD (sv-SE writes it so); toISOString would give UTC's, a day early after midnight.
@@ -66,7 +67,19 @@ function field(e, key, value, changed, label = LABELS[key] ?? key) {
     changed();
   };
   l.append(input);
+  if (key === "source") l.append(...sourceLink(value));
   return l;
+}
+
+// A link that opens the source: "youtube:<id>@mm:ss" at that moment of the video, a web address as itself.
+// shortcut: built from the value at render time, so an edited source links anew only after a reload.
+function sourceLink(source) {
+  const yt = /^youtube:([\w-]{11})@(\d+):(\d\d)$/.exec(source);
+  const href = yt ? `https://www.youtube.com/watch?v=${yt[1]}&t=${+yt[2] * 60 + +yt[3]}s` : /^https?:\/\//.test(source) ? source : "";
+  if (!href) return [];
+  const a = document.createElement("a");
+  Object.assign(a, { href, target: "_blank", rel: "noopener", textContent: yt ? `Video ab ${yt[2]}:${yt[3]} öffnen` : "Quelle öffnen" });
+  return [a];
 }
 
 // The picture with its preview, the file name and where it comes from.

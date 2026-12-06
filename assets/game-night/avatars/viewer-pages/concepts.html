@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New characters</title>
+<style>
+ body { margin: 0; background: #14121a; color: #eee; font: 15px system-ui, sans-serif; }
+ h1 { font-size: 20px; margin: 16px; }
+ main { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; padding: 0 16px 16px; }
+ figure { margin: 0; background: #221f2a; border-radius: 12px; overflow: hidden; }
+ figure img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #d8d8dc; display: block; }
+ figcaption { padding: 8px 10px; } figcaption b { display: block; } figcaption small { color: #aaa; }
+</style></head><body>
+<h1>New characters, concept images</h1>
+<main id="g"></main>
+<script>
+const items = [
+  ['mummy', 'v1', 'Mummy', ''], ['witch', 'v2', 'Witch', 'redone: no display stand'],
+  ['bodybuilder', 'v1', 'Bodybuilder A', 'V-shaped sling, more realistic, arms angled down'],
+  ['bodybuilder', 'v2', 'Bodybuilder B', 'toy style, T-pose, one-strap suit, hair at the sides'],
+  ['bodybuilder', 'v3', 'Bodybuilder C (chosen)', 'toy style, T-pose, bald, V-sling: going to 3D'],
+  ['dark-knight', 'v1', 'Dark knight boss', ''], ['ghost', 'v1', 'Ghost', ''], ['granny', 'v1', 'Granny', ''],
+  ['android', 'v1', 'Android', ''], ['panda', 'v1', 'Panda', ''], ['armour-hero', 'v1', 'Power-armour hero', ''],
+  ['princess', 'v1', 'Princess', ''], ['vampire', 'v1', 'Vampire', ''], ['piglet', 'v1', 'Piglet', ''],
+  ['fashion-doll', 'v1', 'Fashion doll', 'built'], ['samurai', 'v1', 'Samurai', 'built'],
+  ['frog', 'v1', 'Frog', 'movie-night animal'], ['raccoon', 'v1', 'Raccoon', 'movie-night animal'], ['bear', 'v1', 'Bear cub', 'movie-night animal'],
+  ['cat', 'v1', 'Cat', 'movie-night animal'], ['bunny', 'v1', 'Bunny', 'movie-night animal'], ['yeti', 'v1', 'Yeti', 'movie-night animal'],
+  ['hedgehog', 'v1', 'Hedgehog', 'movie-night animal'],
+];
+document.getElementById('g').replaceChildren(...items.map(([dir, v, name, note]) => {
+  const f = document.createElement('figure');
+  f.innerHTML = '<img alt=""><figcaption><b></b><small></small></figcaption>';
+  f.querySelector('img').src = `avatars/${dir}/${dir}-concept-${v}.png`;
+  f.querySelector('img').alt = name;
+  f.querySelector('b').textContent = name;
+  f.querySelector('small').textContent = note;
+  return f;
+}));
+</script></body></html>

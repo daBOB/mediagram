@@ -2,7 +2,7 @@
 
 use rand::Rng;
 
-use crate::protocol::{ErrorCode, PlayerId, Role, ServerMsg, ServerTime};
+use crate::protocol::{ErrorCode, PadSupport, PlayerId, Role, ServerMsg, ServerTime};
 use crate::room::{ConnId, Room, error};
 
 /// One open connection to the room.
@@ -10,6 +10,8 @@ use crate::room::{ConnId, Room, error};
 pub(crate) struct Conn {
     pub(crate) role: Option<Role>,
     pub(crate) player: Option<PlayerId>,
+    /// What the phone said of its motion sensor; `None` for browsers and older apps.
+    pub(crate) pad: Option<PadSupport>,
     /// The peer is a loopback connection, i.e. the box itself.
     pub(crate) local: bool,
     /// Last view sent, so unchanged views are not resent on every tick.
@@ -68,6 +70,7 @@ impl Room {
         name: Option<String>,
         token: Option<String>,
         avatar: Option<String>,
+        pad: Option<PadSupport>,
     ) -> Result<PlayerId, ServerMsg> {
         let name = name.map(|n| clean_name(&n)).filter(|n| !n.is_empty());
 
@@ -121,6 +124,7 @@ impl Room {
         let c = self.conns.get_mut(&conn).expect("conn exists");
         c.role = Some(Role::Phone);
         c.player = Some(id);
+        c.pad = pad;
         Ok(id)
     }
 

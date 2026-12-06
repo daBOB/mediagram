@@ -9,14 +9,14 @@ Status: pending · Depends on phases 3–6
   (2–6 players), `GameKind`. Phone: existing `Sheet` (`client/src/phone/PhoneSheet.tsx`).
 
 ## Steps
-- [ ] First rebase `feat/lebensweg` onto main (0.191.0 or later: lobby Tempo and length): this phase touches `catalogue.rs`
-      and `factory.rs`, and main also changed `Cargo.toml` and `lib.rs`, which the branch modifies.
-- [ ] Tempo: Lebensweg goes in the `true` arm of `timed()` (catalogue.rs, an exhaustive match), like Grand Allee.
-      `LebenswegConfig::at(speed)` runs only the phone decision clock through `speed.stretch(ms)`; spin, walk and
-      news timings stay. factory.rs builds `LebenswegConfig::default().at(speed)`; add its clock to `clocks()` in
-      `src/game_speed_tests.rs`. Model: `grand_allee/live_config.rs`.
-- [ ] Lobby length (main 0.191.0): `sized()` in catalogue.rs is a second exhaustive match. Lebensweg is played to
-      its end, so `false`, unless the user wants Short / Normal / Long to pick the board's stretch (`more`).
+- [x] The branch sits on main: `feat/lebensweg-board-overhaul` was fast-forwarded to main (Spieltisch 0.195.3) on
+      2026-11-24, with the 2021 engine committed on top.
+- [ ] Tempo and lobby length: since 0.192.7 a game declares `pub(crate) const ENTRY: CatalogueEntry` beside its config
+      (`timed`, `sized`, the factory) and `catalogue.rs` maps the kind to it. Model: `grand_allee/live_config.rs`.
+      Lebensweg is `timed: true`: `LebenswegConfig::at(speed)` runs only the phone decision clock through
+      `speed.stretch(ms)`; spin, walk and news timings stay; add its clock to `clocks()` in `src/game_speed_tests.rs`.
+      It is played to its end, so `sized: false`, unless the user wants Short / Normal / Long to pick the board's
+      stretch (`more`).
 - [ ] `GameKind::Lebensweg`, catalogue entry, factory, `TvScene::Lebensweg`, ts-rs types exported.
 - [ ] TV modules: terrain + cliffs, road + fields (from the host's field list), waterfall, district, landmarks,
       cars with the seated avatar, camera (overview / focus on the player to move), HUD, spinner.
