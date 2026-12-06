@@ -52,6 +52,15 @@ class GamePageClientTest {
     }
 
     @Test
+    fun aBumperFilmIsTheAppsToAnswer() {
+        val missing = assertNotNull(client.shouldInterceptRequest(WebView(context), request("http://127.0.0.1:8080/kopfnuss-bumpers/no-such-round.mp4")))
+        assertEquals(404, missing.statusCode)
+        val sideways = assertNotNull(client.shouldInterceptRequest(WebView(context), request("http://127.0.0.1:8080/kopfnuss-bumpers/../climb.mp4")))
+        assertEquals(404, sideways.statusCode)
+        assertNull(client.shouldInterceptRequest(WebView(context), request("http://127.0.0.1:8080/kopfnuss-bumpers/climb.mp3")))
+    }
+
+    @Test
     fun everythingElseGoesToTheHost() {
         assertNull(client.shouldInterceptRequest(WebView(context), request("http://127.0.0.1:8080/qr.svg")))
         assertNull(client.shouldInterceptRequest(WebView(context), request("http://127.0.0.1:8080/game-art/poster-quiz.png")))

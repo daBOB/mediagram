@@ -77,3 +77,17 @@ fn a_bumper_time_of_zero_plays_none() {
     let g = KopfnussGame::new(cfg, QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0), &players, 0.0);
     assert!(matches!(g.stage, Stage::Pick { .. }));
 }
+
+#[test]
+fn every_film_the_show_plays_is_staged_into_the_app() {
+    let script = include_str!("../../../scripts/stage-kopfnuss-bumpers.sh");
+    let staged = script.lines().find(|l| l.starts_with("FILMS=(")).expect("the script lists its films");
+    for film in [Bumper::Questions, Bumper::Climb] {
+        // A new part of the show does not compile here until it is listed above.
+        match film {
+            Bumper::Questions | Bumper::Climb => {}
+        }
+        let named = staged.split(|c: char| !c.is_ascii_lowercase() && c != '-').any(|word| word == film.film());
+        assert!(named, "{} is not staged", film.film());
+    }
+}
