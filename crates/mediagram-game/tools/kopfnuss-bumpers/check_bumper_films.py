@@ -70,7 +70,8 @@ def main():
     for path in films:
         found = faults(path, final)
         loud.append(loudness(path))
-        print(f"{os.path.basename(path):24s} {loud[-1]:6.1f} LUFS  " + ("; ".join(found) or "ok"))
+        label = os.sep.join(os.path.abspath(path).split(os.sep)[-2:])  # with its folder: every draft is draft.mp4
+        print(f"{label:24s} {loud[-1]:6.1f} LUFS  " + ("; ".join(found) or "ok"))
         bad = bad or bool(found)
     spread = max(loud) - min(loud)
     if spread > MAX_SPREAD_LU:

@@ -9,7 +9,7 @@ import bumper_letters
 import kn_common
 import kn_lighting
 import kn_materials
-from bumper_film import Place, back_out, smooth, span
+from bumper_film import LUNGE_TO, Place, back_out, smooth, span
 from bumper_timeline import FLIGHT, letter_frames
 
 ROW_Y, PAPER = -2.5, .04       # the name stands on the paper, whose top is this high over the desk
@@ -18,6 +18,7 @@ LAMP = Vector((8.6, 9.0, 7.4))  # the lamp's head
 LEAN = (-.25, .35, 0)          # how the pencil is held while it draws: top to the back and to the right
 LAID = (0, -math.pi / 2, .05)  # and how it lies when it has fallen
 REST = Vector((8.4, 8.2, .52))  # where its point comes to rest, behind the name
+FILL_W = 12000
 
 
 def _pencil(geo):
@@ -72,7 +73,7 @@ def build(scene, M):
     scene.world = build_arena._world("Kritzelei", ambient="#ffdcb8", strength=.14, reflections=.35)
     _lamp(geo, lights)
     # low and from the front: it skims the paper and leaves the lamp its pool, but lights what stands or floats
-    kn_lighting.light("LGT_Front_Fill", lights, (-3, -34, 5), "#dfe8ff", 12000, 12, (4, 4, 6))
+    fill = kn_lighting.light("LGT_Front_Fill", lights, (-3, -34, 5), "#dfe8ff", FILL_W, 12, (4, 4, 6))
     pencil, lead = _pencil(geo)
     _doodles(geo, lead)
     row = {}
@@ -95,6 +96,9 @@ def build(scene, M):
         row["line"].location.x = left + (right - left) * drawn / 2
         for obj, path in ((pencil, "location"), (pencil, "rotation_euler"), (row["line"], "location"), (row["line"], "scale")):
             obj.keyframe_insert(path, frame=f)
+        # the fill goes out once his mouth is most of the picture: it would shine into it, and the dark in there is the cut
+        fill.data.energy = FILL_W * (1 - smooth(span(f, LUNGE_TO - 12, LUNGE_TO - 4)))
+        fill.data.keyframe_insert("energy", frame=f)
 
     def stand_up(obj, foot, _index, t):
         """A letter lies drawn on the paper, then tips up on its foot."""
