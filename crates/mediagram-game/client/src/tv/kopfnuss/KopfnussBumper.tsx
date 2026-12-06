@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Connection } from "../../net";
 import type { KopfnussStage } from "../../protocol/KopfnussStage";
 import { getSettings, subscribeSettings } from "../settings/tv-settings";
-import { bumperFace, bumperUrl, bumperVolume } from "./kopfnuss-bumper";
+import { bumperFace, bumperUrl, bumperVolume, watchStart, watchStats } from "./kopfnuss-bumper";
 
 type BumperStage = Extract<KopfnussStage, { stage: "bumper" }>;
 
@@ -33,7 +33,8 @@ export function KopfnussBumper({ stage, conn }: { stage: BumperStage; conn: Conn
       v.muted = muted || silenced;
     };
     level();
-    const asked = performance.now();
+    const stops = [subscribeSettings(level), watchStart(v, stage.ends_at, conn.serverNow(), () => setFailed(true))];
+    if (import.meta.env.VITE_BUMPER_STATS) stops.push(watchStats(v, stage.film, showStats));
     // A browser that lets nothing sound unasked still shows the film; one that lets nothing play shows the name.
     v.play()
       .catch(() => {
@@ -42,15 +43,7 @@ export function KopfnussBumper({ stage, conn }: { stage: BumperStage; conn: Conn
         return v.play();
       })
       .catch(() => setFailed(true));
-    if (import.meta.env.VITE_BUMPER_STATS) {
-      let start = -1;
-      v.requestVideoFrameCallback(() => (start = Math.round(performance.now() - asked)));
-      v.addEventListener("ended", () => {
-        const q = v.getVideoPlaybackQuality();
-        showStats(`${stage.film}: Start ${start} ms · ${q.totalVideoFrames} Bilder · ${q.droppedVideoFrames} verloren`);
-      });
-    }
-    return subscribeSettings(level);
+    return () => stops.forEach((stop) => stop());
   }, [stage.film]);
 
   if (late || failed) {

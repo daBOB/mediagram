@@ -4,8 +4,9 @@ The take is transcribed and has to say the name, or this fails.
 usage: uv run --with faster-whisper python bumper_sound_takes.py <film> [--again]
 
 Writes voice-<film>.mp3 into assets/game-night/kopfnuss-bumpers/sound/ (not in git; scripts/sync-game-assets.sh
-carries it). A take that exists is kept unless --again, so a second run spends nothing. What made each take, and
-what was heard in it, is written to sound/manifest.json. The key is read from ~/Workspace/spieltisch/.env.
+carries it). A take that exists is kept unless --again, so a second run spends nothing; a new
+take replaces it only once it has been heard to say the name. What made each take, and what was heard in it, is
+written to sound/manifest.json. The key is read from ~/Workspace/spieltisch/.env.
 """
 import json
 import os
@@ -73,11 +74,19 @@ def main():
         os.makedirs(SOUND, exist_ok=True)
         text = spoken_text(name)
         audio = made(text)
-        open(target, "wb").write(audio)
+        # heard under another name first: the mix reads `target`, and a wrong take there would go into a film
+        fresh = os.path.join(SOUND, take + ".unheard.mp3")
+        open(fresh, "wb").write(audio)
+        transcript = heard(fresh)
+        if not says(transcript, name):
+            sys.exit(f"{take}: the new take says '{transcript}', not '{name}'. It is left as {fresh}; "
+                     "the take in use is untouched (--again makes another)")
+        os.replace(fresh, target)
         manifest[take] = {"service": "ElevenLabs text to speech", "voice": VOICE, "voice_id": VOICE_ID, "model": MODEL,
                           "text": text, "settings": SETTINGS, "made": time.strftime("%Y-%m-%d"), "bytes": len(audio)}
         print("made", take, len(audio), "bytes")
-    transcript = heard(target)
+    else:
+        transcript = heard(target)
     manifest.setdefault(take, {})["transcript"] = transcript
     json.dump(manifest, open(MANIFEST, "w"), indent=1, ensure_ascii=False)
     if not says(transcript, name):

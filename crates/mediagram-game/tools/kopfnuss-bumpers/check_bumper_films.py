@@ -2,10 +2,12 @@
 
 usage: python3 check_bumper_films.py <film.mp4>... [--final]
 
-Every film: H.264 in yuv420p, AAC sound, 30 frames a second, 5.8 s long. With --final also 1920x1080, the index at
-the front of the file (so it starts before it is fully read) and 3 MB at most. Prints each film's loudness and
-fails if the films given are more than 1 LU apart: a round must not be announced louder than the one before.
+Every film: H.264 in yuv420p, AAC sound, 30 frames a second, 5.8 s long. With --final also 1920x1080, colours tagged
+BT.709, the index at the front of the file (so it starts before it is fully read) and 3 MB at most. Prints each
+film's loudness and fails if the films given are more than 1 LU apart: a round must not be announced louder than
+the one before. Fails too if two of them are the same file.
 """
+import hashlib
 import json
 import os
 import re
@@ -55,7 +57,9 @@ def faults(path, final):
     ]
     if final:
         size = (video.get("width"), video.get("height"))
+        tags = [video.get(tag, "nothing") for tag in ("color_space", "color_primaries", "color_transfer")]
         found += [
+            tags != ["bt709"] * 3 and f"colours are tagged {'/'.join(tags)}, not bt709: a player would have to guess them",
             size != (1920, 1080) and f"{size[0]}x{size[1]}, not 1920x1080",
             not index_first(path) and "the index is at the end of the file (no +faststart)",
             os.path.getsize(path) > MAX_BYTES and f"{os.path.getsize(path) / 1e6:.1f} MB, over {MAX_BYTES / 1e6:.0f}",
@@ -66,11 +70,14 @@ def faults(path, final):
 def main():
     final = "--final" in sys.argv
     films = [a for a in sys.argv[1:] if a != "--final"]
-    bad, loud = False, []
+    bad, loud, seen = False, [], {}
     for path in films:
         found = faults(path, final)
         loud.append(loudness(path))
         label = os.sep.join(os.path.abspath(path).split(os.sep)[-2:])  # with its folder: every draft is draft.mp4
+        first = seen.setdefault(hashlib.sha256(open(path, "rb").read()).hexdigest(), label)
+        if first != label:  # one round's film copied under another round's name
+            found.append(f"the same file as {first}")
         print(f"{label:24s} {loud[-1]:6.1f} LUFS  " + ("; ".join(found) or "ok"))
         bad = bad or bool(found)
     spread = max(loud) - min(loud)
