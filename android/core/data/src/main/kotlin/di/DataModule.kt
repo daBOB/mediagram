@@ -40,7 +40,9 @@ import data.settings.LanCacheTokenSettings
 import data.settings.LibrarySettings
 import data.settings.SharedPreferencesArtworkFetchMark
 import data.settings.SharedPreferencesShelfViewSettings
+import data.settings.SharedPreferencesSoundSettings
 import data.settings.ShelfViewSettings
+import data.settings.SoundSettings
 import data.settings.TelegramSettings
 import data.settings.TmdbSettings
 import kotlinx.coroutines.CoroutineDispatcher
@@ -79,6 +81,12 @@ object DataModule {
     fun provideShelfViewSettings(
         @ApplicationContext context: Context,
     ): ShelfViewSettings = SharedPreferencesShelfViewSettings(context)
+
+    @Provides
+    @Singleton
+    fun provideSoundSettings(
+        @ApplicationContext context: Context,
+    ): SoundSettings = SharedPreferencesSoundSettings(context)
 
     @Provides
     @Singleton

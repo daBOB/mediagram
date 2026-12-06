@@ -15,6 +15,8 @@ import data.orDefault
 import data.TogetherLive
 import data.WatchStateRepository
 import data.WatchSync
+import data.settings.InMemorySoundSettings
+import data.settings.SoundSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -65,6 +67,7 @@ class PlayerViewModel @Inject constructor(
     /** Null in a view model built by hand, as a test's: no picture ever goes to another screen. */
     displays: PresentationDisplays? = null,
     traffic: UpstreamTraffic = UpstreamTraffic(),
+    internal val soundSettings: SoundSettings = InMemorySoundSettings(),
 ) : ViewModel(), PlayerHandle.Listener {
 
     internal val _state = MutableStateFlow<PlayerUiState>(PlayerUiState.Preparing)

@@ -62,7 +62,7 @@ class TvPlayerSwitchFocusTest : TvPlayerScreenHarness() {
     }
 
     @Test
-    fun afterAnAudioMenuTheRemoteIsOnPlayPauseWhenTheNewTitleHasNoAudioTool() {
+    fun afterAnAudioMenuANextTitleOpensWithTheRemoteOnPlayPause() {
         compose.runOnUiThread { fixture.reportTracks(Tracks(listOf(audioGroup("en", true), audioGroup("de", false)))) }
         compose.waitUntil(timeoutMillis = 5_000) { controller.get().playerViewModel.choices.value.audioOptions.isNotEmpty() }
         openMenu("Audio")
@@ -72,7 +72,6 @@ class TvPlayerSwitchFocusTest : TvPlayerScreenHarness() {
         press(Key.DirectionDown)
         nextAndWaitForTheNewTitle()
 
-        compose.onNodeWithContentDescription("Audio").assertDoesNotExist()
         playPauseFocused().assertExists()
         press(Key.DirectionCenter)
         assertFalse(fixture.isPlaying)

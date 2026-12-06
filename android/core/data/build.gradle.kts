@@ -23,6 +23,11 @@ dependencies {
     // the surface and width choices read.
     testImplementation(libs.findLibrary("mockk").get())
 
+    // SoundSettingsTest opens a real SharedPreferences file and reads the
+    // television mode; the plain android.jar stub does neither.
+    testImplementation(libs.findLibrary("robolectric").get())
+    testImplementation(libs.findLibrary("androidx.junit").get())
+
     // ResumePointFixtureTest reads the web's own resume-point.json as plain
     // JSON — no @Serializable models, so the compiler plugin isn't needed,
     // just the runtime's JsonElement parser.

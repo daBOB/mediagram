@@ -16,6 +16,7 @@ import androidx.media3.common.VideoSize
 import androidx.media3.exoplayer.ExoPlayer
 import data.CatalogRepository
 import data.PlayerPreferences
+import data.settings.InMemorySoundSettings
 import data.ReportChannel
 import data.TogetherLive
 import data.WatchSync
@@ -174,6 +175,7 @@ internal class TvPlayerFixture(
         }
     }
 
+    val sound = InMemorySoundSettings()
     val handle = DefaultPlayerHandle(CompletableDeferred<ExoPlayer>().also { if (playerReady) it.complete(media) }, scope)
     val factory =
         object : ViewModelProvider.Factory {
@@ -196,6 +198,7 @@ internal class TvPlayerFixture(
                     relay = ViewerRelay(),
                     // A real one: a report names the screen it was sent from, which the context answers.
                     context = RuntimeEnvironment.getApplication(),
+                    soundSettings = sound,
                     reportChannel =
                         object : ReportChannel {
                             override suspend fun send(text: String) {

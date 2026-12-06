@@ -4,6 +4,8 @@ import player.PlayerViewModel
 import player.chooseAudioTrack
 import player.chooseDeinterlace
 import player.chooseFraming
+import player.chooseSound
+import player.soundMode
 import player.createListAndAdd
 import player.chooseSubtitleLanguage
 import player.nudgeSubtitleOffset
@@ -47,6 +49,7 @@ internal fun playerCardActions(
         onTogether = viewModel::onTogetherButton,
         onPlayOnTv = onPlayOnTv,
         drivesTv = drivesTv,
+        soundOffered = true,
     )
 
 /** Every write a card menu makes — kept as the one place that names them. */
@@ -61,6 +64,7 @@ internal fun PlayerViewModel.cardMenuActions(): CardMenuActions =
         onResetOffset = this::resetSubtitleOffset,
         onFraming = this::chooseFraming,
         onDeinterlace = this::chooseDeinterlace,
+        sound = SoundMenu(soundMode, ::chooseSound),
     )
 
 /** The marks' writes for the top bar's [PlayerMarks], beside the card's, so the screen hands over one call. */

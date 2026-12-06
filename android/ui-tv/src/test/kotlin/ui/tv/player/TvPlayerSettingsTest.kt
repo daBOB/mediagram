@@ -18,6 +18,12 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.height
+import androidx.media3.common.C
+import androidx.media3.common.Format
+import androidx.media3.common.MimeTypes
+import androidx.media3.common.TrackGroup
+import androidx.media3.common.Tracks
+import data.settings.SoundMode
 import io.mockk.verify
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,13 +32,24 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import playback.Framing
 import player.CONTROLS_LINGER_MS
+import player.label
+import player.hint
 import player.setSpeed
+import player.soundMode
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
+private fun audioGroup(language: String, selected: Boolean) =
+    Tracks.Group(
+        TrackGroup(Format.Builder().setSampleMimeType(MimeTypes.AUDIO_AAC).setLanguage(language).setChannelCount(2).build()),
+        false,
+        intArrayOf(C.FORMAT_HANDLED),
+        booleanArrayOf(selected),
+    )
+
 /**
- * The Speed and Framing menus on a title with one audio track and no
+ * The Speed, Audio and Framing menus on a title with one audio track and no
  * subtitles: each opens just above its tool, inside the controls' width,
  * with the remote on the value already chosen; keeps its keys to itself;
  * holds the controls up; and closes on a choice, or on Back — only itself,
@@ -88,14 +105,67 @@ class TvPlayerSettingsTest : TvPlayerScreenHarness() {
     }
 
     @Test
-    fun aTitleWithNoExtraTracksOffersSpeedAndFramingButNoAudio() {
+    fun aTitleWithOneTrackStillOffersAudioForTheSound() {
         compose.onNodeWithContentDescription("Speed").assert(hasText("1×"))
         compose.onNodeWithContentDescription("Framing").assert(hasText("Fit"))
-        compose.onNodeWithContentDescription("Audio").assertDoesNotExist()
 
+        openMenu("Audio")
+        for (mode in SoundMode.entries) {
+            inMenu(mode.label).assertExists()
+            inMenu(mode.hint).assertExists()
+        }
+        inTrack("German").assertDoesNotExist()
+
+        back()
+        press(Key.DirectionDown)
         openMenu("Framing")
         for (framing in Framing.entries) inMenu(framing.label).assertExists()
         inMenu("Fit").assertIsFocused()
+    }
+
+    @Test
+    fun soundChoicesSitUnderTheTracks() {
+        twoTracks()
+        openMenu("Audio")
+
+        val rows = listOf(inTrack("English"), inTrack("German")) + listOf("Original", "Clear voices", "Night").map { inMenu(it) }
+        val tops = rows.map { it.getBoundsInRoot().top }
+        assertEquals(tops.sorted(), tops)
+    }
+
+    @Test
+    fun choosingASoundKeepsTheMenuOpen() {
+        openMenu("Audio")
+        inMenu("Night").performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+
+        compose.onNodeWithTag(TvCardMenuTag).assertExists()
+        assertEquals(SoundMode.NIGHT, controller.get().playerViewModel.soundMode.value)
+        inMenu("Night").assertIsSelected()
+    }
+
+    @Test
+    fun choosingATrackStillClosesTheMenu() {
+        twoTracks()
+        openMenu("Audio")
+        inTrack("German").performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+
+        compose.onNodeWithTag(TvCardMenuTag).assertDoesNotExist()
+    }
+
+    @Test
+    fun theMenuLandsOnTheChosenSoundWithoutTracks() {
+        compose.runOnUiThread { fixture.sound.choose(SoundMode.NIGHT) }
+        compose.waitForIdle()
+        openMenu("Audio")
+
+        inMenu("Night").assertIsFocused()
+    }
+
+    private fun twoTracks() {
+        compose.runOnUiThread { fixture.reportTracks(Tracks(listOf(audioGroup("en", true), audioGroup("de", false)))) }
+        compose.waitUntil(timeoutMillis = 5_000) { controller.get().playerViewModel.choices.value.audioOptions.size == 2 }
     }
 
     @Test
@@ -178,6 +248,9 @@ class TvPlayerSettingsTest : TvPlayerScreenHarness() {
         assertFalse(fixture.isPlaying)
         compose.onNodeWithTag(TvCardMenuTag).assertExists()
     }
+
+    /** A track row's text carries its channels and codec after the language. */
+    private fun inTrack(language: String) = compose.onNode(hasText(language, substring = true) and hasAnyAncestor(hasTestTag(TvCardMenuTag)))
 
     private fun inMenu(text: String) = compose.onNode(hasText(text) and hasAnyAncestor(hasTestTag(TvCardMenuTag)))
 }

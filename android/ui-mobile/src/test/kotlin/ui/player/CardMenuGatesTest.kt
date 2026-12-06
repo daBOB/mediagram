@@ -7,6 +7,8 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.unit.dp
+import data.settings.SoundMode
+import kotlinx.coroutines.flow.MutableStateFlow
 import playback.AudioOption
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -52,9 +54,12 @@ class CardMenuGatesTest {
 
     private val english = listOf(SubtitleOption(SUBTITLES_OFF, "Off", true), SubtitleOption("en", "English", false))
 
+    private val soundMode = MutableStateFlow(SoundMode.ORIGINAL)
+
     private fun show(
         menu: CardMenu,
         choices: PlayerChoices,
+        sound: SoundMenu? = null,
     ) {
         compose.runOnUiThread {
             controller = Robolectric.buildActivity(ComponentActivity::class.java).setup().visible()
@@ -74,6 +79,7 @@ class CardMenuGatesTest {
                                 onResetOffset = { chosen += "reset" },
                                 onFraming = { chosen += "framing=${it.stored}" },
                                 onDeinterlace = { chosen += "deinterlace=$it" },
+                                sound = sound,
                             ),
                         onOpen = { opened = it },
                         onDone = { done++ },
@@ -207,5 +213,42 @@ class CardMenuGatesTest {
             compose.onNodeWithText(label).assertHeightIsAtLeast(48.dp)
             compose.runOnUiThread { controller.close() }
         }
+    }
+
+    private fun soundMenu() = SoundMenu(soundMode) { chosen += "sound=${it.name}"; soundMode.value = it }
+
+    @Test
+    fun theSoundChoicesListWithTheirHintsAndNoTracksNeeded() {
+        show(CardMenu.Audio, PlayerChoices(), soundMenu())
+
+        compose.onNodeWithText("Sound").assertExists()
+        compose.onNodeWithText("Original").assertIsSelected()
+        compose.onNodeWithText("Clear voices").assertIsNotSelected()
+        compose.onNodeWithText("Night").assertExists()
+        compose.onNodeWithText("Voices louder, effects tamer").assertExists()
+        compose.onNodeWithText("Audio").assertDoesNotExist()
+    }
+
+    @Test
+    fun choosingASoundKeepsTheMenuOpen() {
+        show(CardMenu.Audio, PlayerChoices(), soundMenu())
+
+        compose.onNodeWithText("Clear voices").performClick()
+        compose.waitForIdle()
+
+        assertEquals(listOf("sound=CLEAR_VOICES"), chosen)
+        assertEquals(0, done)
+        compose.onNodeWithText("Clear voices").assertIsSelected()
+    }
+
+    @Test
+    fun choosingATrackStillClosesTheMenuBesideTheSoundChoices() {
+        val tracks = listOf(AudioOption(0, 0, null, "English", true), AudioOption(0, 1, null, "German", false))
+        show(CardMenu.Audio, PlayerChoices(audioOptions = tracks), soundMenu())
+
+        compose.onNodeWithText("German").performClick()
+
+        assertEquals(listOf("audio=German"), chosen)
+        assertEquals(1, done)
     }
 }
