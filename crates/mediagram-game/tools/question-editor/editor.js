@@ -11,7 +11,8 @@ const pack = () => packs[current];
 const date = (ms) => new Date(ms).toLocaleDateString("de-DE");
 const groupOf = (e) => e.type ?? e.category ?? (e.lang ? `${e.lang} · Stufe ${e.tier}` : "");
 const titleOf = (e) =>
-  [e.id, e.text ?? e.q ?? (e.start ? `${e.start} … ${e.end}` : null) ?? e.answer ?? e.category ?? e.groups?.map((g) => g.link).join(" · ")]
+  // A picture question's text is the same for its whole category, so its answer tells the cards apart.
+  [e.id, e.text ?? e.q ?? (e.start ? `${e.start} … ${e.end}` : null) ?? e.answer ?? e.correct ?? e.category ?? e.groups?.map((g) => g.link).join(" · "), e.kind === "bild" ? e.correct : null]
     .filter(Boolean).join(" · ") || "(leer)";
 // Usage is known only for packs a game tracks, and only while the host's history could be read.
 const tracked = () => Boolean(pack().key && history.byKey);
@@ -109,8 +110,8 @@ function add() {
   const group = $("group").value;
   const like = (group && entries.findLast((e) => groupOf(e) === group)) || entries.at(-1) || {};
   const fresh = blank(like);
-  // A puzzle's type and a proverb's language decide its shape; the category only when one is chosen.
-  for (const k of ["lang", "type"]) if (k in like) fresh[k] = like[k];
+  // A puzzle's type, a proverb's language and an Outquizzed entry's kind decide its shape; the category only when one is chosen.
+  for (const k of ["lang", "type", "kind"]) if (k in like) fresh[k] = like[k];
   if (group && "category" in like) fresh.category = like.category;
   entries.splice(entries.indexOf(like) + 1, 0, fresh);
   $("q").value = ""; $("filter").value = "";
