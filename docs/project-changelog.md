@@ -5,6 +5,14 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.211.0 (media) — clear voices
+
+### Added
+- The player's Audio menu has three sound choices, *Original*, *Clear voices* and *Night*, on TVs, phones and tablets, remembered per device. TVs start on *Clear voices*, phones and tablets on *Original*. The cast remote does not offer them: the device that plays the sound decides. On the TV the menu stays open after a sound choice, so the difference can be heard.
+- *Clear voices* folds 5.1 and 7.1 into stereo voice first (the centre channel at full level, 3 dB above Android's standard mix; the surrounds 3 dB under it; the LFE left out) and evens out loud and quiet with a compressor (−24 dBFS, 2:1) and a limiter at −1 dBFS. *Night* compresses harder (−32 dBFS, 4:1). Stereo films get the compressor only; other layouts and *Original* pass through unchanged, bit for bit.
+- Switching between *Clear voices* and *Night* ramps over 50 ms with no gap. On TVs the mix goes out in the front pair of six channels, so switching from or to *Original* has no gap either (measured on funstation 1: Android passes the front pair unchanged); phones restart the audio track for a moment.
+- While *Clear voices* or *Night* is on, Dolby (AC-3, E-AC-3) is decoded by the app's FFmpeg decoder: the Skyworth box sends voice-lifted stereo instead of passing Dolby to a soundbar, and a TV chip that would hand over Dolby already mixed to stereo is bypassed. *Original* keeps Dolby passthrough. Not yet checked on the Skyworth box.
+
 ## 0.208.2 (Spieltisch) — game-night assets on the home server
 
 ### Changed
