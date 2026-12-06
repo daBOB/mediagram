@@ -2,6 +2,7 @@
 
 A failed command (non-zero exit, timeout, missing tool) reads as None or False.
 """
+import logging
 import os
 import re
 import subprocess
@@ -19,9 +20,11 @@ UDID = re.compile(r"^[0-9A-Fa-f-]{24,40}$")
 INSTALL_TIMEOUT_S = 300
 # The parsers read English words.
 ENV = {**os.environ, "LC_ALL": "C.UTF-8"}
+log = logging.getLogger("funstation_iphone")
 
 SIGNED_OUT = "Apple-ID abgemeldet — am Rechner neu anmelden"
 NO_DEVICE = "Kein iPhone gefunden"
+LOCKED = "iPhone ist gesperrt – entsperren"
 NO_APP = "Keine App-Datei auf der Funstation"
 FAILED = "Installieren hat nicht geklappt – Kabel neu einstecken"
 
@@ -46,10 +49,14 @@ def _ok(argv, timeout=20) -> bool:
 
 
 def install_error(output: str) -> str:
-    """xtool's failure in plain German words for the guide page."""
+    """xtool's failure in plain German words for the guide page.
+
+    Never "signed out": a locked phone also says "password" and "session", so the service asks
+    `xtool auth status` instead of guessing from words.
+    """
     low = output.lower()
-    if any(w in low for w in ("logged in", "log in", "login", "auth", "session", "password")):
-        return SIGNED_OUT
+    if any(w in low for w in ("password protected", "passcode", "device is locked")):
+        return LOCKED
     if any(w in low for w in ("not found", "no device", "disconnected", "could not connect")):
         return NO_DEVICE
     return FAILED
@@ -92,7 +99,11 @@ class Phone:
         r = _run(["xtool", "install", "--usb", "--udid", udid, str(ipa)], INSTALL_TIMEOUT_S)
         if r is None:
             return FAILED
-        return None if r.returncode == 0 else install_error(r.stdout + r.stderr)
+        if r.returncode == 0:
+            return None
+        # xtool's own words in the journal: the German summary alone hides what really failed
+        log.warning("xtool install: %s", (r.stdout + r.stderr).strip()[-600:])
+        return install_error(r.stdout + r.stderr)
 
     def signed_in(self) -> bool:
         return "Logged in." in (_out(["xtool", "auth", "status"], 30) or "")

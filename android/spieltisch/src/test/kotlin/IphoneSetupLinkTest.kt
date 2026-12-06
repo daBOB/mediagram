@@ -14,6 +14,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -28,7 +29,14 @@ class IphoneSetupLinkTest {
     private var now = 1_765_000_000_000L
     private val file get() = folder.root.resolve("iphone.json")
 
-    private fun TestScope.started(): IphoneSetupLink = IphoneSetupLink(app, folder.root) { now }.also { it.start(backgroundScope); runCurrent() }
+    // one holder per test: the app's real one lives as long as its process
+    private val last = AtomicReference("")
+
+    private fun TestScope.started(): IphoneSetupLink =
+        IphoneSetupLink(app, folder.root, last) { now }.also {
+            it.start(backgroundScope)
+            runCurrent()
+        }
 
     private fun heartbeat() = JSONObject(file.readText())
 
@@ -72,6 +80,18 @@ class IphoneSetupLinkTest {
             send("""{"version":1,"at":1}""")
             assertEquals("""{"version":1,"at":1}""", link.status())
             link.stop()
+        }
+
+    @Test
+    fun theNextNightStartsWithTheLastStatus() =
+        runTest {
+            val tonight = started()
+            shadowOf(app).grantPermissions(IPHONE_STATUS_SENDER)
+            send("""{"version":1,"at":1}""")
+            tonight.stop()
+            val tomorrow = started() // a new frame, a new link: the host only resends every 30 s
+            assertEquals("""{"version":1,"at":1}""", tomorrow.status())
+            tomorrow.stop()
         }
 
     @Test

@@ -59,7 +59,7 @@ class ServiceTest(ServiceCase):
         for _ in range(3):
             self.tick(svc)
         self.assertEqual(len(self.phone.sent), 1)
-        self.clock.sleep(60)
+        self.clock.sleep(30)
         self.tick(svc)
         self.assertEqual(len(self.phone.sent), 2)
         self.phone.guide_open(self.clock)
@@ -90,18 +90,30 @@ class ServiceTest(ServiceCase):
         self.tick(svc)
         self.assertEqual(self.phone.count("install"), 1)  # waits before trying again
 
-    def test_a_failure_checks_the_apple_id_again(self):
+    def test_a_failed_install_checks_the_apple_id_at_once(self):
         self.know_anna()
         svc = self.service()
         self.phone.devices = [Seen("A", True)]
-        self.phone.install_result = "Apple-ID abgemeldet — am Rechner neu anmelden"
-        self.tick(svc)
-        self.assertEqual(self.phone.count("auth"), 1)
-        self.phone.signed = False
-        self.tick(svc)
+
+        def install_while_signed_out(udid, ipa):
+            self.phone.signed = False  # the session ran out: xtool fails, its words do not say why
+            return "Installieren hat nicht geklappt – Kabel neu einstecken"
+
+        self.phone.install = install_while_signed_out
+        self.phone.guide_open(self.clock)
+        svc.tick()
         self.assertEqual(self.phone.count("auth"), 2)
         self.assertFalse(self.phone.sent[-1]["signed_in"])
         self.assertEqual(self.phone.sent[-1]["problem"], "Apple-ID abgemeldet")
+
+    def test_locked_phone_is_not_reported_as_signed_out(self):
+        self.know_anna()
+        svc = self.service()
+        self.phone.devices = [Seen("A", True)]
+        self.phone.install_result = "iPhone ist gesperrt – entsperren"
+        self.phone.guide_open(self.clock)
+        self.tick(svc)
+        self.assertEqual(self.phone.sent[-1]["guide"]["error"], "iPhone ist gesperrt – entsperren")
 
     def test_apple_id_is_checked_rarely(self):
         svc = self.service()
@@ -153,9 +165,13 @@ class ServiceTest(ServiceCase):
 
 class ParseTest(unittest.TestCase):
     def test_install_error_words(self):
-        self.assertEqual(install_error("Error: Not logged in. Run xtool auth login"),
-                         "Apple-ID abgemeldet — am Rechner neu anmelden")
         self.assertEqual(install_error("Error: Device not found"), "Kein iPhone gefunden")
+        self.assertEqual(install_error("Device is password protected"), "iPhone ist gesperrt – entsperren")
+        self.assertEqual(install_error("Could not connect to lockdownd: Password protected (-17)"),
+                         "iPhone ist gesperrt – entsperren")
+        # whether the Apple ID is signed out is the auth check's call, never a guess from words
+        for text in ("Could not start lockdown session", "Error: Not logged in. Run xtool auth login"):
+            self.assertNotEqual(install_error(text), "Apple-ID abgemeldet — am Rechner neu anmelden")
         self.assertEqual(install_error("Error: something else"), "Installieren hat nicht geklappt – Kabel neu einstecken")
 
     def test_parse_devmode(self):

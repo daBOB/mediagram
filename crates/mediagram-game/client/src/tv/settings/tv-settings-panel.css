@@ -65,11 +65,18 @@
   font-size: 1.3rem;
 }
 
-/* The iPhone-Controller guide: the same card, a little wider for the steps' text, and opaque:
-   it is tall enough to cover the join code, which would show through the panel's 4 %. */
+/* The iPhone-Controller guide: the same card, wider and set higher so the long steps, an error
+   and three devices fit on one 1080p screen (a TV cannot scroll), and opaque: it covers the join
+   code, which would show through the panel's 4 %. */
 .tv-iph {
-  width: 46vw;
+  top: 4vh;
+  width: 62vw;
+  padding: 1.6rem 2.2rem;
   background: rgb(10, 52, 42);
+}
+
+.tv-iph .tv-set-title {
+  margin-bottom: 0.6rem;
 }
 
 .tv-iph-steps {
@@ -81,8 +88,8 @@
 .tv-iph-step {
   display: flex;
   gap: 1rem;
-  padding: 0.6rem 0;
-  line-height: 1.35;
+  padding: 0.35rem 0;
+  line-height: 1.3;
   opacity: 0.7;
 }
 
@@ -111,15 +118,15 @@
 }
 
 .tv-iph-error {
-  margin: 0.8rem 0 0;
+  margin: 0.5rem 0 0;
   padding: 0.6rem 1rem;
   border-radius: 0.8rem;
   background: rgba(190, 60, 40, 0.85);
 }
 
 .tv-iph-devices {
-  margin: 1.2rem 0 0;
-  padding: 1rem 0 0;
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0 0;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   list-style: none;
 }
@@ -127,7 +134,7 @@
 .tv-iph-devices li {
   display: flex;
   justify-content: space-between;
-  padding: 0.3rem 0;
+  padding: 0.15rem 0;
 }
 
 .tv-iph-devices li.is-short span:last-child {

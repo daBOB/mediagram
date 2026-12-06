@@ -7,8 +7,9 @@ from .status import guide, status_json
 from .store import Store
 
 AUTH_EVERY_S = 600
-# The page treats a status older than 3 minutes as "service gone"; resend well before that.
-RESEND_S = 60
+# Spieltisch hears nothing until the next send after it starts (it is not asked while no phone is
+# plugged in), so this is how long its settings row may be missing after a night starts.
+RESEND_S = 30
 log = logging.getLogger("funstation_iphone")
 
 
@@ -58,7 +59,8 @@ class Service:
             log.warning("install on %s failed: %s", name, error)
             self.plug.failed_at[udid] = now
             self.error = (udid, error)
-            self.auth_at = None  # a signed-out Apple ID is the likeliest cause: look again
+            # a signed-out Apple ID is the likeliest cause: the status sent next must already say so
+            self.signed_in, self.auth_at = self.phone.signed_in(), now
             if udid in self.known:
                 old = self.known[udid]
                 self.known[udid] = Known(name=old.name, signed_at=old.signed_at, failures=old.failures + 1)

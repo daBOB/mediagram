@@ -625,7 +625,10 @@ if ! echo "$XTOOL_SHA256  $HOME/.local/bin/xtool" | sha256sum -c --quiet 2>/dev/
 fi
 bash "$REPO/scripts/funstation/install-funstation-iphone.sh"
 if ! ~/.local/bin/xtool auth status 2>/dev/null </dev/null | grep -q "Logged in."; then
-  echo "no Apple ID on this machine yet: sign in once over ssh with  ssh -t $ME@<this host> ~/.local/bin/xtool auth login"
+  # Copied, not signed in afresh: a new login may make a new development certificate and revoke
+  # the one the dev box and the other funstations sign with, which would stop every app they signed.
+  echo "no Apple ID on this machine yet: copy the session from a machine that has it, e.g. from the dev box"
+  echo "  scp -r ~/.config/xtool/data $ME@<this host>:.config/xtool/   (then chmod 600 ~/.config/xtool/data/*)"
 fi
 
 step "Bluetooth on the USB stick, when there is one"

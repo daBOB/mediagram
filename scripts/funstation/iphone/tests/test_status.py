@@ -33,6 +33,10 @@ class ProblemTest(unittest.TestCase):
     def test_signed_out_without_devices_stays_out_of_the_lobby(self):
         self.assertIsNone(problem(False, {}, NOW))
 
+    def test_signed_out_with_only_retired_devices_stays_out_of_the_lobby(self):
+        self.assertIsNone(problem(False, anna(15), NOW))
+        self.assertEqual(problem(False, anna(13), NOW), "Apple-ID abgemeldet")
+
     def test_running_out(self):
         self.assertEqual(problem(True, anna(6.5), NOW), "Annas iPhone läuft morgen ab – einstecken")
         self.assertEqual(problem(True, anna(7.5), NOW), "Annas iPhone ist abgelaufen – einstecken")

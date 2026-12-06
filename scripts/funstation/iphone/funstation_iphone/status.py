@@ -18,8 +18,9 @@ def days_left(signed_at: int, now: int) -> int:
 
 def problem(signed_in: bool, known: dict[str, Known], now: int) -> str | None:
     """The one line the lobby shows, most urgent first, or None."""
-    if not known:
-        return None  # nobody uses the iPhone controller here: nothing to warn about
+    in_use = [k for k in known.values() if days_left(k.signed_at, now) >= -NAG_DAYS]
+    if not in_use:
+        return None  # nobody uses the iPhone controller here (any more): nothing to warn about
     if not signed_in:
         return "Apple-ID abgemeldet"
     for k in sorted(known.values(), key=lambda k: days_left(k.signed_at, now)):

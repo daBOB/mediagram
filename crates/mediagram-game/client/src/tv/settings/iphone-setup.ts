@@ -22,8 +22,11 @@ declare global {
   }
 }
 
-/** The service resends every minute; three minutes of silence means it is gone. */
-export const STALE_S = 180;
+/**
+ * Seven minutes of silence means the service is gone. It resends every 30 s, but says nothing
+ * while xtool installs (up to 5 minutes), and a guide that went blank mid-install would look broken.
+ */
+export const STALE_S = 420;
 
 const STEPS: readonly string[] = ["todo", "working", "done"];
 const textOrNull = (v: unknown) => v === null || typeof v === "string";

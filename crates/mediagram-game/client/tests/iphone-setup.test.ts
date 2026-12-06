@@ -43,8 +43,14 @@ test("sanitize drops bad shapes", () => {
 
 test("stale status reads as none", () => {
   bridge(JSON.stringify(status()));
-  expect(readIphoneStatus(AT * 1000 + 181_000)).toBeNull();
-  expect(readIphoneStatus(AT * 1000 + 179_000)?.devices[0].name).toBe("Annas iPhone");
+  expect(readIphoneStatus(AT * 1000 + 421_000)).toBeNull();
+});
+
+test("a status sent just before a long install still counts", () => {
+  // the service cannot speak while xtool runs (up to 5 minutes) after its last send (up to 30 s before)
+  bridge(JSON.stringify(status()));
+  expect(readIphoneStatus(AT * 1000 + 330_000)?.devices[0].name).toBe("Annas iPhone");
+  expect(readIphoneStatus(AT * 1000 + 419_000)?.devices[0].name).toBe("Annas iPhone");
 });
 
 test("no bridge reads as none", () => {

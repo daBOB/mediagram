@@ -16,6 +16,7 @@ import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.atomic.AtomicReference
 
 /*
  * The iPhone service on the funstation host installs the controller on phones plugged into its
@@ -34,6 +35,7 @@ const val IPHONE_STATUS_MAX = 16_384
 
 /** The host treats a heartbeat older than 90 s as Spieltisch gone. */
 private const val BEAT_MILLIS = 30_000L
+private val LAST_STATUS = AtomicReference("")
 private const val TAG = "IphoneSetupLink"
 
 /**
@@ -45,9 +47,11 @@ private const val TAG = "IphoneSetupLink"
 class IphoneSetupLink(
     private val context: Context,
     private val dir: File?,
+    // Kept for the whole process: each night makes a new link, and the host resends only every 30 s,
+    // so a fresh one would hide the settings row for that long. The page drops a status that is too old.
+    private val latest: AtomicReference<String> = LAST_STATUS,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
-    @Volatile private var latest = ""
 
     @Volatile private var guideOpen = false
 
@@ -64,7 +68,7 @@ class IphoneSetupLink(
 
     /** The host's last status as JSON, `""` until it has said one. */
     @JavascriptInterface
-    fun status(): String = latest
+    fun status(): String = latest.get()
 
     @JavascriptInterface
     fun guide(open: Boolean) {
@@ -98,7 +102,7 @@ class IphoneSetupLink(
         if (json == null || json.length > IPHONE_STATUS_MAX) return
         try {
             JSONObject(json) // only an object is a status; the page checks its fields
-            latest = json
+            latest.set(json)
         } catch (e: JSONException) {
             Log.w(TAG, "ignored a status that is not a JSON object", e)
         }
