@@ -67,6 +67,15 @@ def install_error(output: str) -> str:
     return FAILED
 
 
+# The controller's process name on the phone (its executable, from ios/controller/Package.swift)
+APP_PROCESS = "Spieltisch"
+
+
+def app_in_pidlist(out: str | None) -> bool:
+    """`idevicesyslog pidlist` prints `<pid> <name>` per running process."""
+    return any(line.split()[1:2] == [APP_PROCESS] for line in (out or "").splitlines())
+
+
 def parse_devmode(out: str | None, udid: str) -> bool | None:
     """`idevicedevmodectl list` prints `<udid> enabled|disabled` per device; anything else is unknown."""
     for line in (out or "").splitlines():
@@ -92,6 +101,10 @@ class Phone:
 
     def devmode(self, udid: str) -> bool | None:
         return parse_devmode(_out(["idevicedevmodectl", "list", "-u", udid], 10), udid)
+
+    def app_running(self, udid: str) -> bool:
+        # iOS only starts the app once its developer is trusted: running means step 4 is done
+        return app_in_pidlist(_out(["idevicesyslog", "-u", udid, "pidlist"], 20))
 
     def reveal(self, udid: str) -> None:
         # shows the Developer Mode switch in Settings before anyone has to look for it

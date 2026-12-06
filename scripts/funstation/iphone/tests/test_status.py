@@ -62,6 +62,10 @@ class GuideTest(unittest.TestCase):
                          ["done", "done", "done", "todo"])
         self.assertEqual(guide(Seen("A", True), "Annas iPhone", signed, None, False, None)["steps"],
                          ["done", "done", "todo", "todo"])
+        # Spieltisch running on the phone: iOS starts it only once the developer is trusted
+        opened = Plug(signed={"A"}, opened={"A"})
+        self.assertEqual(guide(Seen("A", True), "Annas iPhone", opened, None, True, None)["steps"],
+                         ["done", "done", "done", "done"])
 
     def test_guide_carries_name_and_error(self):
         g = guide(Seen("A", True), "Annas iPhone", Plug(), None, None, "Kein iPhone gefunden")

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from funstation_iphone.phone import JUST_REGISTERED, install_error, parse_devmode
+from funstation_iphone.phone import JUST_REGISTERED, app_in_pidlist, install_error, parse_devmode
 from funstation_iphone.rules import Known, Seen
 from funstation_iphone.service import Service
 from funstation_iphone.store import Store
@@ -193,6 +193,30 @@ class ServiceTest(ServiceCase):
         self.tick(svc)
         self.assertEqual(self.phone.count("install"), 1)
 
+    def test_guide_ticks_step_four_once_the_app_runs(self):
+        self.know_anna()
+        svc = self.service()
+        self.phone.devices = [Seen("A", True)]
+        self.phone.devmode_on = True
+        self.phone.guide_open(self.clock)
+        self.tick(svc)
+        self.assertEqual(self.phone.sent[-1]["guide"]["steps"], ["done", "done", "done", "todo"])
+        self.phone.app_open = True
+        self.phone.guide_open(self.clock)
+        self.tick(svc)
+        self.assertEqual(self.phone.sent[-1]["guide"]["steps"], ["done", "done", "done", "done"])
+        asked = self.phone.count("app_running")
+        self.phone.guide_open(self.clock)
+        self.tick(svc)
+        self.assertEqual(self.phone.count("app_running"), asked)  # seen once is enough for this plug-in
+
+    def test_app_is_not_looked_for_before_it_is_installed(self):
+        svc = self.service()
+        self.phone.devices = [Seen("A", False)]  # not trusted yet: nothing installed
+        self.phone.guide_open(self.clock)
+        self.tick(svc)
+        self.assertEqual(self.phone.count("app_running"), 0)
+
     def test_guide_shows_developer_mode(self):
         svc = self.service()
         self.phone.devices = [Seen("A", True)]
@@ -217,6 +241,13 @@ class ParseTest(unittest.TestCase):
         for text in ("Could not start lockdown session", "Error: Not logged in. Run xtool auth login"):
             self.assertNotEqual(install_error(text), "Apple-ID abgemeldet — am Rechner neu anmelden")
         self.assertEqual(install_error("Error: something else"), "Installieren hat nicht geklappt – Kabel neu einstecken")
+
+    def test_app_in_pidlist(self):
+        # the shape `idevicesyslog pidlist` printed on a real iPhone
+        self.assertTrue(app_in_pidlist("1 launchd\n35 SpringBoard\n2778 Spieltisch\n"))
+        self.assertFalse(app_in_pidlist("1 launchd\n35 SpringBoard\n"))
+        self.assertFalse(app_in_pidlist("2778 SpieltischHelper\n"))
+        self.assertFalse(app_in_pidlist(None))
 
     def test_parse_devmode(self):
         self.assertTrue(parse_devmode("00008110-AB enabled\n", "00008110-AB"))

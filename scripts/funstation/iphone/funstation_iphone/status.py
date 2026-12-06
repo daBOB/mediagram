@@ -37,12 +37,14 @@ def problem(signed_in: bool, known: dict[str, Known], now: int) -> str | None:
 
 def guide(first: Seen | None, name: str | None, plug: Plug, installing: str | None,
           devmode: bool | None, error: str | None) -> dict:
-    """The guide's four steps for the first device on the cable. Step 4 can only be told, never seen."""
+    """The guide's four steps for the first device on the cable. Step 4 is seen only indirectly: iOS
+    starts Spieltisch once the developer is trusted, so the app running on the phone ticks it."""
     if first is None:
         steps = ["working", "todo", "todo", "todo"]
     else:
         install = "working" if installing == first.udid else "done" if first.udid in plug.signed else "todo"
-        steps = ["done" if first.paired else "working", install, "done" if devmode else "todo", "todo"]
+        opened = "done" if first.udid in plug.opened else "todo"
+        steps = ["done" if first.paired else "working", install, "done" if devmode else "todo", opened]
     return {"name": name, "steps": steps, "error": error}
 
 

@@ -6,7 +6,8 @@ const STEPS = [
   "iPhone ans Kabel stecken (USB-A-Anschluss der Funstation), entsperren, „Vertrauen“ tippen",
   "Spieltisch wird installiert …",
   "Entwicklermodus einschalten (Einstellungen → Datenschutz & Sicherheit → Entwicklermodus; das iPhone startet neu, dann „Einschalten“ tippen)",
-  "Entwickler vertrauen (Einstellungen → Allgemein → VPN & Geräteverwaltung)",
+  // ticks once Spieltisch runs on the phone: iOS starts it only for a trusted developer
+  "Entwickler vertrauen (Einstellungen → Allgemein → VPN & Geräteverwaltung), dann Spieltisch auf dem iPhone öffnen",
 ];
 const SIGNED_OUT = "Apple-ID abgemeldet — am Rechner neu anmelden";
 

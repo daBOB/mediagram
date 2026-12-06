@@ -42,10 +42,11 @@ class DueTest(unittest.TestCase):
         self.assertEqual(due(NOW, [Seen("A", True)], ANNA, CLOSED, plug), ["A"])
 
     def test_unplugging_forgets_a_failure(self):
-        plug = Plug(failed_at={"A": NOW - 1}, signed={"B"})
+        plug = Plug(failed_at={"A": NOW - 1}, signed={"B"}, opened={"A", "B"})
         plug.forget_gone({"B"})
         self.assertEqual(plug.failed_at, {})
         self.assertEqual(plug.signed, {"B"})
+        self.assertEqual(plug.opened, {"B"})
 
     def test_several_devices_keep_cable_order(self):
         usb = [Seen("B", True), Seen("A", True)]

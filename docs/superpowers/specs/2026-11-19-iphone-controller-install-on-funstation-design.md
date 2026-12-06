@@ -146,3 +146,20 @@ On funstation, with one household iPhone:
 4. `idevicedevmodectl` reveals and reads Developer Mode on the iPhone and on the iOS 16 iPad.
 
 Results decide the Wi-Fi refresh and step detection. If 1 or 2 fails, stop and bring it back to the user.
+
+## Found with the first real iPhones (2026-12-07)
+
+Two household iPhones (iOS 27.2 and an older model) installed from funstation 1 through the guide.
+
+- **USB-C on the funstation gives power, no data.** The M5 mini PC's USB-C port only charged; a USB-A port
+  works. Step 1 names the USB-A port.
+- **A new phone's first install gets Apple 409 "no current devices"**: that try registers the phone on the
+  free team. The service tries once more 10 s later in the same pass.
+- **xtool needs `zip`** to pack the signed app; setup installs it.
+- **Step 4 is detected** (user, 2026-12-07: "yes build it"): iOS starts Spieltisch only once its developer
+  is trusted, and `idevicesyslog pidlist` lists the phone's running processes, so step 4 ticks when
+  `Spieltisch` runs. Its text ends "dann Spieltisch auf dem iPhone öffnen".
+- **The profile runs exactly 7 days** from the install (CreationDate → ExpirationDate, TimeToLive 7).
+  `idevicedevmodectl list` prints `<udid>   enabled`. `ideviceprovision dump` crashes; the dates are
+  readable from the profile file itself.
+- Not yet seen: whether a re-sign moves the expiry, and Wi-Fi.

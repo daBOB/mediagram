@@ -30,9 +30,11 @@ class Plug:
     """What happened during each device's current plug-in; forgotten when it is unplugged."""
     signed: set[str] = field(default_factory=set)
     failed_at: dict[str, int] = field(default_factory=dict)
+    opened: set[str] = field(default_factory=set)  # Spieltisch seen running: the developer is trusted
 
     def forget_gone(self, on_usb: set[str]) -> None:
         self.signed &= on_usb
+        self.opened &= on_usb
         self.failed_at = {u: t for u, t in self.failed_at.items() if u in on_usb}
 
 

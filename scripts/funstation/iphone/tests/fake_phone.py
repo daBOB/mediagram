@@ -24,6 +24,7 @@ class FakePhone:
         self.install_result: str | None = None
         self.signed = True
         self.devmode_on: bool | None = None
+        self.app_open = False
         self.calls: list[tuple] = []
         self.sent: list[dict] = []
 
@@ -38,6 +39,10 @@ class FakePhone:
 
     def devmode(self, udid):
         return self.devmode_on
+
+    def app_running(self, udid):
+        self.calls.append(("app_running", udid))
+        return self.app_open
 
     def reveal(self, udid):
         self.calls.append(("reveal", udid))

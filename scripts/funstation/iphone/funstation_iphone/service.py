@@ -84,6 +84,9 @@ class Service:
             return guide(first, None, self.plug, installing, None, None)
         error = self.error[1] if self.error and self.error[0] == first.udid else None
         devmode = self.phone.devmode(first.udid) if installing is None else None
+        installed = first.udid in self.plug.signed or first.udid in self.known
+        if installing is None and installed and first.udid not in self.plug.opened and self.phone.app_running(first.udid):
+            self.plug.opened.add(first.udid)
         return guide(first, self._name(first.udid), self.plug, installing, devmode, error)
 
     def _send(self, usb: list[Seen], beat: Heartbeat, installing: str | None) -> None:
