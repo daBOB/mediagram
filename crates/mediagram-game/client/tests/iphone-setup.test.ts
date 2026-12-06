@@ -1,12 +1,13 @@
 // Run with `bun test` in crates/mediagram-game/client.
 import { afterEach, expect, test } from "bun:test";
-import { deviceLine, readIphoneStatus, sanitize, setGuideOpen } from "../src/tv/settings/iphone-setup";
+import { asksForNewIphone, deviceLine, readIphoneStatus, sanitize, setGuideOpen } from "../src/tv/settings/iphone-setup";
 
 const AT = 1000;
 const status = (patch: Record<string, unknown> = {}) => ({
   version: 1,
   at: AT,
   signed_in: true,
+  new_device: false,
   guide: { name: "Annas iPhone", steps: ["done", "working", "todo", "todo"], error: null },
   devices: [{ name: "Annas iPhone", days_left: 5, plug_in: false }],
   problem: null,
@@ -39,6 +40,21 @@ test("sanitize drops bad shapes", () => {
   expect(sanitize(status({ guide: { name: 7, steps: ["done", "todo", "todo", "todo"], error: null } }))).toBeNull();
   expect(sanitize(status({ devices: [{ name: "Annas iPhone", days_left: "5", plug_in: false }] }))).toBeNull();
   expect(sanitize(status({ problem: 3 }))).toBeNull();
+});
+
+test("new_device is read, and an older service without it means no new phone", () => {
+  expect(sanitize(status({ new_device: true }))?.new_device).toBe(true);
+  const { new_device: _, ...older } = status();
+  expect(sanitize(older)?.new_device).toBe(false);
+  expect(sanitize(status({ new_device: "yes" }))).toBeNull();
+});
+
+test("the TV asks once per plug-in", () => {
+  const plugged = sanitize(status({ new_device: true }));
+  expect(asksForNewIphone(plugged, false)).toBe(true);
+  expect(asksForNewIphone(plugged, true)).toBe(false); // Zurück, or the guide was closed
+  expect(asksForNewIphone(sanitize(status()), false)).toBe(false);
+  expect(asksForNewIphone(null, false)).toBe(false);
 });
 
 test("stale status reads as none", () => {

@@ -81,10 +81,12 @@ class Service:
 
     def _send(self, usb: list[Seen], beat: Heartbeat, installing: str | None) -> None:
         state = self._guide(usb, installing) if beat.guide_open else None
+        # paired or not: the TV asks without a name, and only its OK opens the guide (the consent)
+        new_device = any(s.udid not in self.known for s in usb)
         now = self.clock.now()
-        key = status_json(0, self.signed_in, state, self.known)
+        key = status_json(0, self.signed_in, state, self.known, new_device)
         # the time stamp changes every poll, so only the rest decides whether anything changed
         if key == self.sent_key and now - self.sent_at < RESEND_S:
             return
-        self.phone.broadcast(status_json(int(now), self.signed_in, state, self.known))
+        self.phone.broadcast(status_json(int(now), self.signed_in, state, self.known, new_device))
         self.sent_key, self.sent_at = key, now

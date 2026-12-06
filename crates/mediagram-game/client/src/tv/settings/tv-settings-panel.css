@@ -141,3 +141,26 @@
   color: var(--yellow);
   font-weight: 700;
 }
+
+/* The lobby's question when a new phone is on funstation's cable: the same card, short. */
+.tv-iph-ask {
+  width: 36vw;
+}
+
+.tv-iph-ask-text {
+  margin: 0 0 1.2rem;
+  font-size: 1.9rem;
+}
+
+.tv-iph-ask-keys {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin: 0;
+  opacity: 0.85;
+}
+
+.tv-iph-ask-keys .tv-set-pill {
+  padding: 0.3rem 1.6rem;
+  outline: 4px solid var(--yellow);
+}

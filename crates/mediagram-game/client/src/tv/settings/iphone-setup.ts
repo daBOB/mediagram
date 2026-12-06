@@ -10,6 +10,8 @@ export type IphoneStatus = {
   version: 1;
   at: number;
   signed_in: boolean;
+  /** A phone funstation has never installed on is on the cable: the lobby asks to set it up. */
+  new_device: boolean;
   guide: IphoneGuide | null;
   devices: IphoneDevice[];
   problem: string | null;
@@ -48,8 +50,11 @@ export function sanitize(raw: unknown): IphoneStatus | null {
   if (!isRecord(raw) || raw.version !== 1 || typeof raw.at !== "number" || typeof raw.signed_in !== "boolean") return null;
   const guide = guideOf(raw.guide);
   if (guide === undefined || !textOrNull(raw.problem) || !Array.isArray(raw.devices) || !raw.devices.every(deviceOk)) return null;
+  // a service from before the lobby asked has no such field: no new phone
+  if (raw.new_device !== undefined && typeof raw.new_device !== "boolean") return null;
   const devices = (raw.devices as IphoneDevice[]).map(({ name, days_left, plug_in }) => ({ name, days_left, plug_in }));
-  return { version: 1, at: raw.at, signed_in: raw.signed_in, guide, devices, problem: raw.problem as string | null };
+  const new_device = raw.new_device === true;
+  return { version: 1, at: raw.at, signed_in: raw.signed_in, new_device, guide, devices, problem: raw.problem as string | null };
 }
 
 const bridge = (): Bridge | undefined => (globalThis as { window?: Window }).window?.SpieltischIphone;
@@ -90,6 +95,9 @@ export function useIphoneStatus(pollMs = 2000): IphoneStatus | null {
   }, [pollMs]);
   return status;
 }
+
+/** The lobby asks while a new phone is on the cable, until Zurück (or a closed guide) for this plug-in. */
+export const asksForNewIphone = (status: IphoneStatus | null, dismissed: boolean) => !!status?.new_device && !dismissed;
 
 export function deviceLine(d: IphoneDevice): string {
   if (d.days_left <= 0) return "abgelaufen · einstecken";

@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-11-19-iphone-controller-install-on-funstation-design.md`
 
+**Change 2026-12-06 (user, relayed by another session):** a new phone on the cable makes the lobby ask „Neues iPhone erkannt – Spieltisch installieren?"; OK opens the guide. The status gains `new_device` (any phone on the cable funstation has not installed on); `NewIphonePrompt.tsx` asks in the lobby only, once per plug-in. The install rules are unchanged: the guide, opened by OK, is still what allows a first install.
+
 **Worktree / branch:** `~/Workspace/mediagram-iphone-setup`, branch `feat/iphone-setup` (create at execution with superpowers:using-git-worktrees).
 
 ## Global Constraints

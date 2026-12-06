@@ -36,6 +36,26 @@ class ServiceTest(ServiceCase):
             self.tick(svc)
         self.assertEqual(self.phone.count("install") + self.phone.count("pair"), 0)
 
+    def test_new_phone_is_announced_without_touching_it(self):
+        svc = self.service()
+        self.phone.devices = [Seen("A", False)]
+        self.tick(svc)
+        self.assertTrue(self.phone.sent[-1]["new_device"])  # the TV asks; nothing happens until OK
+        self.phone.devices = [Seen("A", True)]
+        self.tick(svc)
+        self.assertTrue(self.phone.sent[-1]["new_device"])
+        self.assertEqual(self.phone.count("install") + self.phone.count("pair"), 0)
+        self.phone.devices = []
+        self.tick(svc)
+        self.assertFalse(self.phone.sent[-1]["new_device"])
+
+    def test_known_phone_is_not_announced(self):
+        self.know_anna()
+        svc = self.service()
+        self.phone.devices = [Seen("A", True)]
+        self.tick(svc)
+        self.assertFalse(self.phone.sent[-1]["new_device"])
+
     def test_guide_installs_pairs_and_records(self):
         svc = self.service()
         self.phone.guide_open(self.clock)
