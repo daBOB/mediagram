@@ -55,6 +55,7 @@ class ServiceTest(ServiceCase):
 
     def test_broadcast_on_change_and_every_minute(self):
         svc = self.service()
+        self.phone.devices = [Seen("A", False)]  # not trusted yet: nothing to install, only the guide changes
         for _ in range(3):
             self.tick(svc)
         self.assertEqual(len(self.phone.sent), 1)
@@ -64,6 +65,17 @@ class ServiceTest(ServiceCase):
         self.phone.guide_open(self.clock)
         self.tick(svc)
         self.assertEqual(len(self.phone.sent), 3)
+
+    def test_heartbeat_is_read_only_with_a_phone_on_the_cable(self):
+        reads = []
+        self.phone.heartbeat = lambda: reads.append(1)
+        svc = self.service()
+        for _ in range(10):
+            self.tick(svc)
+        self.assertEqual(reads, [])
+        self.phone.devices = [Seen("A", True)]
+        self.tick(svc)
+        self.assertEqual(reads, [1])
 
     def test_failed_install_counts_and_says_why(self):
         self.know_anna()

@@ -2,7 +2,7 @@
 import logging
 from pathlib import Path
 
-from .rules import Heartbeat, Known, Plug, Seen, due, read_heartbeat, to_pair
+from .rules import CLOSED, Heartbeat, Known, Plug, Seen, due, read_heartbeat, to_pair
 from .status import guide, status_json
 from .store import Store
 
@@ -32,7 +32,9 @@ class Service:
         self.names = {u: n for u, n in self.names.items() if u in on}
         if self.error and self.error[0] not in on:
             self.error = None
-        beat = read_heartbeat(self.phone.heartbeat(), int(self.clock.now() * 1000))
+        # Spieltisch's heartbeat only decides something while a phone is on the cable; reading it
+        # takes sudo, which would log a journal line every poll for nothing
+        beat = read_heartbeat(self.phone.heartbeat(), int(self.clock.now() * 1000)) if usb else CLOSED
         if self.auth_at is None or now - self.auth_at >= AUTH_EVERY_S:
             self.signed_in, self.auth_at = self.phone.signed_in(), now
         for udid in to_pair(usb, beat):
