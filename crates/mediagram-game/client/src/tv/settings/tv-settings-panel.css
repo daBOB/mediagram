@@ -64,3 +64,103 @@
   opacity: 0.65;
   font-size: 1.3rem;
 }
+
+/* The iPhone-Controller guide: the same card, wider and set higher so the long steps, an error
+   and three devices fit on one 1080p screen (a TV cannot scroll), and opaque: it covers the join
+   code, which would show through the panel's 4 %. */
+.tv-iph {
+  top: 4vh;
+  width: 62vw;
+  padding: 1.6rem 2.2rem;
+  background: rgb(10, 52, 42);
+}
+
+.tv-iph .tv-set-title {
+  margin-bottom: 0.6rem;
+}
+
+.tv-iph-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tv-iph-step {
+  display: flex;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  line-height: 1.3;
+  opacity: 0.7;
+}
+
+.tv-iph-step.is-working,
+.tv-iph-step.is-done {
+  opacity: 1;
+}
+
+.tv-iph-mark {
+  flex: 0 0 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--felt-line);
+  font-weight: 700;
+  text-align: center;
+  line-height: 2.2rem;
+}
+
+.tv-iph-step.is-done .tv-iph-mark {
+  background: var(--yellow);
+  color: rgba(10, 52, 42, 1);
+}
+
+.tv-iph-step.is-working .tv-iph-mark {
+  outline: 3px solid var(--yellow);
+}
+
+.tv-iph-error {
+  margin: 0.5rem 0 0;
+  padding: 0.6rem 1rem;
+  border-radius: 0.8rem;
+  background: rgba(190, 60, 40, 0.85);
+}
+
+.tv-iph-devices {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  list-style: none;
+}
+
+.tv-iph-devices li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.15rem 0;
+}
+
+.tv-iph-devices li.is-short span:last-child {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+/* The lobby's question when a new phone is on funstation's cable: the same card, short. */
+.tv-iph-ask {
+  width: 36vw;
+}
+
+.tv-iph-ask-text {
+  margin: 0 0 1.2rem;
+  font-size: 1.9rem;
+}
+
+.tv-iph-ask-keys {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin: 0;
+  opacity: 0.85;
+}
+
+.tv-iph-ask-keys .tv-set-pill {
+  padding: 0.3rem 1.6rem;
+  outline: 4px solid var(--yellow);
+}

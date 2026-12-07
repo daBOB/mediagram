@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
@@ -71,6 +72,13 @@ internal fun TvGamesFrame(
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
+    // funstation's iPhone service talks to the page through this; elsewhere nobody ever answers it
+    val context = LocalContext.current
+    val iphone = remember(context) { IphoneSetupLink(context.applicationContext, context.getExternalFilesDir("funstation")) }
+    DisposableEffect(iphone) {
+        iphone.start(scope)
+        onDispose { iphone.stop() }
+    }
     var page by remember { mutableStateOf<WebView?>(null) }
     var leaving by remember { mutableStateOf(false) }
     LaunchedEffect(leaving) {
@@ -114,7 +122,7 @@ internal fun TvGamesFrame(
         // The page says so when the media app has not answered: its film games then have nothing to show.
         is GameNightUi.Ready ->
             Box(Modifier.fillMaxSize()) {
-                GamePage(gamePageAddress(ui.tvUrl, filmsUnavailable, game)) { page = it }
+                GamePage(gamePageAddress(ui.tvUrl, filmsUnavailable, game), iphone) { page = it }
                 if (leaving) LeaveHint(Modifier.align(Alignment.BottomCenter))
             }
     }
@@ -157,7 +165,11 @@ private fun Centred(text: String) {
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-private fun GamePage(url: String, onPage: (WebView?) -> Unit) {
+private fun GamePage(
+    url: String,
+    iphone: IphoneSetupLink,
+    onPage: (WebView?) -> Unit,
+) {
     AndroidView(
         modifier = Modifier.fillMaxSize(),
         factory = { context ->
@@ -172,6 +184,8 @@ private fun GamePage(url: String, onPage: (WebView?) -> Unit) {
                 // The remote's D-pad and OK reach the page only while this view holds focus.
                 isFocusable = true
                 isFocusableInTouchMode = true
+                // before the page loads: the interface is only seen by pages loaded after it is added
+                addJavascriptInterface(iphone, "SpieltischIphone")
                 loadUrl(url)
                 onPage(this)
             }

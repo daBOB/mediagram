@@ -69,6 +69,9 @@ step "funstation doctor tests"
 # Standard library only, so nothing to install first.
 (cd scripts/funstation/doctor && python3 -m unittest discover -s tests)
 
+step "funstation iPhone tests"
+(cd scripts/funstation/iphone && python3 -m unittest discover -s tests)
+
 step "bumper kit tests"
 # The ones that need no Blender; test_bumper_letters.py runs inside it and says how.
 (cd crates/mediagram-game/tools/kopfnuss-bumpers && python3 test_bumper_timeline.py && python3 test_bumper_rounds.py &&
