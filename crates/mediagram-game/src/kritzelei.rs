@@ -27,6 +27,8 @@ pub struct KritzeleiGame {
     pub(crate) turns: Vec<PlayerId>,
     /// The word of each turn, by the same index.
     pub(crate) words: Vec<&'static str>,
+    /// The topic every word comes from; none when the words are mixed.
+    pub(crate) topic: Option<&'static str>,
     pub(crate) index: usize,
     pub(crate) stage: Stage,
     pub(crate) clock: TurnClock,
@@ -47,6 +49,7 @@ impl KritzeleiGame {
             stage: if turns.is_empty() { Stage::Final } else { Stage::Handover },
             turns,
             words: deck,
+            topic: None,
             index: 0,
             ops: Vec::new(),
             held: 0,
@@ -54,6 +57,11 @@ impl KritzeleiGame {
             board_present: true,
             cfg,
         }
+    }
+
+    pub(crate) fn with_topic(mut self, topic: Option<&'static str>) -> Self {
+        self.topic = topic;
+        self
     }
 
     pub(crate) fn drawer(&self) -> PlayerId {

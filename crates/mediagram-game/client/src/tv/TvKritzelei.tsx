@@ -35,6 +35,7 @@ export function TvKritzelei({ scene, players, conn, ink }: Props) {
           </span>
         )}
         <p className="kz-hint">{hint}</p>
+        {scene.topic && <p className="kz-topic">Thema: {scene.topic}</p>}
       </aside>
       <div className="kz-stage">
         {stage.stage === "reveal" && <h1 className="kz-word">{stage.word}</h1>}

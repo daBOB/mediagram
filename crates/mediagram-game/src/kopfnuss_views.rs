@@ -16,6 +16,9 @@ fn buttons(labels: impl IntoIterator<Item = String>) -> Vec<ChoiceOption> {
 impl KopfnussGame {
     pub(crate) fn phone_view(&self, view: &ViewCtx, player: PlayerId) -> PhoneScreen {
         match self.stage {
+            Stage::Bumper { film, .. } => {
+                PhoneScreen::Wait { title: film.title().into(), text: Some("Schaut auf den Fernseher".into()) }
+            }
             Stage::Pick { closes_at } => {
                 let Some(sheet) = self.sheets.get(&player) else {
                     return PhoneScreen::Wait { title: "Gleich geht's weiter".into(), text: None };
@@ -103,6 +106,9 @@ impl KopfnussGame {
     pub(crate) fn tv_view(&self, view: &ViewCtx) -> TvScene {
         let in_rounds = matches!(self.stage, Stage::Pick { .. } | Stage::Resolve { .. } | Stage::Question);
         let stage = match self.stage {
+            Stage::Bumper { film, ends_at } => {
+                KopfnussStage::Bumper { film: film.film().into(), title: film.title().into(), ends_at }
+            }
             Stage::Pick { closes_at } => KopfnussStage::Pick {
                 categories: self.categories.clone(),
                 done: view

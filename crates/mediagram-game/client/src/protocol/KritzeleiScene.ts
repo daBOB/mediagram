@@ -9,4 +9,8 @@ turn: number, turns: number, drawer: number,
 /**
  * The drawing board is connected.
  */
-board: boolean, stage: KritzeleiStage, };
+board: boolean, 
+/**
+ * The topic of this game's words; none in kids mode.
+ */
+topic: string | null, stage: KritzeleiStage, };

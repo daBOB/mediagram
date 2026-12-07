@@ -1,6 +1,7 @@
 // The editor page: one pack at a time, edits kept in memory until "Speichern"
 // writes every changed pack back through serve.mjs.
 import { EDITORIAL, entryForm } from "/entry-form.js";
+import { renderPreview } from "/preview.js";
 
 const $ = (id) => document.getElementById(id);
 let packs = [];
@@ -86,9 +87,11 @@ function card(e) {
   const refresh = () => {
     d.querySelector(".title").textContent = titleOf(e);
     d.querySelector(".meta").innerHTML = metaOf(e);
+    if (d.open) renderPreview($("preview"), e, pack().label);
   };
   refresh();
   d.addEventListener("toggle", () => {
+    if (d.open) renderPreview($("preview"), e, pack().label);
     if (d.open && !d.querySelector("form")) d.append(entryForm(e, () => { markDirty(); refresh(); }, () => {
       pack().entries.splice(pack().entries.indexOf(e), 1);
       markDirty();
@@ -144,7 +147,7 @@ function escape(s) {
   return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
 
-$("pack").onchange = () => { current = Number($("pack").value); $("q").value = ""; $("group").value = ""; renderGroups(); render(); };
+$("pack").onchange = () => { current = Number($("pack").value); renderPreview($("preview"), null); $("q").value = ""; $("group").value = ""; renderGroups(); render(); };
 for (const id of ["q", "group", "filter"]) $(id).addEventListener("input", render);
 $("add").onclick = add;
 $("save").onclick = () => run($("save"), saveAll);
@@ -156,6 +159,7 @@ $("check").onclick = () => run($("check"), async () => {
 });
 addEventListener("beforeunload", (ev) => { if (packs.some((p) => p.dirty)) ev.preventDefault(); });
 
+renderPreview($("preview"), null);
 packs = await (await fetch("/api/packs")).json();
 renderPackSelect();
 renderGroups();

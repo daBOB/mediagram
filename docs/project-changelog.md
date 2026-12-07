@@ -5,7 +5,7 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
-## 0.211.0 (Spieltisch) — iPhone controller set up at funstation
+## 0.212.0 (Spieltisch) — iPhone controller set up at funstation
 
 ### Added
 - Spieltisch's TV settings have a row *iPhone-Controller* on funstation. It opens a four-step guide for a household iPhone or iPad plugged into funstation's USB cable: trust the computer, the controller app installs, switch on Developer Mode, trust the developer. The first two steps tick off by themselves, the third when funstation can read it; under the steps every device funstation knows is listed with its days left and "einstecken" when it runs short.

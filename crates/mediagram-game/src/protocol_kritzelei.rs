@@ -15,6 +15,8 @@ pub struct KritzeleiScene {
     pub drawer: PlayerId,
     /// The drawing board is connected.
     pub board: bool,
+    /// The topic of this game's words; none in kids mode.
+    pub topic: Option<String>,
     pub stage: KritzeleiStage,
 }
 

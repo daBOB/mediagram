@@ -97,7 +97,7 @@ Bun.serve({
     const { pathname } = new URL(req.url);
     try {
       if (pathname === "/") return page("index.html", "text/html; charset=utf-8");
-      if (pathname === "/editor.js" || pathname === "/entry-form.js") return page(pathname.slice(1), "text/javascript; charset=utf-8");
+      if (["/editor.js", "/entry-form.js", "/preview.js"].includes(pathname)) return page(pathname.slice(1), "text/javascript; charset=utf-8");
       if (pathname === "/api/packs" && req.method === "GET") return json(await readPacks());
       if (pathname.startsWith("/api/packs/") && req.method === "PUT") return await savePack(decodeURIComponent(pathname.slice(11)), req);
       if (pathname === "/api/history") return await history();

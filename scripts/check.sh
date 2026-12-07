@@ -72,6 +72,11 @@ step "funstation doctor tests"
 step "funstation iPhone tests"
 (cd scripts/funstation/iphone && python3 -m unittest discover -s tests)
 
+step "bumper kit tests"
+# The ones that need no Blender; test_bumper_letters.py runs inside it and says how.
+(cd crates/mediagram-game/tools/kopfnuss-bumpers && python3 test_bumper_timeline.py && python3 test_bumper_rounds.py &&
+  python3 test_bumper_sound_takes.py && python3 test_bumper_built_from.py && python3 test_bumper_film_files.py)
+
 step "game client typecheck and tests"
 if [ -d crates/mediagram-game/client/node_modules ]; then
   (cd crates/mediagram-game/client && bun run typecheck && bun test)

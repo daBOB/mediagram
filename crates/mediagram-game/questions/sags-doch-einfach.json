@@ -1,0 +1,1455 @@
+[
+ {
+  "id": "S01",
+  "type": "verbindung",
+  "clues": [
+   "Zweibrücken",
+   "Dreieich",
+   "Viersen",
+   "Neunkirchen"
+  ],
+  "answer": "Orte, deren Name mit einer Zahl beginnt",
+  "source": "https://de.wikipedia.org/wiki/Zweibr%C3%BCcken",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S02",
+  "type": "verbindung",
+  "clues": [
+   "Yttrium",
+   "Terbium",
+   "Erbium",
+   "Ytterbium"
+  ],
+  "answer": "Elemente, die nach dem schwedischen Dorf Ytterby benannt sind",
+  "source": "https://de.wikipedia.org/wiki/Ytterby",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S03",
+  "type": "verbindung",
+  "clues": [
+   "Schneewittchens Zwerge",
+   "Todsünden",
+   "Weltwunder der Antike",
+   "Die tapferen Schwaben"
+  ],
+  "answer": "Die Zahl Sieben",
+  "source": "https://de.wikipedia.org/wiki/Sieben"
+ },
+ {
+  "id": "S04",
+  "type": "verbindung",
+  "clues": [
+   "Tierkreiszeichen",
+   "Apostel",
+   "Stämme Israels",
+   "Monate"
+  ],
+  "answer": "Die Zahl Zwölf",
+  "source": "https://de.wikipedia.org/wiki/Zw%C3%B6lf",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S05",
+  "type": "verbindung",
+  "clues": [
+   "Papageno",
+   "Cherubino",
+   "Leporello",
+   "Despina"
+  ],
+  "answer": "Figuren aus Mozart-Opern",
+  "source": "https://de.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S06",
+  "type": "verbindung",
+  "clues": [
+   "Canberra",
+   "Brasília",
+   "Washington, D. C.",
+   "Islamabad"
+  ],
+  "answer": "Am Reißbrett geplante Hauptstädte",
+  "source": "https://de.wikipedia.org/wiki/Planstadt",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S07",
+  "type": "verbindung",
+  "clues": [
+   "Io",
+   "Europa",
+   "Ganymed",
+   "Kallisto"
+  ],
+  "answer": "Die vier Galileischen Monde des Jupiter",
+  "source": "https://de.wikipedia.org/wiki/Galileische_Monde",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S08",
+  "type": "verbindung",
+  "clues": [
+   "Rochade",
+   "Zugzwang",
+   "En passant",
+   "Gabel"
+  ],
+  "answer": "Begriffe aus dem Schach",
+  "source": "https://de.wikipedia.org/wiki/Schach",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S09",
+  "type": "verbindung",
+  "clues": [
+   "Revolver",
+   "Help!",
+   "Abbey Road",
+   "Let It Be"
+  ],
+  "answer": "Alben der Beatles",
+  "source": "https://de.wikipedia.org/wiki/The_Beatles",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S10",
+  "type": "verbindung",
+  "clues": [
+   "π",
+   "e",
+   "√2",
+   "Goldener Schnitt"
+  ],
+  "answer": "Irrationale Zahlen",
+  "source": "https://de.wikipedia.org/wiki/Irrationale_Zahl",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S11",
+  "type": "verbindung",
+  "clues": [
+   "Wilhelm und Alexander",
+   "Jacob und Wilhelm",
+   "Orville und Wilbur",
+   "Auguste und Louis"
+  ],
+  "answer": "Berühmte Brüderpaare: Humboldt, Grimm, Wright, Lumière",
+  "source": "https://de.wikipedia.org/wiki/Gebr%C3%BCder_Grimm",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S12",
+  "type": "verbindung",
+  "clues": [
+   "Vesuv",
+   "Ätna",
+   "Stromboli",
+   "Vulcano"
+  ],
+  "answer": "Vulkane Italiens",
+  "source": "https://de.wikipedia.org/wiki/%C3%84tna",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S13",
+  "type": "verbindung",
+  "clues": [
+   "Pulp Fiction",
+   "Kill Bill",
+   "Django Unchained",
+   "Reservoir Dogs"
+  ],
+  "answer": "Filme von Quentin Tarantino",
+  "source": "https://de.wikipedia.org/wiki/Quentin_Tarantino",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S14",
+  "type": "verbindung",
+  "clues": [
+   "Monza",
+   "Spa-Francorchamps",
+   "Silverstone",
+   "Suzuka"
+  ],
+  "answer": "Rennstrecken der Formel 1",
+  "source": "https://de.wikipedia.org/wiki/Formel_1",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S15",
+  "type": "verbindung",
+  "clues": [
+   "Pluto",
+   "Ceres",
+   "Eris",
+   "Haumea"
+  ],
+  "answer": "Zwergplaneten",
+  "source": "https://de.wikipedia.org/wiki/Zwergplanet",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S16",
+  "type": "verbindung",
+  "clues": [
+   "Everest",
+   "Aconcagua",
+   "Denali",
+   "Kilimandscharo"
+  ],
+  "answer": "Höchste Berge ihrer Kontinente (Seven Summits)",
+  "source": "https://de.wikipedia.org/wiki/Seven_Summits",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S17",
+  "type": "verbindung",
+  "clues": [
+   "Ramsch",
+   "Grand",
+   "Null",
+   "Kontra"
+  ],
+  "answer": "Begriffe aus dem Skat",
+  "source": "https://de.wikipedia.org/wiki/Skat",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S18",
+  "type": "verbindung",
+  "clues": [
+   "Slalom",
+   "Riesenslalom",
+   "Super-G",
+   "Abfahrt"
+  ],
+  "answer": "Disziplinen im alpinen Skisport",
+  "source": "https://de.wikipedia.org/wiki/Ski_Alpin",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S19",
+  "type": "verbindung",
+  "clues": [
+   "Gropius",
+   "Kandinsky",
+   "Klee",
+   "Itten"
+  ],
+  "answer": "Meister und Lehrer am Bauhaus",
+  "source": "https://de.wikipedia.org/wiki/Bauhaus",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S20",
+  "type": "verbindung",
+  "clues": [
+   "Baker Street",
+   "Watson",
+   "Moriarty",
+   "Mycroft"
+  ],
+  "answer": "Sherlock Holmes",
+  "source": "https://de.wikipedia.org/wiki/Sherlock_Holmes",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S21",
+  "type": "folge",
+  "shown": [
+   "Merkur",
+   "Venus",
+   "Erde"
+  ],
+  "answer": "Mars",
+  "rule": "Planeten des Sonnensystems nach Abstand von der Sonne",
+  "source": "https://de.wikipedia.org/wiki/Sonnensystem",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S22",
+  "type": "folge",
+  "shown": [
+   "Io",
+   "Europa",
+   "Ganymed"
+  ],
+  "answer": "Kallisto",
+  "rule": "Galileische Monde des Jupiter, nach Abstand vom Planeten",
+  "source": "https://de.wikipedia.org/wiki/Galileische_Monde",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S23",
+  "type": "folge",
+  "shown": [
+   "5",
+   "8",
+   "13"
+  ],
+  "answer": "21",
+  "rule": "Fibonacci-Zahlen: jede ist die Summe der beiden davor",
+  "source": "https://de.wikipedia.org/wiki/Fibonacci-Folge",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S24",
+  "type": "folge",
+  "shown": [
+   "Ei",
+   "Raupe",
+   "Puppe"
+  ],
+  "answer": "Schmetterling",
+  "rule": "Entwicklungsstufen eines Schmetterlings",
+  "source": "https://de.wikipedia.org/wiki/Metamorphose_(Zoologie)",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S25",
+  "type": "folge",
+  "shown": [
+   "I",
+   "V",
+   "X"
+  ],
+  "answer": "L",
+  "rule": "Römische Zahlzeichen: 1, 5, 10, 50",
+  "source": "https://de.wikipedia.org/wiki/R%C3%B6mische_Zahlzeichen",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S26",
+  "type": "folge",
+  "shown": [
+   "1 Cent",
+   "2 Cent",
+   "5 Cent"
+  ],
+  "answer": "10 Cent",
+  "rule": "Euro-Münzen aufsteigend nach Wert",
+  "source": "https://de.wikipedia.org/wiki/Euro-M%C3%BCnzen",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S27",
+  "type": "folge",
+  "shown": [
+   "Asien",
+   "Afrika",
+   "Nordamerika"
+  ],
+  "answer": "Südamerika",
+  "rule": "Kontinente nach Fläche, größter zuerst",
+  "source": "https://de.wikipedia.org/wiki/Kontinent",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S28",
+  "type": "folge",
+  "shown": [
+   "Athen 1896",
+   "Paris 1900",
+   "St. Louis 1904"
+  ],
+  "answer": "London 1908",
+  "rule": "Austragungsorte der ersten Olympischen Sommerspiele der Neuzeit",
+  "source": "https://de.wikipedia.org/wiki/Olympische_Sommerspiele"
+ },
+ {
+  "id": "S29",
+  "type": "folge",
+  "shown": [
+   "Adenauer",
+   "Erhard",
+   "Kiesinger"
+  ],
+  "answer": "Brandt",
+  "rule": "Bundeskanzler der Bundesrepublik in zeitlicher Reihenfolge",
+  "source": "https://de.wikipedia.org/wiki/Bundeskanzler_(Deutschland)",
+  "checked": "2026-12-07"
+ },
+ {
+  "id": "S30",
+  "type": "folge",
+  "shown": [
+   "Kruste",
+   "Mantel",
+   "Äußerer Kern"
+  ],
+  "answer": "Innerer Kern",
+  "rule": "Schalen der Erde von außen nach innen",
+  "source": "https://de.wikipedia.org/wiki/Erdaufbau",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S31",
+  "type": "folge",
+  "shown": [
+   "Fest",
+   "Flüssig",
+   "Gasförmig"
+  ],
+  "answer": "Plasma",
+  "rule": "Die vier klassischen Aggregatzustände",
+  "source": "https://de.wikipedia.org/wiki/Aggregatzustand"
+ },
+ {
+  "id": "S32",
+  "type": "folge",
+  "shown": [
+   "Talk",
+   "Gips",
+   "Calcit"
+  ],
+  "answer": "Fluorit",
+  "rule": "Minerale der Mohs-Härteskala (1 bis 4)",
+  "source": "https://de.wikipedia.org/wiki/Mohssche_H%C3%A4rteskala"
+ },
+ {
+  "id": "S33",
+  "type": "folge",
+  "shown": [
+   "Alpha",
+   "Beta",
+   "Gamma"
+  ],
+  "answer": "Delta",
+  "rule": "Buchstaben des griechischen Alphabets",
+  "source": "https://de.wikipedia.org/wiki/Griechisches_Alphabet",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S34",
+  "type": "folge",
+  "shown": [
+   "Echo",
+   "Foxtrot",
+   "Golf"
+  ],
+  "answer": "Hotel",
+  "rule": "Buchstabiertafel der NATO: E, F, G, H",
+  "source": "https://de.wikipedia.org/wiki/Internationales_Buchstabieralphabet",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S35",
+  "type": "folge",
+  "shown": [
+   "Ganze Note",
+   "Halbe Note",
+   "Viertelnote"
+  ],
+  "answer": "Achtelnote",
+  "rule": "Notenwerte, jeweils halbiert",
+  "source": "https://de.wikipedia.org/wiki/Notenwert",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S36",
+  "type": "folge",
+  "shown": [
+   "Rot",
+   "Orange",
+   "Gelb"
+  ],
+  "answer": "Grün",
+  "rule": "Farben des Regenbogens, außen beginnend",
+  "source": "https://de.wikipedia.org/wiki/Regenbogen",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S37",
+  "type": "folge",
+  "shown": [
+   "Johannes Paul I.",
+   "Johannes Paul II.",
+   "Benedikt XVI."
+  ],
+  "answer": "Franziskus",
+  "rule": "Päpste der Reihe nach ab 1978",
+  "source": "https://de.wikipedia.org/wiki/Liste_der_P%C3%A4pste",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S38",
+  "type": "folge",
+  "shown": [
+   "Uruguay 1930",
+   "Italien 1934",
+   "Italien 1938"
+  ],
+  "answer": "Uruguay 1950",
+  "rule": "Fußball-Weltmeister in zeitlicher Reihenfolge",
+  "source": "https://de.wikipedia.org/wiki/Fu%C3%9Fball-Weltmeisterschaft",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S39",
+  "type": "folge",
+  "shown": [
+   "2",
+   "3",
+   "5"
+  ],
+  "answer": "7",
+  "rule": "Primzahlen in aufsteigender Reihenfolge",
+  "source": "https://de.wikipedia.org/wiki/Primzahl",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S40",
+  "type": "folge",
+  "shown": [
+   "Kreuz",
+   "Pik",
+   "Herz"
+  ],
+  "answer": "Karo",
+  "rule": "Kartenfarben im Skat, vom höchsten zum niedrigsten Wert",
+  "source": "https://de.wikipedia.org/wiki/Skat",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S41",
+  "type": "vokale",
+  "category": "Deutsche Bundesländer",
+  "items": [
+   {
+    "shown": "BYRN",
+    "answer": "Bayern"
+   },
+   {
+    "shown": "HSSN",
+    "answer": "Hessen"
+   },
+   {
+    "shown": "SCHSN",
+    "answer": "Sachsen"
+   },
+   {
+    "shown": "THRNGN",
+    "answer": "Thüringen"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S42",
+  "type": "vokale",
+  "category": "Obstsorten",
+  "items": [
+   {
+    "shown": "BNN",
+    "answer": "Banane"
+   },
+   {
+    "shown": "KRSCH",
+    "answer": "Kirsche"
+   },
+   {
+    "shown": "MNG",
+    "answer": "Mango"
+   },
+   {
+    "shown": "PFLM",
+    "answer": "Pflaume"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S43",
+  "type": "vokale",
+  "category": "Planeten unseres Sonnensystems",
+  "items": [
+   {
+    "shown": "MRKR",
+    "answer": "Merkur"
+   },
+   {
+    "shown": "STRN",
+    "answer": "Saturn"
+   },
+   {
+    "shown": "NPTN",
+    "answer": "Neptun"
+   },
+   {
+    "shown": "RNS",
+    "answer": "Uranus"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S44",
+  "type": "vokale",
+  "category": "Tiere im Zoo",
+  "items": [
+   {
+    "shown": "GRFF",
+    "answer": "Giraffe"
+   },
+   {
+    "shown": "LFNT",
+    "answer": "Elefant"
+   },
+   {
+    "shown": "KRKDL",
+    "answer": "Krokodil"
+   },
+   {
+    "shown": "NSHRN",
+    "answer": "Nashorn"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S45",
+  "type": "vokale",
+  "category": "Hauptstädte in Europa",
+  "items": [
+   {
+    "shown": "BRLN",
+    "answer": "Berlin"
+   },
+   {
+    "shown": "MDRD",
+    "answer": "Madrid"
+   },
+   {
+    "shown": "LSSBN",
+    "answer": "Lissabon"
+   },
+   {
+    "shown": "WRSCH",
+    "answer": "Warschau"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S46",
+  "type": "vokale",
+  "category": "Musikinstrumente",
+  "items": [
+   {
+    "shown": "KLVR",
+    "answer": "Klavier"
+   },
+   {
+    "shown": "GG",
+    "answer": "Geige"
+   },
+   {
+    "shown": "PSN",
+    "answer": "Posaune"
+   },
+   {
+    "shown": "TRMPT",
+    "answer": "Trompete"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S47",
+  "type": "vokale",
+  "category": "Automarken",
+  "items": [
+   {
+    "shown": "MRCDS",
+    "answer": "Mercedes"
+   },
+   {
+    "shown": "PRSCH",
+    "answer": "Porsche"
+   },
+   {
+    "shown": "VLKSWGN",
+    "answer": "Volkswagen"
+   },
+   {
+    "shown": "PL",
+    "answer": "Opel"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S48",
+  "type": "vokale",
+  "category": "Farben",
+  "items": [
+   {
+    "shown": "RNG",
+    "answer": "Orange"
+   },
+   {
+    "shown": "VLTT",
+    "answer": "Violett"
+   },
+   {
+    "shown": "TRKS",
+    "answer": "Türkis"
+   },
+   {
+    "shown": "MGNT",
+    "answer": "Magenta"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S49",
+  "type": "vokale",
+  "category": "Gemüsesorten",
+  "items": [
+   {
+    "shown": "KRTT",
+    "answer": "Karotte"
+   },
+   {
+    "shown": "BRKKL",
+    "answer": "Brokkoli"
+   },
+   {
+    "shown": "ZCCHN",
+    "answer": "Zucchini"
+   },
+   {
+    "shown": "SPNT",
+    "answer": "Spinat"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S50",
+  "type": "vokale",
+  "category": "Figuren aus Harry Potter",
+  "items": [
+   {
+    "shown": "HRMN",
+    "answer": "Hermine"
+   },
+   {
+    "shown": "DBBY",
+    "answer": "Dobby"
+   },
+   {
+    "shown": "HGRD",
+    "answer": "Hagrid"
+   },
+   {
+    "shown": "SNP",
+    "answer": "Snape"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S51",
+  "type": "verbindung",
+  "clues": [
+   "Was ihr wollt",
+   "Viel Lärm um nichts",
+   "Wie es euch gefällt",
+   "Die lustigen Weiber von Windsor"
+  ],
+  "answer": "Komödien von William Shakespeare",
+  "source": "https://de.wikipedia.org/wiki/William_Shakespeare",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S52",
+  "type": "verbindung",
+  "clues": [
+   "Hahn",
+   "Katze",
+   "Hund",
+   "Esel"
+  ],
+  "answer": "Die Bremer Stadtmusikanten",
+  "source": "https://de.wikipedia.org/wiki/Die_Bremer_Stadtmusikanten",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S53",
+  "type": "verbindung",
+  "clues": [
+   "Mauritius",
+   "Malta",
+   "Zypern",
+   "Island"
+  ],
+  "answer": "Inselstaaten",
+  "source": "https://de.wikipedia.org/wiki/Inselstaat",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S54",
+  "type": "verbindung",
+  "clues": [
+   "Rhône",
+   "Ebro",
+   "Nil",
+   "Tiber"
+  ],
+  "answer": "Flüsse, die ins Mittelmeer münden",
+  "source": "https://de.wikipedia.org/wiki/Mittelmeer",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S55",
+  "type": "verbindung",
+  "clues": [
+   "Tesa",
+   "Uhu",
+   "Tempo",
+   "Aspirin"
+  ],
+  "answer": "Markennamen, die zum Gattungsnamen wurden",
+  "source": "https://de.wikipedia.org/wiki/Gattungsname",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S56",
+  "type": "verbindung",
+  "clues": [
+   "Wien",
+   "Budapest",
+   "Bratislava",
+   "Belgrad"
+  ],
+  "answer": "Hauptstädte an der Donau",
+  "source": "https://de.wikipedia.org/wiki/Donau",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S57",
+  "type": "verbindung",
+  "clues": [
+   "Tango",
+   "Foxtrot",
+   "Echo",
+   "Delta"
+  ],
+  "answer": "Wörter des Buchstabieralphabets der NATO",
+  "source": "https://de.wikipedia.org/wiki/NATO-Phonetisches_Alphabet",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S58",
+  "type": "verbindung",
+  "clues": [
+   "Bechstein",
+   "Steinway",
+   "Blüthner",
+   "Yamaha"
+  ],
+  "answer": "Hersteller von Klavieren und Flügeln",
+  "source": "https://de.wikipedia.org/wiki/Klavier",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S59",
+  "type": "verbindung",
+  "clues": [
+   "Schnitzler",
+   "Zweig",
+   "Musil",
+   "Bachmann"
+  ],
+  "answer": "Österreichische Schriftsteller",
+  "source": "https://de.wikipedia.org/wiki/Österreichische_Literatur",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S60",
+  "type": "verbindung",
+  "clues": [
+   "Neckar",
+   "Main",
+   "Mosel",
+   "Lahn"
+  ],
+  "answer": "Nebenflüsse des Rheins",
+  "source": "https://de.wikipedia.org/wiki/Rhein",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S61",
+  "type": "folge",
+  "shown": [
+   "Wasserstoff",
+   "Helium",
+   "Lithium"
+  ],
+  "answer": "Beryllium",
+  "rule": "Chemische Elemente nach Ordnungszahl",
+  "source": "https://de.wikipedia.org/wiki/Periodensystem",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S62",
+  "type": "folge",
+  "shown": [
+   "Piano",
+   "Mezzopiano",
+   "Mezzoforte"
+  ],
+  "answer": "Forte",
+  "rule": "Dynamikbezeichnungen in der Musik, vom leisen zum lauten",
+  "source": "https://de.wikipedia.org/wiki/Dynamik_(Musik)",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S63",
+  "type": "folge",
+  "shown": [
+   "Bauer",
+   "Springer",
+   "Läufer"
+  ],
+  "answer": "Turm",
+  "rule": "Schachfiguren nach ihrem Wert, aufsteigend",
+  "source": "https://de.wikipedia.org/wiki/Schachfigur",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S64",
+  "type": "folge",
+  "shown": [
+   "Athen 1896",
+   "Paris 1900",
+   "St. Louis 1904"
+  ],
+  "answer": "London 1908",
+  "rule": "Austragungsorte der Olympischen Sommerspiele in zeitlicher Folge",
+  "source": "https://de.wikipedia.org/wiki/Olympische_Sommerspiele"
+ },
+ {
+  "id": "S65",
+  "type": "folge",
+  "shown": [
+   "Adenauer",
+   "Erhard",
+   "Kiesinger"
+  ],
+  "answer": "Brandt",
+  "rule": "Bundeskanzler der Bundesrepublik in zeitlicher Folge",
+  "source": "https://de.wikipedia.org/wiki/Liste_der_deutschen_Bundeskanzler"
+ },
+ {
+  "id": "S66",
+  "type": "folge",
+  "shown": [
+   "Talk",
+   "Gips",
+   "Calcit"
+  ],
+  "answer": "Fluorit",
+  "rule": "Mineralien der Mohs-Härteskala, von weich nach hart",
+  "source": "https://de.wikipedia.org/wiki/Mohssche_Härteskala"
+ },
+ {
+  "id": "S67",
+  "type": "folge",
+  "shown": [
+   "A5",
+   "A4",
+   "A3"
+  ],
+  "answer": "A2",
+  "rule": "DIN-Papierformate, vom kleineren zum größeren",
+  "source": "https://de.wikipedia.org/wiki/Papierformat",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S68",
+  "type": "folge",
+  "shown": [
+   "Bit",
+   "Byte",
+   "Kilobyte"
+  ],
+  "answer": "Megabyte",
+  "rule": "Einheiten der Datenmenge, aufsteigend",
+  "source": "https://de.wikipedia.org/wiki/Byte",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S69",
+  "type": "folge",
+  "shown": [
+   "Neun",
+   "Acht",
+   "Sieben"
+  ],
+  "answer": "Sechs",
+  "rule": "Absteigende Zahlwörter (Zählen rückwärts)",
+  "source": "https://de.wikipedia.org/wiki/Zahlwort",
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S70",
+  "type": "mauer",
+  "groups": [
+   {
+    "link": "Käsesorten",
+    "items": [
+     "Gouda",
+     "Brie",
+     "Tilsiter",
+     "Appenzeller"
+    ]
+   },
+   {
+    "link": "Niederländische Städte",
+    "items": [
+     "Delft",
+     "Utrecht",
+     "Breda",
+     "Haarlem"
+    ]
+   },
+   {
+    "link": "Gewürze",
+    "items": [
+     "Kümmel",
+     "Zimt",
+     "Safran",
+     "Muskat"
+    ]
+   },
+   {
+    "link": "Fiktive Geheimagenten",
+    "items": [
+     "Bond",
+     "Bourne",
+     "Hunt",
+     "Smiley"
+    ]
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S71",
+  "type": "mauer",
+  "groups": [
+   {
+    "link": "Computeranschlüsse",
+    "items": [
+     "USB",
+     "HDMI",
+     "VGA",
+     "Klinke"
+    ]
+   },
+   {
+    "link": "Kartoffelsorten",
+    "items": [
+     "Linda",
+     "Annabelle",
+     "Sieglinde",
+     "Belana"
+    ]
+   },
+   {
+    "link": "Seemannsknoten",
+    "items": [
+     "Palstek",
+     "Webleinstek",
+     "Achtknoten",
+     "Schotstek"
+    ]
+   },
+   {
+    "link": "Wolkenarten",
+    "items": [
+     "Cirrus",
+     "Cumulus",
+     "Stratus",
+     "Nimbus"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S72",
+  "type": "mauer",
+  "groups": [
+   {
+    "link": "Modelle von Volkswagen",
+    "items": [
+     "Golf",
+     "Polo",
+     "Tiguan",
+     "Passat"
+    ]
+   },
+   {
+    "link": "Winde",
+    "items": [
+     "Mistral",
+     "Bora",
+     "Föhn",
+     "Tramontana"
+    ]
+   },
+   {
+    "link": "Begriffe aus dem Golfsport",
+    "items": [
+     "Birdie",
+     "Eagle",
+     "Bogey",
+     "Caddie"
+    ]
+   },
+   {
+    "link": "Kartenspiele",
+    "items": [
+     "Skat",
+     "Doppelkopf",
+     "Rommé",
+     "Canasta"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S73",
+  "type": "mauer",
+  "groups": [
+   {
+    "link": "Planeten",
+    "items": [
+     "Erde",
+     "Saturn",
+     "Uranus",
+     "Neptun"
+    ]
+   },
+   {
+    "link": "Römische Göttinnen",
+    "items": [
+     "Juno",
+     "Vesta",
+     "Diana",
+     "Minerva"
+    ]
+   },
+   {
+    "link": "Hauptstädte mit kurzem Namen",
+    "items": [
+     "Rom",
+     "Oslo",
+     "Bern",
+     "Riga"
+    ]
+   },
+   {
+    "link": "Deutschsprachige Literaturnobelpreisträger",
+    "items": [
+     "Mann",
+     "Hesse",
+     "Böll",
+     "Grass"
+    ]
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S74",
+  "type": "mauer",
+  "groups": [
+   {
+    "link": "Holzblasinstrumente",
+    "items": [
+     "Oboe",
+     "Fagott",
+     "Klarinette",
+     "Flöte"
+    ]
+   },
+   {
+    "link": "Blechblasinstrumente",
+    "items": [
+     "Posaune",
+     "Tuba",
+     "Horn",
+     "Trompete"
+    ]
+   },
+   {
+    "link": "Streichinstrumente",
+    "items": [
+     "Geige",
+     "Bratsche",
+     "Cello",
+     "Kontrabass"
+    ]
+   },
+   {
+    "link": "Schlaginstrumente",
+    "items": [
+     "Pauke",
+     "Triangel",
+     "Xylophon",
+     "Gong"
+    ]
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S75",
+  "type": "vokale",
+  "category": "Zeichentrickfiguren",
+  "items": [
+   {
+    "shown": "MCKYMS",
+    "answer": "Micky Maus"
+   },
+   {
+    "shown": "DNLDDCK",
+    "answer": "Donald Duck"
+   },
+   {
+    "shown": "GFY",
+    "answer": "Goofy"
+   },
+   {
+    "shown": "DSYDCK",
+    "answer": "Daisy Duck"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S76",
+  "type": "vokale",
+  "category": "Deutsche Flüsse",
+  "items": [
+   {
+    "shown": "RHN",
+    "answer": "Rhein"
+   },
+   {
+    "shown": "LB",
+    "answer": "Elbe"
+   },
+   {
+    "shown": "DN",
+    "answer": "Donau"
+   },
+   {
+    "shown": "WSR",
+    "answer": "Weser"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S77",
+  "type": "vokale",
+  "category": "Gewürze",
+  "items": [
+   {
+    "shown": "PFFFR",
+    "answer": "Pfeffer"
+   },
+   {
+    "shown": "PPRK",
+    "answer": "Paprika"
+   },
+   {
+    "shown": "ZMT",
+    "answer": "Zimt"
+   },
+   {
+    "shown": "RGN",
+    "answer": "Oregano"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S78",
+  "type": "vokale",
+  "category": "Schweizer Kantone",
+  "items": [
+   {
+    "shown": "ZRCH",
+    "answer": "Zürich"
+   },
+   {
+    "shown": "BRN",
+    "answer": "Bern"
+   },
+   {
+    "shown": "LZRN",
+    "answer": "Luzern"
+   },
+   {
+    "shown": "GRBNDN",
+    "answer": "Graubünden"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S79",
+  "type": "vokale",
+  "category": "Chemische Elemente",
+  "items": [
+   {
+    "shown": "SRSTFF",
+    "answer": "Sauerstoff"
+   },
+   {
+    "shown": "STCKSTFF",
+    "answer": "Stickstoff"
+   },
+   {
+    "shown": "KHLNSTFF",
+    "answer": "Kohlenstoff"
+   },
+   {
+    "shown": "WSSRSTFF",
+    "answer": "Wasserstoff"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S80",
+  "type": "vokale",
+  "category": "Märchenfiguren",
+  "items": [
+   {
+    "shown": "RTKPPCHN",
+    "answer": "Rotkäppchen"
+   },
+   {
+    "shown": "SCHNPTTL",
+    "answer": "Aschenputtel"
+   },
+   {
+    "shown": "RMPLSTLZCHN",
+    "answer": "Rumpelstilzchen"
+   },
+   {
+    "shown": "DRNRSCHN",
+    "answer": "Dornröschen"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S81",
+  "type": "vokale",
+  "category": "Fußballvereine",
+  "items": [
+   {
+    "shown": "WRDRBRMN",
+    "answer": "Werder Bremen"
+   },
+   {
+    "shown": "BYRNMNCHN",
+    "answer": "Bayern München"
+   },
+   {
+    "shown": "NTRCHTFRNKFRT",
+    "answer": "Eintracht Frankfurt"
+   },
+   {
+    "shown": "BRSSDRTMND",
+    "answer": "Borussia Dortmund"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S82",
+  "type": "vokale",
+  "category": "Sportarten",
+  "items": [
+   {
+    "shown": "HNDBLL",
+    "answer": "Handball"
+   },
+   {
+    "shown": "BSKTBLL",
+    "answer": "Basketball"
+   },
+   {
+    "shown": "VLLYBLL",
+    "answer": "Volleyball"
+   },
+   {
+    "shown": "SHCKY",
+    "answer": "Eishockey"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S83",
+  "type": "vokale",
+  "category": "Komponisten",
+  "items": [
+   {
+    "shown": "BTHVN",
+    "answer": "Beethoven"
+   },
+   {
+    "shown": "MZRT",
+    "answer": "Mozart"
+   },
+   {
+    "shown": "BRHMS",
+    "answer": "Brahms"
+   },
+   {
+    "shown": "WGNR",
+    "answer": "Wagner"
+   }
+  ],
+  "checked": "2026-12-06"
+ },
+ {
+  "id": "S84",
+  "type": "vokale",
+  "category": "Länder Afrikas",
+  "items": [
+   {
+    "shown": "KN",
+    "answer": "Kenia"
+   },
+   {
+    "shown": "GYPTN",
+    "answer": "Ägypten"
+   },
+   {
+    "shown": "NMB",
+    "answer": "Namibia"
+   },
+   {
+    "shown": "MRKK",
+    "answer": "Marokko"
+   }
+  ],
+  "checked": "2026-12-06"
+ }
+]

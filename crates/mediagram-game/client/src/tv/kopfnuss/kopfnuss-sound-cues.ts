@@ -43,6 +43,8 @@ function cues(scene: KopfnussScene, since: number): Cue[] {
   const st = scene.stage;
   const r = scene.round;
   switch (st.stage) {
+    case "bumper":
+      return []; // the film brings its own sound
     case "pick":
       return [
         { key: `round ${r}`, sound: "round", at: since },

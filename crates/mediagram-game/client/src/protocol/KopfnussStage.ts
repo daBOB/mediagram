@@ -4,7 +4,7 @@ import type { QuizScene } from "./QuizScene";
 import type { TrickHit } from "./TrickHit";
 import type { TrickLoad } from "./TrickLoad";
 
-export type KopfnussStage = { "stage": "pick", categories: Array<string>, done: Array<number>, closes_at: number, } | { "stage": "resolve", categories: Array<string>, 
+export type KopfnussStage = { "stage": "bumper", film: string, title: string, ends_at: number, } | { "stage": "pick", categories: Array<string>, done: Array<number>, closes_at: number, } | { "stage": "resolve", categories: Array<string>, 
 /**
  * Votes per offered category, same order.
  */

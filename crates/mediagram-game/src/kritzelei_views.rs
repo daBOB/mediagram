@@ -83,6 +83,7 @@ impl KritzeleiGame {
             turns: self.turns.len() as u32,
             drawer: self.drawer(),
             board: self.board_present,
+            topic: self.topic.map(Into::into),
             stage,
         };
         TvScene::Kritzelei { scene }

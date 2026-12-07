@@ -68,3 +68,8 @@ test("head-start steps are silent; every step climbed knocks once; the summit so
   expect(names(soundsDue(s, fact, 2100))).toEqual([]);
   expect(names(soundsDue(s, scene({ stage: "final", order: [0, 1] }, 0), 3000))).toEqual([]);
 });
+
+test("a bumper brings its own sound: the game plays no cue over it", () => {
+  const bumper = scene({ stage: "bumper", film: "questions", title: "Fragerunde", ends_at: 6200 }, 0);
+  expect(soundsDue(newSoundState(), bumper, 0)).toEqual([]);
+});
