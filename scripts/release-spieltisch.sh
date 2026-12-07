@@ -41,6 +41,10 @@ if [ "$(ls "$AVATARS"/*.glb 2>/dev/null | wc -l)" -lt 22 ]; then
   exit 1
 fi
 
+# Kopfnuss's bumper films are rendered, gitignored and kept on the home server; without them
+# the show would name its rounds on a plain card and nobody would notice before game night.
+scripts/stage-kopfnuss-bumpers.sh
+
 # Makes the game client the library embeds, then the library for every ABI.
 scripts/build-spieltisch-core.sh
 (cd android && ./gradlew -q :spieltisch:assembleRelease)

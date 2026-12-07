@@ -25,3 +25,8 @@ test("arena passes the fact winner to the winner scene", () => {
   expect(view.kind).toBe("fact");
   expect(view.winner).toBe(3);
 });
+
+test("under a bumper the arena already stands where the round plays", () => {
+  expect(arenaView(scene({ stage: "bumper", film: "climb", title: "Gipfelsturm", ends_at: 0 }), players).kind).toBe("climb");
+  expect(arenaView(scene({ stage: "bumper", film: "questions", title: "Fragerunde", ends_at: 0 }), players).kind).toBe("pick");
+});

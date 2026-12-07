@@ -21,6 +21,8 @@ android/.cxx/
 android/**/jniLibs/
 android/app/src/main/assets/game-avatars/
 android/spieltisch/src/main/assets/game-avatars/
+android/spieltisch/src/main/assets/kopfnuss-bumpers/
+crates/mediagram-game/client/public/kopfnuss-bumpers/
 *.apk
 *.aab
 *.jks
@@ -58,3 +60,4 @@ web/graft/
 /assets/**/*.jpg
 /assets/**/*.png
 /assets/**/_backup-*/
+/assets/game-night/kopfnuss-bumpers/

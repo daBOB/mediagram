@@ -10,25 +10,26 @@ fn game(rounds: usize, players: &[Player]) -> KopfnussGame {
 }
 
 fn seeded(rounds: usize, players: &[Player], seed: u64) -> KopfnussGame {
-    let cfg = KopfnussConfig { rounds, seed: Some(seed), ..KopfnussConfig::default() };
+    // These tests time the rounds from the first vote; the bumper before it has its own.
+    let cfg = KopfnussConfig { rounds, seed: Some(seed), bumper_ms: 0.0, ..KopfnussConfig::default() };
     let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0);
     KopfnussGame::new(cfg, supply, players, 0.0)
 }
 
-fn trio() -> Vec<Player> {
+pub(crate) fn trio() -> Vec<Player> {
     (0..3).map(|i| Player::for_test(i, ["Ana", "Ben", "Cem"][i as usize], true)).collect()
 }
 
-fn tap(g: &mut KopfnussGame, players: &mut [Player], now: f64, player: PlayerId, index: u8) -> Result<(), ActionError> {
+pub(crate) fn tap(g: &mut KopfnussGame, players: &mut [Player], now: f64, player: PlayerId, index: u8) -> Result<(), ActionError> {
     g.on_action(&mut GameCtx { now, players }, player, &Action::Choose { index, at: now })
 }
 
-fn tick(g: &mut KopfnussGame, players: &mut [Player], now: f64) {
+pub(crate) fn tick(g: &mut KopfnussGame, players: &mut [Player], now: f64) {
     g.on_tick(&mut GameCtx { now, players });
 }
 
 /// Ticks in 100 ms steps from `now` until `done` holds; returns the time it did.
-fn run_until(g: &mut KopfnussGame, players: &mut [Player], mut now: f64, done: impl Fn(&KopfnussGame) -> bool) -> f64 {
+pub(crate) fn run_until(g: &mut KopfnussGame, players: &mut [Player], mut now: f64, done: impl Fn(&KopfnussGame) -> bool) -> f64 {
     for _ in 0..20_000 {
         if done(g) {
             return now;
@@ -39,7 +40,7 @@ fn run_until(g: &mut KopfnussGame, players: &mut [Player], mut now: f64, done: i
     panic!("stage never reached, stuck in {:?}", g.stage);
 }
 
-fn phone(g: &KopfnussGame, players: &[Player], player: PlayerId) -> PhoneScreen {
+pub(crate) fn phone(g: &KopfnussGame, players: &[Player], player: PlayerId) -> PhoneScreen {
     g.phone_screen(&ViewCtx { now: 0.0, players, leader: Some(0) }, player)
 }
 

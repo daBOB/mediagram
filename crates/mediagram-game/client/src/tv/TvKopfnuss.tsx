@@ -7,6 +7,7 @@ import { Token } from "../ui/Token";
 import { TRICK_NAMES } from "../ui/tricks";
 import { KopfnussClimb, KopfnussFact } from "./kopfnuss/KopfnussClimb";
 import { KopfnussArena } from "./kopfnuss/KopfnussArena";
+import { KopfnussBumper } from "./kopfnuss/KopfnussBumper";
 import type { ReactNode } from "react";
 import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
 import { soundsDue } from "./kopfnuss/kopfnuss-sound-cues";
@@ -22,6 +23,9 @@ export function TvKopfnuss({ scene, players, conn }: Props) {
   const round = `Runde ${scene.round} von ${scene.rounds}`;
   const show = (content: ReactNode) => <KopfnussArena scene={scene} players={players}>{content}</KopfnussArena>;
   switch (stage.stage) {
+    case "bumper":
+      // keyed by its end: each bumper of a show starts its own film
+      return show(<KopfnussBumper key={stage.ends_at} stage={stage} conn={conn} />);
     case "pick":
     case "resolve":
       return show(<Vote stage={stage} round={round} players={players} conn={conn} />);
