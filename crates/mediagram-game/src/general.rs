@@ -44,16 +44,21 @@ pub struct GeneralEntry {
 /// The app files' folder (`client/public/`) that holds the questions' pictures.
 pub(crate) const IMAGE_DIR: &str = "fragen";
 
-/// The 18+ category, kept in its own file: asked only when the lobby's
+/// The 18+ category, kept in `allgemein.json` with the rest but asked only when the lobby's
 /// *Matratzensport (ab 18)* switch is on, which kids mode keeps off.
 pub const ADULT_CATEGORY: &str = "Matratzensport";
 
-pub fn general_pack_entries() -> Vec<GeneralEntry> {
+fn all_entries() -> Vec<GeneralEntry> {
     serde_json::from_str(include_str!("../questions/allgemein.json")).expect("bundled pack parses")
 }
 
+/// Every entry but the 18+ ones.
+pub fn general_pack_entries() -> Vec<GeneralEntry> {
+    all_entries().into_iter().filter(|e| e.category != ADULT_CATEGORY).collect()
+}
+
 pub fn adult_pack_entries() -> Vec<GeneralEntry> {
-    serde_json::from_str(include_str!("../questions/matratzensport.json")).expect("bundled adult pack parses")
+    all_entries().into_iter().filter(|e| e.category == ADULT_CATEGORY).collect()
 }
 
 fn questions(entries: Vec<GeneralEntry>) -> Vec<Question> {

@@ -8,8 +8,7 @@ export const QUESTIONS_DIR = join(import.meta.dir, "../../questions");
 export const IMAGE_DIR = join(import.meta.dir, "../../client/public/fragen");
 
 export const PACKS = [
-  { file: "allgemein.json", label: "Allgemein (Quiz, Kopfnuss, Dreifelder)", key: { field: "text", prefix: "" }, images: true },
-  { file: "matratzensport.json", label: "Matratzensport (ab 18)", key: { field: "text", prefix: "" }, images: true },
+  { file: "allgemein.json", label: "Allgemein (Quiz, Kopfnuss, Dreifelder; Matratzensport ab 18 als Kategorie)", key: { field: "text", prefix: "" }, images: true },
   { file: "letztes-wort.json", label: "Letztes Wort", key: { field: "q", prefix: "lw:" } },
   { file: "sprichwoerter.json", label: "Spruchreif (Sprichwörter)", key: { field: "start", prefix: "spruch:" }, blankBetween: ["lang", "tier"] },
   { file: "sags-doch-einfach.json", label: "Sag's doch einfach (noch in keinem Spiel)" },

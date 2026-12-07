@@ -40,7 +40,7 @@ fn pack_entries_are_sourced_and_well_formed() {
 }
 
 #[test]
-fn adult_pack_is_its_own_category_and_file() {
+fn adult_questions_are_their_own_category_in_the_general_file() {
     let adult = adult_pack_entries();
     assert!(adult.len() >= 40, "{}", adult.len());
     assert_sourced_and_well_formed(&adult, &[ADULT_CATEGORY]);
