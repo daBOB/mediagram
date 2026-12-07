@@ -15,8 +15,8 @@ pub(crate) enum Stage {
     /// The drawer reads the word; nothing can be drawn and the clock waits until `starts_at`.
     Look { starts_at: ServerTime },
     Drawing,
-    /// The who-got-it list is open; the clock stands.
-    Picking,
+    /// The who-got-it list is open; the clock stands. Opened by the time running out, it closes at `closes_at`.
+    Picking { closes_at: Option<ServerTime> },
     Reveal { guesser: Option<PlayerId>, ends_at: ServerTime },
     Final,
 }
@@ -86,7 +86,11 @@ impl Game for KritzeleiGame {
             // At 0 the list opens by itself, so a shout in the last second still counts.
             Stage::Drawing if self.clock.left(ctx.now) <= 0.0 => {
                 self.clock.pause(ctx.now);
-                self.stage = Stage::Picking;
+                self.stage = Stage::Picking { closes_at: Some(ctx.now + self.cfg.grace_ms) };
+            }
+            // Nobody was named in time. Naming nobody cannot be refused.
+            Stage::Picking { closes_at: Some(at) } if ctx.now >= at && self.board_present => {
+                let _ = self.pick(ctx, None);
             }
             Stage::Reveal { ends_at, .. } if ctx.now >= ends_at => self.next_turn(),
             _ => {}
@@ -124,13 +128,13 @@ impl Game for KritzeleiGame {
             (Stage::Handover, BoardAct::Skip) => self.next_turn(),
             (Stage::Drawing, BoardAct::Guessed) => {
                 self.clock.pause(now);
-                self.stage = Stage::Picking;
+                self.stage = Stage::Picking { closes_at: None };
             }
-            (Stage::Picking, BoardAct::KeepDrawing) if self.clock.left(now) > 0.0 => {
+            (Stage::Picking { .. }, BoardAct::KeepDrawing) if self.clock.left(now) > 0.0 => {
                 self.clock.start(now);
                 self.stage = Stage::Drawing;
             }
-            (Stage::Drawing | Stage::Picking, BoardAct::Pick { player }) => self.pick(ctx, *player)?,
+            (Stage::Drawing | Stage::Picking { .. }, BoardAct::Pick { player }) => self.pick(ctx, *player)?,
             (Stage::Drawing, BoardAct::Draw { op }) => self.draw(op)?,
             _ => return Err(ActionError::Ignored),
         }
@@ -140,7 +144,12 @@ impl Game for KritzeleiGame {
     /// Safe to hear twice: starting a running clock or pausing a paused one changes nothing.
     fn on_board_presence(&mut self, now: ServerTime, present: bool) {
         self.begin_drawing_if_due(now);
+        let back = present && !self.board_present;
         self.board_present = present;
+        // Nobody could tap a board that was away: its seconds to say who got it start again.
+        if let (true, Stage::Picking { closes_at: Some(_) }) = (back, self.stage) {
+            self.stage = Stage::Picking { closes_at: Some(now + self.cfg.grace_ms) };
+        }
         if self.stage == Stage::Drawing {
             if present { self.clock.start(now) } else { self.clock.pause(now) }
         }
@@ -162,3 +171,7 @@ mod game_clock_tests;
 #[cfg(test)]
 #[path = "kritzelei_look_tests.rs"]
 mod look_tests;
+
+#[cfg(test)]
+#[path = "kritzelei_grace_tests.rs"]
+mod grace_tests;

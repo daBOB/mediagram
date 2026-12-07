@@ -104,7 +104,7 @@ fn after_time_up_the_list_cannot_go_back() {
     tick(&mut g, &mut ps, 90_000.0);
     let BoardScreen::Picking { can_go_back, clock, .. } = g.board_view(&vc(&ps, 90_000.0)) else { panic!("not picking") };
     assert!(!can_go_back);
-    assert_eq!((clock.ends_at, clock.left_ms), (None, 0.0));
+    assert_eq!((clock.ends_at, clock.total_ms), (Some(95_000.0), 5_000.0), "the board counts the seconds left to say who got it");
 }
 
 #[test]

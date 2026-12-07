@@ -27,6 +27,11 @@ impl KritzeleiGame {
         guesser.map_or_else(|| "Niemand hat's erraten".into(), |g| format!("{} hat's erraten", name_of(view, g)))
     }
 
+    /// The clock beside the who-got-it list: the turn's standing clock, or the seconds left once the time is up.
+    fn list_clock(&self, closes_at: Option<ServerTime>) -> Clock {
+        closes_at.map_or_else(|| self.clock.wire(self.cfg.draw_ms), |at| countdown(at, self.cfg.grace_ms))
+    }
+
     fn drawer_view(&self, view: &ViewCtx) -> BoardPlayer {
         let id = self.drawer();
         view.players.iter().find(|p| p.id == id).map_or_else(
@@ -38,10 +43,10 @@ impl KritzeleiGame {
     pub(crate) fn phone_view(&self, view: &ViewCtx, player: PlayerId) -> PhoneScreen {
         let drawer = self.drawer();
         match self.stage {
-            Stage::Handover | Stage::Look { .. } | Stage::Drawing | Stage::Picking if player == drawer => {
+            Stage::Handover | Stage::Look { .. } | Stage::Drawing | Stage::Picking { .. } if player == drawer => {
                 PhoneScreen::Wait { title: "Du zeichnest – hol dir das iPad".into(), text: None }
             }
-            Stage::Handover | Stage::Look { .. } | Stage::Drawing | Stage::Picking => PhoneScreen::Wait {
+            Stage::Handover | Stage::Look { .. } | Stage::Drawing | Stage::Picking { .. } => PhoneScreen::Wait {
                 title: "Rate laut!".into(),
                 text: Some(format!("{} zeichnet.", name_of(view, drawer))),
             },
@@ -67,7 +72,7 @@ impl KritzeleiGame {
 
     pub(crate) fn buzz(&self, player: PlayerId) -> Option<Buzz> {
         match self.stage {
-            Stage::Handover | Stage::Look { .. } | Stage::Drawing | Stage::Picking if player == self.drawer() => Some(Buzz::Turn),
+            Stage::Handover | Stage::Look { .. } | Stage::Drawing | Stage::Picking { .. } if player == self.drawer() => Some(Buzz::Turn),
             Stage::Reveal { guesser, .. } if guesser == Some(player) => Some(Buzz::Accepted),
             _ => None,
         }
@@ -80,7 +85,7 @@ impl KritzeleiGame {
             Stage::Handover => KritzeleiStage::Handover,
             Stage::Look { starts_at } => KritzeleiStage::Look { clock: countdown(starts_at, self.cfg.look_ms) },
             Stage::Drawing => KritzeleiStage::Drawing { clock: self.clock.wire(total) },
-            Stage::Picking => KritzeleiStage::Picking { clock: self.clock.wire(total) },
+            Stage::Picking { closes_at } => KritzeleiStage::Picking { clock: self.list_clock(closes_at) },
             Stage::Reveal { guesser, ends_at } => KritzeleiStage::Reveal { word: self.word().into(), guesser, ends_at },
             Stage::Final => KritzeleiStage::Final,
         };
@@ -106,11 +111,11 @@ impl KritzeleiGame {
             Stage::Drawing => BoardScreen::Drawing {
                 turn, drawer: self.drawer_view(view), word: self.word().into(), clock: self.clock.wire(self.cfg.draw_ms),
             },
-            Stage::Picking => BoardScreen::Picking {
+            Stage::Picking { closes_at } => BoardScreen::Picking {
                 turn,
                 drawer: self.drawer_view(view),
                 word: self.word().into(),
-                clock: self.clock.wire(self.cfg.draw_ms),
+                clock: self.list_clock(closes_at),
                 guessers: view.players.iter().filter(|p| p.id != self.drawer()).map(board_player).collect(),
                 can_go_back: self.clock.left(view.now) > 0.0,
             },
