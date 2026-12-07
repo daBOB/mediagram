@@ -116,6 +116,8 @@ class Phone:
             return NO_APP
         r = _run(["xtool", "install", "--usb", "--udid", udid, str(ipa)], INSTALL_TIMEOUT_S)
         if r is None:
+            # timed out or did not start: without this line the journal would not say why
+            log.warning("xtool install: no answer within %d s (or xtool missing)", INSTALL_TIMEOUT_S)
             return FAILED
         if r.returncode == 0:
             return None

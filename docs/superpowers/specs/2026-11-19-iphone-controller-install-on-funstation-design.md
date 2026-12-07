@@ -162,4 +162,8 @@ Two household iPhones (iOS 27.2 and an older model) installed from funstation 1 
 - **The profile runs exactly 7 days** from the install (CreationDate → ExpirationDate, TimeToLive 7).
   `idevicedevmodectl list` prints `<udid>   enabled`. `ideviceprovision dump` crashes; the dates are
   readable from the profile file itself.
-- Not yet seen: whether a re-sign moves the expiry, and Wi-Fi.
+- **A re-sign restarts the 7 days**: it adds a new profile running 7 days from the re-sign (seen on the
+  second iPhone: 2026-12-07T00:21:27Z → 2026-12-14T00:21:27Z); older profiles stay until they expire.
+- **The controller app scrolls** now: page scrolling was off in the iOS app, so screens taller than the
+  phone were cut off (user, 2026-12-07).
+- Not tested: Wi-Fi refresh. The design stays cable only.
