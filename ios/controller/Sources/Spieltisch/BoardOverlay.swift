@@ -13,8 +13,8 @@ struct BoardOverlay: View {
                 BoardHandoverView(drawer: drawer, act: model.act)
             case let .drawing(_, drawer, word, clock):
                 BoardDrawingView(model: model, drawer: drawer, word: word, clock: clock)
-            case let .picking(_, _, word, _, guessers, canGoBack):
-                BoardPickingView(word: word, guessers: guessers, canGoBack: canGoBack, act: model.act)
+            case let .picking(_, _, word, clock, guessers, canGoBack):
+                BoardPickingView(word: word, clock: clock, guessers: guessers, canGoBack: canGoBack, act: model.act)
             case nil:
                 EmptyView()
             }

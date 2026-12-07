@@ -10,12 +10,12 @@ const WHO: &str = "Wer soll das sein?";
 impl KritzeleiGame {
     /// The look is over: drawing opens, and the clock runs from that moment if the board is there.
     pub(crate) fn begin_drawing_if_due(&mut self, now: ServerTime) {
-        if let Stage::Look { starts_at } = self.stage {
-            if now >= starts_at {
-                self.stage = Stage::Drawing;
-                if self.board_present {
-                    self.clock.start(starts_at);
-                }
+        if let Stage::Look { starts_at } = self.stage
+            && now >= starts_at
+        {
+            self.stage = Stage::Drawing;
+            if self.board_present {
+                self.clock.start(starts_at);
             }
         }
     }

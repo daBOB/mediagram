@@ -4,6 +4,7 @@ import SwiftUI
 /// Who got it: one big button per guesser, then nobody, or back to drawing.
 struct BoardPickingView: View {
     let word: String
+    let clock: NativeClock
     let guessers: [BoardPlayer]
     let canGoBack: Bool
     let act: (BoardAct) -> Void
@@ -13,6 +14,14 @@ struct BoardPickingView: View {
             Text(word).font(BoardFonts.display(34)).tracking(1.4).foregroundColor(BoardColor.ink)
                 .padding(.horizontal, 24).padding(.vertical, 8)
                 .background(BoardColor.card, in: RoundedRectangle(cornerRadius: 10))
+            if !canGoBack {
+                // the time is up: the box closes the list as "Niemand" when these seconds are over
+                TimelineView(.periodic(from: .now, by: 0.25)) { context in
+                    let left = BoardClock.leftMs(clock, nowEpochMs: context.date.timeIntervalSince1970 * 1000)
+                    Text("Noch \(Int((left / 1000).rounded(.up))) Sekunden")
+                        .font(BoardFonts.text(24)).monospacedDigit().foregroundColor(BoardColor.muted)
+                }
+            }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 20), count: 3), spacing: 20) {
                 ForEach(guessers, id: \.id) { player in
                     Button { act(.pick(player: player.id)) } label: {

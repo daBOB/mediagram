@@ -5,6 +5,14 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.213.0 (Spieltisch) — Kritzelei: five seconds with the word, five to say who got it
+
+### Changed
+- After „Ich bin dran“ the tablet shows the drawer's word alone for five seconds with a countdown. Drawing and the turn's clock open when they are over; before, the 90 seconds started with the tap. The TV says who is up and counts along without the word. The lobby's tempo does not stretch these five seconds.
+- When the time is up, the who-got-it list still opens by itself, but closes after five seconds as „Niemand“; before, it waited without limit. The TV's clock and the tablet count those seconds. A list the drawer opened with „Erraten!“ while time was left waits as long as they need, as before.
+- A tablet that is away loses the drawer nothing: the 90 seconds do not start without it, and the five seconds after time is up start again when it is back.
+- The five-second screen is drawn by the game page inside the iPad app, so an installed app shows it without a new build. Only the seconds in the who-got-it list need the app built from this version.
+
 ## 0.212.0 (Spieltisch) — iPhone controller set up at funstation
 
 ### Added

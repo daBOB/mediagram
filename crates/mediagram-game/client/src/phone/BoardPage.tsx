@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { useServerNow, type Connection } from "../net";
 import type { BoardAct } from "../protocol/BoardAct";
 import type { BoardScreen } from "../protocol/BoardScreen";
@@ -34,7 +34,9 @@ function BoardLook({ look, conn }: { look: Look; conn: Connection }) {
   return (
     <section className="screen board-look">
       <p className="screen-text">Dein Wort</p>
-      <h1 className="screen-title board-look-word">{look.word}</h1>
+      <h1 className="screen-title board-look-word" style={{ "--letters": look.word.length } as CSSProperties}>
+        {look.word}
+      </h1>
       <p className="board-look-count">{Math.ceil(left / 1000)}</p>
       <p className="screen-text">Gleich geht's los</p>
     </section>

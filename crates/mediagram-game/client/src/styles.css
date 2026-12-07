@@ -334,7 +334,9 @@ p {
 
 /* The drawer's five seconds with the word, on the tablet: read from arm's length. */
 .board-look-word {
-  font-size: clamp(3rem, 13vw, 8rem);
+  /* one line however long the word: the display face runs about 0.64em a letter */
+  font-size: min(8rem, calc(88vw / (var(--letters) * 0.64)));
+  white-space: nowrap;
 }
 
 .board-look-count {
