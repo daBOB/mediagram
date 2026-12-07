@@ -32,7 +32,7 @@ function nativeClock(clock: Clock, serverNow: number, dateNow: number): NativeCl
   return { ends_at_epoch_ms, left_ms, total_ms };
 }
 
-/** What the app shows for `screen`, or null when the page draws it (wait). */
+/** What the app shows for `screen`, or null when the page draws it (a wait, or the look at the word). */
 export function nativeShow(
   screen: BoardScreen,
   ops: DrawOp[],
@@ -40,7 +40,7 @@ export function nativeShow(
   serverNow: number,
   dateNow: number,
 ): NativeBoardShow | null {
-  if (screen.kind === "wait") return null;
+  if (screen.kind === "wait" || screen.kind === "look") return null;
   const native: NativeScreen =
     screen.kind === "handover" ? screen : { ...screen, clock: nativeClock(screen.clock, serverNow, dateNow) };
   return { screen: native, ops, resync };

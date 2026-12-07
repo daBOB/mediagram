@@ -4,12 +4,17 @@
 use crate::game::{ViewCtx, unasked};
 use crate::kritzelei::{KritzeleiGame, Stage};
 use crate::protocol::{
-    BoardPlayer, BoardScreen, Buzz, KritzeleiScene, KritzeleiStage, PhoneScreen, PlayerId, Tone, TvScene,
+    BoardPlayer, BoardScreen, Buzz, Clock, KritzeleiScene, KritzeleiStage, PhoneScreen, PlayerId, ServerTime, Tone, TvScene,
 };
 use crate::room_seats::Player;
 
 fn board_player(p: &Player) -> BoardPlayer {
     BoardPlayer { id: p.id, name: p.name.clone(), color: p.color.into(), avatar: p.avatar.map(Into::into) }
+}
+
+/// A countdown of `total_ms` that runs out at `ends_at`.
+fn countdown(ends_at: ServerTime, total_ms: f64) -> Clock {
+    Clock { ends_at: Some(ends_at), left_ms: total_ms, total_ms }
 }
 
 fn name_of(view: &ViewCtx, id: PlayerId) -> String {
@@ -33,10 +38,10 @@ impl KritzeleiGame {
     pub(crate) fn phone_view(&self, view: &ViewCtx, player: PlayerId) -> PhoneScreen {
         let drawer = self.drawer();
         match self.stage {
-            Stage::Handover | Stage::Drawing | Stage::Picking if player == drawer => {
+            Stage::Handover | Stage::Look { .. } | Stage::Drawing | Stage::Picking if player == drawer => {
                 PhoneScreen::Wait { title: "Du zeichnest – hol dir das iPad".into(), text: None }
             }
-            Stage::Handover | Stage::Drawing | Stage::Picking => PhoneScreen::Wait {
+            Stage::Handover | Stage::Look { .. } | Stage::Drawing | Stage::Picking => PhoneScreen::Wait {
                 title: "Rate laut!".into(),
                 text: Some(format!("{} zeichnet.", name_of(view, drawer))),
             },
@@ -62,7 +67,7 @@ impl KritzeleiGame {
 
     pub(crate) fn buzz(&self, player: PlayerId) -> Option<Buzz> {
         match self.stage {
-            Stage::Handover | Stage::Drawing | Stage::Picking if player == self.drawer() => Some(Buzz::Turn),
+            Stage::Handover | Stage::Look { .. } | Stage::Drawing | Stage::Picking if player == self.drawer() => Some(Buzz::Turn),
             Stage::Reveal { guesser, .. } if guesser == Some(player) => Some(Buzz::Accepted),
             _ => None,
         }
@@ -73,6 +78,7 @@ impl KritzeleiGame {
         let total = self.cfg.draw_ms;
         let stage = match self.stage {
             Stage::Handover => KritzeleiStage::Handover,
+            Stage::Look { starts_at } => KritzeleiStage::Look { clock: countdown(starts_at, self.cfg.look_ms) },
             Stage::Drawing => KritzeleiStage::Drawing { clock: self.clock.wire(total) },
             Stage::Picking => KritzeleiStage::Picking { clock: self.clock.wire(total) },
             Stage::Reveal { guesser, ends_at } => KritzeleiStage::Reveal { word: self.word().into(), guesser, ends_at },
@@ -94,6 +100,9 @@ impl KritzeleiGame {
         let wait = |title: &str, text: Option<String>| BoardScreen::Wait { title: title.into(), text, can_leave: false };
         match self.stage {
             Stage::Handover => BoardScreen::Handover { turn, drawer: self.drawer_view(view) },
+            Stage::Look { starts_at } => BoardScreen::Look {
+                turn, drawer: self.drawer_view(view), word: self.word().into(), clock: countdown(starts_at, self.cfg.look_ms),
+            },
             Stage::Drawing => BoardScreen::Drawing {
                 turn, drawer: self.drawer_view(view), word: self.word().into(), clock: self.clock.wire(self.cfg.draw_ms),
             },

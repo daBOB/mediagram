@@ -60,6 +60,8 @@ pub enum BoardScreen {
     Wait { title: String, text: Option<String>, can_leave: bool },
     /// Native. The word stays hidden until "Ich bin dran".
     Handover { turn: u32, drawer: BoardPlayer },
+    /// Rendered by the page: the word alone until `clock` ends and the drawing opens.
+    Look { turn: u32, drawer: BoardPlayer, word: String, clock: Clock },
     Drawing { turn: u32, drawer: BoardPlayer, word: String, clock: Clock },
     /// The who-got-it list. `can_go_back` is false once the time is up.
     Picking { turn: u32, drawer: BoardPlayer, word: String, clock: Clock, guessers: Vec<BoardPlayer>, can_go_back: bool },

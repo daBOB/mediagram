@@ -155,3 +155,22 @@ test("the first show after a hide resyncs", () => {
   feed.board(handover(1));
   expect(brief(calls)).toEqual([["handover", true, 0], ["drawing", false, 0], "hide", ["handover", true, 0]]);
 });
+
+test("the look at the word is drawn by the page, so the app hides its board", () => {
+  const look: BoardScreen = {
+    kind: "look",
+    turn: 1,
+    drawer: ada,
+    word: "Hund",
+    clock: { ends_at: 15_000, left_ms: 5_000, total_ms: 5_000 },
+  };
+  expect(nativeShow(look, [], false, 10_000, 1_700_000_000_000)).toBeNull();
+  const calls = fakeApp();
+  const feed = newFeed();
+  feed.welcome();
+  feed.board(handover(1));
+  feed.board(look);
+  feed.board(drawing(105_000));
+  // the paper after the look starts from the box's (empty) drawing, like every show after a hide
+  expect(brief(calls)).toEqual([["handover", true, 0], "hide", ["drawing", true, 0]]);
+});

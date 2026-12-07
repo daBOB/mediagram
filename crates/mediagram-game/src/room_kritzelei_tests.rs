@@ -34,6 +34,9 @@ fn a_room_with_a_board_plays_kritzelei_to_the_final_screen() {
     for turn in 1..=4 {
         assert_eq!(stage(&mut r, 4), KritzeleiStage::Handover, "turn {turn}");
         assert!(board_act(&mut r, 3, BoardAct::Ready).is_empty());
+        assert!(matches!(stage(&mut r, 4), KritzeleiStage::Look { .. }), "the drawer reads the word first");
+        now += 5_000.0;
+        r.tick(now);
         let op = DrawOp::Line { color: 0, width: 0, points: vec![10, 20, 30, 40] };
         assert!(board_act(&mut r, 3, BoardAct::Draw { op }).is_empty());
         assert!(board_act(&mut r, 3, BoardAct::Pick { player: Some(if turn % 2 == 1 { 1 } else { 0 }) }).is_empty());
