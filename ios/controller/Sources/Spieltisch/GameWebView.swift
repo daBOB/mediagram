@@ -2,8 +2,9 @@ import ControllerCore
 import SwiftUI
 import WebKit
 
-/// The box's phone page, as a surface to tap and draw on: no zoom, no scrolling or bounce,
-/// and never anywhere but this box. `onFailed` gets the box URL when the page cannot load.
+/// The box's phone page, as a surface to tap and draw on: no zoom and no bounce, and never
+/// anywhere but this box. A screen taller than the phone scrolls, as in the browser and the
+/// Android app; the stick pad stops that itself (`touch-action: none`). `onFailed` gets the box URL when the page cannot load.
 /// On an iPad the page can lay `board`, the native drawing board, over itself.
 struct GameWebView: UIViewRepresentable {
     let url: String
@@ -26,7 +27,6 @@ struct GameWebView: UIViewRepresentable {
         view.navigationDelegate = coordinator
         view.isOpaque = false
         view.backgroundColor = UIColor(red: 0x0F / 255, green: 0x5A / 255, blue: 0x43 / 255, alpha: 1)
-        view.scrollView.isScrollEnabled = false
         view.scrollView.bounces = false
         view.scrollView.minimumZoomScale = 1
         view.scrollView.maximumZoomScale = 1
