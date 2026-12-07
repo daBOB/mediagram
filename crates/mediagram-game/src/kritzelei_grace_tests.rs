@@ -58,3 +58,15 @@ fn the_seconds_start_again_when_the_board_comes_back() {
     tick(&mut g, &mut ps, 105_000.0);
     assert!(matches!(scene(&g, &ps).stage, KritzeleiStage::Reveal { guesser: None, .. }));
 }
+
+#[test]
+fn erraten_tapped_just_after_the_time_ran_out_gets_the_same_five_seconds() {
+    let mut ps = players(3);
+    let mut g = game(&ps);
+    act(&mut g, &mut ps, 0.0, BoardAct::Ready).unwrap();
+    // the clock ran out at 90 000; the tap beats the tick that would have opened the list
+    assert_eq!(act(&mut g, &mut ps, 90_020.0, BoardAct::Guessed), Ok(()));
+    assert_eq!(clock(&g, &ps), Clock { ends_at: Some(95_020.0), left_ms: 5_000.0, total_ms: 5_000.0 });
+    tick(&mut g, &mut ps, 95_020.0);
+    assert!(matches!(scene(&g, &ps).stage, KritzeleiStage::Reveal { guesser: None, .. }));
+}

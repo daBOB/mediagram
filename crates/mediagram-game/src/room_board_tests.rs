@@ -88,8 +88,10 @@ fn a_late_close_of_the_old_board_keeps_the_new_one() {
     let token = token_of(board_hello(&mut r, 1, None));
     start(&mut r);
     board_hello(&mut r, 2, Some(&token));
+    let heard = log.lock().unwrap().presence.clone();
+    assert_eq!(heard.last(), Some(&true), "the takeover ends with the board there");
     r.disconnect(1, 9.0);
-    assert!(!log.lock().unwrap().presence.contains(&false));
+    assert_eq!(log.lock().unwrap().presence, heard, "the late close tells the game nothing");
     assert!(r.board_connected());
 }
 

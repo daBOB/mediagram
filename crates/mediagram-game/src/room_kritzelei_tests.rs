@@ -68,3 +68,27 @@ fn a_normal_game_plays_one_topic_and_a_kids_game_none() {
     assert!(topic_of_started_game(false).is_some_and(|t| crate::kritzelei_topics::TOPICS.iter().any(|(n, _)| *n == t)));
     assert_eq!(topic_of_started_game(true), None);
 }
+
+#[test]
+fn a_board_back_on_a_new_connection_gets_its_seconds_to_say_who_got_it_again() {
+    let mut r = kritzelei_room();
+    hello(&mut r, 1, "Ana", None);
+    hello(&mut r, 2, "Ben", None);
+    let ServerMsg::Welcome { token, .. } = board_hello(&mut r, 3, None) else { panic!("the board was not welcomed") };
+    tv_hello(&mut r, 4);
+    let configure = Action::Configure { game: GameKind::Kritzelei, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only: false };
+    assert!(action(&mut r, 1, configure).is_empty());
+    assert!(action(&mut r, 4, Action::StartGame).is_empty());
+    assert!(board_act(&mut r, 3, BoardAct::Ready).is_empty());
+    r.tick(5_000.0);
+    r.tick(95_001.0);
+    assert!(matches!(stage(&mut r, 4), KritzeleiStage::Picking { .. }), "the time is up");
+    // The tablet's Wi-Fi dropped; it says hello on a new socket before the box noticed the old one was dead.
+    r.connect(5, false);
+    let again = ClientMsg::Hello { role: Role::Board, name: None, token, avatar: None, pad: None };
+    r.handle(5, &serde_json::to_string(&again).unwrap(), 99_000.0);
+    r.tick(100_001.0);
+    assert!(matches!(stage(&mut r, 4), KritzeleiStage::Picking { .. }), "the first five seconds ran out while nobody could tap");
+    r.tick(104_000.0);
+    assert!(matches!(stage(&mut r, 4), KritzeleiStage::Reveal { guesser: None, .. }));
+}

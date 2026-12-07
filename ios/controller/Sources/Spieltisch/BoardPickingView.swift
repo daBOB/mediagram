@@ -14,11 +14,12 @@ struct BoardPickingView: View {
             Text(word).font(BoardFonts.display(34)).tracking(1.4).foregroundColor(BoardColor.ink)
                 .padding(.horizontal, 24).padding(.vertical, 8)
                 .background(BoardColor.card, in: RoundedRectangle(cornerRadius: 10))
-            if !canGoBack {
-                // the time is up: the box closes the list as "Niemand" when these seconds are over
+            if clock.endsAtEpochMs != nil {
+                // the time is up: the box closes the list as "Niemand" when this clock runs out
                 TimelineView(.periodic(from: .now, by: 0.25)) { context in
                     let left = BoardClock.leftMs(clock, nowEpochMs: context.date.timeIntervalSince1970 * 1000)
-                    Text("Noch \(Int((left / 1000).rounded(.up))) Sekunden")
+                    let seconds = Int((left / 1000).rounded(.up))
+                    Text(seconds == 1 ? "Noch 1 Sekunde" : "Noch \(seconds) Sekunden")
                         .font(BoardFonts.text(24)).monospacedDigit().foregroundColor(BoardColor.muted)
                 }
             }

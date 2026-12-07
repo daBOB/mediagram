@@ -128,7 +128,9 @@ impl Game for KritzeleiGame {
             (Stage::Handover, BoardAct::Skip) => self.next_turn(),
             (Stage::Drawing, BoardAct::Guessed) => {
                 self.clock.pause(now);
-                self.stage = Stage::Picking { closes_at: None };
+                // A tap that beats the tick after the time ran out opens the same list the tick would have.
+                let time_up = self.clock.left(now) <= 0.0;
+                self.stage = Stage::Picking { closes_at: time_up.then_some(now + self.cfg.grace_ms) };
             }
             (Stage::Picking { .. }, BoardAct::KeepDrawing) if self.clock.left(now) > 0.0 => {
                 self.clock.start(now);
