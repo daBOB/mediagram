@@ -10,22 +10,6 @@
  {
   "kind": "frage",
   "category": "Videospiele",
-  "text": "Auf welchem Kontinent findet der Großteil des PlayStation-5-Spiels Death Stranding 2: On the Beach statt?",
-  "correct": "Australien",
-  "source": "youtube:xZ-p3voBxB0@08:52",
-  "checked": "2026-12-06"
- },
- {
-  "kind": "frage",
-  "category": "Film & Serien",
-  "text": "Welcher Superheld hatte mit seinem Film im Jahr 2025 (zum Aufnahmezeitpunkt) weltweit das meiste Geld an den Kinokassen eingespielt?",
-  "correct": "Superman",
-  "note": "Time-dependent; as of recording in 2025",
-  "source": "youtube:xZ-p3voBxB0@36:04"
- },
- {
-  "kind": "frage",
-  "category": "Videospiele",
   "text": "Aus welchem Videospiel-Franchise stammen die Waffen Finstertöter, Schwert des großen Fürsten, Golemaxt, Drachenknochenfaust, Priscillas Dolch, Kanalisierer-Dreizack und Mondlicht-Schmetterlingshorn?",
   "correct": "Dark Souls",
   "note": "Host lists some weapons that also appear in Elden Ring; Dark Souls is the stated answer",
@@ -37,28 +21,8 @@
   "category": "Popkultur & Internet",
   "text": "Welcher Streamer hat mit über 20 Millionen aktuell weltweit die meisten Follower auf Twitch?",
   "correct": "Kai Cenat",
-  "source": "youtube:ltX1hVr1avY@29:51"
- },
- {
-  "kind": "frage",
-  "category": "Film & Serien",
-  "text": "Welches ist der einzige englischsprachige Film, der im Jahr 2025 bis dato weltweit über eine Milliarde Dollar eingespielt hat?",
-  "correct": "Lilo & Stitch",
-  "also": [
-   "Lilo und Stitch"
-  ],
-  "source": "youtube:ltX1hVr1avY@31:29"
- },
- {
-  "kind": "frage",
-  "category": "Film & Serien",
-  "text": "Welche langlebige Filmserie wurde 2025 mit dem achten Teil voraussichtlich beendet, der den Untertitel „The Final Reckoning“ trägt?",
-  "correct": "Mission: Impossible",
-  "also": [
-   "Mission Impossible"
-  ],
-  "source": "youtube:ltX1hVr1avY@43:26",
-  "checked": "2026-12-06"
+  "source": "youtube:ltX1hVr1avY@29:51",
+  "checked": "2026-12-07"
  },
  {
   "kind": "frage",
@@ -78,22 +42,6 @@
   "text": "Welcher ikonische Spielzeugbösewicht wird in einem für 2026 geplanten Kinofilm von Jared Leto verkörpert?",
   "correct": "Skeletor",
   "source": "youtube:v7NCZ4sy2Jc@52:00",
-  "checked": "2026-12-06"
- },
- {
-  "kind": "frage",
-  "category": "Popkultur & Internet",
-  "text": "Welcher deutsche Fernsehsender erreichte 2024 beim Gesamtpublikum ab 3 Jahren mit durchschnittlich 15,3 % den insgesamt höchsten Marktanteil?",
-  "correct": "ZDF",
-  "source": "youtube:v7NCZ4sy2Jc@56:01",
-  "checked": "2026-12-06"
- },
- {
-  "kind": "frage",
-  "category": "Film & Serien",
-  "text": "Wie heißt das britische Original, auf dem die deutsche Serie Stromberg basiert?",
-  "correct": "The Office",
-  "source": "youtube:v7NCZ4sy2Jc@58:50",
   "checked": "2026-12-06"
  }
 ]
