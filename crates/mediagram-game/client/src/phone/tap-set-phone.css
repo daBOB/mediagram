@@ -7,7 +7,7 @@
 .ts-count { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.98rem; margin-top: 8px; font-variant-numeric: tabular-nums; }
 
 /* long German words break with a hyphen rather than leave their card */
-.ts-now, .ts-push button, .ts-item { hyphens: auto; overflow-wrap: anywhere; }
+.ts-now, .ts-push button, .ts-item { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
 .ts-now {
   margin: auto 0; min-height: 190px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px;
   background: var(--card); color: var(--ink); border-radius: 20px; box-shadow: 0 7px 0 var(--card-edge);

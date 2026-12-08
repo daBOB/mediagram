@@ -6,9 +6,13 @@ export function clockText(leftMs: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-/** Whether a tap may go out: not while the answer to this step is still on its way. */
-export function mayTap(step: number, sentStep: number | null): boolean {
-  return sentStep === null || step > sentStep;
+/**
+ * Whether a tap may go out from `screen`: not while the tap sent from this very screen is still on
+ * its way. Every screen the host sends is a new one, also the same step again after a reconnect
+ * that lost the tap, so the keys never stay dead.
+ */
+export function mayTap<Screen extends object>(screen: Screen, sentFrom: Screen | null): boolean {
+  return screen !== sentFrom;
 }
 
 /** The share of the play time left, from 1 down to 0, for the time bar. */

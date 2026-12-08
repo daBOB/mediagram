@@ -28,16 +28,16 @@ export function PhoneTapSet({ phone, conn }: { phone: TapSetPhone; conn: Connect
 
 function OpenSet({ phone, conn }: { phone: Open; conn: Connection }) {
   const now = useServerNow(conn);
-  // The step whose tap is on its way: the keys rest until the host has answered it,
+  // The screen whose tap is on its way: the keys rest until the host has sent the next one,
   // so a second quick tap places nothing the player has not seen.
-  const [sent, setSent] = useState<number | null>(null);
+  const [sentFrom, setSentFrom] = useState<Open | null>(null);
   const left = phone.closes_at - now;
-  const live = left > 0 && mayTap(phone.step, sent);
+  const live = left > 0 && mayTap(phone, sentFrom);
   // One long topic sets both keys smaller, so the pair stays even.
   const smallKeys = phone.view === "topics" && phone.topics.some((topic) => hasLongWord(topic, KEY_WORD));
   const tap = (pick: number) => {
     if (!live) return;
-    setSent(phone.step);
+    setSentFrom(phone);
     conn.send({ t: "action", action: { t: "set_tap", step: phone.step, pick } });
   };
 
@@ -49,14 +49,17 @@ function OpenSet({ phone, conn }: { phone: Open; conn: Connection }) {
         <div className="meter-fill" style={{ transform: `scaleX(${shareLeft(now, phone.opens_at, phone.closes_at)})` }} />
       </div>
       <p className="ts-count">
-        <span aria-live="polite">
+        <span aria-live={phone.view === "order" ? "polite" : undefined}>
           {phone.view === "topics" ? phone.step + 1 : phone.step} von {phone.of}
         </span>
         <span>{clockText(left)}</span>
       </p>
       {phone.view === "topics" ? (
         <>
-          <p className={`ts-now${hasLongWord(phone.name, CARD_WORD) ? " is-long" : ""}`}>{phone.name}</p>
+          {/* read out as it changes: the next name is what a player who cannot see the card needs */}
+          <p className={`ts-now${hasLongWord(phone.name, CARD_WORD) ? " is-long" : ""}`} aria-live="polite">
+            {phone.name}
+          </p>
           <div className="ts-push">
             {phone.topics.map((topic, pick) => (
               <button

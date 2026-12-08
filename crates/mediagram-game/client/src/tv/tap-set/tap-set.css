@@ -20,7 +20,7 @@
 .tts-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4vw; width: 100%; margin-top: 2vh; }
 .tts-topic { display: flex; flex-direction: column; gap: 2.2vh; min-width: 0; }
 /* while the phones play, the two topics stand as tall as the phone's two keys read */
-.tts-topic h2 { margin: 0; padding: 9vh 2vw; border-radius: 3vh; color: #fff; font: 800 7vh/1.05 var(--display); text-align: center; hyphens: auto; overflow-wrap: anywhere; }
+.tts-topic h2 { margin: 0; padding: 9vh 2vw; border-radius: 3vh; color: #fff; font: 800 7vh/1.05 var(--display); text-align: center; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
 .is-solved .tts-topic h2 { padding: 2.2vh 2vw; font-size: 4.6vh; }
 .is-scoring .tts-topic h2 { font-size: 3.8vh; }
 .tts-topic.is-left h2 { background: var(--blue); box-shadow: 0 1vh 0 var(--blue-edge); }

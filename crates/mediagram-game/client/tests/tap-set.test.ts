@@ -6,8 +6,12 @@ test("the clock counts whole seconds down", () => {
   expect([28_000, 27_001, 90_000, 0, -5].map(clockText)).toEqual(["0:28", "0:28", "1:30", "0:00", "0:00"]);
 });
 
-test("no second tap goes out while the first is on its way", () => {
-  expect([mayTap(3, null), mayTap(3, 3), mayTap(4, 3)]).toEqual([true, false, true]);
+test("no second tap goes out while the first is on its way, and every fresh screen re-arms the keys", () => {
+  const screen = { step: 3 };
+  const next = { step: 4 };
+  // the host sends the same step again after a reconnect: the tap was lost, the keys must work
+  const again = { step: 3 };
+  expect([mayTap(screen, null), mayTap(screen, screen), mayTap(next, screen), mayTap(again, screen)]).toEqual([true, false, true, true]);
 });
 
 test("the time bar runs from full to empty and stays inside", () => {
