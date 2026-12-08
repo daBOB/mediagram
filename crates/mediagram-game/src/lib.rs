@@ -47,6 +47,7 @@ mod protocol_dreifelder;
 mod protocol_client;
 mod protocol_kopfnuss;
 mod protocol_pad;
+mod protocol_phone;
 #[cfg(test)]
 mod protocol_pad_tests;
 mod protocol_kritzelei;
