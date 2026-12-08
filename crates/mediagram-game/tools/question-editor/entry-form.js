@@ -1,5 +1,6 @@
-// The form for one pack entry: every field of its own shape, then the editorial
-// note, the "geprüft" mark and delete. Edits change `e` in place.
+// The form for one pack entry: every field of its own shape (a tap set as one unit, see
+// set-form.js), then the editorial note, the "geprüft" mark and delete. Edits change `e` in place.
+import { setFields } from "/set-form.js";
 
 // Fields the generic loop leaves to their own controls below.
 export const EDITORIAL = ["note", "checked", "image", "image_source"];
@@ -22,7 +23,9 @@ const today = () => new Date().toLocaleDateString("sv-SE");
 export function entryForm(e, changed, remove, { images = false } = {}) {
   const f = document.createElement("form");
   f.onsubmit = (ev) => ev.preventDefault();
-  for (const [k, v] of Object.entries(e)) if (!EDITORIAL.includes(k)) f.append(field(e, k, v, changed));
+  const set = setFields(e, changed);
+  if (set) f.append(...set);
+  else for (const [k, v] of Object.entries(e)) if (!EDITORIAL.includes(k)) f.append(field(e, k, v, changed));
   if (images) f.append(picture(e, changed));
   f.append(field(e, "note", e.note ?? "", changed, "Notiz (für die Redaktion, kein Spiel zeigt sie)"));
   const actions = document.createElement("div");
