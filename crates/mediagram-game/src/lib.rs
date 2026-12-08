@@ -140,6 +140,8 @@ mod letztes_wort_config;
 mod letztes_wort_rules;
 mod letztes_wort_views;
 mod protocol_letztes_wort;
+mod tap_set;
+mod tap_set_config;
 mod tap_set_rules;
 mod protocol_nachtwache;
 
