@@ -33,6 +33,8 @@ function OpenSet({ phone, conn }: { phone: Open; conn: Connection }) {
   const [sent, setSent] = useState<number | null>(null);
   const left = phone.closes_at - now;
   const live = left > 0 && mayTap(phone.step, sent);
+  // One long topic sets both keys smaller, so the pair stays even.
+  const smallKeys = phone.view === "topics" && phone.topics.some((topic) => hasLongWord(topic, KEY_WORD));
   const tap = (pick: number) => {
     if (!live) return;
     setSent(phone.step);
@@ -59,7 +61,7 @@ function OpenSet({ phone, conn }: { phone: Open; conn: Connection }) {
             {phone.topics.map((topic, pick) => (
               <button
                 key={pick}
-                className={`${pick === 0 ? "ts-left" : "ts-right"}${hasLongWord(topic, KEY_WORD) ? " is-long" : ""}`}
+                className={`${pick === 0 ? "ts-left" : "ts-right"}${smallKeys ? " is-long" : ""}`}
                 disabled={!live}
                 onClick={() => tap(pick)}
               >

@@ -19,7 +19,8 @@
 
 .tts-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4vw; width: 100%; margin-top: 2vh; }
 .tts-topic { display: flex; flex-direction: column; gap: 2.2vh; min-width: 0; }
-.tts-topic h2 { margin: 0; padding: 4vh 2vw; border-radius: 3vh; color: #fff; font: 800 7vh/1.05 var(--display); text-align: center; hyphens: auto; overflow-wrap: anywhere; }
+/* while the phones play, the two topics stand as tall as the phone's two keys read */
+.tts-topic h2 { margin: 0; padding: 9vh 2vw; border-radius: 3vh; color: #fff; font: 800 7vh/1.05 var(--display); text-align: center; hyphens: auto; overflow-wrap: anywhere; }
 .is-solved .tts-topic h2 { padding: 2.2vh 2vw; font-size: 4.6vh; }
 .is-scoring .tts-topic h2 { font-size: 3.8vh; }
 .tts-topic.is-left h2 { background: var(--blue); box-shadow: 0 1vh 0 var(--blue-edge); }
@@ -35,7 +36,8 @@
 .tts-order span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .tts-order i { flex: none; font-style: normal; color: #6b6253; font-variant-numeric: tabular-nums; }
 
-.tts-players { list-style: none; padding: 0; margin: auto 0 2vh; display: flex; flex-wrap: wrap; justify-content: center; gap: 3vh 2.4vw; }
+/* who is done is what the TV is for while the phones play: the players stand in the middle of what is left */
+.tts-players { list-style: none; padding: 0; margin: auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 3vh 2.4vw; }
 .tts-players li { display: grid; justify-items: center; gap: 0.9vh; font: 700 2.7vh var(--body); position: relative; }
 .tts-players .is-waiting .token { opacity: 0.38; filter: grayscale(0.7); }
 .tts-players .is-done::after {
