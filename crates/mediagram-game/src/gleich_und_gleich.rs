@@ -5,10 +5,26 @@ use std::sync::LazyLock;
 
 use serde::Deserialize;
 
-use crate::tap_set_draw::PackSet;
+use crate::catalogue::{CatalogueEntry, Kids, Need, Seats};
+use crate::factory::Night;
+use crate::game::{Game, GameCtx};
+use crate::host::ROOM_CAP;
+use crate::protocol::LobbySettings;
+use crate::tap_set_draw::{PackSet, start_from};
 use crate::tap_set_rules::{Body, Task};
 
 pub(crate) const NAME: &str = "Gleich und Gleich";
+
+pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
+    // Everyone solves the set for themselves, so one player can play alone.
+    name: NAME, seats: Seats::Range(1, ROOM_CAP), timed: true, sized: true,
+    // The pack marks the sets children can solve; kids mode draws only those.
+    kids: Kids::Plays, board: false, pads: false, needs: Need::Nothing, start,
+};
+
+fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
+    start_from(&SETS, night, ctx, settings)
+}
 
 /// One set as written in `questions/gleich-und-gleich.json`.
 #[derive(Debug, Deserialize)]

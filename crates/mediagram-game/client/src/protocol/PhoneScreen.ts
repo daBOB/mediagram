@@ -14,6 +14,7 @@ import type { OutcomeKey } from "./OutcomeKey";
 import type { PadKind } from "./PadKind";
 import type { PriceKeypad } from "./PriceKeypad";
 import type { SheetLine } from "./SheetLine";
+import type { TapSetPhone } from "./TapSetPhone";
 import type { Tone } from "./Tone";
 import type { Trick } from "./Trick";
 
@@ -57,4 +58,4 @@ keys: Array<OutcomeKey>,
 /**
  * The running score under the result; off where a game scores only at the end.
  */
-show_score: boolean, } | { "kind": "cards", desk: CardDesk, } | { "kind": "fluechtig", phone: FluechtigPhone, } | { "kind": "price", keypad: PriceKeypad, } | { "kind": "letztes_wort", phone: LetztesWortPhone, } | { "kind": "nachtwache", phone: NachtwachePhone, } | { "kind": "final", rank: number, of: number, score: number, can_restart: boolean, };
+show_score: boolean, } | { "kind": "cards", desk: CardDesk, } | { "kind": "fluechtig", phone: FluechtigPhone, } | { "kind": "price", keypad: PriceKeypad, } | { "kind": "letztes_wort", phone: LetztesWortPhone, } | { "kind": "tap_set", phone: TapSetPhone, } | { "kind": "nachtwache", phone: NachtwachePhone, } | { "kind": "final", rank: number, of: number, score: number, can_restart: boolean, };

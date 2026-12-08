@@ -10,6 +10,7 @@ import { OutcomeScreen } from "./OutcomeScreen";
 import { PhoneFluechtig } from "./PhoneFluechtig";
 import { PhoneLobby } from "./PhoneLobby";
 import { PhoneLetztesWort } from "./PhoneLetztesWort";
+import { PhoneTapSet } from "./PhoneTapSet";
 import { PhoneNachtwache } from "./PhoneNachtwache";
 import { PhonePriceKeypad } from "./PhonePriceKeypad";
 import { PhoneSheet } from "./PhoneSheet";
@@ -176,6 +177,9 @@ function Screen({ view, conn, onBecomeBoard }: { view: PhoneView; conn: Connecti
       return <PhonePriceKeypad key={screen.keypad.opens_at} keypad={screen.keypad} conn={conn} />;
     case "letztes_wort":
       return <PhoneLetztesWort phone={screen.phone} conn={conn} />;
+    case "tap_set":
+      // keyed by the set, so the next one starts with no tap on its way
+      return <PhoneTapSet key={screen.phone.view === "wait" ? "wait" : screen.phone.opens_at} phone={screen.phone} conn={conn} />;
     case "nachtwache":
       return <PhoneNachtwache phone={screen.phone} conn={conn} />;
     case "pad":

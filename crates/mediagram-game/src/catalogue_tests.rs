@@ -33,3 +33,11 @@ fn preisfrage_plays_alone_or_with_a_full_room() {
 fn kritzelei_is_listed_for_two_to_eight() {
     assert_eq!(GameEntry::of(GameKind::Kritzelei), GameEntry { kind: GameKind::Kritzelei, name: "Kritzelei".into(), min: 2, max: 8, timed: true, sized: true });
 }
+
+#[test]
+fn the_phone_rounds_play_alone_or_with_a_full_room() {
+    for (kind, name) in [(GameKind::GleichUndGleich, "Gleich und Gleich"), (GameKind::DerReiheNach, "Der Reihe nach")] {
+        let e = CATALOGUE.iter().find(|e| e.kind == kind).unwrap();
+        assert_eq!((e.name.as_ref(), e.min, e.max, e.timed, e.sized), (name, 1, ROOM_CAP, true, true));
+    }
+}

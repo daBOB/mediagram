@@ -189,6 +189,10 @@ pub enum PhoneScreen {
     LetztesWort {
         phone: LetztesWortPhone,
     },
+    /// Gleich und Gleich or Der Reihe nach: one name with a key per topic, or five items to tap in order.
+    TapSet {
+        phone: TapSetPhone,
+    },
     /// Nachtwache: private 6-color key rack, adaptive Time cards & Host obedience.
     Nachtwache { phone: Box<NachtwachePhone> },
     Final {

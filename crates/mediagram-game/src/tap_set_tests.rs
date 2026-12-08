@@ -2,6 +2,8 @@ use rand::SeedableRng;
 use rand::rngs::StdRng;
 
 use super::*;
+use crate::game::{Game, GameCtx};
+use crate::protocol::Action;
 use crate::protocol::{GameLength, GameSpeed};
 use crate::tap_set_rules::Body;
 use crate::tap_set_rules::tests::{order, topics};
@@ -210,4 +212,16 @@ fn length_gives_three_five_or_eight_sets_and_tempo_stretches_only_the_play_time(
     assert_eq!([GameLength::Short, GameLength::Normal, GameLength::Long].map(|l| cfg().sized(l).sets), [3, 5, 8]);
     assert_eq!([GameSpeed::Relaxed, GameSpeed::Normal, GameSpeed::Speedrun].map(|s| cfg().at(s).play_ms), [90_000.0, 45_000.0, 22_500.0]);
     assert_eq!(cfg().at(GameSpeed::Relaxed).announce_ms, 4_000.0);
+}
+
+#[test]
+fn the_game_takes_set_taps_and_ranks_by_points_at_the_end() {
+    let mut t = Table::new(2);
+    t.at(4_000.0);
+    let mut ctx = GameCtx { now: t.now, players: &mut t.players };
+    assert_eq!(t.game.on_action(&mut ctx, 1, &Action::SetTap { step: 0, pick: 0 }), Ok(()));
+    assert_eq!(t.game.on_action(&mut ctx, 1, &Action::Choose { index: 0, at: 0.0 }), Err(ActionError::Ignored));
+    assert!(t.game.ranking(&t.players).is_none());
+    t.play_out();
+    assert_eq!(t.game.ranking(&t.players).map(|r| r.places.len()), Some(2));
 }

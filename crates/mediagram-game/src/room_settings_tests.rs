@@ -1,5 +1,6 @@
 use crate::catalogue::CATALOGUE;
 use crate::protocol::{Action, GameKind, GameLength, GameSpeed, LobbySettings, PhoneScreen, QuizMode, ServerMsg, TvScene, TvView};
+use crate::protocol::{TapSetPhone, TapSetScene, TapSetStage};
 use crate::room::tests::{Idle, action, cfg, decode, hello, room, room_with};
 use crate::room::{ConnId, Outbox, Room, RoomConfig};
 use crate::room_settings::Readiness;
@@ -343,4 +344,38 @@ fn a_kids_quiz_needs_a_kids_film_question_for_every_round_of_its_length() {
     let ServerMsg::Error { message, .. } = decode(&out[0].1) else { panic!("expected an error") };
     assert_eq!(message, "Nicht genug Kinderfilme für ein Quiz dieser Dauer.");
     assert!(!r.in_game());
+}
+
+/// One player starts `game` from the lobby; what the TV shows then.
+fn tap_set_started(game: GameKind, kids_only: bool) -> (Room, TapSetScene) {
+    // The games as a real night builds them, not the idle stand-in of `room`.
+    let games = crate::factory::game_factory(Arc::new(crate::titles::TitlePool::new(vec![], false)), Arc::new(Vec::new()), None, Arc::default(), None);
+    let mut r = Room::new(cfg(8), games);
+    r.connect(9, true);
+    r.handle(9, r#"{"t":"hello","role":"tv","name":null,"token":null}"#, 0.0);
+    hello(&mut r, 1, "Ana", None);
+    configure(&mut r, 1, game, QuizMode::Mixed, kids_only);
+    action(&mut r, 1, Action::StartGame);
+    let Some(ServerMsg::Tv { view: TvView { scene: TvScene::TapSet { scene }, .. } }) = r.view_for(9, 0.0) else { panic!("{game:?} did not start") };
+    (r, scene)
+}
+
+#[test]
+fn each_phone_round_opens_with_its_announce_on_the_tv() {
+    for (game, name) in [(GameKind::GleichUndGleich, "Gleich und Gleich"), (GameKind::DerReiheNach, "Der Reihe nach")] {
+        let (mut r, scene) = tap_set_started(game, false);
+        assert_eq!((scene.title.as_str(), scene.round, scene.rounds), (name, 1, 5));
+        assert!(matches!(scene.stage, TapSetStage::Announce { .. }), "{:?}", scene.stage);
+        assert!(matches!(lobby_of(&mut r, 1), PhoneScreen::TapSet { phone: TapSetPhone::Wait { .. } }));
+    }
+}
+
+#[test]
+fn gleich_und_gleich_in_kids_mode_opens_with_a_marked_set() {
+    // Often enough that an unmarked set would show up if kids mode let one through.
+    for _ in 0..12 {
+        let (_, scene) = tap_set_started(GameKind::GleichUndGleich, true);
+        let topics = scene.topics.expect("two topics");
+        assert!(crate::gleich_und_gleich::SETS.iter().any(|set| set.kids && set.topics == topics), "{topics:?} is not marked for kids");
+    }
 }

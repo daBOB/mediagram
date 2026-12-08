@@ -6,8 +6,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use rand::rngs::StdRng;
 
-use crate::game::ActionError;
-use crate::protocol::{PlayerId, ServerTime};
+use crate::game::{ActionError, Game, GameCtx, ViewCtx};
+use crate::protocol::{Action, PhoneScreen, PlayerId, Ranking, ServerTime, TvScene};
 use crate::room_seats::Player;
 pub use crate::tap_set_config::TapSetConfig;
 use crate::tap_set_rules::{Sheet, Task, accepts, deal, points, right};
@@ -147,6 +147,29 @@ impl TapSetGame {
         }
         let wait = if shown + 1 == self.rows.len() { self.cfg.scores_hold_ms } else { self.cfg.score_step_ms };
         self.stage = Stage::Scores { shown: shown + 1, next_at: now + wait };
+    }
+}
+
+impl Game for TapSetGame {
+    fn on_action(&mut self, _ctx: &mut GameCtx, player: PlayerId, action: &Action) -> Result<(), ActionError> {
+        let Action::SetTap { step, pick } = *action else { return Err(ActionError::Ignored) };
+        self.tap(player, step, pick)
+    }
+
+    fn on_tick(&mut self, ctx: &mut GameCtx) {
+        self.tick(ctx.players, ctx.now);
+    }
+
+    fn phone_screen(&self, _view: &ViewCtx, player: PlayerId) -> PhoneScreen {
+        PhoneScreen::TapSet { phone: self.phone(player) }
+    }
+
+    fn tv_scene(&self, _view: &ViewCtx) -> TvScene {
+        TvScene::TapSet { scene: self.scene() }
+    }
+
+    fn ranking(&self, players: &[Player]) -> Option<Ranking> {
+        (self.stage == Stage::Final).then(|| Ranking::by_score(players))
     }
 }
 

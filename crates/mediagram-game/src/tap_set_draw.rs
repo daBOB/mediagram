@@ -3,9 +3,14 @@
 
 use std::collections::HashSet;
 
-use rand::Rng;
+use rand::rngs::StdRng;
 use rand::seq::SliceRandom;
+use rand::{Rng, SeedableRng};
 
+use crate::factory::Night;
+use crate::game::{Game, GameCtx};
+use crate::protocol::LobbySettings;
+use crate::tap_set::{TapSetConfig, TapSetGame};
 use crate::tap_set_rules::Task;
 
 /// One set as a pack file holds it.
@@ -41,6 +46,14 @@ pub(crate) fn draw<'a, S: PackSet>(pack: &'a [S], count: usize, kids_only: bool,
         }
     }
     picked
+}
+
+/// A game of `pack` at the lobby's tempo and length; its sets count as played tonight.
+pub(crate) fn start_from<S: PackSet>(pack: &[S], night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
+    let cfg = TapSetConfig::default().at(settings.speed).sized(settings.length);
+    let mut rng = StdRng::from_os_rng();
+    let tasks = draw(pack, cfg.sets, settings.kids_only, &mut rng, &mut night.history()).into_iter().map(PackSet::task).collect();
+    Box::new(TapSetGame::new(cfg, tasks, ctx.players, ctx.now, rng))
 }
 
 #[cfg(test)]

@@ -43,6 +43,10 @@ pub enum GameKind {
     Nachtwache,
     /// Spielwiese: minigames with the phone as a motion controller.
     Spielwiese,
+    /// Gleich und Gleich: two topics on the TV, every phone puts eight names under one of them.
+    GleichUndGleich,
+    /// Der Reihe nach: every phone taps five events, or the parts of a sentence, in the right order.
+    DerReiheNach,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
