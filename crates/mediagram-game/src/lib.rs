@@ -47,6 +47,7 @@ mod protocol_dreifelder;
 mod protocol_client;
 mod protocol_kopfnuss;
 mod protocol_pad;
+mod protocol_phone;
 #[cfg(test)]
 mod protocol_pad_tests;
 mod protocol_kritzelei;
@@ -140,6 +141,14 @@ mod letztes_wort_config;
 mod letztes_wort_rules;
 mod letztes_wort_views;
 mod protocol_letztes_wort;
+mod der_reihe_nach;
+mod gleich_und_gleich;
+mod tap_set;
+mod tap_set_config;
+mod tap_set_draw;
+mod tap_set_rules;
+mod tap_set_views;
+mod protocol_tap_set;
 mod protocol_nachtwache;
 
 pub use game::{ActionError, Game, GameCtx, GameFactory, ViewCtx};

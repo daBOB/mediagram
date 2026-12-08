@@ -56,6 +56,12 @@
   .picture { display: grid; gap: 10px; }
   .picture img { max-width: 360px; max-height: 270px; border-radius: 6px; border: 1px solid var(--line); }
   .check { display: flex; gap: 6px; align-items: center; color: var(--ink); font-size: 14px; }
+  .check input { width: auto; }
+  .set-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .set-cols > div, .set-order { display: grid; gap: 8px; align-content: start; }
+  .set-sum { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  .set-row { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 7em; gap: 8px; align-items: center; color: var(--muted); }
+  .set-row input { width: 100%; color: var(--ink); }
   pre#output { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 12px; max-height: 40vh; overflow: auto; }
   pre#output:empty { display: none; }
 </style>

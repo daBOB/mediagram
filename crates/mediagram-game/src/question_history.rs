@@ -7,7 +7,8 @@
 //! question is.
 //!
 //! A key is what a game marks: a general question's text, `lw:` + a Letztes
-//! Wort prompt, `spruch:` + a proverb's start, `land:` + a country code,
+//! Wort prompt, `spruch:` + a proverb's start, `land:` + a country code, `gug:` + a
+//! Gleich und Gleich set's two topics, `drn:` + a Der Reihe nach set's items,
 //! `still:`/`year:`/`director:`/`cast:`/`ensemble:`/`poster:` + a title key.
 //!
 //! The file counts draws, not questions shown: a Kopfnuss finale deck counts

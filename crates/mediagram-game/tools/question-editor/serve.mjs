@@ -13,7 +13,7 @@ const HOST = process.env.SPIELTISCH_URL ?? "http://192.168.0.44:8080";
 const PORT = Number(process.env.PORT ?? 8791);
 const REPO = join(import.meta.dir, "../../../..");
 // The tests that hold the packs to the games' rules; fakten and Sag's doch einfach have none.
-const CHECKS = ["general::", "letztes_wort_config::", "spruchreif::"];
+const CHECKS = ["general::", "letztes_wort_config::", "spruchreif::", "gleich_und_gleich::", "der_reihe_nach::"];
 
 const json = (body, status = 200) => Response.json(body, { status });
 const hashOf = (text) => Bun.hash(text).toString(16);
@@ -97,7 +97,7 @@ Bun.serve({
     const { pathname } = new URL(req.url);
     try {
       if (pathname === "/") return page("index.html", "text/html; charset=utf-8");
-      if (["/editor.js", "/entry-form.js", "/preview.js"].includes(pathname)) return page(pathname.slice(1), "text/javascript; charset=utf-8");
+      if (["/editor.js", "/entry-form.js", "/set-form.js", "/preview.js"].includes(pathname)) return page(pathname.slice(1), "text/javascript; charset=utf-8");
       if (pathname === "/api/packs" && req.method === "GET") return json(await readPacks());
       if (pathname.startsWith("/api/packs/") && req.method === "PUT") return await savePack(decodeURIComponent(pathname.slice(11)), req);
       if (pathname === "/api/history") return await history();

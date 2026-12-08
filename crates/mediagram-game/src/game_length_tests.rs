@@ -10,6 +10,7 @@ use crate::preisfrage_config::PreisfrageConfig;
 use crate::quiz_config::QuizConfig;
 use crate::zuendstoff_config::ZuendstoffConfig;
 use crate::letztes_wort_config::LetztesWortConfig;
+use crate::tap_set_config::TapSetConfig;
 
 #[test]
 fn short_halves_and_long_adds_half_rounding_up() {
@@ -38,6 +39,7 @@ fn counts(length: GameLength) -> Vec<usize> {
         allee.max_rounds as usize,
         spruchreif_config().sized(length).rounds,
         LetztesWortConfig::default().sized(length).laps,
+        TapSetConfig::default().sized(length).sets,
     ]
 }
 

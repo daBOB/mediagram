@@ -10,15 +10,19 @@ let history = {};
 
 const pack = () => packs[current];
 const date = (ms) => new Date(ms).toLocaleDateString("de-DE");
-const groupOf = (e) => e.type ?? e.category ?? (e.lang ? `${e.lang} · Stufe ${e.tier}` : "");
+// The two kinds of a Der Reihe nach set, as the group list names them.
+const SET_KINDS = { events: "Ereignisse", sentence: "Satz" };
+const groupOf = (e) => e.type ?? e.category ?? (e.lang ? `${e.lang} · Stufe ${e.tier}` : SET_KINDS[e.kind] ?? "");
 const titleOf = (e) =>
   // A picture question's text is the same for its whole category, so its answer tells the cards apart.
-  [e.id, e.text ?? e.q ?? (e.start ? `${e.start} … ${e.end}` : null) ?? e.answer ?? e.correct ?? e.category ?? e.groups?.map((g) => g.link).join(" · "), e.kind === "bild" ? e.correct : null]
+  [e.id, e.text ?? e.q ?? (e.start ? `${e.start} … ${e.end}` : null) ?? e.answer ?? e.correct ?? e.category ?? e.groups?.map((g) => g.link).join(" · ") ?? e.topics?.join(" / ") ?? (SET_KINDS[e.kind] ? e.items?.join(" › ") : null), e.kind === "bild" ? e.correct : null]
     .filter(Boolean).join(" · ") || "(leer)";
 // Usage is known only for packs a game tracks, and only while the host's history could be read.
 const tracked = () => Boolean(pack().key && history.byKey);
 // How often the host asked this entry, looked up by the key its game marks; `null` when unknown.
-const usageOf = (e) => (tracked() ? history.byKey[pack().key.prefix + e[pack().key.field]] ?? { count: 0, last: 0 } : null);
+// A set's key field is a list, joined with "|" as its game does.
+const keyOf = (e) => pack().key.prefix + [e[pack().key.field]].flat().join("|");
+const usageOf = (e) => (tracked() ? history.byKey[keyOf(e)] ?? { count: 0, last: 0 } : null);
 
 function setStatus(html) {
   $("status").innerHTML = html;
@@ -61,7 +65,7 @@ function visible() {
 function metaOf(e) {
   const used = usageOf(e);
   const usage = !used ? "" : used.count ? `${used.count}× verwendet · zuletzt ${date(used.last)}` : "nie verwendet";
-  return [escape(groupOf(e)), usage, e.checked ? `<span class="ok">✓ geprüft ${escape(e.checked.split("-").reverse().join("."))}</span>` : "", e.note ? `<span class="warn">Notiz: ${escape(e.note)}</span>` : "", e.image ? "🖼 mit Bild" : ""]
+  return [escape(groupOf(e)), usage, e.checked ? `<span class="ok">✓ geprüft ${escape(e.checked.split("-").reverse().join("."))}</span>` : "", e.note ? `<span class="warn">Notiz: ${escape(e.note)}</span>` : "", e.image ? "🖼 mit Bild" : "", e.kids === true ? "für Kinder" : ""]
     .filter(Boolean).map((m) => `<span>${m}</span>`).join("");
 }
 
@@ -116,6 +120,9 @@ function add() {
   // A puzzle's type, a proverb's language and an Outquizzed entry's kind decide its shape; the category only when one is chosen.
   for (const k of ["lang", "type", "kind"]) if (k in like) fresh[k] = like[k];
   if (group && "category" in like) fresh.category = like.category;
+  // A new set starts unmarked and without years, so nothing of the copied set passes for its own.
+  if ("kids" in fresh) fresh.kids = false;
+  if (Array.isArray(fresh.years)) fresh.years = fresh.years.map(() => 0);
   entries.splice(entries.indexOf(like) + 1, 0, fresh);
   $("q").value = ""; $("filter").value = "";
   markDirty(); render();
