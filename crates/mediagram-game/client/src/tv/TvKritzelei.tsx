@@ -16,19 +16,21 @@ export function TvKritzelei({ scene, players, conn, ink }: Props) {
 
   const drawer = players.find((p) => p.id === scene.drawer);
   const name = drawer?.name ?? "?";
-  const clock = stage.stage === "drawing" || stage.stage === "picking" ? stage.clock : null;
+  const clock = stage.stage === "look" || stage.stage === "drawing" || stage.stage === "picking" ? stage.clock : null;
+  // the tablet is with the drawer, who has not drawn a line yet
+  const upNext = stage.stage === "handover" || stage.stage === "look";
   const left = clock ? (clock.ends_at === null ? clock.left_ms : Math.max(0, clock.ends_at - now)) : 0;
   const share = clock && clock.total_ms > 0 ? Math.min(1, left / clock.total_ms) : 0;
 
   const hint =
-    stage.stage === "handover" ? "zeichnet gleich" : stage.stage === "drawing" ? "Ruft laut, was ihr seht!" : stage.stage === "picking" ? "Wer hat's erraten?" : "";
+    stage.stage === "handover" ? "zeichnet gleich" : stage.stage === "look" ? "Gleich geht's los" : stage.stage === "drawing" ? "Ruft laut, was ihr seht!" : stage.stage === "picking" ? "Wer hat's erraten?" : "";
   const guesser = stage.stage === "reveal" ? players.find((p) => p.id === stage.guesser) : undefined;
 
   return (
     <section className="tv-kz">
       <aside className="kz-left">
         {drawer && <Token player={drawer} size="lg" />}
-        <p className="kz-name">{stage.stage === "handover" ? `${name} ist dran` : name}</p>
+        <p className="kz-name">{upNext ? `${name} ist dran` : name}</p>
         {clock && (
           <span className="kz-clock" style={{ background: `conic-gradient(var(--yellow) 0 ${share * 100}%, rgba(255,255,255,.12) 0)` }}>
             <b>{Math.ceil(left / 1000)}</b>

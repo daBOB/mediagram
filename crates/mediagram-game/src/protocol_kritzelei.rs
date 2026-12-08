@@ -26,6 +26,8 @@ pub struct KritzeleiScene {
 pub enum KritzeleiStage {
     /// The iPad goes to the drawer; the word stays hidden on it until they take the turn.
     Handover,
+    /// The drawer reads the word on the board; `clock` counts down to the drawing.
+    Look { clock: Clock },
     Drawing { clock: Clock },
     /// The drawer is picking who got it; the clock stands.
     Picking { clock: Clock },

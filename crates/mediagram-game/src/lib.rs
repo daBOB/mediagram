@@ -86,6 +86,7 @@ mod kritzelei_clock;
 mod kritzelei_config;
 mod kritzelei_draw;
 mod kritzelei_rules;
+mod kritzelei_turn;
 mod kritzelei_topics;
 mod kritzelei_views;
 mod kritzelei_words;

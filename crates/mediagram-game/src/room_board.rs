@@ -34,6 +34,10 @@ impl Room {
         c.drawn = None;
         c.last_view = None;
         if let Some(g) = self.game.as_mut() {
+            // Taking the seat from a connection the box still held: the board was away without the box hearing it.
+            if old.is_some() {
+                g.on_board_presence(now, false);
+            }
             g.on_board_presence(now, true);
         }
         ServerMsg::Welcome { player: None, token: Some(token), now }

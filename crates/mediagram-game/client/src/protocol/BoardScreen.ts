@@ -2,4 +2,4 @@
 import type { BoardPlayer } from "./BoardPlayer";
 import type { Clock } from "./Clock";
 
-export type BoardScreen = { "kind": "wait", title: string, text: string | null, can_leave: boolean, } | { "kind": "handover", turn: number, drawer: BoardPlayer, } | { "kind": "drawing", turn: number, drawer: BoardPlayer, word: string, clock: Clock, } | { "kind": "picking", turn: number, drawer: BoardPlayer, word: string, clock: Clock, guessers: Array<BoardPlayer>, can_go_back: boolean, };
+export type BoardScreen = { "kind": "wait", title: string, text: string | null, can_leave: boolean, } | { "kind": "handover", turn: number, drawer: BoardPlayer, } | { "kind": "look", turn: number, drawer: BoardPlayer, word: string, clock: Clock, } | { "kind": "drawing", turn: number, drawer: BoardPlayer, word: string, clock: Clock, } | { "kind": "picking", turn: number, drawer: BoardPlayer, word: string, clock: Clock, guessers: Array<BoardPlayer>, can_go_back: boolean, };

@@ -67,7 +67,7 @@ fn time_up_opens_the_list_for_good() {
     tick(&mut g, &mut ps, 89_999.0);
     assert!(matches!(scene(&g, &ps).stage, KritzeleiStage::Drawing { .. }));
     tick(&mut g, &mut ps, 90_001.0);
-    assert_eq!(clock(&g, &ps), Clock { ends_at: None, left_ms: 0.0, total_ms: 90_000.0 });
+    assert_eq!(clock(&g, &ps), Clock { ends_at: Some(95_001.0), left_ms: 5_000.0, total_ms: 5_000.0 }, "the seconds left to say who got it");
     assert!(matches!(scene(&g, &ps).stage, KritzeleiStage::Picking { .. }));
     assert_eq!(act(&mut g, &mut ps, 90_100.0, BoardAct::KeepDrawing), Err(ActionError::Ignored));
     assert!(matches!(scene(&g, &ps).stage, KritzeleiStage::Picking { .. }));

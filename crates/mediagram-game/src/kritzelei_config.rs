@@ -11,7 +11,11 @@ use crate::protocol::{GameLength, GameSpeed, ServerTime};
 
 #[derive(Debug, Clone)]
 pub struct KritzeleiConfig {
+    /// The drawer alone with the word before the clock runs; the lobby's tempo does not stretch it.
+    pub look_ms: ServerTime,
     pub draw_ms: ServerTime,
+    /// Once the time is up, the who-got-it list stays open this long for a shout in the last second.
+    pub grace_ms: ServerTime,
     pub reveal_ms: ServerTime,
     pub guesser_points: i32,
     pub drawer_points: i32,
@@ -28,7 +32,9 @@ pub struct KritzeleiConfig {
 impl Default for KritzeleiConfig {
     fn default() -> Self {
         Self {
+            look_ms: 5_000.0,
             draw_ms: 90_000.0,
+            grace_ms: 5_000.0,
             reveal_ms: 6_000.0,
             guesser_points: 2,
             drawer_points: 1,

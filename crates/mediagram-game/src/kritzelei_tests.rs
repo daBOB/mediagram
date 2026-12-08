@@ -8,7 +8,8 @@ pub(crate) fn players(n: u8) -> Vec<Player> {
 }
 
 pub(crate) fn game(ps: &[Player]) -> KritzeleiGame {
-    KritzeleiGame::new(KritzeleiConfig::default(), WORDS.to_vec(), ps, 0.0)
+    // No look at the word, so a turn's times read from the tap; the look has tests of its own.
+    KritzeleiGame::new(KritzeleiConfig { look_ms: 0.0, ..KritzeleiConfig::default() }, WORDS.to_vec(), ps, 0.0)
 }
 
 pub(crate) fn act(g: &mut KritzeleiGame, ps: &mut [Player], now: f64, act: BoardAct) -> Result<(), ActionError> {

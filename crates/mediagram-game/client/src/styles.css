@@ -332,6 +332,21 @@ p {
   max-width: 22rem;
 }
 
+/* The drawer's five seconds with the word, on the tablet: read from arm's length. */
+.board-look-word {
+  /* one line however long the word: the display face runs about 0.64em a letter */
+  font-size: min(8rem, calc(88vw / (var(--letters) * 0.64)));
+  white-space: nowrap;
+}
+
+.board-look-count {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 14vw, 8rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
 .hint {
   color: var(--muted);
   max-width: 20rem;

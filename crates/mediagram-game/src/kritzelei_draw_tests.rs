@@ -35,7 +35,7 @@ fn garbage_is_refused_and_a_full_turn_takes_no_more() {
 }
 
 fn small_turn(ps: &[Player]) -> KritzeleiGame {
-    KritzeleiGame::new(KritzeleiConfig { max_points: 3, ..KritzeleiConfig::default() }, WORDS.to_vec(), ps, 0.0)
+    KritzeleiGame::new(KritzeleiConfig { max_points: 3, look_ms: 0.0, ..KritzeleiConfig::default() }, WORDS.to_vec(), ps, 0.0)
 }
 
 #[test]

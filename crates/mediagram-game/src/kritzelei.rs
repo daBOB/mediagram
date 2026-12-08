@@ -8,15 +8,15 @@ use crate::kritzelei_rules::turn_order;
 use crate::protocol::{Action, BoardAct, BoardScreen, Buzz, DrawOp, PhoneScreen, PlayerId, Ranking, ServerTime, TvScene};
 use crate::room_seats::Player;
 
-const WHO: &str = "Wer soll das sein?";
-
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) enum Stage {
     /// The word stays hidden until the drawer taps "Ich bin dran".
     Handover,
+    /// The drawer reads the word; nothing can be drawn and the clock waits until `starts_at`.
+    Look { starts_at: ServerTime },
     Drawing,
-    /// The who-got-it list is open; the clock stands.
-    Picking,
+    /// The who-got-it list is open; the clock stands. Opened by the time running out, it closes at `closes_at`.
+    Picking { closes_at: Option<ServerTime> },
     Reveal { guesser: Option<PlayerId>, ends_at: ServerTime },
     Final,
 }
@@ -72,37 +72,6 @@ impl KritzeleiGame {
     pub(crate) fn word(&self) -> &'static str {
         self.words.get(self.index).copied().unwrap_or_default()
     }
-
-    fn next_turn(&mut self) {
-        self.ops.clear();
-        self.held = 0;
-        self.clock = TurnClock::new(self.cfg.draw_ms);
-        if self.index + 1 < self.turns.len() {
-            self.index += 1;
-            self.stage = Stage::Handover;
-        } else {
-            self.stage = Stage::Final;
-        }
-    }
-
-    /// Who got it, or `None` for nobody; either way the word is revealed.
-    fn pick(&mut self, ctx: &mut GameCtx, guesser: Option<PlayerId>) -> Result<(), ActionError> {
-        let drawer = self.drawer();
-        if let Some(guesser) = guesser {
-            if guesser == drawer || !ctx.players.iter().any(|p| p.id == guesser) {
-                return Err(ActionError::NotAllowed(WHO));
-            }
-            for p in ctx.players.iter_mut() {
-                if p.id == guesser {
-                    p.score += self.cfg.guesser_points;
-                } else if p.id == drawer {
-                    p.score += self.cfg.drawer_points;
-                }
-            }
-        }
-        self.stage = Stage::Reveal { guesser, ends_at: ctx.now + self.cfg.reveal_ms };
-        Ok(())
-    }
 }
 
 impl Game for KritzeleiGame {
@@ -112,11 +81,16 @@ impl Game for KritzeleiGame {
     }
 
     fn on_tick(&mut self, ctx: &mut GameCtx) {
+        self.begin_drawing_if_due(ctx.now);
         match self.stage {
             // At 0 the list opens by itself, so a shout in the last second still counts.
             Stage::Drawing if self.clock.left(ctx.now) <= 0.0 => {
                 self.clock.pause(ctx.now);
-                self.stage = Stage::Picking;
+                self.stage = Stage::Picking { closes_at: Some(ctx.now + self.cfg.grace_ms) };
+            }
+            // Nobody was named in time. Naming nobody cannot be refused.
+            Stage::Picking { closes_at: Some(at) } if ctx.now >= at && self.board_present => {
+                let _ = self.pick(ctx, None);
             }
             Stage::Reveal { ends_at, .. } if ctx.now >= ends_at => self.next_turn(),
             _ => {}
@@ -145,21 +119,24 @@ impl Game for KritzeleiGame {
 
     fn on_board(&mut self, ctx: &mut GameCtx, act: &BoardAct) -> Result<(), ActionError> {
         let now = ctx.now;
+        self.begin_drawing_if_due(now);
         match (self.stage, act) {
             (Stage::Handover, BoardAct::Ready) => {
-                self.clock.start(now);
-                self.stage = Stage::Drawing;
+                self.stage = Stage::Look { starts_at: now + self.cfg.look_ms };
+                self.begin_drawing_if_due(now);
             }
             (Stage::Handover, BoardAct::Skip) => self.next_turn(),
             (Stage::Drawing, BoardAct::Guessed) => {
                 self.clock.pause(now);
-                self.stage = Stage::Picking;
+                // A tap that beats the tick after the time ran out opens the same list the tick would have.
+                let time_up = self.clock.left(now) <= 0.0;
+                self.stage = Stage::Picking { closes_at: time_up.then_some(now + self.cfg.grace_ms) };
             }
-            (Stage::Picking, BoardAct::KeepDrawing) if self.clock.left(now) > 0.0 => {
+            (Stage::Picking { .. }, BoardAct::KeepDrawing) if self.clock.left(now) > 0.0 => {
                 self.clock.start(now);
                 self.stage = Stage::Drawing;
             }
-            (Stage::Drawing | Stage::Picking, BoardAct::Pick { player }) => self.pick(ctx, *player)?,
+            (Stage::Drawing | Stage::Picking { .. }, BoardAct::Pick { player }) => self.pick(ctx, *player)?,
             (Stage::Drawing, BoardAct::Draw { op }) => self.draw(op)?,
             _ => return Err(ActionError::Ignored),
         }
@@ -168,7 +145,13 @@ impl Game for KritzeleiGame {
 
     /// Safe to hear twice: starting a running clock or pausing a paused one changes nothing.
     fn on_board_presence(&mut self, now: ServerTime, present: bool) {
+        self.begin_drawing_if_due(now);
+        let back = present && !self.board_present;
         self.board_present = present;
+        // Nobody could tap a board that was away: its seconds to say who got it start again.
+        if let (true, Stage::Picking { closes_at: Some(_) }) = (back, self.stage) {
+            self.stage = Stage::Picking { closes_at: Some(now + self.cfg.grace_ms) };
+        }
         if self.stage == Stage::Drawing {
             if present { self.clock.start(now) } else { self.clock.pause(now) }
         }
@@ -186,3 +169,11 @@ pub(crate) mod tests;
 #[cfg(test)]
 #[path = "kritzelei_game_clock_tests.rs"]
 mod game_clock_tests;
+
+#[cfg(test)]
+#[path = "kritzelei_look_tests.rs"]
+mod look_tests;
+
+#[cfg(test)]
+#[path = "kritzelei_grace_tests.rs"]
+mod grace_tests;
