@@ -143,6 +143,8 @@ mod protocol_letztes_wort;
 mod tap_set;
 mod tap_set_config;
 mod tap_set_rules;
+mod tap_set_views;
+mod protocol_tap_set;
 mod protocol_nachtwache;
 
 pub use game::{ActionError, Game, GameCtx, GameFactory, ViewCtx};
