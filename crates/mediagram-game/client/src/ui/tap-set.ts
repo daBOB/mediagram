@@ -15,6 +15,17 @@ export function mayTap<Screen extends object>(screen: Screen, sentFrom: Screen |
   return screen !== sentFrom;
 }
 
+/** How long a new name's keys rest: as long as every table of the game lets a tap settle before the next question opens. */
+const NAME_REST_MS = 400;
+
+/**
+ * Whether a name shown at `shownAt` takes taps yet. The next name appears under the same two keys, so
+ * without the rest the second tap of a double tap would place it before the player has read it.
+ */
+export function rested(now: number, shownAt: number): boolean {
+  return now - shownAt >= NAME_REST_MS;
+}
+
 /** The share of the play time left, from 1 down to 0, for the time bar. */
 export function shareLeft(now: number, opensAt: number, closesAt: number): number {
   return Math.min(1, Math.max(0, (closesAt - now) / (closesAt - opensAt)));

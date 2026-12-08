@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useServerNow, type Connection } from "../net";
 import type { TapSetPhone } from "../protocol/TapSetPhone";
-import { clockText, hasLongWord, mayTap, shareLeft } from "../ui/tap-set";
+import { clockText, hasLongWord, mayTap, rested, shareLeft } from "../ui/tap-set";
 import "./tap-set-phone.css";
 
 type Open = Exclude<TapSetPhone, { view: "wait" }>;
@@ -31,8 +31,12 @@ function OpenSet({ phone, conn }: { phone: Open; conn: Connection }) {
   // The screen whose tap is on its way: the keys rest until the host has sent the next one,
   // so a second quick tap places nothing the player has not seen.
   const [sentFrom, setSentFrom] = useState<Open | null>(null);
+  // When the screen on show arrived. A new name rests a moment before its keys work; the items of
+  // Der Reihe nach stay where they are, so a double tap there only finds its item taken.
+  const [shown, setShown] = useState(() => ({ screen: phone, at: conn.serverNow() }));
+  if (shown.screen !== phone) setShown({ screen: phone, at: conn.serverNow() });
   const left = phone.closes_at - now;
-  const live = left > 0 && mayTap(phone, sentFrom);
+  const live = left > 0 && mayTap(phone, sentFrom) && (phone.view === "order" || rested(now, shown.at));
   // One long topic sets both keys smaller, so the pair stays even.
   const smallKeys = phone.view === "topics" && phone.topics.some((topic) => hasLongWord(topic, KEY_WORD));
   const tap = (pick: number) => {

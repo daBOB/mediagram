@@ -1,6 +1,6 @@
 // Run with `bun test` in crates/mediagram-game/client.
 import { expect, test } from "bun:test";
-import { clockText, hasLongWord, mayTap, shareLeft } from "../src/ui/tap-set";
+import { clockText, hasLongWord, mayTap, rested, shareLeft } from "../src/ui/tap-set";
 
 test("the clock counts whole seconds down", () => {
   expect([28_000, 27_001, 90_000, 0, -5].map(clockText)).toEqual(["0:28", "0:28", "1:30", "0:00", "0:00"]);
@@ -20,4 +20,8 @@ test("the time bar runs from full to empty and stays inside", () => {
 
 test("a word too long for its key or card is told apart, so it is set smaller", () => {
   expect(["Marvel", "Feuerwehrmann Sam", "Die Eiskönigin", "Auf der Straße"].map((text) => hasLongWord(text, 9))).toEqual([false, true, true, false]);
+});
+
+test("a new name's keys rest for a moment, so the second tap of a double tap places nothing unseen", () => {
+  expect([rested(10_000, 10_000), rested(10_399, 10_000), rested(10_400, 10_000), rested(12_000, 10_000)]).toEqual([false, false, true, true]);
 });
