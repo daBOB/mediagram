@@ -2,10 +2,11 @@
 //! while the TV waits, then the TV shows the solution and each player's result.
 //! Each set is announced, played against the clock, solved and scored.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 use rand::rngs::StdRng;
 
+use crate::ask::HOUSE_GRACE_MS;
 use crate::game::{ActionError, Game, GameCtx, ViewCtx};
 use crate::protocol::{Action, PhoneScreen, PlayerId, Ranking, ServerTime, TvScene};
 use crate::room_seats::Player;
@@ -37,8 +38,7 @@ pub struct TapSetGame {
     pub(crate) tasks: Vec<Task>,
     pub(crate) index: usize,
     pub(crate) stage: Stage,
-    /// Who plays the current set: whoever was here when it was announced.
-    pub(crate) playing: BTreeSet<PlayerId>,
+    /// Who plays the current set, each with their own order of it: whoever is here while it is announced.
     pub(crate) sheets: BTreeMap<PlayerId, Sheet>,
     /// The current set's results from its solution on, fewest right first.
     pub(crate) rows: Vec<Row>,
@@ -55,7 +55,6 @@ impl TapSetGame {
             tasks,
             index: 0,
             stage: Stage::Final,
-            playing: BTreeSet::new(),
             sheets: BTreeMap::new(),
             rows: Vec::new(),
             totals: players.iter().map(|p| (p.id, 0)).collect(),
@@ -73,12 +72,20 @@ impl TapSetGame {
     }
 
     fn announce(&mut self, players: &[Player], now: ServerTime) {
-        let Self { tasks, index, rng, .. } = self;
-        let body = &tasks[*index].body;
-        self.playing = players.iter().filter(|p| p.connected()).map(|p| p.id).collect();
-        self.sheets = self.playing.iter().map(|&player| (player, deal(body, rng))).collect();
+        self.sheets.clear();
         self.rows.clear();
         self.stage = Stage::Announce { opens_at: now + self.cfg.announce_ms };
+        self.seat(players);
+    }
+
+    /// Deals the set to every player who is here and has none yet. Phones fall asleep during a
+    /// reveal, so one that wakes while the set is still being announced plays it like the others.
+    fn seat(&mut self, players: &[Player]) {
+        let Self { tasks, index, rng, sheets, .. } = self;
+        let Some(task) = tasks.get(*index) else { return };
+        for p in players.iter().filter(|p| p.connected()) {
+            sheets.entry(p.id).or_insert_with(|| deal(&task.body, rng));
+        }
     }
 
     /// One tap of `player`; `step` is how many taps the phone knew of. Anything that does not
@@ -95,12 +102,17 @@ impl TapSetGame {
 
     pub(crate) fn tick(&mut self, players: &mut [Player], now: ServerTime) {
         match self.stage {
-            Stage::Announce { opens_at } if now >= opens_at => {
-                self.stage = Stage::Play { opens_at, closes_at: opens_at + self.cfg.play_ms };
+            Stage::Announce { opens_at } => {
+                self.seat(players);
+                if now >= opens_at {
+                    self.stage = Stage::Play { opens_at, closes_at: opens_at + self.cfg.play_ms };
+                }
             }
             Stage::Play { closes_at, .. } => {
-                // Only players of this set who are here hold it open.
-                let waiting = players.iter().any(|p| p.connected() && self.sheets.get(&p.id).is_some_and(|s| !s.done()));
+                // Only players of this set who are here hold it open; one whose phone dropped out
+                // a moment ago still counts, so a blip does not end the set under them.
+                let here = |p: &Player| p.connected() || p.left_at.is_some_and(|left| now - left < HOUSE_GRACE_MS);
+                let waiting = players.iter().any(|p| here(p) && self.sheets.get(&p.id).is_some_and(|s| !s.done()));
                 if now >= closes_at || !waiting {
                     self.solve(now);
                 }

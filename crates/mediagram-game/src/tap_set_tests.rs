@@ -2,6 +2,7 @@ use rand::SeedableRng;
 use rand::rngs::StdRng;
 
 use super::*;
+use crate::ask::HOUSE_GRACE_MS;
 use crate::game::{Game, GameCtx};
 use crate::protocol::Action;
 use crate::protocol::{GameLength, GameSpeed};
@@ -67,6 +68,13 @@ impl Table {
     pub fn connect(&mut self, player: PlayerId, on: bool) {
         let p = self.players.iter_mut().find(|p| p.id == player).unwrap();
         p.conn = on.then_some(u64::from(player));
+    }
+
+    /// The player's phone drops out now, as the room records it.
+    pub fn leave(&mut self, player: PlayerId) {
+        self.connect(player, false);
+        let now = self.now;
+        self.players.iter_mut().find(|p| p.id == player).unwrap().left_at = Some(now);
     }
 
     /// The clock runs to the stage's own end.
@@ -224,4 +232,33 @@ fn the_game_takes_set_taps_and_ranks_by_points_at_the_end() {
     assert!(t.game.ranking(&t.players).is_none());
     t.play_out();
     assert_eq!(t.game.ranking(&t.players).map(|r| r.places.len()), Some(2));
+}
+
+#[test]
+fn a_phone_that_drops_out_for_a_moment_still_holds_the_set_open() {
+    let mut t = Table::new(2);
+    t.at(4_000.0);
+    t.finish(1, 8);
+    t.at(10_000.0);
+    t.leave(2);
+    t.at(10_100.0);
+    assert!(matches!(t.game.stage, Stage::Play { .. }), "a blip ended the set: {:?}", t.game.stage);
+    t.connect(2, true);
+    assert_eq!(t.tap(2, 0, 0), Ok(()));
+    // Gone for longer than the house waits anywhere: the others need not wait for a sleeping phone.
+    t.at(12_000.0);
+    t.leave(2);
+    t.at(12_000.0 + HOUSE_GRACE_MS);
+    assert_eq!(t.game.stage, Stage::Solution { ends_at: 12_000.0 + HOUSE_GRACE_MS + 6_000.0 });
+}
+
+#[test]
+fn a_phone_that_wakes_during_the_announce_plays_the_set() {
+    let mut t = Table::new(2);
+    t.connect(2, false);
+    t.restart(); // announced with only player 1 at the table
+    t.connect(2, true);
+    t.at(2_000.0);
+    t.at(4_000.0);
+    assert_eq!(t.tap(2, 0, 0), Ok(()));
 }

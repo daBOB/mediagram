@@ -73,7 +73,7 @@ impl TapSetGame {
             Stage::Play { opens_at, closes_at } => TapSetStage::Play {
                 opens_at,
                 closes_at,
-                playing: self.playing.iter().copied().collect(),
+                playing: self.sheets.keys().copied().collect(),
                 done: self.sheets.iter().filter(|(_, sheet)| sheet.done()).map(|(&player, _)| player).collect(),
             },
             Stage::Solution { .. } => TapSetStage::Solution { solution: solution(&task.body) },
