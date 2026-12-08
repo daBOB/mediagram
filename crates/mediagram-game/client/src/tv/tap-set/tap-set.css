@@ -1,0 +1,57 @@
+/* Gleich und Gleich and Der Reihe nach on the TV: the task large, the two topics as the phone's two keys,
+   then the solution and the results. Sizes in vh/vw so the page fills any TV the box is on. */
+.tv-tts { position: fixed; inset: 0; overflow: hidden; }
+.tts-top { position: absolute; top: 3.7vh; left: 3.3vw; right: 3.3vw; display: flex; align-items: center; justify-content: space-between; }
+.tts-brand { font: 800 4.1vh/1 var(--display); }
+.tts-set { display: flex; align-items: center; gap: 1.8vw; font: 700 2.8vh/1 var(--display); color: var(--muted); }
+.tts-clock { width: 8.5vh; height: 8.5vh; border-radius: 50%; display: grid; place-items: center; }
+.tts-clock b { width: 6.7vh; height: 6.7vh; border-radius: 50%; background: var(--felt-deep); color: var(--card); display: grid; place-items: center; font: 800 3.1vh/1 var(--display); }
+
+.tts-stage {
+  position: absolute; left: 3.3vw; right: 3.3vw; top: 16vh; bottom: 4vh; display: flex; flex-direction: column; align-items: center; gap: 3.2vh;
+  transition: right 0.4s ease-out;
+}
+/* the results take the right two fifths */
+.is-scoring .tts-stage { right: 41vw; }
+.tts-line { margin: 0; font: 800 9.5vh/1 var(--display); letter-spacing: -0.15vh; text-align: center; }
+.is-solved .tts-line { font-size: 5.2vh; }
+.tts-hint { font: 700 3.3vh/1.2 var(--body); color: var(--muted); }
+
+.tts-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4vw; width: 100%; margin-top: 2vh; }
+.tts-topic { display: flex; flex-direction: column; gap: 2.2vh; min-width: 0; }
+.tts-topic h2 { margin: 0; padding: 4vh 2vw; border-radius: 3vh; color: #fff; font: 800 7vh/1.05 var(--display); text-align: center; hyphens: auto; overflow-wrap: anywhere; }
+.is-solved .tts-topic h2 { padding: 2.2vh 2vw; font-size: 4.6vh; }
+.is-scoring .tts-topic h2 { font-size: 3.8vh; }
+.tts-topic.is-left h2 { background: var(--blue); box-shadow: 0 1vh 0 var(--blue-edge); }
+.tts-topic.is-right h2 { background: var(--orange); box-shadow: 0 1vh 0 var(--orange-edge); }
+.tts-names { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1.3vh; }
+.tts-names li { padding: 1.5vh 1.4vw; border-radius: 1.8vh; background: var(--card); color: var(--ink); font: 800 3.6vh/1.1 var(--display); text-align: center; overflow-wrap: anywhere; }
+.is-scoring .tts-names li { font-size: 3vh; }
+
+.tts-order { list-style: none; padding: 0; margin: 1vh 0 0; width: 100%; max-width: 78vw; display: flex; flex-direction: column; gap: 1.6vh; }
+.tts-order li { display: flex; align-items: center; gap: 1.6vw; padding: 1.5vh 1.8vw; border-radius: 2.2vh; background: var(--card); color: var(--ink); font: 800 4vh/1.1 var(--display); }
+.is-scoring .tts-order li { font-size: 3.1vh; }
+.tts-order b { flex: none; width: 6.4vh; height: 6.4vh; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; font-size: 3.6vh; }
+.tts-order span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tts-order i { flex: none; font-style: normal; color: #6b6253; font-variant-numeric: tabular-nums; }
+
+.tts-players { list-style: none; padding: 0; margin: auto 0 2vh; display: flex; flex-wrap: wrap; justify-content: center; gap: 3vh 2.4vw; }
+.tts-players li { display: grid; justify-items: center; gap: 0.9vh; font: 700 2.7vh var(--body); position: relative; }
+.tts-players .is-waiting .token { opacity: 0.38; filter: grayscale(0.7); }
+.tts-players .is-done::after {
+  content: "✓"; position: absolute; right: -0.6vh; top: 5.4vh; width: 3.7vh; height: 3.7vh; border-radius: 50%;
+  background: #3fbf7f; color: #fff; font: 800 2.4vh/3.7vh var(--display); text-align: center; border: 0.4vh solid var(--felt-deep);
+}
+
+/* the results: the newest on top, so the best of the set ends up first */
+.tts-rows { position: absolute; right: 3.3vw; top: 17vh; width: 34.5vw; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column-reverse; gap: 1.4vh; }
+.tts-rows li { display: flex; align-items: center; gap: 1.1vw; padding: 1.3vh 1.3vw; border-radius: 2.2vh; background: var(--felt-deep); animation: tts-in 0.35s ease-out; }
+.tts-rows li.is-new { outline: 0.5vh solid var(--yellow); }
+.tts-who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 3.3vh/1.1 var(--display); }
+.tts-got { flex: none; font: 700 2.8vh/1 var(--body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tts-rows b { flex: none; min-width: 5.6vw; text-align: right; font: 800 3.8vh/1 var(--display); color: var(--yellow); font-variant-numeric: tabular-nums; }
+@keyframes tts-in { from { opacity: 0; transform: translateY(-2vh); } }
+@media (prefers-reduced-motion: reduce) {
+  .tts-rows li { animation: none; }
+  .tts-stage { transition: none; }
+}
