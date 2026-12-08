@@ -5,7 +5,7 @@ use serde::Deserialize;
 use crate::quiz_config::Question;
 
 /// The categories every pack entry belongs to.
-pub const CATEGORIES: [&str; 16] = [
+pub const CATEGORIES: [&str; 17] = [
     "Geografie",
     "Natur & Tiere",
     "Geschichte",
@@ -22,6 +22,7 @@ pub const CATEGORIES: [&str; 16] = [
     "Videospiele",
     "Popkultur",
     "Promis",
+    "Gesellschaft",
 ];
 
 /// One pack entry as written in `questions/allgemein.json`.
