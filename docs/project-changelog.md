@@ -5,6 +5,16 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.214.0 (Spieltisch) — Gleich und Gleich and Der Reihe nach
+
+### Added
+- Two games in the lobby that are played on the phones while the TV waits. *Gleich und Gleich*: the TV names two topics, each phone gets eight names one at a time and puts each under one of them. *Der Reihe nach*: each phone gets five events, or the five parts of a sentence, and taps them in order. Every tap is final and the phone never says whether it was right; then the TV shows the solution and each player's result, the fewest right first. A name under its topic pays 125, each item of the longest run in the right order pays 200. A game is 3, 5 or 8 sets by the lobby's length, a set 45 s at normal tempo, for one to eight players. Neither is part of Kopfnuss yet.
+- 35 sets for Gleich und Gleich and 37 for Der Reihe nach (`questions/gleich-und-gleich.json`, `questions/der-reihe-nach.json`). Kids mode draws only the sets marked for children. Both packs take part in the question history (`gug:`, `drn:`), so a night repeats no set until its pack has run out.
+- The question editor lists both packs and edits a set as one form: two topics with their names, or five items in order with their years. *Prüfen* runs their rule tests and names the set that breaks one.
+
+### Changed
+- The phone views moved from `protocol.rs` to `protocol_phone.rs`; nothing on the wire changed.
+
 ## 0.212.0 (Spieltisch) — iPhone controller set up at funstation
 
 ### Added
