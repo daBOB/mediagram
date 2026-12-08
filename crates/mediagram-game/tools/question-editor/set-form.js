@@ -58,7 +58,8 @@ function order(e, changed) {
     row.append(el("span", { textContent: `${i + 1}.` }), item);
     if (e.kind === "events") {
       const year = el("input", { type: "number", value: e.years?.[i] ?? 0, ariaLabel: `Jahr von Teil ${i + 1}`, title: "Jahr; vor Christus mit Minus" });
-      year.oninput = () => { e.years[i] = Number(year.value); changed(); };
+      // Whole years only, and a list to write into even if the set came without one: the game reads nothing else.
+      year.oninput = () => { (e.years ??= [0, 0, 0, 0, 0])[i] = Math.trunc(Number(year.value)) || 0; changed(); };
       row.append(year);
     }
     return row;
