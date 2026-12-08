@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.211.1 (media) and 0.212.1 (Spieltisch) — security update
+
+### Fixed
+- serde_json 1.0.157 closes RUSTSEC-2026-0649 (deserializing a `RawValue` from a map skipped JSON validation) and RUSTSEC-2026-0650 (parsing a `Value` from untrusted input could overflow the stack).
+
 ## 0.212.0 (Spieltisch) — iPhone controller set up at funstation
 
 ### Added
