@@ -1,6 +1,6 @@
 # Gleich und Gleich and Der Reihe nach: two rounds played on the phones
 
-Written 2026-12-08. Approved by the user the same day ("write the build plan"); nothing of it is built yet. A second reader went through it as
+Written 2026-12-08. Approved by the user the same day ("write the build plan") and built that night; what the build and its review changed is under "Changed while it was built". A second reader went through it as
 a builder the same night and found nothing important left; the small calls that read produced are under "My
 calls".
 
@@ -141,6 +141,16 @@ He talks about what players see and has left the how to me, so the choice of 1 i
 - Sentence sets are German. A few English song lines at most, none of them marked for kids.
 - A phone's own result is the count and the points, not which items were wrong.
 - The German lines quoted above.
+
+## Changed while it was built
+
+- A phone that dropped out less than 1.5 seconds ago still holds a set open (the wait every table of the game
+  uses). "Every connected player is done" alone ended a set under the last player when their phone blipped.
+- Whoever is connected at any moment of the announcement plays the set, not only at its first instant: phones
+  fall asleep during a reveal and wake a second late.
+- The packs hold 35 and 37 sets, 19 and 18 of them marked for kids.
+- The TV shows one line under the task while the phones play ("Gleich geht's los", then "Tippt auf euren
+  Handys."), and the years in the sets were written from memory. Both wait for his word and his proofing.
 
 ## Left to the builder
 
