@@ -30,7 +30,8 @@ for (const one of fixture.cases) {
 // The gate asks the page's watch state and the server; both are stood in for,
 // and the real state module is put back so no other test sees the stub.
 const statePath = join(import.meta.dir, "..", "public", "lib", "watch-state.js");
-const realState = await import(statePath);
+// A copy: mock.module rewrites the imported module object in place, so the object itself cannot put it back.
+const realState = { ...(await import(statePath)) };
 mock.module(statePath, () => ({ ...realState, profileId: () => "p1", profile: () => ({ kids: true }) }));
 afterAll(() => mock.module(statePath, () => realState));
 
