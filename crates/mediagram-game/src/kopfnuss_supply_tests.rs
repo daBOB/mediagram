@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use super::*;
 use rand::SeedableRng;
 
@@ -84,3 +86,41 @@ fn deck_draws_from_any_category_once() {
     assert_eq!(s.left("A") + s.left("B"), 1);
 }
 
+
+/// Open questions in A, insider questions in the other categories, `per` each, titled "Show <category>".
+fn insider_pack(insider: &[&str], per: usize) -> (Arc<Vec<Question>>, Arc<HashMap<String, String>>) {
+    let mut cats = vec!["A"];
+    cats.extend_from_slice(insider);
+    let all = pack(&cats, per);
+    let titles = all.iter().filter(|q| q.category != "A").map(|q| (q.text.clone(), format!("Show {}", q.category))).collect();
+    (all, Arc::new(titles))
+}
+
+#[test]
+fn after_the_split_no_open_round_or_deck_asks_an_insider_question() {
+    let (all, titles) = insider_pack(&["B"], 3);
+    let mut s = QuestionSupply::new(all, vec![], used(), 0).split_insider(titles);
+    assert_eq!(s.offer(&mut rng(), 3, 1), vec!["A".to_string()]);
+    assert!(s.deck(10, &mut rng()).iter().all(|q| q.category == "A"));
+}
+
+#[test]
+fn an_insider_question_comes_with_its_title() {
+    let (all, titles) = insider_pack(&["B"], 3);
+    let mut s = QuestionSupply::new(all, vec![], used(), 0).split_insider(titles);
+    let (question, title) = s.take_insider("B", &mut rng()).expect("one");
+    assert_eq!((question.category.as_str(), title.as_str()), ("B", "Show B"));
+    assert!(s.history().contains(&question.text));
+}
+
+#[test]
+fn insider_doors_are_always_four_and_spent_categories_start_over() {
+    let (all, titles) = insider_pack(&["C", "D", "E", "F", "G", "H"], 2);
+    let asked = used();
+    asked.lock().extend(all.iter().filter(|q| ["C", "D", "E", "F"].contains(&q.category.as_str())).map(|q| q.text.clone()));
+    let mut s = QuestionSupply::new(all, vec![], asked.clone(), 0).split_insider(titles);
+    let doors = s.offer_insider(4, &mut rng());
+    assert_eq!(doors.len(), 4);
+    assert!(!doors.contains(&"A".to_string()));
+    assert!(asked.lock().iter().all(|k| !k.starts_with('C')), "the spent categories started over");
+}

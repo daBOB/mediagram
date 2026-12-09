@@ -74,3 +74,19 @@ fn a_game_longer_than_the_pack_plays_every_set_once() {
     let drawn = draw(&pack, 9, false, &mut StdRng::seed_from_u64(5), &mut HashSet::new());
     assert_eq!((drawn.len(), names(&drawn).len()), (6, 6));
 }
+
+#[test]
+fn a_show_set_is_one_set() {
+    use std::sync::Arc;
+    use crate::factory::Night;
+    use crate::game::{GameCtx, ViewCtx};
+    use crate::protocol::{GameKind, TvScene};
+    use crate::room_seats::Player;
+    use crate::titles::TitlePool;
+    let mut night = Night::for_test(Arc::new(TitlePool::new(vec![], false)), Arc::new(Vec::new()), Arc::default());
+    let mut players = vec![Player::for_test(1, "P1", true)];
+    let settings = crate::protocol::LobbySettings { game: GameKind::GleichUndGleich, ..crate::room_settings::initial_settings(false) };
+    let game = start_sets(&crate::gleich_und_gleich::SETS, 1, &mut night, &mut GameCtx { now: 0.0, players: &mut players }, &settings);
+    let TvScene::TapSet { scene } = game.tv_scene(&ViewCtx { now: 0.0, players: &players, leader: None }) else { panic!() };
+    assert_eq!(scene.rounds, 1);
+}

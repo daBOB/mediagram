@@ -69,3 +69,10 @@ fn a_question_with_a_picture_shows_it_from_the_app_files() {
 fn a_question_without_a_picture_has_none() {
     assert!(general_pack().iter().any(|q| q.image.is_none()));
 }
+
+#[test]
+fn insider_questions_carry_their_title() {
+    assert!(INSIDER.len() >= 1000, "{} insider questions", INSIDER.len());
+    let (_, title) = INSIDER.iter().find(|(text, _)| text.contains("Polk High")).expect("the Al Bundy question");
+    assert_eq!(title, "Eine schrecklich nette Familie");
+}
