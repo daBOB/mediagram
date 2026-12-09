@@ -48,9 +48,14 @@ impl Trick {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct KopfnussScene {
-    /// 1-based; 0 once the finale runs.
+    /// The show's question number, 1-based, while a vote or its question runs; 0 otherwise.
     pub round: u8,
+    /// The show's numbered questions.
     pub rounds: u8,
+    /// The name of the show's current step, e.g. "Qual der Wahl" or "Stammpublikum".
+    pub part: String,
+    /// The step pays double (Stammpublikum).
+    pub double: bool,
     pub stage: KopfnussStage,
 }
 
@@ -120,6 +125,8 @@ pub enum KopfnussStage {
         category: String,
         quiz: QuizScene,
         tricks: Vec<TrickLoad>,
+        /// The film or series an insider question is about.
+        from: Option<String>,
     },
     /// Gipfelsturm: everyone climbs on their own question stream.
     Climb {

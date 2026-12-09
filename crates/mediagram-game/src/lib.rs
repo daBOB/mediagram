@@ -21,6 +21,7 @@ mod film_questions;
 mod kopfnuss;
 mod kopfnuss_climb;
 mod kopfnuss_config;
+mod kopfnuss_flow;
 mod kopfnuss_picks;
 mod kopfnuss_prizes;
 mod kopfnuss_show;

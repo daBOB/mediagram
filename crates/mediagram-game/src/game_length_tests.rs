@@ -4,7 +4,6 @@ use crate::dreifelder_config::DreifelderConfig;
 use crate::grand_allee::live::GrandAlleeConfig;
 use crate::grenzfall::{grenzfall_config, tiers};
 use crate::spruchreif::spruchreif_config;
-use crate::kopfnuss_config::KopfnussConfig;
 use crate::poster_config::PosterConfig;
 use crate::preisfrage_config::PreisfrageConfig;
 use crate::quiz_config::QuizConfig;
@@ -23,13 +22,10 @@ fn short_halves_and_long_adds_half_rounding_up() {
 fn counts(length: GameLength) -> Vec<usize> {
     let dreifelder = DreifelderConfig::default().sized(length);
     let allee = GrandAlleeConfig::default().sized(length).rules;
-    let kopfnuss = KopfnussConfig::default().sized(length);
     vec![
         QuizConfig::default().sized(length).rounds,
         PosterConfig::default().sized(length).rounds,
         grenzfall_config().sized(length).rounds,
-        kopfnuss.rounds,
-        kopfnuss.quiz.rounds,
         dreifelder.quiz.rounds,
         dreifelder.films,
         PreisfrageConfig::default().sized(length).rounds,
@@ -44,14 +40,13 @@ fn counts(length: GameLength) -> Vec<usize> {
 }
 
 #[test]
-fn every_sized_game_follows_the_rule_and_kopfnuss_keeps_three_questions_a_round() {
-    const PER_ROUND: usize = 4; // Kopfnuss's questions per round, which no length changes
+fn every_sized_game_follows_the_rule() {
     let normal = counts(Normal);
     for length in [Short, Long] {
-        let want: Vec<usize> = normal.iter().enumerate().map(|(i, &n)| if i == PER_ROUND { n } else { length.scale(n) }).collect();
+        let want: Vec<usize> = normal.iter().map(|&n| length.scale(n)).collect();
         assert_eq!(counts(length), want, "{length:?}");
     }
-    assert_eq!(normal[..4], [8, 10, 10, 7], "the normal game is unchanged");
+    assert_eq!(normal[..3], [8, 10, 10], "the normal game is unchanged");
 }
 
 #[test]
@@ -65,5 +60,6 @@ fn grenzfall_keeps_its_easy_middle_hard_shape_at_every_length() {
 fn the_lobby_offers_a_length_for_the_games_with_a_count() {
     use crate::protocol::GameKind::*;
     let unsized_games: Vec<_> = CATALOGUE.iter().filter(|g| !g.sized).map(|g| g.kind).collect();
-    assert_eq!(unsized_games, [Race, Fluechtig, MauMau, Schwimmen, Durak, TienLen, Spielwiese], "played to their end");
+    // Kopfnuss plays its show in a fixed order.
+    assert_eq!(unsized_games, [Kopfnuss, Race, Fluechtig, MauMau, Schwimmen, Durak, TienLen, Spielwiese], "played to their end");
 }
