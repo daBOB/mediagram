@@ -6,7 +6,7 @@ use crate::kopfnuss_picks::Step;
 use crate::kopfnuss_power::thrown;
 use crate::kopfnuss_show::{QUESTIONS, SHOW, question_number};
 use crate::protocol::{
-    AnswerColor, ChoiceOption, KopfnussScene, KopfnussStage, PhoneScreen, PlayerId, PowerLoad, TvScene,
+    AnswerColor, ChoiceOption, KopfnussScene, KopfnussStage, PhoneScreen, PlayerId, TvScene,
 };
 use crate::room_seats::Player;
 
@@ -101,12 +101,6 @@ impl KopfnussGame {
             news.push("Diesmal trifft dich nichts.".into());
         }
         news.join(" · ")
-    }
-
-    /// The power plays working on `player`'s phone, three or more of one counting as three.
-    pub(crate) fn loads(&self, player: PlayerId) -> Vec<PowerLoad> {
-        let counts = self.landed.counts.get(&player).into_iter().flatten();
-        counts.filter(|&(_, &n)| n > 0).map(|(&play, &n)| PowerLoad { play, count: n.min(3), burns_at: None }).collect()
     }
 
     pub(crate) fn tv_view(&self, view: &ViewCtx) -> TvScene {

@@ -310,3 +310,63 @@ fn the_climb_winner_ends_with_the_most_points() {
     let top = players.iter().max_by_key(|p| p.score).unwrap().id;
     assert_eq!((g.order[0], top), (2, 2), "Cem climbed to the top and leads the points");
 }
+
+/// The question after Ana and Cem threw `ana` and `cem` at Ben; returns the time its answers open.
+fn question_after(g: &mut KopfnussGame, players: &mut [Player], ana: PowerPlay, cem: PowerPlay) -> f64 {
+    let now = both_at_ben(g, players, ana, cem);
+    run_until(g, players, now, |g| g.stage == Stage::Question);
+    let PhoneScreen::Choice { opens_at, .. } = phone(g, players, 1) else { panic!("no question") };
+    opens_at
+}
+
+#[test]
+fn the_phone_gets_its_loads_with_the_burn_time() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Lauffeuer);
+    let PhoneScreen::Choice { tricks, .. } = phone(&g, &players, 1) else { panic!() };
+    assert_eq!(tricks, vec![PowerLoad { play: PowerPlay::Lauffeuer, count: 2, burns_at: Some(opens + 4000.0) }]);
+}
+
+#[test]
+fn a_burnt_player_cannot_answer() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Glibber);
+    assert_eq!(tap(&mut g, &mut players, opens + 7000.0, 1, 0), Err(ActionError::Ignored));
+}
+
+#[test]
+fn an_answer_inside_the_tolerance_after_the_burn_counts_and_a_later_one_not() {
+    let early = KopfnussConfig::default().quiz.early_tolerance_ms;
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Glibber);
+    tick(&mut g, &mut players, opens);
+    assert_eq!(tap(&mut g, &mut players, opens + 6000.0 + early / 2.0, 1, 0), Ok(()));
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Glibber);
+    tick(&mut g, &mut players, opens);
+    assert_eq!(tap(&mut g, &mut players, opens + 6000.0 + early * 2.0, 1, 0), Err(ActionError::Ignored));
+}
+
+#[test]
+fn a_burnt_player_counts_as_done() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Glibber);
+    tick(&mut g, &mut players, opens);
+    for p in [0, 2] {
+        tap(&mut g, &mut players, opens + 500.0, p, 0).unwrap();
+    }
+    tick(&mut g, &mut players, opens + 6100.0);
+    let quiz = g.quiz.as_ref().expect("the question is still on");
+    assert!(matches!(quiz.stage, crate::quiz_config::Stage::Reveal { .. }), "revealed before its 12 s clock");
+}
+
+#[test]
+fn a_slower_tempo_stretches_the_burn() {
+    let relaxed = KopfnussConfig::default().at(crate::protocol::GameSpeed::Relaxed);
+    assert!(relaxed.burn_ms > KopfnussConfig::default().burn_ms);
+}

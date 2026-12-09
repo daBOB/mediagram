@@ -3,7 +3,9 @@
 
 use std::collections::BTreeMap;
 
-use crate::protocol::{PlayerId, PowerHit, PowerPlay, SeatPlays, ServerTime};
+use crate::kopfnuss::KopfnussGame;
+use crate::protocol::{PlayerId, PowerHit, PowerLoad, PowerPlay, SeatPlays, ServerTime};
+use crate::quiz_config::Stage as QuizStage;
 
 /// A power play a player finished throwing, at the time of their last tap.
 #[derive(Debug, Clone, Copy)]
@@ -71,6 +73,34 @@ pub(crate) fn thrown(hits: &[PowerHit]) -> Vec<SeatPlays> {
         seats.entry(h.to).or_default().push(h.play);
     }
     seats.into_iter().map(|(player, plays)| SeatPlays { player, plays }).collect()
+}
+
+impl KopfnussGame {
+    /// When the current question's answers open, while it is asked.
+    fn question_opens(&self) -> Option<ServerTime> {
+        match self.quiz.as_ref()?.stage {
+            QuizStage::Intro { opens_at, .. } | QuizStage::Open { opens_at, .. } => Some(opens_at),
+            _ => None,
+        }
+    }
+
+    /// When Lauffeuer has burnt `player`'s buttons down, if it is on their phone.
+    pub(crate) fn burns_at(&self, player: PlayerId) -> Option<ServerTime> {
+        let count = *self.landed.counts.get(&player)?.get(&PowerPlay::Lauffeuer)?;
+        if count == 0 {
+            return None;
+        }
+        Some(self.question_opens()? + self.cfg.burn_ms / strength(count))
+    }
+
+    /// The power plays working on `player`'s phone, three or more of one counting as three.
+    pub(crate) fn loads(&self, player: PlayerId) -> Vec<PowerLoad> {
+        let counts = self.landed.counts.get(&player).into_iter().flatten().filter(|&(_, &n)| n > 0);
+        let burns_at = self.burns_at(player);
+        counts
+            .map(|(&play, &n)| PowerLoad { play, count: n.min(3), burns_at: burns_at.filter(|_| play == PowerPlay::Lauffeuer) })
+            .collect()
+    }
 }
 
 #[cfg(test)]

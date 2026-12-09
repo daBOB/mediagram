@@ -71,6 +71,10 @@ impl Game for KopfnussGame {
                 let sheet = self.sheets.get_mut(&player).ok_or(ActionError::Ignored)?;
                 sheet.tap(index, offered, ctx.now, gap, early).then_some(()).ok_or(ActionError::Ignored)
             }
+            // A player whose buttons burnt down has no answer left, past the same tolerance as an early tap.
+            Stage::Question if self.burns_at(player).is_some_and(|b| ctx.now > b + self.cfg.quiz.early_tolerance_ms) => {
+                Err(ActionError::Ignored)
+            }
             Stage::Question => self.quiz.as_mut().map_or(Err(ActionError::Ignored), |q| q.on_action(ctx, player, action)),
             Stage::Climb => self.climb.as_mut().map_or(Err(ActionError::Ignored), |c| c.on_choose(player, index, ctx.now)),
             _ => Err(ActionError::Ignored),
@@ -93,7 +97,9 @@ impl Game for KopfnussGame {
             }
             Stage::Resolve { ends_at } if now >= ends_at => self.start_question(ctx.players, now),
             Stage::Question => {
+                let burnt: Vec<_> = ctx.players.iter().map(|p| p.id).filter(|&p| self.burns_at(p).is_some_and(|b| now >= b)).collect();
                 let Some(quiz) = self.quiz.as_mut() else { return };
+                burnt.into_iter().for_each(|p| quiz.burn(p));
                 quiz.on_tick(ctx);
                 if quiz.ranking(ctx.players).is_some() {
                     self.end_question(ctx.players, now);
