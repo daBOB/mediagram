@@ -22,6 +22,8 @@ mod kopfnuss;
 mod kopfnuss_climb;
 mod kopfnuss_config;
 mod kopfnuss_picks;
+mod kopfnuss_prizes;
+mod kopfnuss_show;
 mod kopfnuss_stage;
 mod kopfnuss_supply;
 mod kopfnuss_views;

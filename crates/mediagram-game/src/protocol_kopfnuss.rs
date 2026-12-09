@@ -79,6 +79,18 @@ pub struct Climber {
     pub step: u8,
 }
 
+/// One player in the standings after a guest round of the show.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct ShowRow {
+    pub player: PlayerId,
+    /// The round's place, for a round that pays by place.
+    pub place: Option<u8>,
+    /// What the round added to the show's total.
+    pub gained: i32,
+    pub total: i32,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[serde(tag = "stage", rename_all = "snake_case")]
 #[ts(export)]

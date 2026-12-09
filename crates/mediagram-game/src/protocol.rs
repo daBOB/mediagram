@@ -19,7 +19,7 @@ pub use crate::protocol_cards::{
 };
 pub use crate::protocol_client::{Action, ClientMsg, Role};
 pub use crate::protocol_kritzelei::{KritzeleiScene, KritzeleiStage};
-pub use crate::protocol_kopfnuss::{Climber, KopfnussScene, KopfnussStage, Trick, TrickHit, TrickLoad};
+pub use crate::protocol_kopfnuss::{Climber, KopfnussScene, KopfnussStage, ShowRow, Trick, TrickHit, TrickLoad};
 pub use crate::protocol_fluechtig::{
     FluechtigBoard, FluechtigHunter, FluechtigIntro, FluechtigLink, FluechtigLogEntry, FluechtigScene, FluechtigSide, FluechtigSpot, FluechtigTicket,
     FluechtigTickets, FluechtigTurn,
