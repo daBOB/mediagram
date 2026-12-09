@@ -4,7 +4,9 @@ import type { PhoneScreen } from "../../protocol/PhoneScreen";
 import { DoubleTap } from "./double-tap";
 import { freed, type PowerState } from "./power-gate";
 import { cutsBy, ropesFor, strength, type Rect } from "./power-rules";
-import { buttonRects, drawButtons, drawFlatCovers, loadOf, type Scene } from "./power-scene";
+import { GlLayer } from "./gl-layer";
+import { paintFrame } from "./power-frame";
+import { buttonRects, loadOf, type Scene } from "./power-scene";
 import { WipeMask } from "./wipe-mask";
 import "./power-choice.css";
 
@@ -50,26 +52,22 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
   latest.current = { picked, onPick };
 
   useEffect(() => {
+    const target = canvas.current;
+    if (!target) return;
+    // WebGL where the phone has it; the buttons are then drawn flat offscreen and the shader lays the looks over.
+    const gl = GlLayer.create(target);
+    const flat = gl ? document.createElement("canvas") : target;
     let frame = 0;
     const draw = () => {
       frame = requestAnimationFrame(draw);
-      const c = canvas.current;
-      const ctx = c?.getContext("2d");
-      if (!c || !ctx) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const [w, h] = [Math.round(c.clientWidth * dpr), Math.round(c.clientHeight * dpr)];
-      if (c.width !== w || c.height !== h) [c.width, c.height] = [w, h];
-      ctx.clearRect(0, 0, w, h);
       const now = conn.serverNow();
       const s = state.current!;
       const open = now >= screen.opens_at;
       // Before the answers open nothing is on the buttons yet, and the dark does not give their places away.
       const shown: PowerState = open ? s : { ...s, rects: buttonRects(screen.options.length, [], screen.opens_at), ropes: [] };
       const scene: Scene = { options: screen.options, loads: open ? screen.tricks : [], state: shown, opensAt: screen.opens_at, now, light: light.current, picked: latest.current.picked };
-      ctx.globalAlpha = open ? 1 : 0.5;
-      drawButtons(ctx, w, h, scene);
-      ctx.globalAlpha = 1;
-      if (open) drawFlatCovers(ctx, w, h, scene);
+      paintFrame(target, flat, gl, scene, open, Math.round(target.clientWidth * dpr), Math.round(target.clientHeight * dpr));
     };
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);

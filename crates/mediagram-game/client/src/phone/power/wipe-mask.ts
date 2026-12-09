@@ -76,4 +76,15 @@ export class WipeMask {
   cover(i: number): number {
     return this.left[i] / this.thickness;
   }
+
+  /** Every cell's cover as a byte (0 clear, 255 untouched) for the graphics chip. With a finite `backMs` a
+   *  wiped cell is shown creeping back over the last 60 % of its time, so slime can be seen coming. */
+  bytes(now: number, backMs: number): Uint8Array {
+    const out = new Uint8Array(this.left.length);
+    for (let i = 0; i < out.length; i++) {
+      const creep = Number.isFinite(backMs) ? Math.min(1, Math.max(0, (now - this.rubbedAt[i] - backMs * 0.4) / (backMs * 0.6))) : 0;
+      out[i] = Math.round(255 * Math.max(this.cover(i), creep * (this.left[i] < this.thickness ? 1 : 0)));
+    }
+    return out;
+  }
 }

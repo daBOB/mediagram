@@ -68,14 +68,36 @@ export function drawButtons(ctx: CanvasRenderingContext2D, w: number, h: number,
     ctx.fillText(o.label, x + bw * 0.08, y + bh * 0.88, bw * 0.84);
     ctx.globalAlpha = 1;
   });
+  drawRopes(ctx, w, h, scene);
+}
+
+/** Twisted ropes: a dark strand with lighter twists on it, and a knot where two of a button's ropes cross. */
+function drawRopes(ctx: CanvasRenderingContext2D, w: number, h: number, scene: Scene): void {
+  const { ropes, cut } = scene.state;
+  const thick = Math.max(7, w * 0.026);
   ctx.lineCap = "round";
-  scene.state.ropes.forEach((rope, i) => {
-    if (scene.state.cut.has(i)) return;
+  ropes.forEach((rope, i) => {
+    if (cut.has(i)) return;
+    for (const [color, width, dash] of [["#5c3714", thick, []], ["#b98446", thick * 0.55, [thick * 0.7, thick * 0.7]]] as const) {
+      ctx.beginPath();
+      ctx.moveTo(rope.a[0] * w, rope.a[1] * h);
+      ctx.lineTo(rope.b[0] * w, rope.b[1] * h);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.setLineDash([...dash]);
+      ctx.stroke();
+    }
+  });
+  ctx.setLineDash([]);
+  scene.state.rects.forEach((r, b) => {
+    const whole = ropes.filter((rope, i) => rope.button === b && !cut.has(i));
+    if (whole.length < 2) return;
     ctx.beginPath();
-    ctx.moveTo(rope.a[0] * w, rope.a[1] * h);
-    ctx.lineTo(rope.b[0] * w, rope.b[1] * h);
-    ctx.strokeStyle = "#8a5a2b";
-    ctx.lineWidth = Math.max(6, w * 0.022);
+    ctx.arc((r.x + r.w / 2) * w, (r.y + r.h / 2) * h, thick * 1.3, 0, Math.PI * 2);
+    ctx.fillStyle = "#7a4a1e";
+    ctx.fill();
+    ctx.strokeStyle = "#3d2409";
+    ctx.lineWidth = thick * 0.3;
     ctx.stroke();
   });
 }

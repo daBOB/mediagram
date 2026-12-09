@@ -34,3 +34,13 @@ test("glibber flows back after its time", () => {
   m.refill(1500, 1500);
   expect(m.cleared(band)).toBe(0);
 });
+
+test("the bytes show slime creeping back before it closes", () => {
+  const m = new WipeMask(10, 10, 1);
+  m.rub([0, 0.55], [1, 0.55], 0.05, 0);
+  const cell = 5 * 10 + 5;
+  expect(m.bytes(100, 1500)[cell]).toBe(0);
+  expect(m.bytes(1200, 1500)[cell]).toBeGreaterThan(0);
+  expect(m.bytes(1200, Infinity)[cell]).toBe(0);
+  expect(m.bytes(0, Infinity)[0]).toBe(255);
+});
