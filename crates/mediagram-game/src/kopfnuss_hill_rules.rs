@@ -121,6 +121,39 @@ pub(crate) fn finish_order(steps: &BTreeMap<PlayerId, u8>, winner: Option<Player
     order
 }
 
+/// One holder's throw in a window: a power play, then a target.
+#[derive(Debug, Clone)]
+pub(crate) struct HillSheet {
+    pub play: Option<HillPlay>,
+    /// Who this holder may throw at, frozen when the window opens.
+    pub targets: Vec<PlayerId>,
+    pub target: Option<PlayerId>,
+    /// When the current step's buttons opened; the phone keys its screen by it.
+    pub step_at: ServerTime,
+}
+
+impl HillSheet {
+    pub(crate) fn done(&self) -> bool {
+        self.target.is_some() || self.targets.is_empty()
+    }
+
+    /// Records tap `index` (Ausrutscher, Bremsklotz, then a target) and opens the next step `gap` later;
+    /// `false` for a tap that is no button, or comes more than `early` before this step opened.
+    pub(crate) fn tap(&mut self, index: u8, now: ServerTime, gap: ServerTime, early: ServerTime) -> bool {
+        if now < self.step_at - early || self.done() {
+            return false;
+        }
+        let i = usize::from(index);
+        match self.play {
+            None if i < 2 => self.play = Some([HillPlay::Ausrutscher, HillPlay::Bremsklotz][i]),
+            Some(_) if i < self.targets.len() => self.target = Some(self.targets[i]),
+            _ => return false,
+        }
+        self.step_at = now + gap;
+        true
+    }
+}
+
 #[cfg(test)]
 #[path = "kopfnuss_hill_rules_tests.rs"]
 mod tests;
