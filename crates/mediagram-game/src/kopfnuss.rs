@@ -127,8 +127,9 @@ impl Game for KopfnussGame {
     }
 
     // During a guest round the guest answers for itself: who it seats, the drawing board, the buzz.
+    // Who joins during it plays from the next step on, so a guest seats at most who was there.
     fn seats(&self) -> Option<Vec<PlayerId>> {
-        self.guest.as_ref().and_then(|g| g.game.seats())
+        self.guest.as_ref().map(|g| g.game.seats().unwrap_or_else(|| g.before.keys().copied().collect()))
     }
 
     fn on_board(&mut self, ctx: &mut GameCtx, act: &BoardAct) -> Result<(), ActionError> {

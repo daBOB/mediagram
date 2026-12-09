@@ -18,6 +18,8 @@ pub(crate) struct Guest {
     pub pays: Pays,
     /// Every score before the round; the round counts its own from 0.
     pub before: BTreeMap<PlayerId, i32>,
+    /// The game is drawn on the board (Kritzelei): only then does a board away for long end it.
+    pub draws: bool,
     /// Since when the drawing board is away, while it is.
     pub board_away_since: Option<ServerTime>,
 }
@@ -89,7 +91,7 @@ impl KopfnussGame {
         let settings = LobbySettings { game: kind, length: guest_length(kind), ..self.settings.clone() };
         let mut game = guest_start(kind)(&mut self.night, &mut GameCtx { now, players }, &settings);
         game.on_board_presence(now, self.board_present);
-        self.guest = Some(Guest { game, pays, before, board_away_since: None });
+        self.guest = Some(Guest { game, pays, before, draws: entry(kind).board, board_away_since: None });
         self.stage = Stage::Guest;
     }
 
@@ -127,7 +129,9 @@ impl KopfnussGame {
         self.board_present = present;
         if let Some(guest) = self.guest.as_mut() {
             guest.game.on_board_presence(now, present);
-            guest.board_away_since = if present { None } else { guest.board_away_since.or(Some(now)) };
+            if guest.draws {
+                guest.board_away_since = if present { None } else { guest.board_away_since.or(Some(now)) };
+            }
         }
     }
 }

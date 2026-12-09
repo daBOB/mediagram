@@ -124,3 +124,15 @@ fn insider_doors_are_always_four_and_spent_categories_start_over() {
     assert!(!doors.contains(&"A".to_string()));
     assert!(asked.lock().iter().all(|k| !k.starts_with('C')), "the spent categories started over");
 }
+
+#[test]
+fn a_spent_open_pack_starts_over_though_the_insider_questions_are_unasked() {
+    let (all, titles) = insider_pack(&["B", "C"], 4);
+    let asked = used();
+    asked.lock().extend(all.iter().filter(|q| q.category == "A").map(|q| q.text.clone()));
+    let insider_asked = all.iter().find(|q| q.category == "B").unwrap().text.clone();
+    asked.lock().insert(insider_asked.clone());
+    let s = QuestionSupply::new(all, vec![], asked.clone(), 3).split_insider(titles);
+    assert_eq!(s.left("A"), 4, "the open questions start over");
+    assert!(asked.lock().contains(&insider_asked), "the insider history is kept");
+}

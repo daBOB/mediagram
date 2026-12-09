@@ -144,3 +144,27 @@ fn the_whole_show_runs_every_step_in_order_to_the_ceremony() {
     assert_eq!(g.stage, Stage::Final, "stuck in {:?} at step {}", g.stage, g.step);
     assert_eq!(steps, (0..14).collect::<Vec<_>>());
 }
+
+#[test]
+fn a_board_that_leaves_during_another_guest_round_ends_nothing() {
+    let mut players = trio();
+    let mut g = show_at(0, &mut players, 9, 0.0);
+    g.on_board_presence(0.0, true);
+    g.step = 6;
+    g.enter_step(&mut players, 0.0);
+    assert_eq!(g.stage, Stage::Guest);
+    g.on_board_presence(1000.0, false);
+    tick(&mut g, &mut players, 61_000.0);
+    assert_eq!(g.stage, Stage::Guest, "Spruchreif plays on without the board");
+}
+
+#[test]
+fn a_player_who_joins_during_a_guest_round_waits_for_the_next_step() {
+    let mut players = trio();
+    let mut g = show_at(6, &mut players, 9, 0.0);
+    players.push(Player::for_test(7, "Dina", true));
+    let seated = g.seats().expect("a guest round seats who was there");
+    assert!(seated.contains(&0) && !seated.contains(&7), "{seated:?}");
+    run_until(&mut g, &mut players, 0.0, standings);
+    assert_eq!(g.seats(), None, "after the round everyone is seated again");
+}

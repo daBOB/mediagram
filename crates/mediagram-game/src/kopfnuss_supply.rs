@@ -23,6 +23,8 @@ pub(crate) struct QuestionSupply {
     /// After [`QuestionSupply::split_insider`]: the insider questions' texts and titles, kept out of
     /// every draw but the insider ones.
     insider: Option<Arc<HashMap<String, String>>>,
+    /// Open questions a game may ask; fewer left tonight and they start over.
+    needed: usize,
 }
 
 impl QuestionSupply {
@@ -35,15 +37,19 @@ impl QuestionSupply {
         needed: usize,
     ) -> Self {
         let films = films.into_iter().map(|f| Question { category: FILMS.into(), ..f }).collect();
-        let supply = Self { general, films, used, insider: None };
-        {
-            let mut used = supply.history();
-            if supply.general.iter().filter(|q| !used.contains(&q.text)).count() < needed {
-                // Only general keys: film history shares this set.
-                used.retain(|k| !supply.general.iter().any(|q| q.text == *k));
-            }
-        }
+        let supply = Self { general, films, used, insider: None, needed };
+        supply.start_over_if_short();
         supply
+    }
+
+    /// Starts the open questions over when fewer than `needed` are left tonight. Only their keys go:
+    /// the film and insider histories share this set.
+    fn start_over_if_short(&self) {
+        let open: Vec<&Question> = self.general.iter().filter(|q| self.insider.as_ref().is_none_or(|t| !t.contains_key(&q.text))).collect();
+        let mut used = self.history();
+        if open.iter().filter(|q| !used.contains(&q.text)).count() < self.needed {
+            used.retain(|k| !open.iter().any(|q| q.text == *k));
+        }
     }
 
     pub(crate) fn history(&self) -> AskedGuard<'_> {
@@ -68,6 +74,8 @@ impl QuestionSupply {
     /// [`QuestionSupply::take_insider`] alone.
     pub(crate) fn split_insider(mut self, titles: Arc<HashMap<String, String>>) -> Self {
         self.insider = Some(titles);
+        // The check in `new` counted the insider questions too, which the open draws no longer ask.
+        self.start_over_if_short();
         self
     }
 
