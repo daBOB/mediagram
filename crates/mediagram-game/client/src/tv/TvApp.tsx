@@ -8,6 +8,7 @@ import { TvFinal } from "./TvFinal";
 import { TvZuendstoff } from "./TvZuendstoff";
 import { TvLetztesWort } from "./TvLetztesWort";
 import { TvTapSet } from "./TvTapSet";
+import { TvBuzzRound } from "./TvBuzzRound";
 import { TvKritzelei } from "./TvKritzelei";
 import { TvKopfnuss } from "./TvKopfnuss";
 import { TvFluechtig } from "./TvFluechtig";
@@ -57,6 +58,7 @@ const SCREENS: { [K in Kind]: Draw<K> } = {
   ),
   letztes_wort: ending(({ scene }, view) => <TvLetztesWort scene={scene} players={view.players} />),
   tap_set: ending(({ scene }, view, conn) => <TvTapSet scene={scene} players={view.players} conn={conn} />),
+  buzz_round: ending(({ scene }, view, conn) => <TvBuzzRound scene={scene} players={view.players} conn={conn} />),
   dreifelder: ending(({ scene }, view, conn) => <TvDreifelder scene={scene} players={view.players} conn={conn} />),
   fluechtig: ({ scene }, view, conn) => <TvFluechtig scene={scene} players={view.players} ranking={view.ranking} conn={conn} />,
   grand_allee: ({ scene }, view, conn) => (
