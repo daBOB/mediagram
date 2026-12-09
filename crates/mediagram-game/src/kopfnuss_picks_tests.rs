@@ -43,56 +43,34 @@ fn no_votes_picks_one_of_the_offered() {
     }
 }
 
-fn send(at: f64, from: PlayerId, trick: Trick, to: PlayerId) -> Sent {
-    Sent { at, from, trick, to }
-}
-
-#[test]
-fn a_fourth_trick_bounces() {
-    let sent = vec![
-        send(1.0, 0, Trick::Spiegel, 9),
-        send(2.0, 1, Trick::Kleber, 9),
-        send(3.0, 2, Trick::Wechselbad, 9),
-        send(4.0, 3, Trick::Schneckenpost, 9),
-    ];
-    let (loads, hits) = resolve_tricks(sent, 3);
-    assert_eq!(loads[&9], vec![Trick::Spiegel, Trick::Kleber, Trick::Wechselbad]);
-    assert_eq!(hits.iter().map(|h| h.bounced).collect::<Vec<_>>(), [false, false, false, true]);
-}
-
-#[test]
-fn the_same_trick_twice_bounces() {
-    let (loads, hits) = resolve_tricks(vec![send(1.0, 0, Trick::Spiegel, 9), send(2.0, 1, Trick::Spiegel, 9)], 3);
-    assert_eq!(loads[&9], vec![Trick::Spiegel]);
-    assert!(hits[1].bounced);
-}
-
-#[test]
-fn tricks_land_in_pick_order() {
-    let sent = vec![send(5.0, 0, Trick::Spiegel, 9), send(2.0, 1, Trick::Spiegel, 9)];
-    let (_, hits) = resolve_tricks(sent, 3);
-    assert_eq!((hits[0].from, hits[0].bounced), (1, false), "the earlier pick lands");
-    assert_eq!((hits[1].from, hits[1].bounced), (0, true));
-}
-
 fn sheet() -> Sheet {
-    Sheet {
-        offered: vec![Trick::Spiegel, Trick::Kleber],
-        targets: vec![1, 2],
-        vote: None,
-        trick: None,
-        target: None,
-        step_at: 0.0,
-    }
+    Sheet { play: PowerPlay::Glibber, targets: vec![1, 2], vote: None, target: None, step_at: 0.0 }
+}
+
+#[test]
+fn the_vote_is_category_then_target() {
+    let mut s = sheet();
+    assert_eq!(s.step(), Step::Vote);
+    assert!(s.tap(2, 3, 100.0, 400.0, 150.0));
+    assert_eq!(s.step(), Step::Target);
+    assert!(s.tap(1, 3, 600.0, 400.0, 150.0));
+    assert_eq!((s.vote, s.target, s.step()), (Some(2), Some(2), Step::Done));
 }
 
 #[test]
 fn a_double_tap_cannot_pick_the_next_step_unseen() {
     let mut s = sheet();
     assert!(s.tap(0, 3, 100.0, 400.0, 150.0));
-    assert_eq!(s.step_at, 500.0, "the trick step opens a beat later");
+    assert_eq!(s.step_at, 500.0, "the target step opens a beat later");
     assert!(!s.tap(1, 3, 200.0, 400.0, 150.0), "second tap of a double tap");
-    assert_eq!(s.trick, None);
+    assert_eq!(s.target, None);
     assert!(s.tap(1, 3, 380.0, 400.0, 150.0), "within the early tolerance");
-    assert_eq!(s.trick, Some(Trick::Kleber));
+    assert_eq!(s.target, Some(2));
+}
+
+#[test]
+fn nobody_to_throw_at_means_voting_is_all() {
+    let mut s = Sheet { targets: vec![], ..sheet() };
+    assert!(s.tap(0, 3, 100.0, 400.0, 150.0));
+    assert_eq!(s.step(), Step::Done);
 }

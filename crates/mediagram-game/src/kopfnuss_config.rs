@@ -20,14 +20,10 @@ pub struct KopfnussConfig {
     pub offered: usize,
     /// Categories on the doors of a Stammpublikum vote.
     pub insider_offered: usize,
-    /// Vote, trick and target, all on one clock.
+    /// Vote and throw, on one clock.
     pub pick_ms: ServerTime,
-    /// The TV shows the chosen category and the tricks landing.
+    /// The TV shows the chosen category and the power plays landing.
     pub resolve_ms: ServerTime,
-    /// Most tricks one phone carries; more bounce off.
-    pub max_tricks: usize,
-    /// Tricks each player picks from.
-    pub trick_offer: usize,
     /// A tap opens the next pick step or climb question this much later, so the
     /// second tap of a double tap cannot answer a screen nobody saw.
     pub next_gap_ms: ServerTime,
@@ -68,8 +64,6 @@ impl Default for KopfnussConfig {
             insider_offered: 4,
             pick_ms: 12_000.0,
             resolve_ms: 4000.0,
-            max_tricks: 3,
-            trick_offer: 2,
             next_gap_ms: 400.0,
             insider_quiz: QuizConfig { max_points: 2000, min_points: 1000, ..quiz.clone() },
             quiz,

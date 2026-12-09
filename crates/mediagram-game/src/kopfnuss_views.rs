@@ -3,9 +3,10 @@
 use crate::game::{ViewCtx, name, unasked};
 use crate::kopfnuss::{KopfnussGame, Stage};
 use crate::kopfnuss_picks::Step;
+use crate::kopfnuss_power::thrown;
 use crate::kopfnuss_show::{QUESTIONS, SHOW, question_number};
 use crate::protocol::{
-    AnswerColor, ChoiceOption, KopfnussScene, KopfnussStage, PhoneScreen, PlayerId, TrickLoad, TvScene,
+    AnswerColor, ChoiceOption, KopfnussScene, KopfnussStage, PhoneScreen, PlayerId, PowerLoad, TvScene,
 };
 use crate::room_seats::Player;
 
@@ -26,12 +27,8 @@ impl KopfnussGame {
                 };
                 let (prompt, options) = match sheet.step() {
                     Step::Vote => ("Welche Kategorie?".to_string(), buttons(self.categories.iter().cloned())),
-                    Step::Trick => (
-                        "Welchen Trick verschickst du?".to_string(),
-                        buttons(sheet.offered.iter().map(|t| format!("{} – {}", t.name(), t.hint()))),
-                    ),
                     Step::Target => (
-                        format!("{} – für wen?", sheet.trick.map_or("Trick", |t| t.name())),
+                        format!("{}: {}. Auf wen?", sheet.play.name(), sheet.play.hint()),
                         buttons(sheet.targets.iter().map(|&t| name(view.players, t).to_string())),
                     ),
                     Step::Done => {
@@ -51,7 +48,7 @@ impl KopfnussGame {
             }
             Stage::Resolve { .. } => PhoneScreen::Wait {
                 title: self.categories.get(usize::from(self.chosen)).cloned().unwrap_or_default(),
-                text: Some(self.trick_news(view.players, player)),
+                text: Some(self.power_news(view.players, player)),
             },
             Stage::Question => {
                 let Some(quiz) = &self.quiz else { return PhoneScreen::Wait { title: String::new(), text: None } };
@@ -63,7 +60,7 @@ impl KopfnussGame {
                             opens_at,
                             closes_at,
                             picked,
-                            tricks: self.tricks.get(&player).cloned().unwrap_or_default(),
+                            tricks: self.loads(player),
                             numbered,
                             status,
                         }
@@ -89,20 +86,27 @@ impl KopfnussGame {
         }
     }
 
-    /// What this round's tricks did to and for `player`, in one line.
-    fn trick_news(&self, players: &[Player], player: PlayerId) -> String {
-        let mut news = Vec::new();
-        if let Some(hit) = self.hits.iter().find(|h| h.from == player) {
-            let verb = if hit.bounced { "prallt ab an" } else { "trifft" };
-            news.push(format!("Dein {} {verb} {}", hit.trick.name(), name(players, hit.to)));
+    /// What hit `player` this vote, and which pairs cancelled on their phone. Only this phone hears of a cancel.
+    fn power_news(&self, players: &[Player], player: PlayerId) -> String {
+        let mut news: Vec<String> = self
+            .hits
+            .iter()
+            .filter(|h| h.to == player)
+            .map(|h| format!("{} wirft {} auf dich.", name(players, h.from), h.play.name()))
+            .collect();
+        for (a, b) in self.landed.cancelled.get(&player).into_iter().flatten() {
+            news.push(format!("{} und {} heben sich auf.", a.name(), b.name()));
         }
-        match self.tricks.get(&player) {
-            Some(t) if !t.is_empty() => {
-                news.push(format!("Auf dich: {}", t.iter().map(|t| t.name()).collect::<Vec<_>>().join(", ")))
-            }
-            _ => news.push("Du bleibst verschont".into()),
+        if news.is_empty() {
+            news.push("Diesmal trifft dich nichts.".into());
         }
         news.join(" · ")
+    }
+
+    /// The power plays working on `player`'s phone, three or more of one counting as three.
+    pub(crate) fn loads(&self, player: PlayerId) -> Vec<PowerLoad> {
+        let counts = self.landed.counts.get(&player).into_iter().flatten();
+        counts.filter(|&(_, &n)| n > 0).map(|(&play, &n)| PowerLoad { play, count: n.min(3), burns_at: None }).collect()
     }
 
     pub(crate) fn tv_view(&self, view: &ViewCtx) -> TvScene {
@@ -132,7 +136,7 @@ impl KopfnussGame {
                 Some(TvScene::Quiz { scene }) => KopfnussStage::Question {
                     category: self.categories.get(usize::from(self.chosen)).cloned().unwrap_or_default(),
                     quiz: scene,
-                    tricks: self.tricks.iter().map(|(&player, t)| TrickLoad { player, tricks: t.clone() }).collect(),
+                    thrown: thrown(&self.hits),
                     from: self.from.clone(),
                 },
                 _ => KopfnussStage::Final { order: self.order.clone() },

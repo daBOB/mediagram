@@ -1,7 +1,7 @@
 //! Kopfnuss: the show. It walks the steps of `kopfnuss_show::SHOW`: question rounds where players vote
-//! the category and play tricks on each other's phones before every question, the other games as guest
+//! the category and throw power plays at each other's phones before every question, the other games as guest
 //! rounds, and Gipfelsturm at the end. The questions run in a contained buzzer `Quiz` (its timing, fair
-//! taps and scoring); Kopfnuss adds the votes and tricks.
+//! taps and scoring); Kopfnuss adds the votes and power plays.
 
 use std::collections::BTreeMap;
 
@@ -13,9 +13,10 @@ use crate::kopfnuss_climb::Climb;
 use crate::kopfnuss_config::KopfnussConfig;
 use crate::kopfnuss_guest::Guest;
 use crate::kopfnuss_picks::{Sheet, Step};
+use crate::kopfnuss_power::Landed;
 use crate::kopfnuss_supply::QuestionSupply;
 use crate::protocol::{
-    Action, BoardAct, BoardScreen, Buzz, DrawOp, LobbySettings, PhoneScreen, PlayerId, Ranking, ServerTime, ShowRow, Trick, TrickHit,
+    Action, BoardAct, BoardScreen, Buzz, DrawOp, LobbySettings, PhoneScreen, PlayerId, Ranking, PowerHit, ServerTime, ShowRow,
     TvScene,
 };
 use crate::quiz::Quiz;
@@ -40,9 +41,9 @@ pub struct KopfnussGame {
     pub(crate) sheets: BTreeMap<PlayerId, Sheet>,
     pub(crate) votes: Vec<u8>,
     pub(crate) chosen: u8,
-    pub(crate) hits: Vec<TrickHit>,
-    /// What each phone carries during this vote's question.
-    pub(crate) tricks: BTreeMap<PlayerId, Vec<Trick>>,
+    pub(crate) hits: Vec<PowerHit>,
+    /// What works on each phone during this vote's question, after cancels.
+    pub(crate) landed: Landed,
     pub(crate) quiz: Option<Quiz>,
     /// The film or series the current insider question is about.
     pub(crate) from: Option<String>,
