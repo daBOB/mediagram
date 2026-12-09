@@ -59,7 +59,7 @@ impl KopfnussGame {
     fn practice_load(&self, ends_at: ServerTime) -> PowerLoad {
         let Stage::Practice { index, .. } = self.stage else { unreachable!("asked only while practising") };
         let play = PRACTICE[usize::from(index)].0;
-        let burns_at = (play == PowerPlay::Lauffeuer).then(|| ends_at - self.cfg.practice_ms + self.cfg.burn_ms);
+        let burns_at = (play == PowerPlay::Lauffeuer).then_some(ends_at - self.cfg.practice_ms + self.cfg.burn_ms);
         PowerLoad { play, count: 1, burns_at }
     }
 
