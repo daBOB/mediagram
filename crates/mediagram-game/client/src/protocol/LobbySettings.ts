@@ -8,4 +8,8 @@ export type LobbySettings = { game: GameKind, quiz_mode: QuizMode, speed: GameSp
 /**
  * The kids-only toggle cannot be switched off (a kids profile started it).
  */
-kids_locked: boolean, };
+kids_locked: boolean, 
+/**
+ * Flüchtig rings the fields the fugitive may be on; off, the hunters work it out themselves.
+ */
+show_hideouts: boolean, };

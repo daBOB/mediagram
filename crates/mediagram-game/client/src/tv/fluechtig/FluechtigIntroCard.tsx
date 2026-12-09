@@ -147,12 +147,14 @@ export function FluechtigIntroCard({ scene, intro, players }: { scene: Fluechtig
           In Runde <Y>{andList(scene.reveal_rounds)}</Y> taucht {runner} <Y>auf</Y> und steht kurz auf dem Plan.
         </span>
       </li>
-      <li>
-        <HideoutMark size={26} />
-        <span>
-          <Y>Orange Kreise</Y>: Hier kann {runner} gerade sein.
-        </span>
-      </li>
+      {scene.hideouts.length > 0 && (
+        <li>
+          <HideoutMark size={26} />
+          <span>
+            <Y>Orange Kreise</Y>: Hier kann {runner} gerade sein.
+          </span>
+        </li>
+      )}
       <li>
         <span className="fl-dot" />
         <span>{ticketLine(scene.fugitive_tickets.schatten, scene.fugitive_tickets.doppel, runner)}</span>

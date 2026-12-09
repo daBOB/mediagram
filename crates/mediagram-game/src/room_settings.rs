@@ -67,6 +67,7 @@ pub(crate) fn initial_settings(kids_locked: bool) -> LobbySettings {
         length: GameLength::Normal,
         kids_only: kids_locked,
         kids_locked,
+        show_hideouts: true,
     }
 }
 
@@ -76,30 +77,19 @@ impl Room {
     }
 
     /// Leader or TV only, and only while no game runs. `false` if refused.
-    pub(crate) fn configure(
-        &mut self,
-        allowed: bool,
-        game: GameKind,
-        quiz_mode: QuizMode,
-        speed: GameSpeed,
-        length: GameLength,
-        kids_only: bool,
-    ) -> bool {
+    /// `wanted.kids_locked` is ignored: only the night's start locks kids mode.
+    pub(crate) fn configure(&mut self, allowed: bool, wanted: LobbySettings) -> bool {
         if !allowed || self.game.is_some() {
             return false;
         }
-        self.settings.game = game;
-        self.settings.quiz_mode = quiz_mode;
-        self.settings.speed = speed;
-        self.settings.length = length;
-        self.settings.kids_only = kids_only || self.settings.kids_locked;
+        let kids_locked = self.settings.kids_locked;
+        self.settings = LobbySettings { kids_only: wanted.kids_only || kids_locked, kids_locked, ..wanted };
         true
     }
 
     /// The TV's poster row picks only the game: a pick crossing the leader's kids-mode tap must not undo it.
     pub(crate) fn pick_game(&mut self, game: GameKind) -> bool {
-        let LobbySettings { quiz_mode, speed, length, kids_only, .. } = self.settings;
-        self.configure(true, game, quiz_mode, speed, length, kids_only)
+        self.configure(true, LobbySettings { game, ..self.settings.clone() })
     }
 
     /// Seats only the connected players, zeroes scores and builds the chosen game.

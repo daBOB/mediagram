@@ -24,7 +24,7 @@ fn a_room_with_a_board_plays_kritzelei_to_the_final_screen() {
     hello(&mut r, 2, "Ben", None);
     board_hello(&mut r, 3, None);
     tv_hello(&mut r, 4);
-    let configure = Action::Configure { game: GameKind::Kritzelei, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only: false };
+    let configure = Action::Configure { game: GameKind::Kritzelei, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only: false, show_hideouts: true };
     assert!(action(&mut r, 1, configure).is_empty());
     assert!(action(&mut r, 4, Action::StartGame).is_empty());
     assert!(r.in_game());
@@ -54,7 +54,7 @@ fn topic_of_started_game(kids_only: bool) -> Option<String> {
     hello(&mut r, 2, "Ben", None);
     board_hello(&mut r, 3, None);
     tv_hello(&mut r, 4);
-    let configure = Action::Configure { game: GameKind::Kritzelei, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only };
+    let configure = Action::Configure { game: GameKind::Kritzelei, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only, show_hideouts: true };
     assert!(action(&mut r, 1, configure).is_empty());
     assert!(action(&mut r, 4, Action::StartGame).is_empty());
     match r.view_for(4, 0.0) {
@@ -76,7 +76,7 @@ fn a_board_back_on_a_new_connection_gets_its_seconds_to_say_who_got_it_again() {
     hello(&mut r, 2, "Ben", None);
     let ServerMsg::Welcome { token, .. } = board_hello(&mut r, 3, None) else { panic!("the board was not welcomed") };
     tv_hello(&mut r, 4);
-    let configure = Action::Configure { game: GameKind::Kritzelei, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only: false };
+    let configure = Action::Configure { game: GameKind::Kritzelei, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only: false, show_hideouts: true };
     assert!(action(&mut r, 1, configure).is_empty());
     assert!(action(&mut r, 4, Action::StartGame).is_empty());
     assert!(board_act(&mut r, 3, BoardAct::Ready).is_empty());

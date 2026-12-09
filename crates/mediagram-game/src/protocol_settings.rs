@@ -118,6 +118,8 @@ pub struct LobbySettings {
     pub kids_only: bool,
     /// The kids-only toggle cannot be switched off (a kids profile started it).
     pub kids_locked: bool,
+    /// Flüchtig rings the fields the fugitive may be on; off, the hunters work it out themselves.
+    pub show_hideouts: bool,
 }
 
 impl LobbySettings {

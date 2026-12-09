@@ -8,6 +8,7 @@ import { UPCOMING, shelfItems, upcomingLine } from "../src/ui/shelf-games";
 const quiz: GameEntry = { kind: "quiz", name: "Buzzer-Quiz", min: 1, max: 8, timed: true, sized: true };
 const race: GameEntry = { kind: "race", name: "Heimlauf", min: 2, max: 4, timed: false, sized: false };
 const preisfrage: GameEntry = { kind: "preisfrage", name: "Preisfrage", min: 1, max: 8, timed: true, sized: true };
+const fluechtig: GameEntry = { kind: "fluechtig", name: "Flüchtig", min: 2, max: 6, timed: false, sized: false };
 const facts = (f: Partial<ShelfFacts> = {}): ShelfFacts => ({
   seated: 3,
   minPlayers: 1,
@@ -18,10 +19,11 @@ const facts = (f: Partial<ShelfFacts> = {}): ShelfFacts => ({
   ...f,
 });
 
-test("the line under a game's name gives its seats, the quiz its questions, a game its tempo and length", () => {
-  expect(gameLine(quiz, { quiz_mode: "films", speed: "normal", length: "long" })).toBe("1–8 Spieler · Fragen: Filme · Tempo: Normal · Dauer: Lang");
-  expect(gameLine(preisfrage, { quiz_mode: "mixed", speed: "relaxed", length: "short" })).toBe("1–8 Spieler · Tempo: Entspannt · Dauer: Kurz");
-  expect(gameLine(race, { quiz_mode: "mixed", speed: "speedrun", length: "long" })).toBe("2–4 Spieler");
+test("the line under a game's name gives its seats, the quiz its questions, a game its tempo and length, Flüchtig its hideouts", () => {
+  expect(gameLine(quiz, { quiz_mode: "films", speed: "normal", length: "long", show_hideouts: true })).toBe("1–8 Spieler · Fragen: Filme · Tempo: Normal · Dauer: Lang");
+  expect(gameLine(preisfrage, { quiz_mode: "mixed", speed: "relaxed", length: "short", show_hideouts: true })).toBe("1–8 Spieler · Tempo: Entspannt · Dauer: Kurz");
+  expect(gameLine(race, { quiz_mode: "mixed", speed: "speedrun", length: "long", show_hideouts: true })).toBe("2–4 Spieler");
+  expect(gameLine(fluechtig, { quiz_mode: "mixed", speed: "normal", length: "normal", show_hideouts: false })).toBe("2–6 Spieler · Verstecke: verborgen");
 });
 
 test("art is asked for by the game's kind, in the file names the app keeps", () => {

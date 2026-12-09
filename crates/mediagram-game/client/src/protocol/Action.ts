@@ -14,4 +14,8 @@ speed: GameSpeed,
 /**
  * Older clients leave it out: normal.
  */
-length: GameLength, kids_only: boolean, } | { "t": "start_game" } | { "t": "back_to_lobby" } | { "t": "pick_avatar", id: string, } | { "t": "choose", index: number, at: number, } | { "t": "bid", amount: number, at: number, } | { "t": "guess_price", cents: number, } | { "t": "set_tap", step: number, pick: number, } | { "t": "cards", button: string, hand: Array<number>, table: number | null, } | { "t": "pad_ready" } | { "t": "minigame_result", round: number, order: Array<Array<number>>, } | { "t": "rumble", player: number, kind: RumbleKind, } | { "t": "board", act: BoardAct, };
+length: GameLength, kids_only: boolean, 
+/**
+ * Older clients leave it out: shown.
+ */
+show_hideouts: boolean, } | { "t": "start_game" } | { "t": "back_to_lobby" } | { "t": "pick_avatar", id: string, } | { "t": "choose", index: number, at: number, } | { "t": "bid", amount: number, at: number, } | { "t": "guess_price", cents: number, } | { "t": "set_tap", step: number, pick: number, } | { "t": "cards", button: string, hand: Array<number>, table: number | null, } | { "t": "pad_ready" } | { "t": "minigame_result", round: number, order: Array<Array<number>>, } | { "t": "rumble", player: number, kind: RumbleKind, } | { "t": "board", act: BoardAct, };

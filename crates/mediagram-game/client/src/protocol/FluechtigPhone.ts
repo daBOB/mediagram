@@ -25,7 +25,7 @@ hiding: number | null,
  */
 seen: FluechtigSeen | null, 
 /**
- * Every field the fugitive may be on.
+ * Every field the fugitive may be on; empty when the table plays without them.
  */
 hideouts: Array<number>, 
 /**

@@ -34,7 +34,7 @@ impl FluechtigGame {
             fugitive: name(view.players, self.fugitive).into(),
             hiding: runs.then_some(c.fugitive.at),
             seen: c.log.iter().rev().find_map(|e| e.seen_at.map(|field| FluechtigSeen { field, round: e.round })),
-            hideouts: c.hideouts.iter().copied().collect(),
+            hideouts: self.hideouts(),
             pieces: mine
                 .iter()
                 .map(|&i| FluechtigPiece { number: self.figure(i).unwrap_or(1), at: c.hunters[i].at, tickets: c.hunters[i].tickets })
@@ -51,6 +51,14 @@ impl FluechtigGame {
             partners: if runs { Vec::new() } else { self.partners(view, player) },
         };
         PhoneScreen::Fluechtig { phone: Box::new(phone) }
+    }
+
+    /// Where the fugitive may be, for the TV and the phones; nothing when the table plays without it.
+    fn hideouts(&self) -> Vec<Field> {
+        if !self.cfg.show_hideouts {
+            return Vec::new();
+        }
+        self.chase.hideouts.iter().copied().collect()
     }
 
     /// Figure `i`'s number among its player's figures; None when that player has one.
@@ -164,7 +172,7 @@ impl FluechtigGame {
             turn,
             targets,
             log: self.log(),
-            hideouts: c.hideouts.iter().copied().collect(),
+            hideouts: self.hideouts(),
             news: c.news.clone(),
             route: c.winner().map(|_| c.route()),
             intro: self.intro_view(view),

@@ -135,7 +135,7 @@ async fn the_loop_sends_a_pad_without_a_view_flush() {
 }
 
 fn choose(r: &mut Room, game: GameKind) {
-    let configure = Action::Configure { game, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only: false };
+    let configure = Action::Configure { game, quiz_mode: QuizMode::Mixed, speed: GameSpeed::Normal, length: GameLength::Normal, kids_only: false, show_hideouts: true };
     action(r, 1, configure);
 }
 

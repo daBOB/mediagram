@@ -93,7 +93,14 @@ export function RoleCard({ phone, me, conn }: { phone: FluechtigPhone; me: Playe
               Fang <b>{who}</b>: Fahr auf das Feld, auf dem {who} steckt.
             </li>
             <li>
-              {who} ist unsichtbar. Die <b>orangen Kreise</b> auf dem Fernseher zeigen, wo {who} sein kann.
+              {who} ist unsichtbar.
+              {phone.hideouts.length > 0 ? (
+                <>
+                  {" "}Die <b>orangen Kreise</b> auf dem Fernseher zeigen, wo {who} sein kann.
+                </>
+              ) : (
+                " Wo, verraten nur das Fahrtenbuch und das Auftauchen."
+              )}
             </li>
             {phone.partners.length > 0 && (
               <li>

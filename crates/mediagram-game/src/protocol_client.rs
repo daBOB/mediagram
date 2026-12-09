@@ -6,6 +6,10 @@ use ts_rs::TS;
 
 use crate::protocol::{PadSupport, PadThrow, PlayerId, RumbleKind, BoardAct, GameKind, GameLength, GameSpeed, QuizMode, ServerTime};
 
+fn shown() -> bool {
+    true
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "snake_case")]
 #[ts(export)]
@@ -70,6 +74,9 @@ pub enum Action {
         #[serde(default)]
         length: GameLength,
         kids_only: bool,
+        /// Older clients leave it out: shown.
+        #[serde(default = "shown")]
+        show_hideouts: bool,
     },
     StartGame,
     BackToLobby,

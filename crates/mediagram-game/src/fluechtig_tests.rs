@@ -268,3 +268,17 @@ fn a_lone_hunter_numbers_their_two_figures() {
     let name = NAMES[usize::from(hunter)];
     assert!(g.chase.news[0].starts_with(&format!("{name} (Figur 1) fährt ")), "{:?}", g.chase.news);
 }
+
+#[test]
+fn a_table_without_hideouts_sees_them_neither_on_the_tv_nor_on_a_phone() {
+    let players = table(4, true);
+    let shown = game(&players, 3);
+    assert!(!scene(&shown).hideouts.is_empty(), "shown unless the lobby hides them");
+    let cfg = FluechtigConfig { show_hideouts: false, ..shown.cfg.clone() };
+    let hidden = FluechtigGame::new(cfg, &players, 0.0);
+    assert!(scene(&hidden).hideouts.is_empty());
+    for p in &players {
+        assert!(phone(&hidden, &players, p.id).hideouts.is_empty(), "{}'s phone lists them", p.name);
+    }
+    assert_eq!(hidden.chase.hideouts, shown.chase.hideouts, "the house still hunts with them");
+}

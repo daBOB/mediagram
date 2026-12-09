@@ -20,7 +20,7 @@ pub struct FluechtigPhone {
     pub hiding: Option<u8>,
     /// The last field the room saw the fugitive on.
     pub seen: Option<FluechtigSeen>,
-    /// Every field the fugitive may be on.
+    /// Every field the fugitive may be on; empty when the table plays without them.
     pub hideouts: Vec<u8>,
     /// The hunter figures this phone moves; empty on the fugitive's.
     pub pieces: Vec<FluechtigPiece>,

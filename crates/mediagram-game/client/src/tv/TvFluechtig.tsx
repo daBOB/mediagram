@@ -131,7 +131,7 @@ export function TvFluechtig({ scene, players, ranking, conn }: { scene: Fluechti
           ))}
         </div>
       </div>
-      <FluechtigLegend runner={runner} />
+      <FluechtigLegend runner={runner} hideouts={scene.hideouts.length > 0} />
       {intro && <FluechtigIntroCard scene={scene} intro={intro} players={players} />}
       {settings && <TvSettingsPanel onClose={() => setSettings(false)} />}
     </section>

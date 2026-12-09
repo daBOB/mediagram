@@ -29,13 +29,14 @@ const labelOf = <T>(list: { mode: T; label: string }[], mode: T) => list.find((m
 /** "2–6 Spieler", or "4 Spieler" for a game that takes exactly that many. */
 export const seatsLine = (min: number, max: number) => `${min === max ? min : `${min}–${max}`} Spieler`;
 
-/** The line under a game's name on the TV: its seats, the quiz's questions, its tempo and length. */
-export const gameLine = (game: GameEntry, s: Pick<LobbySettings, "quiz_mode" | "speed" | "length">) =>
+/** The line under a game's name on the TV: its seats, the quiz's questions, its tempo and length, Flüchtig's hideouts. */
+export const gameLine = (game: GameEntry, s: Pick<LobbySettings, "quiz_mode" | "speed" | "length" | "show_hideouts">) =>
   [
     seatsLine(game.min, game.max),
     game.kind === "quiz" && `Fragen: ${labelOf(QUIZ_MODES, s.quiz_mode)}`,
     game.timed && `Tempo: ${labelOf(SPEEDS, s.speed)}`,
     game.sized && `Dauer: ${labelOf(LENGTHS, s.length)}`,
+    game.kind === "fluechtig" && `Verstecke: ${s.show_hideouts ? "sichtbar" : "verborgen"}`,
   ]
     .filter(Boolean)
     .join(" · ");

@@ -37,8 +37,8 @@ export function HideoutMark({ size = 16 }: { size?: number }) {
   );
 }
 
-/** The legend that stays on the TV, bottom right: the lines and the hideout mark. */
-export function FluechtigLegend({ runner }: { runner: string }) {
+/** The legend that stays on the TV, bottom right: the lines and, when the table plays with it, the hideout mark. */
+export function FluechtigLegend({ runner, hideouts }: { runner: string; hideouts: boolean }) {
   return (
     <div className="fl-hud fl-legend">
       {(["taxi", "ubahn", "bus", "schatten"] as const).map((k) => (
@@ -47,10 +47,12 @@ export function FluechtigLegend({ runner }: { runner: string }) {
           {LINE_NAME[k]}
         </span>
       ))}
-      <span className="fl-legend-hideout">
-        <HideoutMark />
-        {runner}?
-      </span>
+      {hideouts && (
+        <span className="fl-legend-hideout">
+          <HideoutMark />
+          {runner}?
+        </span>
+      )}
     </div>
   );
 }

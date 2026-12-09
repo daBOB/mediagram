@@ -24,7 +24,9 @@ fugitive_tickets: FluechtigTickets, turn: FluechtigTurn,
  */
 targets: Array<number>, log: Array<FluechtigLogEntry>, 
 /**
- * Every field the fugitive may be on, from what the room has seen.
+ * Every field the fugitive may be on, from what the room has seen; empty
+ * when the table plays without them. While the chase runs it is never
+ * empty otherwise, since it always holds the real field.
  */
 hideouts: Array<number>, 
 /**

@@ -228,6 +228,7 @@ fn duel(seats: Option<Vec<PlayerId>>) -> (Room, String) {
         speed: Default::default(),
         length: Default::default(),
         kids_only: false,
+        show_hideouts: true,
     };
     assert!(action(&mut r, 9, race).is_empty());
     assert!(action(&mut r, 9, Action::StartGame).is_empty());

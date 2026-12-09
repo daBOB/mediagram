@@ -24,7 +24,9 @@ pub struct FluechtigScene {
     /// Where the hunter on the move may go; empty while the fugitive moves.
     pub targets: Vec<u8>,
     pub log: Vec<FluechtigLogEntry>,
-    /// Every field the fugitive may be on, from what the room has seen.
+    /// Every field the fugitive may be on, from what the room has seen; empty
+    /// when the table plays without them. While the chase runs it is never
+    /// empty otherwise, since it always holds the real field.
     pub hideouts: Vec<u8>,
     /// What just happened, oldest first.
     pub news: Vec<String>,

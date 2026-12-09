@@ -20,11 +20,13 @@ pub struct FluechtigConfig {
     pub intro_ms: f64,
     /// Fixes who runs and where everyone starts, for tests.
     pub seed: Option<u64>,
+    /// The TV rings and the phones list where the fugitive may be (the lobby's setting).
+    pub show_hideouts: bool,
 }
 
 impl Default for FluechtigConfig {
     fn default() -> Self {
-        Self { rules: None, early_ms: 150.0, chain_ms: 400.0, intro_ms: 10_000.0, seed: None }
+        Self { rules: None, early_ms: 150.0, chain_ms: 400.0, intro_ms: 10_000.0, seed: None, show_hideouts: true }
     }
 }
 
@@ -32,5 +34,8 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // One runs, the rest share four hunter pieces (five at six players).
     name: "Flüchtig", seats: Seats::Range(2, 6), timed: false, sized: false,
     kids: Kids::Plays, board: false, pads: false, needs: Need::Nothing,
-    start: |_, ctx, _| Box::new(FluechtigGame::new(FluechtigConfig::default(), ctx.players, ctx.now)),
+    start: |_, ctx, settings| {
+        let cfg = FluechtigConfig { show_hideouts: settings.show_hideouts, ..FluechtigConfig::default() };
+        Box::new(FluechtigGame::new(cfg, ctx.players, ctx.now))
+    },
 };

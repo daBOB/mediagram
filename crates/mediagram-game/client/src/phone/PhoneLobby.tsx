@@ -85,12 +85,13 @@ export function PhoneLobby({ me, screen, conn, onBecomeBoard }: Props) {
         speed: next.speed,
         length: next.length,
         kids_only: next.kids_only,
+        show_hideouts: next.show_hideouts,
       },
     });
   };
   const picked = screen.games.find((g) => g.kind === settings.game);
 
-  // The game is picked on the TV with the remote; the quiz's questions, a game's tempo and length have no place there, so they stay here.
+  // The game is picked on the TV with the remote; the quiz's questions, a game's tempo, length and Flüchtig's hideouts have no place there, so they stay here.
   return (
     <section className="screen lobby lobby-leader" style={style}>
       <header className="lobby-head">
@@ -107,6 +108,22 @@ export function PhoneLobby({ me, screen, conn, onBecomeBoard }: Props) {
       )}
       {picked?.sized && (
         <Choice label="Dauer" options={LENGTHS} value={settings.length} pick={(length) => configure({ length })} />
+      )}
+
+      {settings.game === "fluechtig" && (
+        <div className="toggle-row">
+          <div>
+            <span id="hideouts-label">Mögliche Verstecke zeigen</span>
+            <p className="toggle-hint">Orange Kreise am Fernseher</p>
+          </div>
+          <button
+            className="switch"
+            role="switch"
+            aria-checked={settings.show_hideouts}
+            aria-labelledby="hideouts-label"
+            onClick={() => configure({ show_hideouts: !settings.show_hideouts })}
+          />
+        </div>
       )}
 
       <div className="toggle-row">
