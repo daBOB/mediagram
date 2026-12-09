@@ -17,7 +17,7 @@ pub(crate) fn settings() -> LobbySettings {
 
 /// The show from step `step`, with bumpers of `bumper_ms`.
 pub(crate) fn show_at(step: usize, players: &mut [Player], seed: u64, bumper_ms: f64) -> KopfnussGame {
-    let cfg = KopfnussConfig { seed: Some(seed), bumper_ms, ..KopfnussConfig::default() };
+    let cfg = KopfnussConfig { seed: Some(seed), bumper_ms, practice_ms: 0.0, ..KopfnussConfig::default() };
     let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0).split_insider(INSIDER.clone());
     KopfnussGame::new(cfg, supply, night(), settings(), players, 0.0).starting_at(step, players, 0.0)
 }

@@ -1,6 +1,6 @@
 //! How the show moves: from step to step, and within a question round from vote to question.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rand::rngs::StdRng;
 use rand::seq::IndexedRandom;
@@ -54,8 +54,9 @@ impl KopfnussGame {
             rows: Vec::new(),
             skip_reason: String::new(),
             board_present: false,
+            practiced: BTreeSet::new(),
         };
-        game.begin_step(players, now);
+        game.open_show(players, now);
         game
     }
 

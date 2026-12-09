@@ -24,6 +24,7 @@ mod kopfnuss_config;
 mod kopfnuss_flow;
 mod kopfnuss_picks;
 mod kopfnuss_power;
+mod kopfnuss_practice;
 mod kopfnuss_prizes;
 mod kopfnuss_show;
 mod kopfnuss_show_views;

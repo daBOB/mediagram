@@ -4,6 +4,8 @@ use crate::protocol::ServerTime;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) enum Stage {
+    /// Practice item `index` of the round that teaches the power plays before question 1.
+    Practice { index: u8, ends_at: ServerTime },
     /// The TV plays the film that names step `step`; the phones wait.
     Bumper { step: usize, ends_at: ServerTime },
     Pick { closes_at: ServerTime },

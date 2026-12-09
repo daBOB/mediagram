@@ -124,6 +124,16 @@ pub struct ShowRow {
 #[serde(tag = "stage", rename_all = "snake_case")]
 #[ts(export)]
 pub enum KopfnussStage {
+    /// The practice round before question 1: every phone tries `play` on an easy question for no points.
+    Practice {
+        play: PowerPlay,
+        /// How to get through it, in one line.
+        how: String,
+        index: u8,
+        of: u8,
+        done: Vec<PlayerId>,
+        ends_at: ServerTime,
+    },
     /// The film that names the part of the show coming next. `film` is its file name without the
     /// ending; `title` is what a TV that cannot play it shows instead.
     Bumper {

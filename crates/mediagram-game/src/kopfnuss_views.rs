@@ -18,6 +18,7 @@ fn buttons(labels: impl IntoIterator<Item = String>) -> Vec<ChoiceOption> {
 impl KopfnussGame {
     pub(crate) fn phone_view(&self, view: &ViewCtx, player: PlayerId) -> PhoneScreen {
         match self.stage {
+            Stage::Practice { index, ends_at } => self.practice_phone(player, index, ends_at),
             Stage::Bumper { step, .. } => {
                 PhoneScreen::Wait { title: SHOW[step].title.into(), text: Some("Schaut auf den Fernseher".into()) }
             }
@@ -106,6 +107,7 @@ impl KopfnussGame {
     pub(crate) fn tv_view(&self, view: &ViewCtx) -> TvScene {
         let in_rounds = matches!(self.stage, Stage::Pick { .. } | Stage::Resolve { .. } | Stage::Question);
         let stage = match self.stage {
+            Stage::Practice { index, ends_at } => self.practice_stage(index, ends_at),
             Stage::Bumper { step, ends_at } => {
                 KopfnussStage::Bumper { film: SHOW[step].film.into(), title: SHOW[step].title.into(), ends_at }
             }
@@ -148,7 +150,7 @@ impl KopfnussGame {
         let scene = KopfnussScene {
             round: if in_rounds { question_number(self.step, self.asked).unwrap_or(0) } else { 0 },
             rounds: QUESTIONS,
-            part: SHOW.get(self.step).map_or("", |s| s.title).into(),
+            part: if matches!(self.stage, Stage::Practice { .. }) { "Übungsrunde" } else { SHOW.get(self.step).map_or("", |s| s.title) }.into(),
             double: self.insider(),
             stage,
         };

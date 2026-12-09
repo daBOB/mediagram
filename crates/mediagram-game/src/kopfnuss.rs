@@ -3,7 +3,7 @@
 //! rounds, and Gipfelsturm at the end. The questions run in a contained buzzer `Quiz` (its timing, fair
 //! taps and scoring); Kopfnuss adds the votes and power plays.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rand::rngs::StdRng;
 
@@ -57,6 +57,8 @@ pub struct KopfnussGame {
     pub(crate) skip_reason: String,
     /// Whether the drawing board is connected, as the room last said.
     pub(crate) board_present: bool,
+    /// Who has answered the current practice item.
+    pub(crate) practiced: BTreeSet<PlayerId>,
 }
 
 impl Game for KopfnussGame {
@@ -77,6 +79,7 @@ impl Game for KopfnussGame {
             }
             Stage::Question => self.quiz.as_mut().map_or(Err(ActionError::Ignored), |q| q.on_action(ctx, player, action)),
             Stage::Climb => self.climb.as_mut().map_or(Err(ActionError::Ignored), |c| c.on_choose(player, index, ctx.now)),
+            Stage::Practice { ends_at, .. } => self.practice_tap(player, ctx.now, ends_at),
             _ => Err(ActionError::Ignored),
         }
     }
@@ -116,6 +119,7 @@ impl Game for KopfnussGame {
             }
             Stage::Guest => self.guest_tick(ctx),
             Stage::Standings { ends_at } | Stage::Skipped { ends_at } if now >= ends_at => self.next_step(ctx.players, now),
+            Stage::Practice { index, ends_at } => self.practice_tick(ctx.players, now, index, ends_at),
             Stage::Summit { ends_at } if now >= ends_at => self.stage = Stage::Final,
             _ => {}
         }

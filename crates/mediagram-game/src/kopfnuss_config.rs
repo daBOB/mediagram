@@ -27,6 +27,8 @@ pub struct KopfnussConfig {
     /// A tap opens the next pick step or climb question this much later, so the
     /// second tap of a double tap cannot answer a screen nobody saw.
     pub next_gap_ms: ServerTime,
+    /// Each item of the practice round before question 1; zero skips the round.
+    pub practice_ms: ServerTime,
     /// Lauffeuer burns the buttons down this long after the answers open, divided by its strength.
     pub burn_ms: ServerTime,
     /// Timing and scoring of a Qual der Wahl question.
@@ -68,6 +70,7 @@ impl Default for KopfnussConfig {
             resolve_ms: 4000.0,
             next_gap_ms: 400.0,
             burn_ms: 6000.0,
+            practice_ms: 10_000.0,
             insider_quiz: QuizConfig { max_points: 2000, min_points: 1000, ..quiz.clone() },
             quiz,
             standings_ms: 8000.0,
@@ -91,6 +94,7 @@ impl KopfnussConfig {
     pub fn at(mut self, speed: GameSpeed) -> Self {
         self.pick_ms = speed.stretch(self.pick_ms);
         self.burn_ms = speed.stretch(self.burn_ms);
+        self.practice_ms = speed.stretch(self.practice_ms);
         self.climb_ms = speed.stretch(self.climb_ms);
         self.quiz = self.quiz.at(speed);
         self.insider_quiz = self.insider_quiz.at(speed);
