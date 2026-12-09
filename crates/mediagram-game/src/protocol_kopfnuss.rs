@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::protocol::{PlayerId, QuizScene, ServerTime};
+use crate::protocol::{PlayerId, QuizScene, ServerTime, TvScene};
 
 /// A nuisance one player puts on another player's answer buttons. The phone
 /// draws it; the host only says which tricks a phone carries.
@@ -140,6 +140,12 @@ pub enum KopfnussStage {
         winner: Option<PlayerId>,
         ends_at: ServerTime,
     },
+    /// A guest round: the TV draws the guest game's own scene over the show's stage.
+    Guest { scene: Box<TvScene> },
+    /// What the last round added, and the totals.
+    Standings { title: String, rows: Vec<ShowRow>, ends_at: ServerTime },
+    /// Step `title` cannot be played tonight, for `reason`.
+    Skipped { title: String, reason: String, ends_at: ServerTime },
     /// Players in finishing order: the climb decides, not the points.
     Final { order: Vec<PlayerId> },
 }

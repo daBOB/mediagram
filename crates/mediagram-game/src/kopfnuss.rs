@@ -12,9 +12,10 @@ use crate::factory::Night;
 use crate::game::{ActionError, Game, GameCtx, ViewCtx};
 use crate::kopfnuss_climb::Climb;
 use crate::kopfnuss_config::KopfnussConfig;
+use crate::kopfnuss_guest::Guest;
 use crate::kopfnuss_picks::{Sheet, Step};
 use crate::kopfnuss_supply::QuestionSupply;
-use crate::protocol::{Action, LobbySettings, PhoneScreen, PlayerId, Ranking, ServerTime, Trick, TrickHit, TvScene};
+use crate::protocol::{Action, LobbySettings, PhoneScreen, PlayerId, Ranking, ServerTime, ShowRow, Trick, TrickHit, TvScene};
 use crate::quiz::Quiz;
 use crate::room_seats::Player;
 
@@ -45,6 +46,12 @@ pub struct KopfnussGame {
     pub(crate) from: Option<String>,
     pub(crate) climb: Option<Climb>,
     pub(crate) order: Vec<PlayerId>,
+    /// The guest round that runs, while one does.
+    pub(crate) guest: Option<Guest>,
+    /// The standings after the last guest round.
+    pub(crate) rows: Vec<ShowRow>,
+    /// Why the current step falls out.
+    pub(crate) skip_reason: String,
 }
 
 impl KopfnussGame {
@@ -76,6 +83,9 @@ impl KopfnussGame {
             from: None,
             climb: None,
             order: Vec::new(),
+            guest: None,
+            rows: Vec::new(),
+            skip_reason: String::new(),
         };
         game.begin_step(players, now);
         game

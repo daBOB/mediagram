@@ -25,6 +25,8 @@ mod kopfnuss_flow;
 mod kopfnuss_picks;
 mod kopfnuss_prizes;
 mod kopfnuss_show;
+mod kopfnuss_show_views;
+mod kopfnuss_guest;
 mod kopfnuss_stage;
 mod kopfnuss_supply;
 mod kopfnuss_views;
