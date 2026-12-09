@@ -145,6 +145,8 @@ mod protocol_letztes_wort;
 mod der_reihe_nach;
 mod gleich_und_gleich;
 mod buzz_round;
+mod eulenspiegel;
+mod im_bilde;
 mod buzz_round_config;
 mod buzz_round_views;
 mod protocol_buzz_round;

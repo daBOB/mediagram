@@ -13,7 +13,7 @@ const HOST = process.env.SPIELTISCH_URL ?? "http://192.168.0.44:8080";
 const PORT = Number(process.env.PORT ?? 8791);
 const REPO = join(import.meta.dir, "../../../..");
 // The tests that hold the packs to the games' rules; fakten and Sag's doch einfach have none.
-const CHECKS = ["general::", "letztes_wort_config::", "spruchreif::", "gleich_und_gleich::", "der_reihe_nach::"];
+const CHECKS = ["general::", "letztes_wort_config::", "spruchreif::", "gleich_und_gleich::", "der_reihe_nach::", "eulenspiegel::", "im_bilde::"];
 
 const json = (body, status = 200) => Response.json(body, { status });
 const hashOf = (text) => Bun.hash(text).toString(16);
