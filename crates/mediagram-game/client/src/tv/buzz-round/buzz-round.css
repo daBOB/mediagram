@@ -11,7 +11,8 @@
   background: #fff; box-shadow: 0 2.8vh 5.6vh rgba(0, 0, 0, 0.35), 0 0 0 0.6vh var(--card-edge) inset;
   display: grid; place-items: center; overflow: hidden;
 }
-.br-picture img { width: 94%; height: 94%; object-fit: contain; }
+/* pinned to the board, not a grid row: a tall picture would grow the row past the board's edge */
+.br-picture img { position: absolute; inset: 3%; width: 94%; height: 94%; object-fit: contain; }
 .br-side { position: absolute; left: 58.5vw; right: 3.3vw; top: 17vh; bottom: 4vh; display: flex; flex-direction: column; gap: 2.4vh; }
 .br-category { font: 700 2.8vh/1.2 var(--display); color: var(--yellow); }
 .br-ask { margin: 0; font: 800 4.6vh/1.12 var(--display); letter-spacing: -0.05vh; }
