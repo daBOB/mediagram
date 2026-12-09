@@ -441,11 +441,13 @@
 
 /* ------------------------------------------------------------ Between the show's steps */
 
-/* A guest round plays its own screen full size over the arena, on its own felt. */
+/* A guest round plays its own screen full size over the arena, on its own felt, with the TV page's margin. */
 .kn-guest {
   position: fixed;
   inset: 0;
   z-index: 5;
+  overflow: hidden;
+  padding: 3.5vh 4vw;
   background: var(--felt);
 }
 
