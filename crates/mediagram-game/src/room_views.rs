@@ -94,12 +94,14 @@ impl Room {
     /// everyone ranked; a player the game does not seat, or did not rank, waits for the next one.
     fn game_screen(&self, game: &dyn Game, view: &ViewCtx, p: &Player) -> PhoneScreen {
         let place = match self.ranking() {
-            Some(ranking) => ranking.place_of(p.id).map(|rank| (rank, ranking.places.len() as u8)),
+            Some(ranking) => ranking.place_of(p.id).map(|rank| (rank, ranking.places.len() as u8, ranking.hide_points)),
             None if game.seats().is_none_or(|s| s.contains(&p.id)) => return game.phone_screen(view, p.id),
             None => None,
         };
         match place {
-            Some((rank, of)) => PhoneScreen::Final { rank, of, score: p.score, can_restart: view.leader == Some(p.id) },
+            Some((rank, of, hide_points)) => {
+                PhoneScreen::Final { rank, of, score: p.score, can_restart: view.leader == Some(p.id), hide_points }
+            }
             None => {
                 let title = format!("{} läuft", entry(self.settings.game).name);
                 PhoneScreen::Wait { title, text: Some("Du spielst in der nächsten Runde mit.".into()) }

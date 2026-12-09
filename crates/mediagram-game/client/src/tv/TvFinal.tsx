@@ -9,7 +9,7 @@ import "./ceremony/ceremony.css";
 /**
  * The awards ceremony every game ends on: title above, the top three on a
  * podium as a WebGL band (three.js loads with this screen only; no HTML over
- * the canvas), everyone's points below, in the order and places the room's `ranking` gives.
+ * the canvas), everyone's points below (unless the ranking hides them), in the order and places the room's `ranking` gives.
  */
 export const TvFinal = memo(function TvFinal({
   ranking,
@@ -64,7 +64,7 @@ export const TvFinal = memo(function TvFinal({
             <span className="ceremony-place">{p.place}.</span>
             <Token player={p} />
             <span className="ceremony-name">{p.name}</span>
-            <span className="ceremony-score">{p.score}</span>
+            {!ranking.hide_points && <span className="ceremony-score">{p.score}</span>}
           </li>
         ))}
       </ol>

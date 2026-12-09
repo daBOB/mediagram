@@ -116,7 +116,12 @@ pub trait Game: Send {
 impl Ranking {
     /// Places by position in `order`, winner first: nobody shares a place.
     pub(crate) fn in_order(order: impl IntoIterator<Item = PlayerId>) -> Self {
-        Self { places: order.into_iter().zip(1..).map(|(player, place)| Placed { player, place }).collect() }
+        Self { places: order.into_iter().zip(1..).map(|(player, place)| Placed { player, place }).collect(), hide_points: false }
+    }
+
+    /// The same places, shown without points.
+    pub(crate) fn without_points(self) -> Self {
+        Self { hide_points: true, ..self }
     }
 
     /// Places by score, highest first: equal scores share a place, and keep `players`' order.
@@ -124,7 +129,7 @@ impl Ranking {
         let mut scored: Vec<(PlayerId, i32)> = players.into_iter().map(|p| (p.id, p.score)).collect();
         scored.sort_by_key(|&(_, score)| std::cmp::Reverse(score));
         let better = |score: i32| scored.iter().filter(|&&(_, s)| s > score).count() as u8;
-        Self { places: scored.iter().map(|&(player, score)| Placed { player, place: better(score) + 1 }).collect() }
+        Self { places: scored.iter().map(|&(player, score)| Placed { player, place: better(score) + 1 }).collect(), hide_points: false }
     }
 
     pub(crate) fn place_of(&self, player: PlayerId) -> Option<u8> {

@@ -26,6 +26,9 @@ pub struct TvView {
 #[ts(export)]
 pub struct Ranking {
     pub places: Vec<Placed>,
+    /// The ending shows places only: the points did not decide the order (Kopfnuss), so they would
+    /// contradict the podium.
+    pub hide_points: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]

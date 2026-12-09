@@ -193,7 +193,7 @@ function Screen({ view, conn, onBecomeBoard }: { view: PhoneView; conn: Connecti
             {screen.rank}.
           </p>
           <p className="screen-text">
-            Platz {screen.rank} von {screen.of} mit {screen.score} Punkten
+            Platz {screen.rank} von {screen.of}{screen.hide_points ? "" : ` mit ${screen.score} Punkten`}
           </p>
           {screen.can_restart ? (
             <button className="cta" onClick={() => act({ t: "action", action: { t: "back_to_lobby" } })}>

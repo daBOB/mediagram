@@ -4,4 +4,9 @@ import type { Placed } from "./Placed";
 /**
  * How a finished game placed its players, best first.
  */
-export type Ranking = { places: Array<Placed>, };
+export type Ranking = { places: Array<Placed>, 
+/**
+ * The ending shows places only: the points did not decide the order (Kopfnuss), so they would
+ * contradict the podium.
+ */
+hide_points: boolean, };

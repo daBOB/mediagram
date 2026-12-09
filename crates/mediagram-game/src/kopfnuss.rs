@@ -136,7 +136,7 @@ impl Game for KopfnussGame {
     }
 
     fn ranking(&self, _players: &[Player]) -> Option<Ranking> {
-        (self.stage == Stage::Final).then(|| Ranking::in_order(self.order.iter().copied()))
+        (self.stage == Stage::Final).then(|| Ranking::in_order(self.order.iter().copied()).without_points())
     }
 
     // During a guest round the guest answers for itself: who it seats, the drawing board, the buzz.

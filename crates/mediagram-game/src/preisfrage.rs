@@ -136,7 +136,7 @@ impl Game for PreisfrageGame {
     fn ranking(&self, _players: &[Player]) -> Option<Ranking> {
         let Stage::Final = self.stage else { return None };
         let places = self.standings().into_iter().map(|s| Placed { player: s.player, place: s.place }).collect();
-        Some(Ranking { places })
+        Some(Ranking { places, hide_points: false })
     }
 }
 

@@ -112,5 +112,7 @@ pub enum PhoneScreen {
         of: u8,
         score: i32,
         can_restart: bool,
+        /// The ending shows the place only, no points.
+        hide_points: bool,
     },
 }

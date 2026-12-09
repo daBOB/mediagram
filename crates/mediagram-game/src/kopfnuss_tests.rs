@@ -384,3 +384,14 @@ fn a_late_tap_inside_the_tolerance_counts_though_the_others_have_answered() {
     tick(&mut g, &mut players, opens + 6000.0 + early / 4.0);
     assert_eq!(tap(&mut g, &mut players, opens + 6000.0 + early / 2.0, 1, 0), Ok(()), "the box waited out the tolerance");
 }
+
+#[test]
+fn the_final_ranking_hides_points() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    g.order = vec![players[1].id, players[0].id, players[2].id];
+    g.stage = Stage::Final;
+    let ranking = g.ranking(&players).expect("the show is over");
+    assert!(ranking.hide_points, "the hill decides, so the ending shows no points");
+    assert_eq!(ranking.places.iter().map(|p| p.player).collect::<Vec<_>>(), g.order);
+}

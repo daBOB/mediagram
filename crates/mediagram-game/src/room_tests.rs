@@ -193,6 +193,7 @@ fn a_tv_hello_on_a_seated_socket_frees_the_seat() {
 struct Duel {
     seats: Option<Vec<PlayerId>>,
     over: bool,
+    hide_points: bool,
 }
 impl Game for Duel {
     fn on_action(&mut self, ctx: &mut GameCtx, _: PlayerId, _: &Action) -> Result<(), ActionError> {
@@ -212,13 +213,18 @@ impl Game for Duel {
     }
     fn ranking(&self, players: &[crate::room_seats::Player]) -> Option<crate::protocol::Ranking> {
         let seated = players.iter().filter(|p| self.seats.as_ref().is_none_or(|s| s.contains(&p.id)));
-        self.over.then(|| crate::protocol::Ranking::by_score(seated))
+        let ranking = |r: crate::protocol::Ranking| if self.hide_points { r.without_points() } else { r };
+        self.over.then(|| ranking(crate::protocol::Ranking::by_score(seated)))
     }
 }
 
 /// Ana (phone 1) and Ben (phone 2) start a Duel from the TV (9), picked as Heimlauf; returns Ben's token.
 fn duel(seats: Option<Vec<PlayerId>>) -> (Room, String) {
-    let mut r = Room::new(cfg(8), Box::new(move |_, _| Box::new(Duel { seats: seats.clone(), over: false })));
+    duel_with(seats, false)
+}
+
+fn duel_with(seats: Option<Vec<PlayerId>>, hide_points: bool) -> (Room, String) {
+    let mut r = Room::new(cfg(8), Box::new(move |_, _| Box::new(Duel { seats: seats.clone(), over: false, hide_points })));
     hello(&mut r, 1, "Ana", None);
     let ServerMsg::Welcome { token: Some(ben), .. } = hello(&mut r, 2, "Ben", None) else { panic!("Ben is not seated") };
     super::sketch::tv_hello(&mut r, 9);
@@ -257,10 +263,10 @@ fn the_room_ends_a_game_with_its_ranking_and_keeps_late_joiners_waiting() {
     r.disconnect(2, 5.0);
     action(&mut r, 1, Action::Choose { index: 0, at: 0.0 });
     assert_eq!(tv_ranking(&r), Some(vec![(1, 1), (0, 2)]), "the TV gets the game's ranking");
-    assert_eq!(phone(&r, 1), PhoneScreen::Final { rank: 2, of: 2, score: 0, can_restart: true });
+    assert_eq!(phone(&r, 1), PhoneScreen::Final { rank: 2, of: 2, score: 0, can_restart: true, hide_points: false });
     assert_eq!(phone(&r, 3), wait, "a late joiner is not placed");
     hello(&mut r, 4, "Ben", Some(&ben));
-    assert_eq!(phone(&r, 4), PhoneScreen::Final { rank: 1, of: 2, score: 7, can_restart: false }, "absent at the end, placed all the same");
+    assert_eq!(phone(&r, 4), PhoneScreen::Final { rank: 1, of: 2, score: 7, can_restart: false, hide_points: false }, "absent at the end, placed all the same");
 }
 
 #[test]
@@ -269,10 +275,17 @@ fn a_game_the_whole_room_plays_counts_who_was_there_at_the_end() {
     hello(&mut r, 3, "Cem", None);
     assert_eq!(phone(&r, 3), PhoneScreen::Wait { title: "idle".into(), text: None }, "a late joiner plays along");
     action(&mut r, 1, Action::Choose { index: 0, at: 0.0 });
-    assert_eq!(phone(&r, 3), PhoneScreen::Final { rank: 2, of: 3, score: 0, can_restart: false }, "Ana and Cem tie");
+    assert_eq!(phone(&r, 3), PhoneScreen::Final { rank: 2, of: 3, score: 0, can_restart: false, hide_points: false }, "Ana and Cem tie");
     hello(&mut r, 4, "Dan", None);
     let wait = PhoneScreen::Wait { title: "Heimlauf läuft".into(), text: Some("Du spielst in der nächsten Runde mit.".into()) };
     assert_eq!(phone(&r, 4), wait, "joined after the end");
-    assert_eq!(phone(&r, 1), PhoneScreen::Final { rank: 2, of: 3, score: 0, can_restart: true }, "the newcomer is not counted");
+    assert_eq!(phone(&r, 1), PhoneScreen::Final { rank: 2, of: 3, score: 0, can_restart: true, hide_points: false }, "the newcomer is not counted");
     assert_eq!(tv_ranking(&r), Some(vec![(1, 1), (0, 2), (2, 2)]));
+}
+
+#[test]
+fn a_ranking_without_points_reaches_the_phones() {
+    let (mut r, _) = duel_with(Some(vec![0, 1]), true);
+    action(&mut r, 1, Action::Choose { index: 0, at: 0.0 });
+    assert_eq!(phone(&r, 1), PhoneScreen::Final { rank: 2, of: 2, score: 0, can_restart: true, hide_points: true });
 }
