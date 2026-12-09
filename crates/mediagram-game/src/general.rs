@@ -1,5 +1,8 @@
 //! The bundled general-knowledge pack.
 
+use std::collections::HashMap;
+use std::sync::{Arc, LazyLock};
+
 use serde::Deserialize;
 
 use crate::quiz_config::Question;
@@ -41,6 +44,9 @@ pub struct GeneralEntry {
     /// Where the picture comes from; kept in the file only.
     #[serde(default)]
     pub image_source: Option<String>,
+    /// Where the question comes from; "Insider: <title>" marks a question about a film or series of the library.
+    #[serde(default)]
+    pub origin: Option<String>,
 }
 
 /// The app files' folder (`client/public/`) that holds the questions' pictures.
@@ -49,6 +55,16 @@ pub(crate) const IMAGE_DIR: &str = "fragen";
 /// The 18+ category, kept in `allgemein.json` with the rest but asked only when the lobby's
 /// *Matratzensport (ab 18)* switch is on, which kids mode keeps off.
 pub const ADULT_CATEGORY: &str = "Matratzensport";
+
+/// The insider questions: each one's text and the film or series it is about. Kopfnuss asks them in
+/// Stammpublikum only.
+pub(crate) static INSIDER: LazyLock<Arc<HashMap<String, String>>> = LazyLock::new(|| {
+    let titled = all_entries().into_iter().filter_map(|e| {
+        let title = e.origin.as_deref()?.strip_prefix("Insider:")?.trim().to_string();
+        Some((e.text, title))
+    });
+    Arc::new(titled.collect())
+});
 
 fn all_entries() -> Vec<GeneralEntry> {
     serde_json::from_str(include_str!("../questions/allgemein.json")).expect("bundled pack parses")

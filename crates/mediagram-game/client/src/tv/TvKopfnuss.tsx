@@ -8,6 +8,7 @@ import { TRICK_NAMES } from "../ui/tricks";
 import { KopfnussClimb, KopfnussFact } from "./kopfnuss/KopfnussClimb";
 import { KopfnussArena } from "./kopfnuss/KopfnussArena";
 import { KopfnussBumper } from "./kopfnuss/KopfnussBumper";
+import { KopfnussStandings } from "./kopfnuss/KopfnussStandings";
 import type { ReactNode } from "react";
 import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
 import { soundsDue } from "./kopfnuss/kopfnuss-sound-cues";
@@ -16,11 +17,17 @@ import "./kopfnuss/kopfnuss.css";
 
 type Props = { scene: KopfnussScene; players: PlayerInfo[]; conn: Connection };
 
-/** Kopfnuss on the TV: the vote, the tricks landing, the questions, the climb. */
+/** Kopfnuss on the TV: the show's films, the votes and tricks, the questions, the standings, Gipfelsturm.
+ *  A guest round's own screen is drawn by TvApp over the arena. */
 export function TvKopfnuss({ scene, players, conn }: Props) {
   useKopfnussSound(scene, conn, soundsDue);
   const { stage } = scene;
-  const round = `Runde ${scene.round} von ${scene.rounds}`;
+  const round = (
+    <>
+      {`${scene.part} · Frage ${scene.round} von ${scene.rounds}`}
+      {scene.double && <span className="kn-double">Doppelte Punkte</span>}
+    </>
+  );
   const show = (content: ReactNode) => <KopfnussArena scene={scene} players={players}>{content}</KopfnussArena>;
   switch (stage.stage) {
     case "bumper":
@@ -29,6 +36,11 @@ export function TvKopfnuss({ scene, players, conn }: Props) {
     case "pick":
     case "resolve":
       return show(<Vote stage={stage} round={round} players={players} conn={conn} />);
+    case "guest":
+      return show(null);
+    case "standings":
+    case "skipped":
+      return show(<KopfnussStandings stage={stage} players={players} />);
     case "question": {
       const loads = new Map(stage.tricks.map((t) => [t.player, t.tricks]));
       return show(
@@ -36,7 +48,8 @@ export function TvKopfnuss({ scene, players, conn }: Props) {
           scene={stage.quiz}
           players={players}
           conn={conn}
-          round={`${round} · Frage ${stage.quiz.round} von ${stage.quiz.rounds}`}
+          round={round}
+          note={stage.from && `aus „${stage.from}“`}
           seatExtra={(id) =>
             loads.get(id)?.length ? (
               <span className="kn-seat-tricks">{loads.get(id)!.map((t) => TRICK_NAMES[t]).join(" · ")}</span>
@@ -57,7 +70,7 @@ export function TvKopfnuss({ scene, players, conn }: Props) {
 type VoteStage = Extract<KopfnussStage, { stage: "pick" } | { stage: "resolve" }>;
 
 /** The category vote: open while phones pick, then the winner and the tricks. */
-function Vote({ stage, round, players, conn }: { stage: VoteStage; round: string; players: PlayerInfo[]; conn: Connection }) {
+function Vote({ stage, round, players, conn }: { stage: VoteStage; round: ReactNode; players: PlayerInfo[]; conn: Connection }) {
   const now = useServerNow(conn);
   const resolved = stage.stage === "resolve" ? stage : null;
   const done = new Set(stage.stage === "pick" ? stage.done : players.map((p) => p.id));

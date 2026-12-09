@@ -379,3 +379,18 @@ fn gleich_und_gleich_in_kids_mode_opens_with_a_marked_set() {
         assert!(crate::gleich_und_gleich::SETS.iter().any(|set| set.kids && set.topics == topics), "{topics:?} is not marked for kids");
     }
 }
+
+#[test]
+fn each_picture_round_starts_from_the_lobby() {
+    for (game, name) in [(GameKind::Eulenspiegel, "Eulenspiegel"), (GameKind::ImBilde, "Im Bilde")] {
+        let games = crate::factory::game_factory(Arc::new(crate::titles::TitlePool::new(vec![], false)), Arc::new(Vec::new()), None, Arc::default(), None);
+        let mut r = Room::new(cfg(8), games);
+        r.connect(9, true);
+        r.handle(9, r#"{"t":"hello","role":"tv","name":null,"token":null}"#, 0.0);
+        hello(&mut r, 1, "Ana", None);
+        configure(&mut r, 1, game, QuizMode::Mixed, false);
+        action(&mut r, 1, Action::StartGame);
+        let Some(ServerMsg::Tv { view: TvView { scene: TvScene::BuzzRound { scene }, .. } }) = r.view_for(9, 0.0) else { panic!("{game:?} did not start") };
+        assert_eq!((scene.title.as_str(), scene.round, scene.rounds), (name, 1, 5));
+    }
+}

@@ -1,0 +1,29 @@
+/* Eulenspiegel and Im Bilde on the TV: the picture on a light board on the left, the question and the
+   table on the right, in the 2D look of Preisfrage. Sizes in vh/vw so the page fills any TV. */
+.tv-br { position: fixed; inset: 0; overflow: hidden; }
+.br-top { position: absolute; top: 3.7vh; left: 3.3vw; right: 3.3vw; display: flex; align-items: center; justify-content: space-between; }
+.br-brand { font: 800 4.1vh/1 var(--display); }
+.br-count { display: flex; align-items: center; gap: 1.8vw; font: 700 2.8vh/1 var(--display); color: var(--muted); }
+.br-clock { width: 8.5vh; height: 8.5vh; border-radius: 50%; display: grid; place-items: center; }
+.br-clock b { width: 6.7vh; height: 6.7vh; border-radius: 50%; background: var(--felt-deep); color: var(--card); display: grid; place-items: center; font: 800 3.1vh/1 var(--display); }
+.br-picture {
+  position: absolute; left: 3.3vw; top: 15.7vh; width: 52vw; height: 78vh; margin: 0; border-radius: 3.3vh;
+  background: #fff; box-shadow: 0 2.8vh 5.6vh rgba(0, 0, 0, 0.35), 0 0 0 0.6vh var(--card-edge) inset;
+  display: grid; place-items: center; overflow: hidden;
+}
+/* pinned to the board, not a grid row: a tall picture would grow the row past the board's edge */
+.br-picture img { position: absolute; inset: 3%; width: 94%; height: 94%; object-fit: contain; }
+.br-side { position: absolute; left: 58.5vw; right: 3.3vw; top: 17vh; bottom: 4vh; display: flex; flex-direction: column; gap: 2.4vh; }
+.br-category { font: 700 2.8vh/1.2 var(--display); color: var(--yellow); }
+.br-ask { margin: 0; font: 800 4.6vh/1.12 var(--display); letter-spacing: -0.05vh; }
+.br-hint { font: 700 2.8vh/1.25 var(--body); color: var(--muted); }
+.br-floor { font: 800 4.2vh/1.1 var(--display); color: var(--yellow); }
+.br-solution { padding: 2.2vh 1.6vw; border-radius: 2.4vh; background: var(--card); color: var(--ink); }
+.br-answer { font: 800 5.2vh/1.1 var(--display); overflow-wrap: anywhere; }
+.br-also { margin-top: 0.8vh; font: 700 2.6vh/1.2 var(--body); color: #6b6253; }
+.br-seats { list-style: none; padding: 0; margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 2.6vh 2vw; }
+.br-seats li { display: grid; justify-items: center; gap: 0.6vh; font: 700 2.4vh var(--body); min-width: 7vw; }
+.br-seats i { font-style: normal; font: 800 2.4vh var(--display); color: var(--yellow); min-height: 2.6vh; }
+.br-seats .is-out .token, .br-seats .is-passed .token { opacity: 0.38; filter: grayscale(0.7); }
+.br-seats .is-out i { color: var(--orange); }
+.br-seats .is-right i { color: #3fbf7f; }

@@ -7,7 +7,7 @@ use ts_rs::TS;
 use crate::protocol::{
     CardsScene, DreifelderScene, FluechtigScene, GameEntry, GrandAlleeScene, KopfnussScene, KritzeleiScene,
     LetztesWortScene, LobbySettings, NachtwacheScene, PlayerId, PlayerInfo, PosterScene, PreisfrageScene,
-    QuizScene, RaceScene, SpielwieseScene, TapSetScene, ZuendstoffScene,
+    BuzzRoundScene, QuizScene, RaceScene, SpielwieseScene, TapSetScene, ZuendstoffScene,
 };
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -64,6 +64,7 @@ pub enum TvScene {
     Zuendstoff { scene: ZuendstoffScene },
     LetztesWort { scene: LetztesWortScene },
     TapSet { scene: TapSetScene },
+    BuzzRound { scene: BuzzRoundScene },
     Nachtwache { scene: NachtwacheScene },
     Spielwiese { scene: SpielwieseScene },
 }

@@ -8,7 +8,7 @@ import { Token } from "../ui/Token";
 /**
  * The buzzer quiz on the TV: question card, the four answers and the table.
  * Kopfnuss shows its questions with it too, naming its round in `round` and
- * putting each phone's tricks beside its seat with `seatExtra`.
+ * putting each phone's tricks beside its seat with `seatExtra` and a line under the question with `note`.
  */
 export function TvQuiz({
   scene,
@@ -16,12 +16,14 @@ export function TvQuiz({
   conn,
   round,
   seatExtra,
+  note,
 }: {
   scene: QuizScene;
   players: PlayerInfo[];
   conn: Connection;
-  round?: string;
+  round?: ReactNode;
   seatExtra?: (player: number) => ReactNode;
+  note?: ReactNode;
 }) {
   const now = useServerNow(conn);
   const { stage } = scene;
@@ -57,6 +59,7 @@ export function TvQuiz({
       <article className={q.image ? "qcard has-image" : "qcard"}>
         {q.image && <img className="qimg" src={q.image} alt="Bild zur Frage" />}
         <p className="qtext">{q.text}</p>
+        {note && <p className="qnote">{note}</p>}
         <div className="qcard-foot">
           <div className="meter meter-card" aria-hidden="true">
             <div className="meter-fill" style={{ transform: `scaleX(${meter})` }} />

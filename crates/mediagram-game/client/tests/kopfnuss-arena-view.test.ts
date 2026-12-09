@@ -30,3 +30,13 @@ test("under a bumper the arena already stands where the round plays", () => {
   expect(arenaView(scene({ stage: "bumper", film: "climb", title: "Gipfelsturm", ends_at: 0 }), players).kind).toBe("climb");
   expect(arenaView(scene({ stage: "bumper", film: "questions", title: "Fragerunde", ends_at: 0 }), players).kind).toBe("pick");
 });
+
+test("between the show's steps the arena stands in the door hall", () => {
+  for (const stage of [
+    { stage: "guest", scene: { kind: "quiz" } },
+    { stage: "standings", title: "Spruchreif", rows: [], ends_at: 0 },
+    { stage: "skipped", title: "Kritzelei", reason: "Das Zeichenbrett ist nicht da.", ends_at: 0 },
+  ]) {
+    expect(arenaView(scene(stage), players).kind).toBe("pick");
+  }
+});

@@ -1,137 +1,68 @@
-//! Kopfnuss: players vote the category and play tricks on each other's phones,
-//! three questions a round, then the Gipfelsturm climb. The questions run in a
-//! contained buzzer `Quiz` (its timing, fair taps and scoring); Kopfnuss adds the picks and tricks.
+//! Kopfnuss: the show. It walks the steps of `kopfnuss_show::SHOW`: question rounds where players vote
+//! the category and play tricks on each other's phones before every question, the other games as guest
+//! rounds, and Gipfelsturm at the end. The questions run in a contained buzzer `Quiz` (its timing, fair
+//! taps and scoring); Kopfnuss adds the votes and tricks.
 
 use std::collections::BTreeMap;
 
 use rand::rngs::StdRng;
-use rand::{Rng, SeedableRng, seq::IndexedRandom};
 
+use crate::factory::Night;
 use crate::game::{ActionError, Game, GameCtx, ViewCtx};
 use crate::kopfnuss_climb::Climb;
 use crate::kopfnuss_config::KopfnussConfig;
-use crate::kopfnuss_picks::{Sent, Sheet, Step, resolve_category, resolve_tricks};
+use crate::kopfnuss_guest::Guest;
+use crate::kopfnuss_picks::{Sheet, Step};
 use crate::kopfnuss_supply::QuestionSupply;
-use crate::protocol::{Action, PhoneScreen, PlayerId, Ranking, ServerTime, Trick, TrickHit, TvScene};
+use crate::protocol::{
+    Action, BoardAct, BoardScreen, Buzz, DrawOp, LobbySettings, PhoneScreen, PlayerId, Ranking, ServerTime, ShowRow, Trick, TrickHit,
+    TvScene,
+};
 use crate::quiz::Quiz;
-use crate::quiz_config::QuizConfig;
 use crate::room_seats::Player;
 
-pub(crate) use crate::kopfnuss_stage::{Bumper, Stage};
+pub(crate) use crate::kopfnuss_stage::Stage;
 
 pub struct KopfnussGame {
     pub(crate) cfg: KopfnussConfig,
-    supply: QuestionSupply,
-    rng: StdRng,
-    /// Rounds started so far; the current one while it runs.
-    pub(crate) round: usize,
+    pub(crate) supply: QuestionSupply,
+    pub(crate) rng: StdRng,
+    /// What the guest rounds are started from.
+    pub(crate) night: Night,
+    /// The lobby's settings the show was started with; a guest round takes its tempo.
+    pub(crate) settings: LobbySettings,
+    /// The show's step, an index into `SHOW`.
+    pub(crate) step: usize,
+    /// Questions asked in this step so far.
+    pub(crate) asked: u8,
     pub(crate) stage: Stage,
     pub(crate) categories: Vec<String>,
     pub(crate) sheets: BTreeMap<PlayerId, Sheet>,
     pub(crate) votes: Vec<u8>,
     pub(crate) chosen: u8,
     pub(crate) hits: Vec<TrickHit>,
-    /// What each phone carries during this round's questions.
+    /// What each phone carries during this vote's question.
     pub(crate) tricks: BTreeMap<PlayerId, Vec<Trick>>,
     pub(crate) quiz: Option<Quiz>,
+    /// The film or series the current insider question is about.
+    pub(crate) from: Option<String>,
     pub(crate) climb: Option<Climb>,
     pub(crate) order: Vec<PlayerId>,
-}
-
-impl KopfnussGame {
-    pub(crate) fn new(cfg: KopfnussConfig, supply: QuestionSupply, players: &[Player], now: ServerTime) -> Self {
-        let rng = cfg.seed.map_or_else(StdRng::from_os_rng, StdRng::seed_from_u64);
-        let mut game = Self {
-            cfg,
-            supply,
-            rng,
-            round: 0,
-            stage: Stage::Final,
-            categories: Vec::new(),
-            sheets: BTreeMap::new(),
-            votes: Vec::new(),
-            chosen: 0,
-            hits: Vec::new(),
-            tricks: BTreeMap::new(),
-            quiz: None,
-            climb: None,
-            order: Vec::new(),
-        };
-        game.start_round(players, now);
-        game
-    }
-
-    fn start_round(&mut self, players: &[Player], now: ServerTime) {
-        self.categories = self.supply.offer(&mut self.rng, self.cfg.offered, self.cfg.per_round);
-        if self.round >= self.cfg.rounds || self.categories.is_empty() {
-            return self.announce(Bumper::Climb, players, now);
-        }
-        if self.round == 0 {
-            return self.announce(Bumper::Questions, players, now);
-        }
-        self.open_pick(players, now);
-    }
-
-    /// Hands out the vote sheets to whoever is here now.
-    pub(crate) fn open_pick(&mut self, players: &[Player], now: ServerTime) {
-        let targets: Vec<PlayerId> = players.iter().filter(|p| p.connected()).map(|p| p.id).collect();
-        self.sheets = players
-            .iter()
-            .map(|p| {
-                let offered = Trick::ALL.choose_multiple(&mut self.rng, self.cfg.trick_offer).copied().collect();
-                let targets = targets.iter().copied().filter(|&t| t != p.id).collect();
-                (p.id, Sheet { offered, targets, vote: None, trick: None, target: None, step_at: now })
-            })
-            .collect();
-        self.stage = Stage::Pick { closes_at: now + self.cfg.pick_ms };
-    }
-
-    fn resolve(&mut self, players: &[Player], now: ServerTime) {
-        let votes: Vec<(PlayerId, u8)> = self.sheets.iter().filter_map(|(&p, s)| s.vote.map(|v| (p, v))).collect();
-        // Last place among those still playing: one who left casts no vote to break a tie with.
-        let here = || players.iter().filter(|p| p.connected());
-        let lowest = here().map(|p| p.score).min().unwrap_or(0);
-        let last: Vec<PlayerId> = here().filter(|p| p.score == lowest).map(|p| p.id).collect();
-        self.chosen = resolve_category(&votes, &last, self.categories.len(), &mut self.rng);
-        self.votes = (0..self.categories.len() as u8).map(|c| votes.iter().filter(|v| v.1 == c).count() as u8).collect();
-        let sent = self
-            .sheets
-            .iter()
-            .filter_map(|(&from, s)| Some(Sent { at: s.step_at, from, trick: s.trick?, to: s.target? }))
-            .collect();
-        (self.tricks, self.hits) = resolve_tricks(sent, self.cfg.max_tricks);
-        self.stage = Stage::Resolve { ends_at: now + self.cfg.resolve_ms };
-    }
-
-    fn start_questions(&mut self, players: &[Player], now: ServerTime) {
-        let category = self.categories[usize::from(self.chosen)].clone();
-        let questions = self.supply.take(&category, self.cfg.per_round, &mut self.rng);
-        if questions.is_empty() {
-            return self.end_round(players, now);
-        }
-        let cfg = QuizConfig { rounds: self.cfg.per_round, seed: Some(self.rng.random()), ..self.cfg.quiz.clone() };
-        self.quiz = Some(Quiz::new(cfg, questions, now));
-        self.stage = Stage::Question;
-    }
-
-    fn end_round(&mut self, players: &[Player], now: ServerTime) {
-        self.tricks.clear();
-        self.hits.clear();
-        self.quiz = None;
-        self.round += 1;
-        self.start_round(players, now);
-    }
-
-    /// The climb's clock starts with it, so it is made only now.
-    pub(crate) fn enter_climb(&mut self, players: &[Player], now: ServerTime) {
-        let deck = self.supply.deck(self.cfg.deck, &mut self.rng);
-        self.climb = Some(Climb::new(&self.cfg, deck, &mut self.rng, players, now));
-        self.stage = Stage::Climb;
-    }
+    /// The guest round that runs, while one does.
+    pub(crate) guest: Option<Guest>,
+    /// The standings after the last guest round.
+    pub(crate) rows: Vec<ShowRow>,
+    /// Why the current step falls out.
+    pub(crate) skip_reason: String,
+    /// Whether the drawing board is connected, as the room last said.
+    pub(crate) board_present: bool,
 }
 
 impl Game for KopfnussGame {
     fn on_action(&mut self, ctx: &mut GameCtx, player: PlayerId, action: &Action) -> Result<(), ActionError> {
+        if let (Stage::Guest, Some(guest)) = (self.stage, self.guest.as_mut()) {
+            return guest.game.on_action(ctx, player, action);
+        }
         let Action::Choose { index, .. } = *action else { return Err(ActionError::Ignored) };
         match self.stage {
             Stage::Pick { .. } => {
@@ -148,7 +79,7 @@ impl Game for KopfnussGame {
     fn on_tick(&mut self, ctx: &mut GameCtx) {
         let now = ctx.now;
         match self.stage {
-            Stage::Bumper { film, ends_at } if now >= ends_at => self.enter(film, ctx.players, now),
+            Stage::Bumper { ends_at, .. } if now >= ends_at => self.enter_step(ctx.players, now),
             Stage::Pick { closes_at } => {
                 let all_done = ctx
                     .players
@@ -159,12 +90,12 @@ impl Game for KopfnussGame {
                     self.resolve(ctx.players, now);
                 }
             }
-            Stage::Resolve { ends_at } if now >= ends_at => self.start_questions(ctx.players, now),
+            Stage::Resolve { ends_at } if now >= ends_at => self.start_question(ctx.players, now),
             Stage::Question => {
                 let Some(quiz) = self.quiz.as_mut() else { return };
                 quiz.on_tick(ctx);
                 if quiz.ranking(ctx.players).is_some() {
-                    self.end_round(ctx.players, now);
+                    self.end_question(ctx.players, now);
                 }
             }
             Stage::Climb => {
@@ -176,6 +107,8 @@ impl Game for KopfnussGame {
                     self.stage = Stage::Summit { ends_at: now + self.cfg.summit_ms };
                 }
             }
+            Stage::Guest => self.guest_tick(ctx),
+            Stage::Standings { ends_at } | Stage::Skipped { ends_at } if now >= ends_at => self.next_step(ctx.players, now),
             Stage::Summit { ends_at } if now >= ends_at => self.stage = Stage::Final,
             _ => {}
         }
@@ -191,6 +124,35 @@ impl Game for KopfnussGame {
 
     fn ranking(&self, _players: &[Player]) -> Option<Ranking> {
         (self.stage == Stage::Final).then(|| Ranking::in_order(self.order.iter().copied()))
+    }
+
+    // During a guest round the guest answers for itself: who it seats, the drawing board, the buzz.
+    // Who joins during it plays from the next step on, so a guest seats at most who was there.
+    fn seats(&self) -> Option<Vec<PlayerId>> {
+        self.guest.as_ref().map(|g| g.game.seats().unwrap_or_else(|| g.before.keys().copied().collect()))
+    }
+
+    fn on_board(&mut self, ctx: &mut GameCtx, act: &BoardAct) -> Result<(), ActionError> {
+        self.guest.as_mut().map_or(Err(ActionError::Ignored), |g| g.game.on_board(ctx, act))
+    }
+
+    fn on_board_presence(&mut self, now: ServerTime, present: bool) {
+        self.board_presence(now, present);
+    }
+
+    fn board_screen(&self, view: &ViewCtx) -> BoardScreen {
+        match &self.guest {
+            Some(g) => g.game.board_screen(view),
+            None => BoardScreen::Wait { title: "Zeichenbrett".into(), text: Some("Gerade läuft ein anderes Spiel.".into()), can_leave: true },
+        }
+    }
+
+    fn drawing(&self) -> Option<(u32, &[DrawOp])> {
+        self.guest.as_ref().and_then(|g| g.game.drawing())
+    }
+
+    fn phone_buzz(&self, view: &ViewCtx, player: PlayerId) -> Option<Buzz> {
+        self.guest.as_ref().and_then(|g| g.game.phone_buzz(view, player))
     }
 }
 

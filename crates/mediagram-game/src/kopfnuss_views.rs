@@ -3,6 +3,7 @@
 use crate::game::{ViewCtx, name, unasked};
 use crate::kopfnuss::{KopfnussGame, Stage};
 use crate::kopfnuss_picks::Step;
+use crate::kopfnuss_show::{QUESTIONS, SHOW, question_number};
 use crate::protocol::{
     AnswerColor, ChoiceOption, KopfnussScene, KopfnussStage, PhoneScreen, PlayerId, TrickLoad, TvScene,
 };
@@ -16,8 +17,8 @@ fn buttons(labels: impl IntoIterator<Item = String>) -> Vec<ChoiceOption> {
 impl KopfnussGame {
     pub(crate) fn phone_view(&self, view: &ViewCtx, player: PlayerId) -> PhoneScreen {
         match self.stage {
-            Stage::Bumper { film, .. } => {
-                PhoneScreen::Wait { title: film.title().into(), text: Some("Schaut auf den Fernseher".into()) }
+            Stage::Bumper { step, .. } => {
+                PhoneScreen::Wait { title: SHOW[step].title.into(), text: Some("Schaut auf den Fernseher".into()) }
             }
             Stage::Pick { closes_at } => {
                 let Some(sheet) = self.sheets.get(&player) else {
@@ -83,6 +84,7 @@ impl KopfnussGame {
                 };
                 PhoneScreen::Wait { title, text: None }
             }
+            Stage::Guest | Stage::Standings { .. } | Stage::Skipped { .. } => self.show_phone(view, player),
             Stage::Final => unasked(),
         }
     }
@@ -106,8 +108,8 @@ impl KopfnussGame {
     pub(crate) fn tv_view(&self, view: &ViewCtx) -> TvScene {
         let in_rounds = matches!(self.stage, Stage::Pick { .. } | Stage::Resolve { .. } | Stage::Question);
         let stage = match self.stage {
-            Stage::Bumper { film, ends_at } => {
-                KopfnussStage::Bumper { film: film.film().into(), title: film.title().into(), ends_at }
+            Stage::Bumper { step, ends_at } => {
+                KopfnussStage::Bumper { film: SHOW[step].film.into(), title: SHOW[step].title.into(), ends_at }
             }
             Stage::Pick { closes_at } => KopfnussStage::Pick {
                 categories: self.categories.clone(),
@@ -131,6 +133,7 @@ impl KopfnussGame {
                     category: self.categories.get(usize::from(self.chosen)).cloned().unwrap_or_default(),
                     quiz: scene,
                     tricks: self.tricks.iter().map(|(&player, t)| TrickLoad { player, tricks: t.clone() }).collect(),
+                    from: self.from.clone(),
                 },
                 _ => KopfnussStage::Final { order: self.order.clone() },
             },
@@ -141,11 +144,14 @@ impl KopfnussGame {
             Stage::Summit { ends_at } => {
                 KopfnussStage::Fact { winner: self.order.first().copied(), ends_at }
             }
+            Stage::Guest | Stage::Standings { .. } | Stage::Skipped { .. } => self.show_stage(view),
             Stage::Final => KopfnussStage::Final { order: self.order.clone() },
         };
         let scene = KopfnussScene {
-            round: if in_rounds { self.round as u8 + 1 } else { 0 },
-            rounds: self.cfg.rounds as u8,
+            round: if in_rounds { question_number(self.step, self.asked).unwrap_or(0) } else { 0 },
+            rounds: QUESTIONS,
+            part: SHOW.get(self.step).map_or("", |s| s.title).into(),
+            double: self.insider(),
             stage,
         };
         TvScene::Kopfnuss { scene }

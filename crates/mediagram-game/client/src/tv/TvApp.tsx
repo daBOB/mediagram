@@ -8,6 +8,7 @@ import { TvFinal } from "./TvFinal";
 import { TvZuendstoff } from "./TvZuendstoff";
 import { TvLetztesWort } from "./TvLetztesWort";
 import { TvTapSet } from "./TvTapSet";
+import { TvBuzzRound } from "./TvBuzzRound";
 import { TvKritzelei } from "./TvKritzelei";
 import { TvKopfnuss } from "./TvKopfnuss";
 import { TvFluechtig } from "./TvFluechtig";
@@ -51,12 +52,21 @@ const SCREENS: { [K in Kind]: Draw<K> } = {
   cards: ({ scene }, view, conn) => (
     <TvCards key={scene.game + scene.seats.map((s) => s.player).join()} scene={scene} players={view.players} ranking={view.ranking} conn={conn} />
   ),
-  kopfnuss: ending(({ scene }, view, conn) => <TvKopfnuss scene={scene} players={view.players} conn={conn} />),
+  // The arena stays mounted through the show; a guest round's own screen plays on top of it.
+  kopfnuss: ending(({ scene }, view, conn, ink, pad) => (
+    <>
+      <TvKopfnuss scene={scene} players={view.players} conn={conn} />
+      {scene.stage.stage === "guest" && (
+        <div className="kn-guest">{(SCREENS[scene.stage.scene.kind] as Draw<Kind>)(scene.stage.scene, view, conn, ink, pad)}</div>
+      )}
+    </>
+  )),
   zuendstoff: ({ scene }, view, conn) => (
     <TvZuendstoff key={scene.seats.map((s) => s.player).join()} scene={scene} players={view.players} ranking={view.ranking} conn={conn} />
   ),
   letztes_wort: ending(({ scene }, view) => <TvLetztesWort scene={scene} players={view.players} />),
   tap_set: ending(({ scene }, view, conn) => <TvTapSet scene={scene} players={view.players} conn={conn} />),
+  buzz_round: ending(({ scene }, view, conn) => <TvBuzzRound scene={scene} players={view.players} conn={conn} />),
   dreifelder: ending(({ scene }, view, conn) => <TvDreifelder scene={scene} players={view.players} conn={conn} />),
   fluechtig: ({ scene }, view, conn) => <TvFluechtig scene={scene} players={view.players} ranking={view.ranking} conn={conn} />,
   grand_allee: ({ scene }, view, conn) => (

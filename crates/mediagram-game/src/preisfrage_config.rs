@@ -59,6 +59,9 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
     let cfg = PreisfrageConfig::default().at(settings.speed).sized(settings.length);
-    let drawn = draw(&night.articles, cfg.rounds, &mut night.shown, &mut StdRng::from_os_rng());
+    // A poisoned lock still holds a usable set; losing it only risks a repeat.
+    let mut shown = night.shown.lock().unwrap_or_else(|e| e.into_inner());
+    let drawn = draw(&night.articles, cfg.rounds, &mut shown, &mut StdRng::from_os_rng());
+    drop(shown);
     Box::new(PreisfrageGame::new(cfg, drawn, checked_label(&night.articles.fetched), ctx.players, ctx.now))
 }

@@ -3,7 +3,7 @@
 
 use std::collections::HashSet;
 use std::path::PathBuf;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use rand::rngs::StdRng;
 
@@ -18,7 +18,9 @@ use crate::question_history::{Asked, AskedGuard};
 use crate::quiz_config::Question;
 use crate::titles::TitlePool;
 
-/// What a night's games are built from, and what they have used of it.
+/// What a night's games are built from, and what they have used of it. A clone shares everything it
+/// has used, so Kopfnuss keeps one to start its guest rounds from.
+#[derive(Clone)]
 pub(crate) struct Night {
     pub pool: Arc<TitlePool>,
     general: Arc<Vec<Question>>,
@@ -27,7 +29,7 @@ pub(crate) struct Night {
     pub textless: Option<PosterLookup>,
     pub articles: Arc<ArticleList>,
     /// Preisfrage's articles shown tonight, so a night repeats none until the list runs out.
-    pub shown: HashSet<String>,
+    pub shown: Arc<Mutex<HashSet<String>>>,
     /// What was asked since each pack last started over, picked up from the last night's history.
     /// Shared with a running Kopfnuss, which marks questions as it asks them, and with Dreifelder.
     pub used: Arc<Asked>,
@@ -41,6 +43,11 @@ impl Night {
 
     pub(crate) fn history(&self) -> AskedGuard<'_> {
         self.used.lock()
+    }
+
+    #[cfg(test)]
+    pub(crate) fn for_test(pool: Arc<TitlePool>, general: Arc<Vec<Question>>, articles: Arc<ArticleList>) -> Self {
+        Night { pool, with_adult: general.clone(), general, textless: None, articles, shown: Arc::default(), used: Arc::default() }
     }
 
     /// Up to `count` film questions, marked as asked tonight.
@@ -61,6 +68,10 @@ pub fn game_factory(
 ) -> GameFactory {
     let with_adult = Arc::new(general.iter().cloned().chain(adult_pack()).collect());
     let used = Arc::new(Asked::new(history));
-    let mut night = Night { pool, general, with_adult, textless, articles, shown: HashSet::new(), used };
+    let mut night = Night { pool, general, with_adult, textless, articles, shown: Arc::default(), used };
     Box::new(move |ctx, settings| (entry(settings.game).start)(&mut night, ctx, settings))
 }
+
+#[cfg(test)]
+#[path = "factory_tests.rs"]
+mod tests;

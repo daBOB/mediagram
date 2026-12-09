@@ -2,18 +2,29 @@ use std::collections::HashSet;
 use std::sync::Arc;
 
 use super::*;
-use crate::general::general_pack;
-use crate::protocol::KopfnussStage;
+use crate::factory::Night;
+use crate::general::{INSIDER, general_pack};
+use crate::protocol::{GameKind, KopfnussStage, LobbySettings};
+use crate::titles::TitlePool;
 
-fn game(rounds: usize, players: &[Player]) -> KopfnussGame {
-    seeded(rounds, players, 9)
+pub(crate) fn night() -> Night {
+    Night::for_test(Arc::new(TitlePool::new(vec![], false)), Arc::new(general_pack()), Arc::default())
 }
 
-fn seeded(rounds: usize, players: &[Player], seed: u64) -> KopfnussGame {
-    // These tests time the rounds from the first vote; the bumper before it has its own.
-    let cfg = KopfnussConfig { rounds, seed: Some(seed), bumper_ms: 0.0, ..KopfnussConfig::default() };
-    let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0);
-    KopfnussGame::new(cfg, supply, players, 0.0)
+pub(crate) fn settings() -> LobbySettings {
+    LobbySettings { game: GameKind::Kopfnuss, ..crate::room_settings::initial_settings(false) }
+}
+
+/// The show from step `step`, with bumpers of `bumper_ms`.
+pub(crate) fn show_at(step: usize, players: &mut [Player], seed: u64, bumper_ms: f64) -> KopfnussGame {
+    let cfg = KopfnussConfig { seed: Some(seed), bumper_ms, ..KopfnussConfig::default() };
+    let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0).split_insider(INSIDER.clone());
+    KopfnussGame::new(cfg, supply, night(), settings(), players, 0.0).starting_at(step, players, 0.0)
+}
+
+/// The show from its start, without bumpers: these tests time the votes and questions.
+fn game(players: &mut [Player]) -> KopfnussGame {
+    show_at(0, players, 9, 0.0)
 }
 
 pub(crate) fn trio() -> Vec<Player> {
@@ -30,7 +41,7 @@ pub(crate) fn tick(g: &mut KopfnussGame, players: &mut [Player], now: f64) {
 
 /// Ticks in 100 ms steps from `now` until `done` holds; returns the time it did.
 pub(crate) fn run_until(g: &mut KopfnussGame, players: &mut [Player], mut now: f64, done: impl Fn(&KopfnussGame) -> bool) -> f64 {
-    for _ in 0..20_000 {
+    for _ in 0..40_000 {
         if done(g) {
             return now;
         }
@@ -44,7 +55,12 @@ pub(crate) fn phone(g: &KopfnussGame, players: &[Player], player: PlayerId) -> P
     g.phone_screen(&ViewCtx { now: 0.0, players, leader: Some(0) }, player)
 }
 
-/// Player `p` votes 0, sends trick 0 to the first target offered, a step
+pub(crate) fn scene(g: &KopfnussGame, players: &[Player]) -> crate::protocol::KopfnussScene {
+    let TvScene::Kopfnuss { scene } = g.tv_scene(&ViewCtx { now: 0.0, players, leader: None }) else { panic!() };
+    scene
+}
+
+/// Player `p` votes 0, sends trick 0 to the first player offered, a step
 /// every half second; returns the time of the last tap.
 fn pick_all(g: &mut KopfnussGame, players: &mut [Player], now: f64, p: PlayerId) -> f64 {
     for i in 0..3 {
@@ -53,10 +69,14 @@ fn pick_all(g: &mut KopfnussGame, players: &mut [Player], now: f64, p: PlayerId)
     now + 1000.0
 }
 
+fn question_text(g: &KopfnussGame) -> String {
+    g.quiz.as_ref().unwrap().round().text.clone()
+}
+
 #[test]
-fn a_round_moves_on_as_soon_as_everyone_picked() {
+fn a_vote_moves_on_as_soon_as_everyone_picked() {
     let mut players = trio();
-    let mut g = game(2, &players);
+    let mut g = game(&mut players);
     let mut last = 0.0;
     for p in 0..3 {
         last = pick_all(&mut g, &mut players, 100.0, p);
@@ -67,17 +87,23 @@ fn a_round_moves_on_as_soon_as_everyone_picked() {
 }
 
 #[test]
-fn a_round_without_picks_still_proceeds() {
+fn every_question_gets_its_own_vote() {
     let mut players = trio();
-    let mut g = game(2, &players);
-    run_until(&mut g, &mut players, 0.0, |g| g.stage == Stage::Question);
-    assert!(g.tricks.is_empty());
+    let mut g = show_at(0, &mut players, 9, 6200.0);
+    let mut now = run_until(&mut g, &mut players, 0.0, |g| g.stage == Stage::Question);
+    for _ in 0..2 {
+        now = run_until(&mut g, &mut players, now, |g| g.stage != Stage::Question);
+        assert!(matches!(g.stage, Stage::Pick { .. }), "{:?}", g.stage);
+        now = run_until(&mut g, &mut players, now, |g| g.stage == Stage::Question);
+    }
+    run_until(&mut g, &mut players, now, |g| g.stage != Stage::Question);
+    assert!(matches!(g.stage, Stage::Bumper { step: 1, .. }), "{:?}", g.stage);
 }
 
 #[test]
 fn pick_screens_open_at_strictly_later_times() {
     let mut players = trio();
-    let mut g = game(2, &players);
+    let mut g = game(&mut players);
     let opens = |g: &KopfnussGame, players: &[Player]| match phone(g, players, 0) {
         PhoneScreen::Choice { opens_at, .. } => opens_at,
         other => panic!("{other:?}"),
@@ -92,48 +118,94 @@ fn pick_screens_open_at_strictly_later_times() {
 }
 
 #[test]
-fn tricks_ride_on_the_target_phone_for_exactly_three_questions() {
+fn tricks_ride_on_the_hit_phone_for_its_question() {
     let mut players = trio();
-    let mut g = game(2, &players);
-    // Ana sends her first offered trick to her first target (Ben).
+    let mut g = game(&mut players);
     let last = pick_all(&mut g, &mut players, 100.0, 0);
-    let target = g.sheets[&0].target.unwrap();
-    let trick = g.sheets[&0].trick.unwrap();
+    let (hit, trick) = (g.sheets[&0].target.unwrap(), g.sheets[&0].trick.unwrap());
     let mut now = run_until(&mut g, &mut players, last, |g| g.stage == Stage::Question);
-    let mut asked = HashSet::new();
+    let mut seen = HashSet::new();
     while g.stage == Stage::Question {
-        if let PhoneScreen::Choice { tricks, opens_at, .. } = phone(&g, &players, target) {
+        if let PhoneScreen::Choice { tricks, opens_at, .. } = phone(&g, &players, hit) {
             assert_eq!(tricks, vec![trick]);
-            asked.insert(opens_at.to_bits());
+            seen.insert(opens_at.to_bits());
             assert!(matches!(phone(&g, &players, 2), PhoneScreen::Choice { tricks, .. } if tricks.is_empty()));
         }
         now += 100.0;
         tick(&mut g, &mut players, now);
     }
-    assert_eq!(asked.len(), 3, "three questions");
+    assert_eq!(seen.len(), 1, "one question");
     assert!(matches!(g.stage, Stage::Pick { .. }));
-    assert!(g.tricks.is_empty(), "gone in the next pick");
+    assert!(g.tricks.is_empty(), "gone in the next vote");
 }
 
 #[test]
-fn points_come_from_the_contained_quiz() {
+fn stammpublikum_has_four_insider_doors_and_pays_double() {
     let mut players = trio();
-    let mut g = game(1, &players);
+    let mut g = show_at(5, &mut players, 4, 0.0);
+    let pack = general_pack();
+    assert_eq!(g.categories.len(), 4);
+    for c in &g.categories {
+        assert!(pack.iter().any(|q| &q.category == c && INSIDER.contains_key(&q.text)), "{c} has no insider question");
+    }
+    let s = scene(&g, &players);
+    assert_eq!((s.part.as_str(), s.double), ("Stammpublikum", true));
     let now = run_until(&mut g, &mut players, 0.0, |g| {
         g.quiz.as_ref().is_some_and(|q| matches!(q.stage, crate::quiz_config::Stage::Open { .. }))
     });
     let correct = g.quiz.as_ref().unwrap().round().correct;
     tap(&mut g, &mut players, now + 50.0, 1, correct).unwrap();
     run_until(&mut g, &mut players, now + 50.0, |g| g.stage != Stage::Question);
-    assert!(players[1].score > 0);
-    assert_eq!(players[0].score, 0);
+    assert!(players[1].score >= 1500, "{}", players[1].score);
 }
 
 #[test]
-fn a_disconnected_player_neither_blocks_nor_gets_targeted() {
+fn an_insider_question_names_its_film() {
+    let mut players = trio();
+    let mut g = show_at(5, &mut players, 5, 0.0);
+    run_until(&mut g, &mut players, 0.0, |g| g.stage == Stage::Question);
+    let KopfnussStage::Question { from, .. } = scene(&g, &players).stage else { panic!() };
+    assert_eq!(from.as_ref(), INSIDER.get(&question_text(&g)));
+    assert!(from.is_some());
+}
+
+#[test]
+fn no_insider_question_outside_stammpublikum() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let mut now = 0.0;
+    while g.step < 5 {
+        now = run_until(&mut g, &mut players, now, |g| g.stage == Stage::Question || g.step >= 5);
+        if g.stage == Stage::Question {
+            assert!(!INSIDER.contains_key(&question_text(&g)), "step {}: {}", g.step, question_text(&g));
+            now = run_until(&mut g, &mut players, now, |g| g.stage != Stage::Question);
+        }
+    }
+    let g = show_at(13, &mut players, 6, 0.0);
+    assert!(g.climb.as_ref().unwrap().deck.iter().all(|q| !INSIDER.contains_key(&q.text)));
+}
+
+#[test]
+fn questions_count_one_to_ten_on_the_tv() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let mut numbers: Vec<u8> = Vec::new();
+    let mut now = 0.0;
+    while g.stage != Stage::Climb {
+        now = run_until(&mut g, &mut players, now, |g| g.stage == Stage::Question || g.stage == Stage::Climb);
+        if g.stage == Stage::Question {
+            numbers.push(scene(&g, &players).round);
+            now = run_until(&mut g, &mut players, now, |g| g.stage != Stage::Question);
+        }
+    }
+    assert_eq!(numbers, [1, 2, 3, 5, 6, 7, 9, 10]);
+}
+
+#[test]
+fn a_disconnected_player_neither_blocks_nor_gets_tricked() {
     let mut players = trio();
     players[2] = Player::for_test(2, "Cem", false);
-    let mut g = game(1, &players);
+    let mut g = game(&mut players);
     assert!(g.sheets.values().all(|s| !s.targets.contains(&2)));
     pick_all(&mut g, &mut players, 100.0, 0);
     let last = pick_all(&mut g, &mut players, 100.0, 1);
@@ -142,16 +214,14 @@ fn a_disconnected_player_neither_blocks_nor_gets_targeted() {
 }
 
 #[test]
-fn after_the_last_round_comes_the_climb_then_the_summit_then_the_finish() {
+fn after_the_last_step_come_the_summit_and_the_finish() {
     let mut players = trio();
-    let mut g = game(1, &players);
-    let mut now = run_until(&mut g, &mut players, 0.0, |g| g.stage == Stage::Climb);
-    assert!(matches!(g.tv_scene(&ViewCtx { now, players: &players, leader: None }), TvScene::Kopfnuss { scene } if matches!(scene.stage, KopfnussStage::Climb { .. })));
-    // Cem answers everything right and reaches the top.
+    let mut g = show_at(13, &mut players, 9, 0.0);
+    let mut now = 0.0;
+    assert!(matches!(scene(&g, &players).stage, KopfnussStage::Climb { .. }));
     while g.stage == Stage::Climb {
         let climb = g.climb.as_ref().unwrap();
-        let idx = climb.seats[&2].idx;
-        let right = climb.deck[idx].correct;
+        let right = climb.deck[climb.seats[&2].idx].correct;
         now += 500.0;
         tap(&mut g, &mut players, now, 2, right).unwrap();
         tick(&mut g, &mut players, now);
@@ -170,7 +240,7 @@ fn a_player_who_left_does_not_decide_a_tie() {
         players[0] = Player::for_test(0, "Ana", false);
         players[1].score = 100;
         players[2].score = 200;
-        let mut g = seeded(1, &players, seed);
+        let mut g = show_at(0, &mut players, seed, 0.0);
         tap(&mut g, &mut players, 100.0, 1, 0).unwrap();
         tap(&mut g, &mut players, 100.0, 2, 1).unwrap();
         run_until(&mut g, &mut players, 100.0, |g| matches!(g.stage, Stage::Resolve { .. }));
@@ -182,7 +252,7 @@ fn a_player_who_left_does_not_decide_a_tie() {
 fn the_climb_winner_ends_with_the_most_points() {
     let mut players = trio();
     players[0].score = 9000;
-    let mut g = game(0, &players);
+    let mut g = show_at(13, &mut players, 9, 0.0);
     let mut now = 0.0;
     while g.stage == Stage::Climb {
         let climb = g.climb.as_ref().unwrap();

@@ -60,6 +60,7 @@ export function TvLobby({ view, scene, conn }: { view: TvView; scene: Lobby; con
     heard,
     blocked: scene.blocked,
     leader: scene.leader_name,
+    noBoard: game?.kind === "kopfnuss" && !scene.board,
   };
   const line = item.badge ? upcomingLine(item.badge) : shelfLine(facts);
   const startsNow = () => !!game && okStarts(facts);

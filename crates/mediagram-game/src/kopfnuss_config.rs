@@ -1,5 +1,4 @@
-//! Kopfnuss tuning: every count and timing of a game, in one place, and its
-//! catalogue entry.
+//! Kopfnuss tuning: every count and timing of the show, in one place, and its catalogue entry.
 
 use rand::SeedableRng;
 use rand::rngs::StdRng;
@@ -7,19 +6,20 @@ use rand::rngs::StdRng;
 use crate::catalogue::{CatalogueEntry, Kids, Need, Seats};
 use crate::factory::Night;
 use crate::game::{Game, GameCtx};
+use crate::general::INSIDER;
 use crate::host::ROOM_CAP;
 use crate::kopfnuss::KopfnussGame;
+use crate::kopfnuss_show::QUESTIONS;
 use crate::kopfnuss_supply::QuestionSupply;
-use crate::protocol::{GameLength, GameSpeed, LobbySettings, ServerTime};
+use crate::protocol::{GameSpeed, LobbySettings, ServerTime};
 use crate::quiz_config::QuizConfig;
 
 #[derive(Debug, Clone)]
 pub struct KopfnussConfig {
-    pub rounds: usize,
-    /// Categories offered per vote.
+    /// Categories on the doors of a Qual der Wahl vote.
     pub offered: usize,
-    /// Questions asked per chosen category.
-    pub per_round: usize,
+    /// Categories on the doors of a Stammpublikum vote.
+    pub insider_offered: usize,
     /// Vote, trick and target, all on one clock.
     pub pick_ms: ServerTime,
     /// The TV shows the chosen category and the tricks landing.
@@ -31,8 +31,16 @@ pub struct KopfnussConfig {
     /// A tap opens the next pick step or climb question this much later, so the
     /// second tap of a double tap cannot answer a screen nobody saw.
     pub next_gap_ms: ServerTime,
-    /// Timing and scoring of each round's questions (`rounds` is `per_round`).
+    /// Timing and scoring of a Qual der Wahl question.
     pub quiz: QuizConfig,
+    /// Timing and scoring of a Stammpublikum question: double points.
+    pub insider_quiz: QuizConfig,
+    /// How long the standings after a guest round stay up.
+    pub standings_ms: ServerTime,
+    /// How long the TV says why a step falls out.
+    pub skipped_ms: ServerTime,
+    /// A drawing board away this long ends Kritzelei in the show.
+    pub board_wait_ms: ServerTime,
     /// Gipfelsturm: steps to the top.
     pub steps: u8,
     /// Head start by rank: 1st, 2nd, 3rd …; later ranks start at the bottom.
@@ -54,16 +62,20 @@ pub struct KopfnussConfig {
 
 impl Default for KopfnussConfig {
     fn default() -> Self {
+        let quiz = QuizConfig { intro_ms: 3000.0, reveal_ms: 4000.0, ..QuizConfig::default() };
         Self {
-            rounds: 7,
             offered: 3,
-            per_round: 3,
+            insider_offered: 4,
             pick_ms: 12_000.0,
             resolve_ms: 4000.0,
             max_tricks: 3,
             trick_offer: 2,
             next_gap_ms: 400.0,
-            quiz: QuizConfig { intro_ms: 3000.0, reveal_ms: 4000.0, ..QuizConfig::default() },
+            insider_quiz: QuizConfig { max_points: 2000, min_points: 1000, ..quiz.clone() },
+            quiz,
+            standings_ms: 8000.0,
+            skipped_ms: 4000.0,
+            board_wait_ms: 60_000.0,
             steps: 10,
             head_start: vec![3, 2, 1],
             lock_ms: 2000.0,
@@ -78,37 +90,33 @@ impl Default for KopfnussConfig {
 }
 
 impl KopfnussConfig {
-    /// At the lobby's length: the rounds before the climb; each still asks `per_round` questions.
-    pub fn sized(mut self, length: GameLength) -> Self {
-        self.rounds = length.scale(self.rounds);
-        self
-    }
-
-    /// At the lobby's tempo: the pick, every question and the summit climb.
+    /// At the lobby's tempo: the vote, every question and the summit climb.
     pub fn at(mut self, speed: GameSpeed) -> Self {
         self.pick_ms = speed.stretch(self.pick_ms);
         self.climb_ms = speed.stretch(self.climb_ms);
         self.quiz = self.quiz.at(speed);
+        self.insider_quiz = self.insider_quiz.at(speed);
         self
     }
 
-    /// General questions one game can ask at most, so a spent night starts over in time.
+    /// General questions one show can ask at most, so a spent night starts over in time.
     pub(crate) fn questions_needed(&self) -> usize {
-        self.rounds * self.per_round + self.deck
+        usize::from(QUESTIONS) + self.deck
     }
 }
 
 pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
-    // Kopfnuss needs someone to send a trick to; any room size plays.
-    name: "Kopfnuss", seats: Seats::Range(2, ROOM_CAP), timed: true, sized: true,
+    // The show's order is fixed, so the lobby's length does not change it.
+    name: "Kopfnuss", seats: Seats::Range(2, ROOM_CAP), timed: true, sized: false,
     // It asks the general pack, which is not checked for children.
     kids: Kids::Barred, board: false, pads: false, needs: Need::Nothing, start,
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
-    let cfg = KopfnussConfig::default().at(settings.speed).sized(settings.length);
-    // Up to three film rounds; drawn now, so they are marked as asked tonight.
-    let films = night.films(3 * cfg.per_round, &mut StdRng::from_os_rng());
-    let supply = QuestionSupply::new(night.general(settings).clone(), films, night.used.clone(), cfg.questions_needed());
-    Box::new(KopfnussGame::new(cfg, supply, ctx.players, ctx.now))
+    let cfg = KopfnussConfig::default().at(settings.speed);
+    // Up to three film questions for the "Eure Filme" door; drawn now, so they are marked as asked tonight.
+    let films = night.films(3, &mut StdRng::from_os_rng());
+    let supply = QuestionSupply::new(night.general(settings).clone(), films, night.used.clone(), cfg.questions_needed())
+        .split_insider(INSIDER.clone());
+    Box::new(KopfnussGame::new(cfg, supply, night.clone(), settings.clone(), ctx.players, ctx.now))
 }

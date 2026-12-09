@@ -3,6 +3,7 @@
 //! the shared history as they are taken, so a later game, tonight or on a later
 //! night (Kopfnuss or Quiz), does not repeat them.
 
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use rand::rngs::StdRng;
@@ -19,6 +20,11 @@ pub(crate) struct QuestionSupply {
     /// Drawn by the factory and already in the night's history.
     films: Vec<Question>,
     used: Arc<Asked>,
+    /// After [`QuestionSupply::split_insider`]: the insider questions' texts and titles, kept out of
+    /// every draw but the insider ones.
+    insider: Option<Arc<HashMap<String, String>>>,
+    /// Open questions a game may ask; fewer left tonight and they start over.
+    needed: usize,
 }
 
 impl QuestionSupply {
@@ -31,18 +37,22 @@ impl QuestionSupply {
         needed: usize,
     ) -> Self {
         let films = films.into_iter().map(|f| Question { category: FILMS.into(), ..f }).collect();
-        let supply = Self { general, films, used };
-        {
-            let mut used = supply.history();
-            if supply.general.iter().filter(|q| !used.contains(&q.text)).count() < needed {
-                // Only general keys: film history shares this set.
-                used.retain(|k| !supply.general.iter().any(|q| q.text == *k));
-            }
-        }
+        let supply = Self { general, films, used, insider: None, needed };
+        supply.start_over_if_short();
         supply
     }
 
-    fn history(&self) -> AskedGuard<'_> {
+    /// Starts the open questions over when fewer than `needed` are left tonight. Only their keys go:
+    /// the film and insider histories share this set.
+    fn start_over_if_short(&self) {
+        let open: Vec<&Question> = self.general.iter().filter(|q| self.insider.as_ref().is_none_or(|t| !t.contains_key(&q.text))).collect();
+        let mut used = self.history();
+        if open.iter().filter(|q| !used.contains(&q.text)).count() < self.needed {
+            used.retain(|k| !open.iter().any(|q| q.text == *k));
+        }
+    }
+
+    pub(crate) fn history(&self) -> AskedGuard<'_> {
         self.used.lock()
     }
 
@@ -52,10 +62,59 @@ impl QuestionSupply {
             return self.films.iter().collect();
         }
         let used = self.history();
+        let open = |q: &&Question| self.insider.as_ref().is_none_or(|t| !t.contains_key(&q.text));
         self.general
             .iter()
             .filter(|q| category.is_none_or(|c| q.category == c) && !used.contains(&q.text))
+            .filter(open)
             .collect()
+    }
+
+    /// From now on the open draws ask no insider question; those are asked by
+    /// [`QuestionSupply::take_insider`] alone.
+    pub(crate) fn split_insider(mut self, titles: Arc<HashMap<String, String>>) -> Self {
+        self.insider = Some(titles);
+        // The check in `new` counted the insider questions too, which the open draws no longer ask.
+        self.start_over_if_short();
+        self
+    }
+
+    /// The insider questions of the pack, unasked or not.
+    fn insider_questions(&self) -> Vec<&Question> {
+        let Some(titles) = &self.insider else { return Vec::new() };
+        self.general.iter().filter(|q| titles.contains_key(&q.text)).collect()
+    }
+
+    /// `count` categories by lot among those with an unasked insider question. When fewer are left,
+    /// the categories that ran out start over first, so the doors stay full.
+    pub(crate) fn offer_insider(&mut self, count: usize, rng: &mut StdRng) -> Vec<String> {
+        let insider = self.insider_questions();
+        let mut all: Vec<&str> = insider.iter().map(|q| q.category.as_str()).collect();
+        all.sort_unstable();
+        all.dedup();
+        let mut used = self.history();
+        let open = |used: &AskedGuard| -> Vec<&str> {
+            all.iter().copied().filter(|c| insider.iter().any(|q| q.category == *c && !used.contains(&q.text))).collect()
+        };
+        if open(&used).len() < count {
+            let spent: Vec<&str> = all.iter().copied().filter(|c| !open(&used).contains(c)).collect();
+            used.retain(|k| !insider.iter().any(|q| q.text == *k && spent.contains(&q.category.as_str())));
+        }
+        open(&used).choose_multiple(rng, count).map(|c| c.to_string()).collect()
+    }
+
+    /// One unasked insider question of `category` with its film's or series' title, now marked as asked.
+    pub(crate) fn take_insider(&mut self, category: &str, rng: &mut StdRng) -> Option<(Question, String)> {
+        let titles = self.insider.clone()?;
+        let question = {
+            let used = self.history();
+            let fresh: Vec<&Question> =
+                self.insider_questions().into_iter().filter(|q| q.category == category && !used.contains(&q.text)).collect();
+            (*fresh.choose(rng)?).clone()
+        };
+        self.history().insert(question.text.clone());
+        let title = titles.get(&question.text).cloned().unwrap_or_default();
+        Some((question, title))
     }
 
     pub(crate) fn left(&self, category: &str) -> usize {

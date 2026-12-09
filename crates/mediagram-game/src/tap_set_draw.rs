@@ -50,7 +50,13 @@ pub(crate) fn draw<'a, S: PackSet>(pack: &'a [S], count: usize, kids_only: bool,
 
 /// A game of `pack` at the lobby's tempo and length; its sets count as played tonight.
 pub(crate) fn start_from<S: PackSet>(pack: &[S], night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
-    let cfg = TapSetConfig::default().at(settings.speed).sized(settings.length);
+    let sets = TapSetConfig::default().sized(settings.length).sets;
+    start_sets(pack, sets, night, ctx, settings)
+}
+
+/// A game of `sets` sets of `pack` at the lobby's tempo, as the Kopfnuss show plays one set.
+pub(crate) fn start_sets<S: PackSet>(pack: &[S], sets: usize, night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
+    let cfg = TapSetConfig { sets, ..TapSetConfig::default().at(settings.speed) };
     let mut rng = StdRng::from_os_rng();
     let tasks = draw(pack, cfg.sets, settings.kids_only, &mut rng, &mut night.history()).into_iter().map(PackSet::task).collect();
     Box::new(TapSetGame::new(cfg, tasks, ctx.players, ctx.now, rng))

@@ -52,6 +52,12 @@ test("the status line says what OK does, or why it cannot", () => {
   expect(shelfLine(facts({ heard: false, blocked: "Heimlauf geht mit höchstens 4 Spielern." }))).toBe("");
 });
 
+test("Kopfnuss without the drawing board says the Kritzelei falls out, and OK still starts", () => {
+  const show = facts({ name: "Kopfnuss", leader: null, noBoard: true });
+  expect(shelfLine(show)).toBe("OK startet Kopfnuss · Ohne Zeichenbrett fällt die Kritzelei aus.");
+  expect(okStarts(show)).toBe(true);
+});
+
 test("OK starts with someone at the table, unless the host has said why not", () => {
   expect(okStarts(facts())).toBe(true);
   expect(okStarts(facts({ seated: 0 }))).toBe(false);

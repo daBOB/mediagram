@@ -22,6 +22,8 @@ export type ShelfFacts = {
   heard: boolean;
   blocked: string | null;
   leader: string | null;
+  /** Kopfnuss is picked and no drawing board is at the table, so its Kritzelei will fall out. */
+  noBoard?: boolean;
 };
 
 /** The line under the game's name: what OK does now, or why it cannot. Empty while the pick is on its way. */
@@ -30,7 +32,8 @@ export function shelfLine(f: ShelfFacts): string {
   if (!f.heard) return "";
   if (f.blocked) return f.blocked;
   if (f.seated < f.minPlayers) return `Wartet auf ${f.minPlayers - f.seated} Spieler`;
-  return f.leader ? `OK startet ${f.name} · ${f.leader} kann auch am Handy starten` : `OK startet ${f.name}`;
+  const start = f.leader ? `OK startet ${f.name} · ${f.leader} kann auch am Handy starten` : `OK startet ${f.name}`;
+  return f.noBoard ? `${start} · Ohne Zeichenbrett fällt die Kritzelei aus.` : start;
 }
 
 /** True when OK may start the focused game now; a pick the host has not heard yet is left for it to judge. */

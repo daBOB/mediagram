@@ -19,7 +19,7 @@ pub use crate::protocol_cards::{
 };
 pub use crate::protocol_client::{Action, ClientMsg, Role};
 pub use crate::protocol_kritzelei::{KritzeleiScene, KritzeleiStage};
-pub use crate::protocol_kopfnuss::{Climber, KopfnussScene, KopfnussStage, Trick, TrickHit, TrickLoad};
+pub use crate::protocol_kopfnuss::{Climber, KopfnussScene, KopfnussStage, ShowRow, Trick, TrickHit, TrickLoad};
 pub use crate::protocol_fluechtig::{
     FluechtigBoard, FluechtigHunter, FluechtigIntro, FluechtigLink, FluechtigLogEntry, FluechtigScene, FluechtigSide, FluechtigSpot, FluechtigTicket,
     FluechtigTickets, FluechtigTurn,
@@ -37,6 +37,7 @@ pub use crate::protocol_poster::{PosterScene, PosterStage};
 pub use crate::protocol_spielwiese::{Minigame, PadKind, SpielwieseScene, SpielwieseStage};
 pub use crate::protocol_zuendstoff::{ZuendstoffScene, ZuendstoffSeat, ZuendstoffStage};
 pub use crate::protocol_letztes_wort::{HostAnswer, LetztesWortPhone, LetztesWortScene, LetztesWortStage};
+pub use crate::protocol_buzz_round::{BuzzRoundScene, BuzzRoundStage, BuzzSeat, BuzzSeatState};
 pub use crate::protocol_tap_set::{TapSetItem, TapSetPhone, TapSetRow, TapSetScene, TapSetSolution, TapSetStage};
 pub use crate::protocol_nachtwache::{NachtwacheBanner, NachtwacheDiceRoll, NachtwachePhone, NachtwachePhoneCard};
 pub use crate::protocol_nachtwache::{NachtwacheScene, NachtwacheStage, NachtwacheTvSeat};

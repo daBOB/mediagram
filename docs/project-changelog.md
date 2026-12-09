@@ -5,6 +5,20 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.216.0 (Spieltisch) — Kopfnuss becomes the show, with Stammpublikum, Eulenspiegel and Im Bilde
+
+### Added
+- Kopfnuss plays as one show in a fixed order of 14 steps: Qual der Wahl (questions 1–3, a vote before each), Kritzelei, Gleich und Gleich (one set), Qual der Wahl (5–7), Der Reihe nach (one set), Stammpublikum (9–10), Spruchreif, Poster-Raten, Grenzfall, Letztes Wort, Preisfrage, Eulenspiegel, Im Bilde, Gipfelsturm. Each step opens with its bumper film, or its name on the TV where it has none yet.
+- The other games play inside the show as guest rounds, on their own phone and TV screens. During a round the scores are its own; afterwards a standings card shows what it paid. The question games pay by place (3000, 2000, 1000, everyone else 500; a player with no points 500), Eulenspiegel and Im Bilde keep their own points. A player who joins during a guest round plays from the next step on.
+- A step that cannot be played tonight falls out with its reason on the TV: no drawing board for Kritzelei, too few players, no posters or no articles. A board away for a minute ends Kritzelei. The lobby says „Ohne Zeichenbrett fällt die Kritzelei aus.“ when Kopfnuss is picked without one.
+- Stammpublikum: questions 9 and 10 come from the insider questions, four categories on the doors, one vote per question, double points (2000 down to 1000). The TV names the film or series a question is about and shows „Doppelte Punkte“.
+- Eulenspiegel: a picture puzzle as a buzzer round, also in the lobby. Buzz and say the answer out loud; the solution appears on the answerer's phone, who taps Richtig or Falsch. Wrong is out for that picture, „Passe“ passes. Five pictures, 1000 per right answer. Its pictures stay out of git.
+- Im Bilde: the same buzzer round with the image questions of the Outquizzed pack, five from one category, also in the lobby.
+
+### Changed
+- The TV counts the show's questions „Frage x von 10“ and names the step in the header. Kopfnuss no longer follows the lobby's length.
+- Insider questions are asked only in Stammpublikum, never in the other question rounds or Gipfelsturm.
+
 ## 0.215.0 (Spieltisch) — Kritzelei: five seconds with the word, five to say who got it
 
 ### Changed

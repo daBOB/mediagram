@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::protocol::{PlayerId, QuizScene, ServerTime};
+use crate::protocol::{PlayerId, QuizScene, ServerTime, TvScene};
 
 /// A nuisance one player puts on another player's answer buttons. The phone
 /// draws it; the host only says which tricks a phone carries.
@@ -48,9 +48,14 @@ impl Trick {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct KopfnussScene {
-    /// 1-based; 0 once the finale runs.
+    /// The show's question number, 1-based, while a vote or its question runs; 0 otherwise.
     pub round: u8,
+    /// The show's numbered questions.
     pub rounds: u8,
+    /// The name of the show's current step, e.g. "Qual der Wahl" or "Stammpublikum".
+    pub part: String,
+    /// The step pays double (Stammpublikum).
+    pub double: bool,
     pub stage: KopfnussStage,
 }
 
@@ -77,6 +82,18 @@ pub struct TrickLoad {
 pub struct Climber {
     pub player: PlayerId,
     pub step: u8,
+}
+
+/// One player in the standings after a guest round of the show.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct ShowRow {
+    pub player: PlayerId,
+    /// The round's place, for a round that pays by place.
+    pub place: Option<u8>,
+    /// What the round added to the show's total.
+    pub gained: i32,
+    pub total: i32,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -108,6 +125,8 @@ pub enum KopfnussStage {
         category: String,
         quiz: QuizScene,
         tricks: Vec<TrickLoad>,
+        /// The film or series an insider question is about.
+        from: Option<String>,
     },
     /// Gipfelsturm: everyone climbs on their own question stream.
     Climb {
@@ -121,6 +140,12 @@ pub enum KopfnussStage {
         winner: Option<PlayerId>,
         ends_at: ServerTime,
     },
+    /// A guest round: the TV draws the guest game's own scene over the show's stage.
+    Guest { scene: Box<TvScene> },
+    /// What the last round added, and the totals.
+    Standings { title: String, rows: Vec<ShowRow>, ends_at: ServerTime },
+    /// Step `title` cannot be played tonight, for `reason`.
+    Skipped { title: String, reason: String, ends_at: ServerTime },
     /// Players in finishing order: the climb decides, not the points.
     Final { order: Vec<PlayerId> },
 }

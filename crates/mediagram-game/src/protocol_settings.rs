@@ -47,6 +47,10 @@ pub enum GameKind {
     GleichUndGleich,
     /// Der Reihe nach: every phone taps five events, or the parts of a sentence, in the right order.
     DerReiheNach,
+    /// Eulenspiegel: picture puzzles of words and sayings drawn literally; buzz, say it, judge yourself.
+    Eulenspiegel,
+    /// Im Bilde: Outquizzed's picture questions of one category, played the same way.
+    ImBilde,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]

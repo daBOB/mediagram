@@ -3,6 +3,18 @@ import type { KopfnussStage } from "./KopfnussStage";
 
 export type KopfnussScene = { 
 /**
- * 1-based; 0 once the finale runs.
+ * The show's question number, 1-based, while a vote or its question runs; 0 otherwise.
  */
-round: number, rounds: number, stage: KopfnussStage, };
+round: number, 
+/**
+ * The show's numbered questions.
+ */
+rounds: number, 
+/**
+ * The name of the show's current step, e.g. "Qual der Wahl" or "Stammpublikum".
+ */
+part: string, 
+/**
+ * The step pays double (Stammpublikum).
+ */
+double: boolean, stage: KopfnussStage, };

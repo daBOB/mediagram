@@ -15,7 +15,8 @@ export const PACKS = [
   { file: "gleich-und-gleich.json", label: "Gleich und Gleich (Sätze)", key: { field: "topics", prefix: "gug:" } },
   { file: "der-reihe-nach.json", label: "Der Reihe nach (Sätze)", key: { field: "items", prefix: "drn:" }, blankBetween: ["kind"] },
   { file: "sags-doch-einfach.json", label: "Sag's doch einfach (noch in keinem Spiel)" },
-  { file: "outquizzed.json", label: "Outquizzed (noch in keinem Spiel)", blankBetween: ["kind", "category"], images: true },
+  { file: "outquizzed.json", label: "Outquizzed (die Bilder spielt Im Bilde)", key: { field: "image", prefix: "bild:" }, blankBetween: ["kind", "category"], images: true },
+  { file: "eulenspiegel.json", label: "Eulenspiegel (Bilderrätsel)", key: { field: "id", prefix: "eul:" }, images: true },
   { file: "nerd-quiz.json", label: "Nerd Quiz (noch in keinem Spiel)", blankBetween: ["kind", "category"] },
 ];
 
