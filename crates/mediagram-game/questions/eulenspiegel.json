@@ -1,0 +1,3194 @@
+[
+ {
+  "id": "E001",
+  "type": "bild",
+  "image": "es-cocktail.webp",
+  "answer": "Mitgift",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E002",
+  "type": "bild",
+  "image": "es-warten.webp",
+  "answer": "Papier ist geduldig.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E003",
+  "type": "bild",
+  "image": "es-fred.webp",
+  "answer": "seinen Namen tanzen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E004",
+  "type": "bild",
+  "image": "es-aldi.webp",
+  "answer": "nach Aldi gehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E005",
+  "type": "bild",
+  "image": "es-staebchen.webp",
+  "answer": "Fischstäbchen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E006",
+  "type": "bild",
+  "image": "es-pferd.webp",
+  "answer": "wie ein Honigkuchenpferd grinsen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E007",
+  "type": "bild",
+  "image": "es-abwasch.webp",
+  "answer": "Jammerlappen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E008",
+  "type": "bild",
+  "image": "es-zeit.webp",
+  "answer": "Zeit totschlagen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E009",
+  "type": "bild",
+  "image": "es-kasper.webp",
+  "answer": "Klassenkasper",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E010",
+  "type": "bild",
+  "image": "es-geld.webp",
+  "answer": "Geld stinkt nicht.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E011",
+  "type": "bild",
+  "image": "es-tauziehen.webp",
+  "answer": "vor Gericht ziehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E012",
+  "type": "bild",
+  "image": "es-federn.webp",
+  "answer": "geteert und gefedert",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E013",
+  "type": "bild",
+  "image": "es-lampe.webp",
+  "answer": "Lampenfieber",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E014",
+  "type": "bild",
+  "image": "es-laeufer.webp",
+  "answer": "dumm gelaufen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E015",
+  "type": "bild",
+  "image": "es-baustelle.webp",
+  "answer": "Hosenträger",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E016",
+  "type": "bild",
+  "image": "es-zigaretten.webp",
+  "answer": "Zigarettenkippen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E017",
+  "type": "bild",
+  "image": "es-sauna.webp",
+  "answer": "auf glühenden Kohlen sitzen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E018",
+  "type": "bild",
+  "image": "es-kette.webp",
+  "answer": "Menschenkette",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E019",
+  "type": "bild",
+  "image": "es-wellen.webp",
+  "answer": "Wellensittich",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E020",
+  "type": "bild",
+  "image": "es-schwanz.webp",
+  "answer": "Der Schwanz wedelt mit dem Hund.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E021",
+  "type": "bild",
+  "image": "es-mannschaft.webp",
+  "answer": "U3-Nationalmannschaft",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E022",
+  "type": "bild",
+  "image": "es-stuhl.webp",
+  "answer": "Stuhlgang",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E023",
+  "type": "bild",
+  "image": "es-hemden.webp",
+  "answer": "Das letzte Hemd hat keine Taschen.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E024",
+  "type": "bild",
+  "image": "es-gesaess.webp",
+  "answer": "die Arschkarte ziehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E025",
+  "type": "bild",
+  "image": "es-lulatsch.webp",
+  "answer": "den Kürzeren ziehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E026",
+  "type": "bild",
+  "image": "es-nasen.webp",
+  "answer": "sich an die eigene Nase fassen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E027",
+  "type": "bild",
+  "image": "es-genie.webp",
+  "answer": "Klugscheißer",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E028",
+  "type": "bild",
+  "image": "es-mond.webp",
+  "answer": "Der Mond ist aufgegangen.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E029",
+  "type": "bild",
+  "image": "es-explosion.webp",
+  "answer": "Explosionszeichnung",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E030",
+  "type": "bild",
+  "image": "es-kreuz.webp",
+  "answer": "zu Kreuze kriechen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E031",
+  "type": "bild",
+  "image": "es-vorlesung.webp",
+  "answer": "nur Bahnhof verstehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E032",
+  "type": "bild",
+  "image": "es-ball.webp",
+  "answer": "angeschnittener Ball",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E033",
+  "type": "bild",
+  "image": "es-gespraech.webp",
+  "answer": "über Gott und die Welt reden",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E034",
+  "type": "bild",
+  "image": "es-fax.webp",
+  "answer": "Pipifax",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E035",
+  "type": "bild",
+  "image": "es-korb.webp",
+  "answer": "einen Korb kriegen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E036",
+  "type": "bild",
+  "image": "es-bettler.webp",
+  "answer": "Armleuchter",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E037",
+  "type": "bild",
+  "image": "es-grenze.webp",
+  "answer": "Grenzerfahrung",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E038",
+  "type": "bild",
+  "image": "es-drehorgel.webp",
+  "answer": "Drehwurm",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E039",
+  "type": "bild",
+  "image": "es-erbsen.webp",
+  "answer": "Erbsenzähler",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E040",
+  "type": "bild",
+  "image": "es-pfeil.webp",
+  "answer": "Schuss in den Ofen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E041",
+  "type": "bild",
+  "image": "es-flagranti.webp",
+  "answer": "in Flagranti erwischt",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E042",
+  "type": "bild",
+  "image": "es-geschenke.webp",
+  "answer": "mir nichts dir nichts",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E043",
+  "type": "bild",
+  "image": "es-turm.webp",
+  "answer": "zum Bleistift",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E044",
+  "type": "bild",
+  "image": "es-wagen.webp",
+  "answer": "Streifenwagen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E045",
+  "type": "bild",
+  "image": "es-fitness.webp",
+  "answer": "Muskelkater",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E046",
+  "type": "bild",
+  "image": "es-bank.webp",
+  "answer": "etwas auf die lange Bank schieben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E047",
+  "type": "bild",
+  "image": "es-hutschnur.webp",
+  "answer": "vor jemandem seinen Hut ziehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E048",
+  "type": "bild",
+  "image": "es-mine.webp",
+  "answer": "Lunte riechen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E049",
+  "type": "bild",
+  "image": "es-senf.webp",
+  "answer": "seinen Senf dazu geben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E050",
+  "type": "bild",
+  "image": "es-maler.webp",
+  "answer": "Lautmalerei",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E051",
+  "type": "bild",
+  "image": "es-bacon.webp",
+  "answer": "Speckgürtel",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E052",
+  "type": "bild",
+  "image": "es-lachen.webp",
+  "answer": "Lachen ist die beste Medizin.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E053",
+  "type": "bild",
+  "image": "es-kamm.webp",
+  "answer": "Da schwillt der Kamm.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E054",
+  "type": "bild",
+  "image": "es-kaputt.webp",
+  "answer": "Bankrott",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E055",
+  "type": "bild",
+  "image": "es-grill.webp",
+  "answer": "Kühlergrill",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E056",
+  "type": "bild",
+  "image": "es-tiger.webp",
+  "answer": "den Tiger im Tank haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E057",
+  "type": "bild",
+  "image": "es-gefroren.webp",
+  "answer": "jemanden auf's Glatteis führen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E058",
+  "type": "bild",
+  "image": "es-kiesel.webp",
+  "answer": "steinreich sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E059",
+  "type": "bild",
+  "image": "es-grau.webp",
+  "answer": "sich in einer Grauzone bewegen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E060",
+  "type": "bild",
+  "image": "es-oper.webp",
+  "answer": "Seifenoper",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E061",
+  "type": "bild",
+  "image": "es-eier.webp",
+  "answer": "Eiertanz",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E062",
+  "type": "bild",
+  "image": "es-helikopter.webp",
+  "answer": "Helikoptereltern",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E063",
+  "type": "bild",
+  "image": "es-koeche.webp",
+  "answer": "Viele Köche verderben den Brei.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E064",
+  "type": "bild",
+  "image": "es-saege.webp",
+  "answer": "Laubsäge",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E065",
+  "type": "bild",
+  "image": "es-dunkel.webp",
+  "answer": "Schwarzmarkt",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E066",
+  "type": "bild",
+  "image": "es-hosen.webp",
+  "answer": "die Spendierhosen anhaben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E067",
+  "type": "bild",
+  "image": "es-weltraum.webp",
+  "answer": "der Elefant im Raum",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E068",
+  "type": "bild",
+  "image": "es-fischer.webp",
+  "answer": "Fischers Fritz fischt frische Fische.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E069",
+  "type": "bild",
+  "image": "es-eisblock.webp",
+  "answer": "Kühlkette",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E070",
+  "type": "bild",
+  "image": "es-bock.webp",
+  "answer": "keinen Bock mehr haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E071",
+  "type": "bild",
+  "image": "es-diebe.webp",
+  "answer": "Strauchdiebe",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E072",
+  "type": "bild",
+  "image": "es-schlafen.webp",
+  "answer": "mit den Hühnern schlafen gehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E073",
+  "type": "bild",
+  "image": "es-schnell.webp",
+  "answer": "schneller Brüter",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E074",
+  "type": "bild",
+  "image": "es-rohr.webp",
+  "answer": "in die Röhre gucken",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E075",
+  "type": "bild",
+  "image": "es-winkel.webp",
+  "answer": "toter Winkel",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E076",
+  "type": "bild",
+  "image": "es-hose.webp",
+  "answer": "tote Hose",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E077",
+  "type": "bild",
+  "image": "es-schweine.webp",
+  "answer": "Meerschweinchen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E078",
+  "type": "bild",
+  "image": "es-tisch.webp",
+  "answer": "jemanden über den Tisch ziehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E079",
+  "type": "bild",
+  "image": "es-globus.webp",
+  "answer": "Brot für die Welt",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E080",
+  "type": "bild",
+  "image": "es-huhn.webp",
+  "answer": "das Huhn, das goldene Eier legt",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E081",
+  "type": "bild",
+  "image": "es-latten.webp",
+  "answer": "nicht alle Latten am Zaun haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E082",
+  "type": "bild",
+  "image": "es-gericht.webp",
+  "answer": "Kronzeuge",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E083",
+  "type": "bild",
+  "image": "es-kroete.webp",
+  "answer": "die Kröte schlucken müssen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E084",
+  "type": "bild",
+  "image": "es-wirbel.webp",
+  "answer": "Trommelwirbel",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E085",
+  "type": "bild",
+  "image": "es-feuer.webp",
+  "answer": "jemandem Feuer unter'm Hintern machen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E086",
+  "type": "bild",
+  "image": "es-bruecken.webp",
+  "answer": "jemandem goldene Brücken bauen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E087",
+  "type": "bild",
+  "image": "es-trunken.webp",
+  "answer": "Vollpfosten",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E088",
+  "type": "bild",
+  "image": "es-tasche.webp",
+  "answer": "Labertasche",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E089",
+  "type": "bild",
+  "image": "es-segnung.webp",
+  "answer": "das Zeitliche segnen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E090",
+  "type": "bild",
+  "image": "es-schwarz.webp",
+  "answer": "Schwarzmalerei",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E091",
+  "type": "bild",
+  "image": "es-putz.webp",
+  "answer": "putzmunter",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E092",
+  "type": "bild",
+  "image": "es-roulette.webp",
+  "answer": "russisches Roulette",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E093",
+  "type": "bild",
+  "image": "es-fusseln.webp",
+  "answer": "sich den Mund fusselig reden",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E094",
+  "type": "bild",
+  "image": "es-alter.webp",
+  "answer": "mannigfaltig",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E095",
+  "type": "bild",
+  "image": "es-keller.webp",
+  "answer": "zum Lachen in den Keller gehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E096",
+  "type": "bild",
+  "image": "es-mangel.webp",
+  "answer": "Mangelernährung",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E097",
+  "type": "bild",
+  "image": "es-aquarium.webp",
+  "answer": "der Sache auf den Grund gehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E098",
+  "type": "bild",
+  "image": "es-schule.webp",
+  "answer": "Baumschule",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E099",
+  "type": "bild",
+  "image": "es-suppe.webp",
+  "answer": "das Haar in der Suppe",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E100",
+  "type": "bild",
+  "image": "es-gras.webp",
+  "answer": "das Gras wachsen hören",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E101",
+  "type": "bild",
+  "image": "es-nase.webp",
+  "answer": "eine Nasenlänge voraus sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E102",
+  "type": "bild",
+  "image": "es-schnitzel.webp",
+  "answer": "Schnitzeljagd",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E103",
+  "type": "bild",
+  "image": "es-biber.webp",
+  "answer": "Stammhalter",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E104",
+  "type": "bild",
+  "image": "es-waage.webp",
+  "answer": "Weniger ist mehr.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E105",
+  "type": "bild",
+  "image": "es-gutshof.webp",
+  "answer": "Grillgut",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E106",
+  "type": "bild",
+  "image": "es-katze.webp",
+  "answer": "Da beißt sich die Katze in den Schwanz.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E107",
+  "type": "bild",
+  "image": "es-metzger.webp",
+  "answer": "beleidigte Leberwurst",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E108",
+  "type": "bild",
+  "image": "es-elfmeter.webp",
+  "answer": "jemandem den Vortritt lassen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E109",
+  "type": "bild",
+  "image": "es-pfeffer.webp",
+  "answer": "Da liegt der Hase im Pfeffer.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E110",
+  "type": "bild",
+  "image": "es-hase.webp",
+  "answer": "alter Hase",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E111",
+  "type": "bild",
+  "image": "es-pool.webp",
+  "answer": "das Handtuch werfen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E112",
+  "type": "bild",
+  "image": "es-beine.webp",
+  "answer": "die Beine in die Hand nehmen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E113",
+  "type": "bild",
+  "image": "es-orange.webp",
+  "answer": "Blutorange",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E114",
+  "type": "bild",
+  "image": "es-nieren.webp",
+  "answer": "Nierentisch",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E115",
+  "type": "bild",
+  "image": "es-preise.webp",
+  "answer": "Mondpreise",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E116",
+  "type": "bild",
+  "image": "es-feder.webp",
+  "answer": "Sprungfeder",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E117",
+  "type": "bild",
+  "image": "es-augen.webp",
+  "answer": "unter vier Augen sprechen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E118",
+  "type": "bild",
+  "image": "es-adel.webp",
+  "answer": "Blaublüter",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E119",
+  "type": "bild",
+  "image": "es-kanone.webp",
+  "answer": "Gulaschkanone",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E120",
+  "type": "bild",
+  "image": "es-bistro.webp",
+  "answer": "leben wie Gott in Frankreich",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E121",
+  "type": "bild",
+  "image": "es-ferse.webp",
+  "answer": "Fersengeld geben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E122",
+  "type": "bild",
+  "image": "es-kohl.webp",
+  "answer": "Kohldampf",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E123",
+  "type": "bild",
+  "image": "es-zauber.webp",
+  "answer": "etwas aus dem Hut zaubern",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E124",
+  "type": "bild",
+  "image": "es-hunde.webp",
+  "answer": "schlafende Hunde wecken",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E125",
+  "type": "bild",
+  "image": "es-musik.webp",
+  "answer": "Handkäs' mit Musik",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E126",
+  "type": "bild",
+  "image": "es-fuehrung.webp",
+  "answer": "jemanden an der Nase herumführen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E127",
+  "type": "bild",
+  "image": "es-kunst.webp",
+  "answer": "Kunstrasen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E128",
+  "type": "bild",
+  "image": "es-sack.webp",
+  "answer": "Heiliger Strohsack!",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E129",
+  "type": "bild",
+  "image": "es-nagel.webp",
+  "answer": "Nagelprobe",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E130",
+  "type": "bild",
+  "image": "es-lauf.webp",
+  "answer": "Wettlauf gegen die Zeit",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E131",
+  "type": "bild",
+  "image": "es-wasser.webp",
+  "answer": "Wasserzähler",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E132",
+  "type": "bild",
+  "image": "es-jaeger.webp",
+  "answer": "Schürzenjäger",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E133",
+  "type": "bild",
+  "image": "es-bierglas.webp",
+  "answer": "die Luft aus dem Glas lassen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E134",
+  "type": "bild",
+  "image": "es-kies.webp",
+  "answer": "jemandem Steine in den Weg legen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E135",
+  "type": "bild",
+  "image": "es-ecke.webp",
+  "answer": "jemanden um die Ecke bringen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E136",
+  "type": "bild",
+  "image": "es-affe.webp",
+  "answer": "dem Affen Zucker geben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E137",
+  "type": "bild",
+  "image": "es-richter.webp",
+  "answer": "das jüngste Gericht",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E138",
+  "type": "bild",
+  "image": "es-kondome.webp",
+  "answer": "Gummi geben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E139",
+  "type": "bild",
+  "image": "es-jute.webp",
+  "answer": "die Katze im Sack kaufen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E140",
+  "type": "bild",
+  "image": "es-rechnung.webp",
+  "answer": "jemandem einen Strich durch die Rechnung machen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E141",
+  "type": "bild",
+  "image": "es-sprengung.webp",
+  "answer": "die Bank sprengen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E142",
+  "type": "bild",
+  "image": "es-tunnel.webp",
+  "answer": "Tunnelblick",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E143",
+  "type": "bild",
+  "image": "es-ohr.webp",
+  "answer": "ganz Ohr sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E144",
+  "type": "bild",
+  "image": "es-latte.webp",
+  "answer": "etwas vom Zaun brechen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E145",
+  "type": "bild",
+  "image": "es-berg.webp",
+  "answer": "am Arsch der Welt",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E146",
+  "type": "bild",
+  "image": "es-familie.webp",
+  "answer": "die bucklige Verwandtschaft",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E147",
+  "type": "bild",
+  "image": "es-material.webp",
+  "answer": "Materialermüdung",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E148",
+  "type": "bild",
+  "image": "es-erde.webp",
+  "answer": "Erderwärmung",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E149",
+  "type": "bild",
+  "image": "es-rosa.webp",
+  "answer": "Rosa Luxemburg",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E150",
+  "type": "bild",
+  "image": "es-wurm.webp",
+  "answer": "Ohrwurm",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E151",
+  "type": "bild",
+  "image": "es-metro.webp",
+  "answer": "in den Untergrund gehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E152",
+  "type": "bild",
+  "image": "es-weisswurst.webp",
+  "answer": "Weißwurstäquator",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E153",
+  "type": "bild",
+  "image": "es-triumph.webp",
+  "answer": "Regenbogen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E154",
+  "type": "bild",
+  "image": "es-pipi.webp",
+  "answer": "Pissnelke",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E155",
+  "type": "bild",
+  "image": "es-fuss.webp",
+  "answer": "auf großem Fuß leben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E156",
+  "type": "bild",
+  "image": "es-fahrstuhl.webp",
+  "answer": "Quereinsteiger",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E157",
+  "type": "bild",
+  "image": "es-fuchs.webp",
+  "answer": "ausgefuchst",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E158",
+  "type": "bild",
+  "image": "es-eisdiele.webp",
+  "answer": "die Kuh vom Eis holen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E159",
+  "type": "bild",
+  "image": "es-rose.webp",
+  "answer": "Gürtelrose",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E160",
+  "type": "bild",
+  "image": "es-sturm.webp",
+  "answer": "Windrose",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E161",
+  "type": "bild",
+  "image": "es-leicht.webp",
+  "answer": "Leichtmatrose",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E162",
+  "type": "bild",
+  "image": "es-putzer.webp",
+  "answer": "auf den Putz hauen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E163",
+  "type": "bild",
+  "image": "es-teufel.webp",
+  "answer": "Teufelskreis",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E164",
+  "type": "bild",
+  "image": "es-wissen.webp",
+  "answer": "wissen wo der Frosch die Locken hat",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E165",
+  "type": "bild",
+  "image": "es-glocken.webp",
+  "answer": "heiliger Bimbam",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E166",
+  "type": "bild",
+  "image": "es-reifenspur.webp",
+  "answer": "neben der Spur sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E167",
+  "type": "bild",
+  "image": "es-jesus.webp",
+  "answer": "über den Jordan gehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E168",
+  "type": "bild",
+  "image": "es-kleid.webp",
+  "answer": "das Weite suchen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E169",
+  "type": "bild",
+  "image": "es-saustall.webp",
+  "answer": "die Sau rauslassen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E170",
+  "type": "bild",
+  "image": "es-schlange.webp",
+  "answer": "Warteschlange",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E171",
+  "type": "bild",
+  "image": "es-schnee.webp",
+  "answer": "Schnee von gestern",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E172",
+  "type": "bild",
+  "image": "es-liste.webp",
+  "answer": "listenreich sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E173",
+  "type": "bild",
+  "image": "es-raucher.webp",
+  "answer": "Kettenraucher",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E174",
+  "type": "bild",
+  "image": "es-glatze.webp",
+  "answer": "die Platte putzen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E175",
+  "type": "bild",
+  "image": "es-rom.webp",
+  "answer": "Alle Wege führen nach Rom.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E176",
+  "type": "bild",
+  "image": "es-nerven.webp",
+  "answer": "Nervensäge",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E177",
+  "type": "bild",
+  "image": "es-papst.webp",
+  "answer": "mit dem Papst telefonieren",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E178",
+  "type": "bild",
+  "image": "es-security.webp",
+  "answer": "den Löffel abgeben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E179",
+  "type": "bild",
+  "image": "es-radieschen.webp",
+  "answer": "die Radieschen von unten ansehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E180",
+  "type": "bild",
+  "image": "es-wolke.webp",
+  "answer": "Wolkenkratzer",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E181",
+  "type": "bild",
+  "image": "es-kakao.webp",
+  "answer": "jemanden durch den Kakao ziehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E182",
+  "type": "bild",
+  "image": "es-gestern.webp",
+  "answer": "von gestern sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E183",
+  "type": "bild",
+  "image": "es-filter.webp",
+  "answer": "jemandem reinen Wein einschenken",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E184",
+  "type": "bild",
+  "image": "es-sand.webp",
+  "answer": "Sand im Getriebe",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E185",
+  "type": "bild",
+  "image": "es-heben.webp",
+  "answer": "Diätenerhöhung",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E186",
+  "type": "bild",
+  "image": "es-museum.webp",
+  "answer": "Büstenhalter",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E187",
+  "type": "bild",
+  "image": "es-rahmen.webp",
+  "answer": "Das sprengt den Rahmen.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E188",
+  "type": "bild",
+  "image": "es-getriebe.webp",
+  "answer": "Schmiergeld",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E189",
+  "type": "bild",
+  "image": "es-blaeser.webp",
+  "answer": "Laubbläser",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E190",
+  "type": "bild",
+  "image": "es-voll.webp",
+  "answer": "Das ist mein voller Ernst.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E191",
+  "type": "bild",
+  "image": "es-zahn.webp",
+  "answer": "der Zahn der Zeit",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E192",
+  "type": "bild",
+  "image": "es-kueche.webp",
+  "answer": "in Teufels Küche kommen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E193",
+  "type": "bild",
+  "image": "es-salat.webp",
+  "answer": "den Kopf hinhalten",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E194",
+  "type": "bild",
+  "image": "es-maria.webp",
+  "answer": "sein blaues Wunder erleben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E195",
+  "type": "bild",
+  "image": "es-pummelig.webp",
+  "answer": "des Wahnsinns fette Beute sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E196",
+  "type": "bild",
+  "image": "es-automat.webp",
+  "answer": "Bankautomat",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E197",
+  "type": "bild",
+  "image": "es-reden.webp",
+  "answer": "sich selbst gern reden hören",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E198",
+  "type": "bild",
+  "image": "es-mauken.webp",
+  "answer": "Käsefüße",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E199",
+  "type": "bild",
+  "image": "es-stop.webp",
+  "answer": "Stoppuhr",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E200",
+  "type": "bild",
+  "image": "es-orchester.webp",
+  "answer": "Geigerzähler",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E201",
+  "type": "bild",
+  "image": "es-huehner.webp",
+  "answer": "Da lachen ja die Hühner!",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E202",
+  "type": "bild",
+  "image": "es-planeten.webp",
+  "answer": "Venusfalle",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E203",
+  "type": "bild",
+  "image": "es-maus.webp",
+  "answer": "Mauszeiger",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E204",
+  "type": "bild",
+  "image": "es-apfel.webp",
+  "answer": "in den sauren Apfel beißen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E205",
+  "type": "bild",
+  "image": "es-sichel.webp",
+  "answer": "Vollmond",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E206",
+  "type": "bild",
+  "image": "es-erwischt.webp",
+  "answer": "auf dem falschen Fuß erwischt werden",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E207",
+  "type": "bild",
+  "image": "es-rucksack.webp",
+  "answer": "jemanden zur Schnecke machen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E208",
+  "type": "bild",
+  "image": "es-vulkan.webp",
+  "answer": "Vulkanausbruch",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E209",
+  "type": "bild",
+  "image": "es-blitz.webp",
+  "answer": "vom Donner gerührt",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E210",
+  "type": "bild",
+  "image": "es-mops.webp",
+  "answer": "Rollmops",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E211",
+  "type": "bild",
+  "image": "es-spargel.webp",
+  "answer": "Spargeltarzan",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E212",
+  "type": "bild",
+  "image": "es-buerste.webp",
+  "answer": "auf Krawall gebürstet sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E213",
+  "type": "bild",
+  "image": "es-mantel.webp",
+  "answer": "den Mantel des Schweigens über etwas ausbreiten",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E214",
+  "type": "bild",
+  "image": "es-bogen.webp",
+  "answer": "den Bogen überspannen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E215",
+  "type": "bild",
+  "image": "es-graffiti.webp",
+  "answer": "den Teufel an die Wand malen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E216",
+  "type": "bild",
+  "image": "es-grab.webp",
+  "answer": "Da liegt der Hund begraben.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E217",
+  "type": "bild",
+  "image": "es-sakristei.webp",
+  "answer": "einen in die Sakristei orgeln",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E218",
+  "type": "bild",
+  "image": "es-kneipe.webp",
+  "answer": "etwas durch die Blume sagen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E219",
+  "type": "bild",
+  "image": "es-natter.webp",
+  "answer": "Brillenschlange",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E220",
+  "type": "bild",
+  "image": "es-hut.webp",
+  "answer": "seinen Hut in den Ring werfen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E221",
+  "type": "bild",
+  "image": "es-sprung.webp",
+  "answer": "Sprung ins kalte Wasser",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E222",
+  "type": "bild",
+  "image": "es-elefant.webp",
+  "answer": "der Elefant im Porzellanladen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E223",
+  "type": "bild",
+  "image": "es-treppe.webp",
+  "answer": "Treppenwitz",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E224",
+  "type": "bild",
+  "image": "es-mauer.webp",
+  "answer": "Mauersegler",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E225",
+  "type": "bild",
+  "image": "es-engel.webp",
+  "answer": "Schutzengel",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E226",
+  "type": "bild",
+  "image": "es-sprinkler.webp",
+  "answer": "Oberwasser haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E227",
+  "type": "bild",
+  "image": "es-kaese.webp",
+  "answer": "Käse schließt den Magen.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E228",
+  "type": "bild",
+  "image": "es-tandem.webp",
+  "answer": "Tandemsprung",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E229",
+  "type": "bild",
+  "image": "es-obst.webp",
+  "answer": "Äpfel mit Birnen vergleichen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E230",
+  "type": "bild",
+  "image": "es-apostel.webp",
+  "answer": "die elch Apostel",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E231",
+  "type": "bild",
+  "image": "es-waren.webp",
+  "answer": "mehrere Dinge unter einen Hut bringen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E232",
+  "type": "bild",
+  "image": "es-seenot.webp",
+  "answer": "Dann ist Holland in Not.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E233",
+  "type": "bild",
+  "image": "es-friedhof.webp",
+  "answer": "Trauerweide",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E234",
+  "type": "bild",
+  "image": "es-kurve.webp",
+  "answer": "die Kurve kratzen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E235",
+  "type": "bild",
+  "image": "es-smoking.webp",
+  "answer": "Vornehm geht die Welt zugrunde.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E236",
+  "type": "bild",
+  "image": "es-braten.webp",
+  "answer": "Satansbraten",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E237",
+  "type": "bild",
+  "image": "es-pfanne.webp",
+  "answer": "Da wird der Hund in der Pfanne verrückt.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E238",
+  "type": "bild",
+  "image": "es-meissel.webp",
+  "answer": "nochmal langsam zum mitmeißeln",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E239",
+  "type": "bild",
+  "image": "es-leiche.webp",
+  "answer": "Karteileiche",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E240",
+  "type": "bild",
+  "image": "es-postbote.webp",
+  "answer": "Flaschenpost",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E241",
+  "type": "bild",
+  "image": "es-seiltanz.webp",
+  "answer": "eine rote Linie überschreiten",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E242",
+  "type": "bild",
+  "image": "es-zelle.webp",
+  "answer": "Zellteilung",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E243",
+  "type": "bild",
+  "image": "es-china.webp",
+  "answer": "In China fällt ein Reissack um.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E244",
+  "type": "bild",
+  "image": "es-baby.webp",
+  "answer": "sich wie neugeboren fühlen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E245",
+  "type": "bild",
+  "image": "es-palme.webp",
+  "answer": "jemanden auf die Palme bringen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E246",
+  "type": "bild",
+  "image": "es-ross.webp",
+  "answer": "auf dem hohen Ross sitzen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E247",
+  "type": "bild",
+  "image": "es-kompass.webp",
+  "answer": "moralischer Kompass",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E248",
+  "type": "bild",
+  "image": "es-xu.webp",
+  "answer": "jemandem ein X für ein U vormachen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E249",
+  "type": "bild",
+  "image": "es-spiel.webp",
+  "answer": "Brot und Spiele",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E250",
+  "type": "bild",
+  "image": "es-welle.webp",
+  "answer": "grüne Welle",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E251",
+  "type": "bild",
+  "image": "es-gesetz.webp",
+  "answer": "ein Gesetz verabschieden",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E252",
+  "type": "bild",
+  "image": "es-fliege.webp",
+  "answer": "Fruchtfliege",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E253",
+  "type": "bild",
+  "image": "es-bahn.webp",
+  "answer": "DER Zug ist abgefahren.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E254",
+  "type": "bild",
+  "image": "es-markt.webp",
+  "answer": "Butter bei die Fische",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E255",
+  "type": "bild",
+  "image": "es-burg.webp",
+  "answer": "Würzburg",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E256",
+  "type": "bild",
+  "image": "es-besen.webp",
+  "answer": "einen Besen fressen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E257",
+  "type": "bild",
+  "image": "es-sau.webp",
+  "answer": "Rampensau",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E258",
+  "type": "bild",
+  "image": "es-tennis.webp",
+  "answer": "Tennisarm",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E259",
+  "type": "bild",
+  "image": "es-segen.webp",
+  "answer": "Der Haussegen hängt schief.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E260",
+  "type": "bild",
+  "image": "es-laden.webp",
+  "answer": "für'n Appel und'n Ei",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E261",
+  "type": "bild",
+  "image": "es-stapfen.webp",
+  "answer": "in große Fußstapfen treten",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E262",
+  "type": "bild",
+  "image": "es-ruebe.webp",
+  "answer": "Rübezahl",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E263",
+  "type": "bild",
+  "image": "es-duster.webp",
+  "answer": "jemanden im Dunkeln lassen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E264",
+  "type": "bild",
+  "image": "es-kasten.webp",
+  "answer": "aus dem Nähkästchen plaudern",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E265",
+  "type": "bild",
+  "image": "es-zunge.webp",
+  "answer": "das Herz auf der Zunge tragen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E266",
+  "type": "bild",
+  "image": "es-ufo.webp",
+  "answer": "Ach du grüne Neune!",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E267",
+  "type": "bild",
+  "image": "es-sackgasse.webp",
+  "answer": "mit seinem Latein am Ende sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E268",
+  "type": "bild",
+  "image": "es-scheidung.webp",
+  "answer": "Da scheiden sich die Geister.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E269",
+  "type": "bild",
+  "image": "es-perser.webp",
+  "answer": "fliegender Teppich",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E270",
+  "type": "bild",
+  "image": "es-haeschen.webp",
+  "answer": "Angsthase",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E271",
+  "type": "bild",
+  "image": "es-acker.webp",
+  "answer": "Feldstecher",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E272",
+  "type": "bild",
+  "image": "es-kuehl.webp",
+  "answer": "einen kühlen Kopf bewahren",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E273",
+  "type": "bild",
+  "image": "es-abgrund.webp",
+  "answer": "etwas auf die hohe Kante legen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E274",
+  "type": "bild",
+  "image": "es-arzt.webp",
+  "answer": "Hausarzt",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E275",
+  "type": "bild",
+  "image": "es-katzen.webp",
+  "answer": "Katzentisch",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E276",
+  "type": "bild",
+  "image": "es-wurzel.webp",
+  "answer": "Wurzelbehandlung",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E277",
+  "type": "bild",
+  "image": "es-mensa.webp",
+  "answer": "Studentenfutter",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E278",
+  "type": "bild",
+  "image": "es-teppich.webp",
+  "answer": "auf dem Teppich bleiben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E279",
+  "type": "bild",
+  "image": "es-studio.webp",
+  "answer": "Nagelstudio",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E280",
+  "type": "bild",
+  "image": "es-kasse.webp",
+  "answer": "Kassensturz",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E281",
+  "type": "bild",
+  "image": "es-birne.webp",
+  "answer": "Schnapsidee",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E282",
+  "type": "bild",
+  "image": "es-stuehle.webp",
+  "answer": "zwischen den Stühlen sitzen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E283",
+  "type": "bild",
+  "image": "es-ausreissen.webp",
+  "answer": "Ich könnte Bäume ausreißen...",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E284",
+  "type": "bild",
+  "image": "es-fahrer.webp",
+  "answer": "Schwarzfahrer",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E285",
+  "type": "bild",
+  "image": "es-riss.webp",
+  "answer": "gerissen sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E286",
+  "type": "bild",
+  "image": "es-rikscha.webp",
+  "answer": "ein Brett vor'm Kopf haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E287",
+  "type": "bild",
+  "image": "es-schatten.webp",
+  "answer": "einen Schatten werfen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E288",
+  "type": "bild",
+  "image": "es-denkmal.webp",
+  "answer": "Drahtesel",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E289",
+  "type": "bild",
+  "image": "es-nuesse.webp",
+  "answer": "Nussecke",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E290",
+  "type": "bild",
+  "image": "es-zaun.webp",
+  "answer": "Vier Augen sehen mehr als zwei.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E291",
+  "type": "bild",
+  "image": "es-herz.webp",
+  "answer": "jemanden ins Herz schließen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E292",
+  "type": "bild",
+  "image": "es-kaper.webp",
+  "answer": "Kaperfahrt",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E293",
+  "type": "bild",
+  "image": "es-schrank.webp",
+  "answer": "nicht alle Tassen im Schrank haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E294",
+  "type": "bild",
+  "image": "es-clowns.webp",
+  "answer": "den richtigen Riecher haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E295",
+  "type": "bild",
+  "image": "es-rein.webp",
+  "answer": "besenrein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E296",
+  "type": "bild",
+  "image": "es-schweden.webp",
+  "answer": "Alter Schwede!",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E297",
+  "type": "bild",
+  "image": "es-dresscode.webp",
+  "answer": "Jacke wie Hose",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E298",
+  "type": "bild",
+  "image": "es-schimmel.webp",
+  "answer": "Amtsschimmel",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E299",
+  "type": "bild",
+  "image": "es-schirm.webp",
+  "answer": "etwas auf dem Schirm haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E300",
+  "type": "bild",
+  "image": "es-busch.webp",
+  "answer": "auf den Busch klopfen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E301",
+  "type": "bild",
+  "image": "es-schlauch.webp",
+  "answer": "auf dem Schlauch stehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E302",
+  "type": "bild",
+  "image": "es-bombe.webp",
+  "answer": "Arschbombe",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E303",
+  "type": "bild",
+  "image": "es-wal.webp",
+  "answer": "Wal-o-mat",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E304",
+  "type": "bild",
+  "image": "es-geschichte.webp",
+  "answer": "Geschichte schreiben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E305",
+  "type": "bild",
+  "image": "es-harke.webp",
+  "answer": "jemandem zeigen was eine Harke ist",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E306",
+  "type": "bild",
+  "image": "es-wolken.webp",
+  "answer": "Cloud-Speicher",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E307",
+  "type": "bild",
+  "image": "es-basketball.webp",
+  "answer": "der Hahn im Korb sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E308",
+  "type": "bild",
+  "image": "es-burgen.webp",
+  "answer": "Lufschlösser bauen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E309",
+  "type": "bild",
+  "image": "es-stift.webp",
+  "answer": "dem Rotstift zum Opfer fallen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E310",
+  "type": "bild",
+  "image": "es-eimer.webp",
+  "answer": "im Eimer sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E311",
+  "type": "bild",
+  "image": "es-kuchen.webp",
+  "answer": "Pustekuchen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E312",
+  "type": "bild",
+  "image": "es-bett.webp",
+  "answer": "sich nach oben schlafen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E313",
+  "type": "bild",
+  "image": "es-eisenbahn.webp",
+  "answer": "auf dem Holzweg sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E314",
+  "type": "bild",
+  "image": "es-tanne.webp",
+  "answer": "nicht alle Nadeln an der Tanne haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E315",
+  "type": "bild",
+  "image": "es-briefkasten.webp",
+  "answer": "etwas auf dem Kasten haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E316",
+  "type": "bild",
+  "image": "es-goethe.webp",
+  "answer": "Goethes Faust",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E317",
+  "type": "bild",
+  "image": "es-schweben.webp",
+  "answer": "Es liegt was in der Luft.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E318",
+  "type": "bild",
+  "image": "es-auge.webp",
+  "answer": "Das Auge isst mit.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E319",
+  "type": "bild",
+  "image": "es-ameisen.webp",
+  "answer": "Ameisenstraße",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E320",
+  "type": "bild",
+  "image": "es-drucker3.webp",
+  "answer": "3D-Drucker",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E321",
+  "type": "bild",
+  "image": "es-punkt.webp",
+  "answer": "Das ist der springende Punkt.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E322",
+  "type": "bild",
+  "image": "es-muenzen.webp",
+  "answer": "etwas für bare Münze nehmen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E323",
+  "type": "bild",
+  "image": "es-fussball.webp",
+  "answer": "König Fußball regiert die Welt.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E324",
+  "type": "bild",
+  "image": "es-geister.webp",
+  "answer": "von allen guten Geistern verlassen sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E325",
+  "type": "bild",
+  "image": "es-hack.webp",
+  "answer": "falscher Hase",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E326",
+  "type": "bild",
+  "image": "es-sackleinen.webp",
+  "answer": "Sackgesicht",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E327",
+  "type": "bild",
+  "image": "es-daumen.webp",
+  "answer": "jemandem die Daumen drücken",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E328",
+  "type": "bild",
+  "image": "es-stein.webp",
+  "answer": "Mir fällt ein Stein vom Herzen.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E329",
+  "type": "bild",
+  "image": "es-teller.webp",
+  "answer": "über den Tellerrand schauen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E330",
+  "type": "bild",
+  "image": "es-wiegen.webp",
+  "answer": "das Zünglein an der Waage",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E331",
+  "type": "bild",
+  "image": "es-drucker.webp",
+  "answer": "2D-Drucker",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E332",
+  "type": "bild",
+  "image": "es-co2.webp",
+  "answer": "CO₂-Fußabdruck",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E333",
+  "type": "bild",
+  "image": "es-wurzeln.webp",
+  "answer": "Wurzeln schlagen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E334",
+  "type": "bild",
+  "image": "es-fleck.webp",
+  "answer": "das Herz am rechten Fleck haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E335",
+  "type": "bild",
+  "image": "es-korridor.webp",
+  "answer": "weg vom Fenster sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E336",
+  "type": "bild",
+  "image": "es-tabak.webp",
+  "answer": "Kautabak",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E337",
+  "type": "bild",
+  "image": "es-preis.webp",
+  "answer": "sich eine goldene Nase verdienen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E338",
+  "type": "bild",
+  "image": "es-hand.webp",
+  "answer": "um jemandes Hand anhalten",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E339",
+  "type": "bild",
+  "image": "es-baseball.webp",
+  "answer": "Trachtprügel",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E340",
+  "type": "bild",
+  "image": "es-zauberer.webp",
+  "answer": "jemanden zur Sau machen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E341",
+  "type": "bild",
+  "image": "es-club.webp",
+  "answer": "Manschetten haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E342",
+  "type": "bild",
+  "image": "es-leine.webp",
+  "answer": "Geldwäsche",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E343",
+  "type": "bild",
+  "image": "es-wurst.webp",
+  "answer": "Es geht um die Wurst.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E344",
+  "type": "bild",
+  "image": "es-broetchen.webp",
+  "answer": "kleinere Brötchen backen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E345",
+  "type": "bild",
+  "image": "es-waesche.webp",
+  "answer": "dumm aus der Wäsche schauen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E346",
+  "type": "bild",
+  "image": "es-haustuer.webp",
+  "answer": "Das Wochenende steht vor der Tür.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E347",
+  "type": "bild",
+  "image": "es-haare.webp",
+  "answer": "Haare auf den Zähnen haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E348",
+  "type": "bild",
+  "image": "es-schein.webp",
+  "answer": "falscher Fünfziger",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E349",
+  "type": "bild",
+  "image": "es-kissen.webp",
+  "answer": "Kissenschlacht",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E350",
+  "type": "bild",
+  "image": "es-zeilen.webp",
+  "answer": "zwischen den Zeilen lesen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E351",
+  "type": "bild",
+  "image": "es-loch.webp",
+  "answer": "aus dem letzten Loch pfeifen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E352",
+  "type": "bild",
+  "image": "es-salami.webp",
+  "answer": "Salamitaktik",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E353",
+  "type": "bild",
+  "image": "es-sirtaki.webp",
+  "answer": "jemandem auf der Nase herumtanzen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E354",
+  "type": "bild",
+  "image": "es-tram.webp",
+  "answer": "die 17 mit extra Sardellen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E355",
+  "type": "bild",
+  "image": "es-wirtshaus.webp",
+  "answer": "die Wirtschaft ankurbeln",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E356",
+  "type": "bild",
+  "image": "es-schale.webp",
+  "answer": "sich in Schale werfen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E357",
+  "type": "bild",
+  "image": "es-gesang.webp",
+  "answer": "Wein, Weib und Gesang",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E358",
+  "type": "bild",
+  "image": "es-huette.webp",
+  "answer": "Holz vor der Hütte haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E359",
+  "type": "bild",
+  "image": "es-jerusalem.webp",
+  "answer": "Reise nach Jerusalem",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E360",
+  "type": "bild",
+  "image": "es-saenfte.webp",
+  "answer": "Senfte",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E361",
+  "type": "bild",
+  "image": "es-friseur.webp",
+  "answer": "alle über einen Kamm scheren",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E362",
+  "type": "bild",
+  "image": "es-sattel.webp",
+  "answer": "die Hühner satteln",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E363",
+  "type": "bild",
+  "image": "es-home.webp",
+  "answer": "zurückrudern",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E364",
+  "type": "bild",
+  "image": "es-feld.webp",
+  "answer": "Springinsfeld",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E365",
+  "type": "bild",
+  "image": "es-fuesse.webp",
+  "answer": "kalte Füße kriegen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E366",
+  "type": "bild",
+  "image": "es-kopf.webp",
+  "answer": "sich den Kopf zerbrechen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E367",
+  "type": "bild",
+  "image": "es-ordner.webp",
+  "answer": "Bürokratieabbau",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E368",
+  "type": "bild",
+  "image": "es-segel.webp",
+  "answer": "die Segel streichen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E369",
+  "type": "bild",
+  "image": "es-fromage.webp",
+  "answer": "Hier fliegen gleich die Löcher aus dem Käse.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E370",
+  "type": "bild",
+  "image": "es-brunnen.webp",
+  "answer": "Das Kind ist in den Brunnen gefallen.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E371",
+  "type": "bild",
+  "image": "es-papierflieger.webp",
+  "answer": "Löschpapier",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E372",
+  "type": "bild",
+  "image": "es-hammer.webp",
+  "answer": "jemandem zeigen wo der Hammer hängt",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E373",
+  "type": "bild",
+  "image": "es-waschen.webp",
+  "answer": "Waschstraße",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E374",
+  "type": "bild",
+  "image": "es-pi.webp",
+  "answer": "Pi mal Daumen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E375",
+  "type": "bild",
+  "image": "es-decke.webp",
+  "answer": "durch die Decke gehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E376",
+  "type": "bild",
+  "image": "es-fluss.webp",
+  "answer": "Flussbett",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E377",
+  "type": "bild",
+  "image": "es-schal.webp",
+  "answer": "Laufmasche",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E378",
+  "type": "bild",
+  "image": "es-apotheke.webp",
+  "answer": "Man hat schon Pferde kotzen sehen - vor der Apotheke.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E379",
+  "type": "bild",
+  "image": "es-messer.webp",
+  "answer": "auf des Messers Schneide stehen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E380",
+  "type": "bild",
+  "image": "es-regen.webp",
+  "answer": "jemanden im Regen stehen lassen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E381",
+  "type": "bild",
+  "image": "es-schmetterling.webp",
+  "answer": "Schmetterlinge im Bauch haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E382",
+  "type": "bild",
+  "image": "es-bergwerk.webp",
+  "answer": "Drückeberger",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E383",
+  "type": "bild",
+  "image": "es-form.webp",
+  "answer": "Das Runde muss in's Eckige.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E384",
+  "type": "bild",
+  "image": "es-fegen.webp",
+  "answer": "Fegefeuer",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E385",
+  "type": "bild",
+  "image": "es-gruen.webp",
+  "answer": "Grüner wird's nicht!",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E386",
+  "type": "bild",
+  "image": "es-kutsche.webp",
+  "answer": "Retourkutsche",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E387",
+  "type": "bild",
+  "image": "es-zug.webp",
+  "answer": "höchste Eisenbahn",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E388",
+  "type": "bild",
+  "image": "es-pilz.webp",
+  "answer": "Glückspilz",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E389",
+  "type": "bild",
+  "image": "es-basteln.webp",
+  "answer": "Zitronenfalter",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E390",
+  "type": "bild",
+  "image": "es-frosch.webp",
+  "answer": "einen Frosch im Hals haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E391",
+  "type": "bild",
+  "image": "es-gold.webp",
+  "answer": "Goldader",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E392",
+  "type": "bild",
+  "image": "es-vogel.webp",
+  "answer": "Schnapsdrossel",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E393",
+  "type": "bild",
+  "image": "es-film.webp",
+  "answer": "die Klappe halten",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E394",
+  "type": "bild",
+  "image": "es-loeffel.webp",
+  "answer": "Schuhlöffel",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E395",
+  "type": "bild",
+  "image": "es-apfelbaum.webp",
+  "answer": "Der Apfel fällt nicht weit vom Stamm.",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E396",
+  "type": "bild",
+  "image": "es-lenkrad.webp",
+  "answer": "Steuerhinterziehung",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E397",
+  "type": "bild",
+  "image": "es-hirn.webp",
+  "answer": "beim Gripslöffeln mit der Gabel dabei gewesen sein",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E398",
+  "type": "bild",
+  "image": "es-ei.webp",
+  "answer": "ein Ei am wandern haben",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ },
+ {
+  "id": "E399",
+  "type": "bild",
+  "image": "es-zaehne.webp",
+  "answer": "einen Zahn zulegen",
+  "image_source": "https://matussek.com/projects/eulenspiegel/de/index.php",
+  "source": "https://matussek.com/projects/eulenspiegel/de/index.php"
+ }
+]

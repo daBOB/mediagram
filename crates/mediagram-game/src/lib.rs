@@ -146,6 +146,8 @@ mod der_reihe_nach;
 mod gleich_und_gleich;
 mod buzz_round;
 mod buzz_round_config;
+mod buzz_round_views;
+mod protocol_buzz_round;
 mod tap_set;
 mod tap_set_config;
 mod tap_set_draw;
