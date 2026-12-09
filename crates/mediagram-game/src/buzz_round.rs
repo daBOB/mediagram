@@ -13,7 +13,6 @@ use crate::room_seats::Player;
 #[derive(Debug, Clone)]
 pub(crate) struct Picture {
     /// How the night's question history names it.
-    pub key: String,
     /// Where the app serves it, `/fragen/<file>`.
     pub image: String,
     /// What the TV asks about it.

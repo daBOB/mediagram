@@ -7,7 +7,7 @@ use crate::kopfnuss::Stage;
 use crate::kopfnuss::tests::{phone, scene, show_at, trio};
 use crate::kopfnuss_guest::Guest;
 use crate::kopfnuss_show::Pays;
-use crate::protocol::{GameKind, KopfnussStage, PhoneScreen, ShowRow, TvScene};
+use crate::protocol::{KopfnussStage, PhoneScreen, ShowRow, TvScene};
 
 #[test]
 fn the_tv_wraps_the_guests_scene() {
@@ -15,7 +15,7 @@ fn the_tv_wraps_the_guests_scene() {
     let mut g = show_at(0, &mut players, 9, 0.0);
     g.step = 11;
     let game = BuzzRoundGame::new(BuzzRoundConfig::default(), "Eulenspiegel", vec![picture("a", "Mitgift")], &players, 0.0);
-    g.guest = Some(Guest { game: Box::new(game), kind: GameKind::Eulenspiegel, pays: Pays::Own, before: BTreeMap::new(), board_away_since: None });
+    g.guest = Some(Guest { game: Box::new(game), pays: Pays::Own, before: BTreeMap::new(), board_away_since: None });
     g.stage = Stage::Guest;
     let KopfnussStage::Guest { scene: inner } = scene(&g, &players).stage else { panic!("not a guest") };
     assert!(matches!(*inner, TvScene::BuzzRound { ref scene } if scene.title == "Eulenspiegel"));

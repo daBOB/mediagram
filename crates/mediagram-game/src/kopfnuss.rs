@@ -6,7 +6,6 @@
 use std::collections::BTreeMap;
 
 use rand::rngs::StdRng;
-use rand::SeedableRng;
 
 use crate::factory::Night;
 use crate::game::{ActionError, Game, GameCtx, ViewCtx};
@@ -15,7 +14,10 @@ use crate::kopfnuss_config::KopfnussConfig;
 use crate::kopfnuss_guest::Guest;
 use crate::kopfnuss_picks::{Sheet, Step};
 use crate::kopfnuss_supply::QuestionSupply;
-use crate::protocol::{Action, LobbySettings, PhoneScreen, PlayerId, Ranking, ServerTime, ShowRow, Trick, TrickHit, TvScene};
+use crate::protocol::{
+    Action, BoardAct, BoardScreen, Buzz, DrawOp, LobbySettings, PhoneScreen, PlayerId, Ranking, ServerTime, ShowRow, Trick, TrickHit,
+    TvScene,
+};
 use crate::quiz::Quiz;
 use crate::room_seats::Player;
 
@@ -52,58 +54,15 @@ pub struct KopfnussGame {
     pub(crate) rows: Vec<ShowRow>,
     /// Why the current step falls out.
     pub(crate) skip_reason: String,
-}
-
-impl KopfnussGame {
-    pub(crate) fn new(
-        cfg: KopfnussConfig,
-        supply: QuestionSupply,
-        night: Night,
-        settings: LobbySettings,
-        players: &mut [Player],
-        now: ServerTime,
-    ) -> Self {
-        let rng = cfg.seed.map_or_else(StdRng::from_os_rng, StdRng::seed_from_u64);
-        let mut game = Self {
-            cfg,
-            supply,
-            rng,
-            night,
-            settings,
-            step: 0,
-            asked: 0,
-            stage: Stage::Final,
-            categories: Vec::new(),
-            sheets: BTreeMap::new(),
-            votes: Vec::new(),
-            chosen: 0,
-            hits: Vec::new(),
-            tricks: BTreeMap::new(),
-            quiz: None,
-            from: None,
-            climb: None,
-            order: Vec::new(),
-            guest: None,
-            rows: Vec::new(),
-            skip_reason: String::new(),
-        };
-        game.begin_step(players, now);
-        game
-    }
-
-    /// The show from step `step` on, for tests of the later steps.
-    #[cfg(test)]
-    pub(crate) fn starting_at(mut self, step: usize, players: &mut [Player], now: ServerTime) -> Self {
-        if step > 0 {
-            self.step = step;
-            self.begin_step(players, now);
-        }
-        self
-    }
+    /// Whether the drawing board is connected, as the room last said.
+    pub(crate) board_present: bool,
 }
 
 impl Game for KopfnussGame {
     fn on_action(&mut self, ctx: &mut GameCtx, player: PlayerId, action: &Action) -> Result<(), ActionError> {
+        if let (Stage::Guest, Some(guest)) = (self.stage, self.guest.as_mut()) {
+            return guest.game.on_action(ctx, player, action);
+        }
         let Action::Choose { index, .. } = *action else { return Err(ActionError::Ignored) };
         match self.stage {
             Stage::Pick { .. } => {
@@ -148,6 +107,8 @@ impl Game for KopfnussGame {
                     self.stage = Stage::Summit { ends_at: now + self.cfg.summit_ms };
                 }
             }
+            Stage::Guest => self.guest_tick(ctx),
+            Stage::Standings { ends_at } | Stage::Skipped { ends_at } if now >= ends_at => self.next_step(ctx.players, now),
             Stage::Summit { ends_at } if now >= ends_at => self.stage = Stage::Final,
             _ => {}
         }
@@ -163,6 +124,34 @@ impl Game for KopfnussGame {
 
     fn ranking(&self, _players: &[Player]) -> Option<Ranking> {
         (self.stage == Stage::Final).then(|| Ranking::in_order(self.order.iter().copied()))
+    }
+
+    // During a guest round the guest answers for itself: who it seats, the drawing board, the buzz.
+    fn seats(&self) -> Option<Vec<PlayerId>> {
+        self.guest.as_ref().and_then(|g| g.game.seats())
+    }
+
+    fn on_board(&mut self, ctx: &mut GameCtx, act: &BoardAct) -> Result<(), ActionError> {
+        self.guest.as_mut().map_or(Err(ActionError::Ignored), |g| g.game.on_board(ctx, act))
+    }
+
+    fn on_board_presence(&mut self, now: ServerTime, present: bool) {
+        self.board_presence(now, present);
+    }
+
+    fn board_screen(&self, view: &ViewCtx) -> BoardScreen {
+        match &self.guest {
+            Some(g) => g.game.board_screen(view),
+            None => BoardScreen::Wait { title: "Zeichenbrett".into(), text: Some("Gerade läuft ein anderes Spiel.".into()), can_leave: true },
+        }
+    }
+
+    fn drawing(&self) -> Option<(u32, &[DrawOp])> {
+        self.guest.as_ref().and_then(|g| g.game.drawing())
+    }
+
+    fn phone_buzz(&self, view: &ViewCtx, player: PlayerId) -> Option<Buzz> {
+        self.guest.as_ref().and_then(|g| g.game.phone_buzz(view, player))
     }
 }
 

@@ -3,7 +3,6 @@ use crate::protocol::{GameLength, GameSpeed};
 
 pub(crate) fn picture(key: &str, answer: &str) -> Picture {
     Picture {
-        key: key.into(),
         image: format!("/fragen/{key}.webp"),
         ask: "Welcher Begriff steckt im Bild?".into(),
         category: None,

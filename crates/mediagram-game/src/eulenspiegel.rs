@@ -66,7 +66,6 @@ pub(crate) fn pictures(count: usize, rng: &mut impl Rng, used: &mut HashSet<Stri
     fresh
         .into_iter()
         .map(|r| Picture {
-            key: key(r),
             image: format!("/{IMAGE_DIR}/{}", r.image),
             ask: ASK.into(),
             category: None,

@@ -1,7 +1,15 @@
 //! How the show moves: from step to step, and within a question round from vote to question.
 
-use rand::Rng;
+use std::collections::BTreeMap;
+
+use rand::rngs::StdRng;
 use rand::seq::IndexedRandom;
+use rand::{Rng, SeedableRng};
+
+use crate::factory::Night;
+use crate::kopfnuss_config::KopfnussConfig;
+use crate::kopfnuss_supply::QuestionSupply;
+use crate::protocol::LobbySettings;
 
 use crate::kopfnuss::{KopfnussGame, Stage};
 use crate::kopfnuss_climb::Climb;
@@ -11,6 +19,55 @@ use crate::protocol::{ServerTime, Trick};
 use crate::quiz::Quiz;
 use crate::quiz_config::QuizConfig;
 use crate::room_seats::Player;
+
+impl KopfnussGame {
+    pub(crate) fn new(
+        cfg: KopfnussConfig,
+        supply: QuestionSupply,
+        night: Night,
+        settings: LobbySettings,
+        players: &mut [Player],
+        now: ServerTime,
+    ) -> Self {
+        let rng = cfg.seed.map_or_else(StdRng::from_os_rng, StdRng::seed_from_u64);
+        let mut game = Self {
+            cfg,
+            supply,
+            rng,
+            night,
+            settings,
+            step: 0,
+            asked: 0,
+            stage: Stage::Final,
+            categories: Vec::new(),
+            sheets: BTreeMap::new(),
+            votes: Vec::new(),
+            chosen: 0,
+            hits: Vec::new(),
+            tricks: BTreeMap::new(),
+            quiz: None,
+            from: None,
+            climb: None,
+            order: Vec::new(),
+            guest: None,
+            rows: Vec::new(),
+            skip_reason: String::new(),
+            board_present: false,
+        };
+        game.begin_step(players, now);
+        game
+    }
+
+    /// The show from step `step` on, for tests of the later steps.
+    #[cfg(test)]
+    pub(crate) fn starting_at(mut self, step: usize, players: &mut [Player], now: ServerTime) -> Self {
+        if step > 0 {
+            self.step = step;
+            self.begin_step(players, now);
+        }
+        self
+    }
+}
 
 impl KopfnussGame {
     /// Opens the current step: its bumper, or straight in when bumpers are off.
@@ -30,7 +87,7 @@ impl KopfnussGame {
     pub(crate) fn enter_step(&mut self, players: &mut [Player], now: ServerTime) {
         match SHOW[self.step].kind {
             StepKind::Questions { .. } => self.open_pick(players, now),
-            StepKind::Guest { .. } => self.next_step(players, now),
+            StepKind::Guest { game, pays } => self.open_guest(game, pays, players, now),
             StepKind::Climb => self.enter_climb(players, now),
         }
     }

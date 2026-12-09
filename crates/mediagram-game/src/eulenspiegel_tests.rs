@@ -18,8 +18,8 @@ fn ids_are_unique_and_every_entry_has_a_picture_and_an_answer() {
 #[test]
 fn a_game_repeats_no_picture_tonight_until_the_pack_ran_out() {
     let (mut rng, mut used) = (StdRng::seed_from_u64(1), HashSet::new());
-    let first: HashSet<String> = pictures(5, &mut rng, &mut used).into_iter().map(|p| p.key).collect();
-    let second: HashSet<String> = pictures(5, &mut rng, &mut used).into_iter().map(|p| p.key).collect();
+    let first: HashSet<String> = pictures(5, &mut rng, &mut used).into_iter().map(|p| p.image).collect();
+    let second: HashSet<String> = pictures(5, &mut rng, &mut used).into_iter().map(|p| p.image).collect();
     assert_eq!((first.len(), second.len()), (5, 5));
     assert!(first.is_disjoint(&second));
     let picture = &pictures(1, &mut rng, &mut used)[0];
