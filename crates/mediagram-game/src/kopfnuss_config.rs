@@ -29,6 +29,8 @@ pub struct KopfnussConfig {
     pub next_gap_ms: ServerTime,
     /// Each item of the practice round before question 1; zero skips the round.
     pub practice_ms: ServerTime,
+    /// Power plays a player can keep for Gipfelsturm.
+    pub bag_max: u8,
     /// Lauffeuer burns the buttons down this long after the answers open, divided by its strength.
     pub burn_ms: ServerTime,
     /// Timing and scoring of a Qual der Wahl question.
@@ -70,6 +72,7 @@ impl Default for KopfnussConfig {
             resolve_ms: 4000.0,
             next_gap_ms: 400.0,
             burn_ms: 6000.0,
+            bag_max: 3,
             practice_ms: 10_000.0,
             insider_quiz: QuizConfig { max_points: 2000, min_points: 1000, ..quiz.clone() },
             quiz,

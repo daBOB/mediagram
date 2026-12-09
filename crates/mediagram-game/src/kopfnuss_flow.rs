@@ -55,6 +55,7 @@ impl KopfnussGame {
             skip_reason: String::new(),
             board_present: false,
             practiced: BTreeSet::new(),
+            bag: BTreeMap::new(),
         };
         game.open_show(players, now);
         game
@@ -120,7 +121,8 @@ impl KopfnussGame {
             .map(|p| {
                 let play = *PowerPlay::ALL.choose(&mut self.rng).expect("five power plays");
                 let targets = targets.iter().copied().filter(|&t| t != p.id).collect();
-                (p.id, Sheet { play, targets, vote: None, target: None, step_at: now })
+                let bag_full = self.bag.get(&p.id).is_some_and(|&n| n >= self.cfg.bag_max);
+                (p.id, Sheet { play, targets, vote: None, target: None, kept: false, bag_full, step_at: now })
             })
             .collect();
         self.stage = Stage::Pick { closes_at: now + self.cfg.pick_ms };
@@ -140,6 +142,10 @@ impl KopfnussGame {
             .filter_map(|(&from, s)| Some(Sent { at: s.step_at, from, play: s.play, to: s.target? }))
             .collect();
         (self.landed, self.hits) = land(sent);
+        for (&p, _) in self.sheets.iter().filter(|(_, s)| s.kept) {
+            let charges = self.bag.entry(p).or_insert(0);
+            *charges = (*charges + 1).min(self.cfg.bag_max);
+        }
         self.stage = Stage::Resolve { ends_at: now + self.cfg.resolve_ms };
     }
 

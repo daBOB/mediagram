@@ -57,6 +57,8 @@ pub struct KopfnussGame {
     pub(crate) skip_reason: String,
     /// Whether the drawing board is connected, as the room last said.
     pub(crate) board_present: bool,
+    /// Power plays kept at the votes, one charge each, for Gipfelsturm.
+    pub(crate) bag: BTreeMap<PlayerId, u8>,
     /// Who has answered the current practice item.
     pub(crate) practiced: BTreeSet<PlayerId>,
 }

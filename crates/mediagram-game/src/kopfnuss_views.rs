@@ -30,7 +30,10 @@ impl KopfnussGame {
                     Step::Vote => ("Welche Kategorie?".to_string(), buttons(self.categories.iter().cloned())),
                     Step::Target => (
                         format!("{}: {}. Auf wen?", sheet.play.name(), sheet.play.hint()),
-                        buttons(sheet.targets.iter().map(|&t| name(view.players, t).to_string())),
+                        buttons(
+                            sheet.targets.iter().map(|&t| name(view.players, t).to_string())
+                                .chain([if sheet.bag_full { "Beutel voll" } else { "Behalten" }.to_string()]),
+                        ),
                     ),
                     Step::Done => {
                         return PhoneScreen::Wait { title: "Erledigt!".into(), text: Some("Gleich wird ausgezählt …".into()) };
@@ -100,6 +103,9 @@ impl KopfnussGame {
         }
         if news.is_empty() {
             news.push("Diesmal trifft dich nichts.".into());
+        }
+        if self.sheets.get(&player).is_some_and(|s| s.kept) {
+            news.push(format!("Behalten: {} im Beutel.", self.bag.get(&player).copied().unwrap_or(0)));
         }
         news.join(" · ")
     }

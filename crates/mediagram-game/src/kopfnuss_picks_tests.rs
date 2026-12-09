@@ -44,7 +44,7 @@ fn no_votes_picks_one_of_the_offered() {
 }
 
 fn sheet() -> Sheet {
-    Sheet { play: PowerPlay::Glibber, targets: vec![1, 2], vote: None, target: None, step_at: 0.0 }
+    Sheet { play: PowerPlay::Glibber, targets: vec![1, 2], vote: None, target: None, kept: false, bag_full: false, step_at: 0.0 }
 }
 
 #[test]
@@ -73,4 +73,21 @@ fn nobody_to_throw_at_means_voting_is_all() {
     let mut s = Sheet { targets: vec![], ..sheet() };
     assert!(s.tap(0, 3, 100.0, 400.0, 150.0));
     assert_eq!(s.step(), Step::Done);
+}
+
+#[test]
+fn behalten_follows_the_targets_and_ends_the_sheet() {
+    let mut s = sheet();
+    assert!(s.tap(0, 3, 100.0, 400.0, 150.0));
+    assert!(s.tap(2, 3, 600.0, 400.0, 150.0), "the key after the two targets");
+    assert!(s.kept);
+    assert_eq!((s.target, s.step()), (None, Step::Done));
+}
+
+#[test]
+fn a_full_bag_cannot_keep() {
+    let mut s = Sheet { bag_full: true, ..sheet() };
+    assert!(s.tap(0, 3, 100.0, 400.0, 150.0));
+    assert!(!s.tap(2, 3, 600.0, 400.0, 150.0));
+    assert_eq!((s.kept, s.step()), (false, Step::Target));
 }

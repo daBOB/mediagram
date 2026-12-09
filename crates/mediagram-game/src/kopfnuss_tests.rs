@@ -395,3 +395,37 @@ fn the_final_ranking_hides_points() {
     assert!(ranking.hide_points, "the hill decides, so the ending shows no points");
     assert_eq!(ranking.places.iter().map(|p| p.player).collect::<Vec<_>>(), g.order);
 }
+
+/// Ana (0) votes and keeps her power play; Ben and Cem vote and throw. Returns when the vote resolved.
+fn ana_keeps(g: &mut KopfnussGame, players: &mut [Player], now: f64) -> f64 {
+    tap(g, players, now, 0, 0).unwrap();
+    tap(g, players, now + 500.0, 0, 2).unwrap();
+    pick_all(g, players, now, 1);
+    pick_all(g, players, now, 2);
+    run_until(g, players, now + 600.0, |g| matches!(g.stage, Stage::Resolve { .. }))
+}
+
+#[test]
+fn a_kept_power_play_is_a_charge_and_never_lands() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    ana_keeps(&mut g, &mut players, 100.0);
+    assert_eq!(g.bag.get(&0), Some(&1));
+    assert!(g.hits.iter().all(|h| h.from != 0), "{:?}", g.hits);
+    let PhoneScreen::Wait { text: Some(news), .. } = phone(&g, &players, 0) else { panic!() };
+    assert!(news.contains("Behalten: 1 im Beutel."), "{news}");
+}
+
+#[test]
+fn the_bag_holds_three() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    g.bag.insert(0, 3);
+    run_until(&mut g, &mut players, 0.0, |g| matches!(g.stage, Stage::Resolve { .. }));
+    let now = run_until(&mut g, &mut players, 0.0, |g| g.asked == 1 && matches!(g.stage, Stage::Pick { .. }));
+    assert!(g.sheets[&0].bag_full);
+    tap(&mut g, &mut players, now + 100.0, 0, 0).unwrap();
+    let PhoneScreen::Choice { options, .. } = phone(&g, &players, 0) else { panic!() };
+    assert_eq!(options.last().map(|o| o.label.as_str()), Some("Beutel voll"));
+    assert_eq!(tap(&mut g, &mut players, now + 600.0, 0, 2), Err(ActionError::Ignored));
+}
