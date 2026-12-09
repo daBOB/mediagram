@@ -360,7 +360,7 @@ fn a_burnt_player_counts_as_done() {
     for p in [0, 2] {
         tap(&mut g, &mut players, opens + 500.0, p, 0).unwrap();
     }
-    tick(&mut g, &mut players, opens + 6100.0);
+    tick(&mut g, &mut players, opens + 6200.0);
     let quiz = g.quiz.as_ref().expect("the question is still on");
     assert!(matches!(quiz.stage, crate::quiz_config::Stage::Reveal { .. }), "revealed before its 12 s clock");
 }
@@ -369,4 +369,18 @@ fn a_burnt_player_counts_as_done() {
 fn a_slower_tempo_stretches_the_burn() {
     let relaxed = KopfnussConfig::default().at(crate::protocol::GameSpeed::Relaxed);
     assert!(relaxed.burn_ms > KopfnussConfig::default().burn_ms);
+}
+
+#[test]
+fn a_late_tap_inside_the_tolerance_counts_though_the_others_have_answered() {
+    let early = KopfnussConfig::default().quiz.early_tolerance_ms;
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Glibber);
+    tick(&mut g, &mut players, opens);
+    for p in [0, 2] {
+        tap(&mut g, &mut players, opens + 500.0, p, 0).unwrap();
+    }
+    tick(&mut g, &mut players, opens + 6000.0 + early / 4.0);
+    assert_eq!(tap(&mut g, &mut players, opens + 6000.0 + early / 2.0, 1, 0), Ok(()), "the box waited out the tolerance");
 }

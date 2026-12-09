@@ -51,27 +51,37 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
   const latest = useRef({ picked, onPick });
   latest.current = { picked, onPick };
 
+  const shown = useRef(screen);
+  shown.current = screen;
+
+  // One graphics layer per question, on its own canvas; the visible canvas stays 2D so the flat drawing can
+  // always take over.
   useEffect(() => {
     const target = canvas.current;
     if (!target) return;
-    // WebGL where the phone has it; the buttons are then drawn flat offscreen and the shader lays the looks over.
-    const gl = GlLayer.create(target);
-    const flat = gl ? document.createElement("canvas") : target;
+    const glCanvas = document.createElement("canvas");
+    const layer = GlLayer.create(glCanvas);
+    const gl = layer && { layer, canvas: glCanvas };
+    const flat = document.createElement("canvas");
     let frame = 0;
     const draw = () => {
       frame = requestAnimationFrame(draw);
+      const screen = shown.current;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const now = conn.serverNow();
       const s = state.current!;
       const open = now >= screen.opens_at;
       // Before the answers open nothing is on the buttons yet, and the dark does not give their places away.
-      const shown: PowerState = open ? s : { ...s, rects: buttonRects(screen.options.length, [], screen.opens_at), ropes: [] };
-      const scene: Scene = { options: screen.options, loads: open ? screen.tricks : [], state: shown, opensAt: screen.opens_at, now, light: light.current, picked: latest.current.picked };
-      paintFrame(target, flat, gl, scene, open, Math.round(target.clientWidth * dpr), Math.round(target.clientHeight * dpr));
+      const before: PowerState = { ...s, rects: buttonRects(screen.options.length, [], screen.opens_at), ropes: [] };
+      const scene: Scene = { options: screen.options, loads: open ? screen.tricks : [], state: open ? s : before, opensAt: screen.opens_at, now, light: light.current, picked: latest.current.picked };
+      paintFrame(target, gl, flat, scene, open, Math.round(target.clientWidth * dpr), Math.round(target.clientHeight * dpr));
     };
     frame = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frame);
-  }, [screen, conn]);
+    return () => {
+      cancelAnimationFrame(frame);
+      layer?.dispose();
+    };
+  }, [conn]);
 
   const at = (e: PointerEvent<HTMLCanvasElement>): Point => {
     const r = e.currentTarget.getBoundingClientRect();

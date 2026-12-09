@@ -1,6 +1,7 @@
 // One WebGL layer that turns the flat drawing of the answer area into the power plays' looks. The buttons
 // come in as a picture (the 2D scene canvas), the frost and slime as their wipe masks; one shader lays fire,
-// slime, frost and the dark over them, bottom to top. A phone without WebGL keeps the flat drawing.
+// slime, frost and the dark over them, bottom to top. It draws on its own offscreen canvas, which the visible
+// one copies, so a phone without WebGL, a shader that will not compile or a lost context keeps the flat drawing.
 
 import { DARK } from "./shaders/dark";
 import { FIRE } from "./shaders/fire";
@@ -17,8 +18,13 @@ void main() {
 }
 `;
 
-const FRAGMENT = /* glsl */ `
+// High precision where the chip has it: phone chips that run mediump in 16 bits turn the noise to 0 or NaN.
+export const FRAGMENT = /* glsl */ `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 varying vec2 vUv;
 uniform sampler2D uScene;
 uniform sampler2D uFrost;
@@ -50,6 +56,7 @@ export type Looks = {
   dark: boolean;
   /** The finger's light: x and y in answer-area units, radius in units of the height; null while no finger. */
   light: [number, number, number] | null;
+  /** Seconds since the answers opened: small, so the animation keeps moving at any precision. */
   time: number;
 };
 
@@ -79,6 +86,9 @@ function texture(gl: WebGLRenderingContext, unit: number): WebGLTexture | null {
 }
 
 export class GlLayer {
+  /** The browser took the context away (the app went to the background): the flat drawing takes over. */
+  lost = false;
+
   private constructor(
     private gl: WebGLRenderingContext,
     private uniform: (name: string) => WebGLUniformLocation | null,
@@ -87,7 +97,7 @@ export class GlLayer {
 
   /** The layer on `canvas`, or null where WebGL or the shader is not to be had. */
   static create(canvas: HTMLCanvasElement): GlLayer | null {
-    const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
+    const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false, preserveDrawingBuffer: true });
     if (!gl) return null;
     const [vs, fs] = [compile(gl, gl.VERTEX_SHADER, VERTEX), compile(gl, gl.FRAGMENT_SHADER, FRAGMENT)];
     const program = gl.createProgram();
@@ -105,11 +115,22 @@ export class GlLayer {
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     const uniform = (name: string) => gl.getUniformLocation(program, name);
     ["uScene", "uFrost", "uSlime"].forEach((name, unit) => gl.uniform1i(uniform(name), unit));
-    return new GlLayer(gl, uniform, [0, 1, 2].map((unit) => texture(gl, unit)));
+    const layer = new GlLayer(gl, uniform, [0, 1, 2].map((unit) => texture(gl, unit)));
+    canvas.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      layer.lost = true;
+    });
+    return layer;
+  }
+
+  /** Gives the context back when the screen goes. */
+  dispose(): void {
+    this.gl.getExtension("WEBGL_lose_context")?.loseContext();
   }
 
   draw(scene: HTMLCanvasElement, looks: Looks): void {
     const { gl } = this;
+    if (this.lost) return;
     gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.textures[0]);

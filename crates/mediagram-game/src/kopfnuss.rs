@@ -100,7 +100,9 @@ impl Game for KopfnussGame {
             }
             Stage::Resolve { ends_at } if now >= ends_at => self.start_question(ctx.players, now),
             Stage::Question => {
-                let burnt: Vec<_> = ctx.players.iter().map(|p| p.id).filter(|&p| self.burns_at(p).is_some_and(|b| now >= b)).collect();
+                // Burnt only once a late tap could no longer count either, so the question does not end under it.
+                let late = self.cfg.quiz.early_tolerance_ms;
+                let burnt: Vec<_> = ctx.players.iter().map(|p| p.id).filter(|&p| self.burns_at(p).is_some_and(|b| now > b + late)).collect();
                 let Some(quiz) = self.quiz.as_mut() else { return };
                 burnt.into_iter().for_each(|p| quiz.burn(p));
                 quiz.on_tick(ctx);
