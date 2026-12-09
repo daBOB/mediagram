@@ -17,15 +17,15 @@ pub(crate) fn start_step(points: i32, leader: i32, start: u8) -> u8 {
 
 /// Lands a window's throws: each Ausrutscher costs its target a step at once, never below step 1, and
 /// every other player in `here` throwing one at a leader (at least two of them) sends it to step 1.
-/// Leaders are whoever stood highest before any throw. Returns the Bremsklötze per player for this
-/// round's climb, and who was hit critically.
+/// Leaders are whoever stood highest on the hill before any throw, at the table or not. Returns the
+/// Bremsklötze per player for this round's climb, and who was hit critically.
 pub(crate) fn land_throws(
     steps: &mut BTreeMap<PlayerId, u8>,
     here: &[PlayerId],
     throws: &[HillThrow],
 ) -> (BTreeMap<PlayerId, u8>, Vec<PlayerId>) {
-    let top = here.iter().filter_map(|p| steps.get(p)).max().copied();
-    let leaders: Vec<PlayerId> = here.iter().copied().filter(|p| top.is_some() && steps.get(p).copied() == top).collect();
+    let top = steps.values().max().copied();
+    let leaders: Vec<PlayerId> = steps.iter().filter(|&(_, &s)| Some(s) == top).map(|(&p, _)| p).collect();
     let mut targets: Vec<PlayerId> = throws.iter().map(|t| t.to).collect();
     targets.sort_unstable();
     targets.dedup();

@@ -124,3 +124,17 @@ fn the_finish_orders_by_step_then_show_points() {
     let s = steps(&[(ANA, 20), (BEN, 12), (CEM, 16), (DANA, 12)]);
     assert_eq!(finish_order(&s, Some(ANA), &players), vec![ANA, CEM, BEN, DANA]);
 }
+
+#[test]
+fn a_leader_whose_phone_dropped_is_still_the_leader() {
+    let mut s = steps(&[(ANA, 15), (BEN, 9), (CEM, 7)]);
+    land_throws(&mut s, &[BEN, CEM], &[slip(BEN, ANA), slip(CEM, ANA)]);
+    assert_eq!(s[&ANA], 1);
+}
+
+#[test]
+fn an_absent_leader_keeps_the_one_behind_from_a_critical_hit() {
+    let mut s = steps(&[(ANA, 15), (BEN, 9), (CEM, 7), (DANA, 16)]);
+    land_throws(&mut s, &[ANA, BEN, CEM], &[slip(BEN, ANA), slip(CEM, ANA)]);
+    assert_eq!(s[&ANA], 13, "Dana leads, though her phone sleeps");
+}

@@ -387,9 +387,21 @@ fn the_bag_holds_three() {
     let now = run_until(&mut g, &mut players, 0.0, |g| g.asked == 1 && matches!(g.stage, Stage::Pick { .. }));
     assert!(g.sheets[&0].bag_full);
     tap(&mut g, &mut players, now + 100.0, 0, 0).unwrap();
-    let PhoneScreen::Choice { options, .. } = phone(&g, &players, 0) else { panic!() };
-    assert_eq!(options.last().map(|o| o.label.as_str()), Some("Beutel voll"));
+    let PhoneScreen::Choice { prompt, options, .. } = phone(&g, &players, 0) else { panic!() };
+    assert!(options.iter().all(|o| o.label != "Behalten" && o.label != "Beutel voll"), "no key that does nothing: {options:?}");
+    assert!(prompt.unwrap_or_default().ends_with("(Beutel voll)"));
     assert_eq!(tap(&mut g, &mut players, now + 600.0, 0, 2), Err(ActionError::Ignored));
+}
+
+#[test]
+fn the_target_step_shows_the_bag() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    g.bag.insert(0, 1);
+    tap(&mut g, &mut players, 100.0, 0, 0).unwrap();
+    let PhoneScreen::Choice { prompt, options, .. } = phone(&g, &players, 0) else { panic!() };
+    assert!(prompt.unwrap_or_default().ends_with("(Beutel: 1 von 3)"));
+    assert_eq!(options.last().map(|o| o.label.as_str()), Some("Behalten"));
 }
 
 fn hill_moment(g: &KopfnussGame) -> crate::kopfnuss_hill::Moment {
@@ -405,9 +417,9 @@ fn the_show_ends_on_the_hill() {
     assert!(matches!(scene(&g, &players).stage, KopfnussStage::Hill { steps: 20, round: 1, .. }));
     g.hill.as_mut().unwrap().steps.insert(2, 19);
     let now = run_until(&mut g, &mut players, 0.0, |g| matches!(hill_moment(g), crate::kopfnuss_hill::Moment::Puzzle { .. }));
-    tap(&mut g, &mut players, now + 100.0, 2, 0).unwrap();
-    tap(&mut g, &mut players, now + 3_100.0, 2, 0).unwrap();
-    let now = run_until(&mut g, &mut players, now + 3_100.0, |g| matches!(g.stage, Stage::Summit { .. }));
+    tap(&mut g, &mut players, now + 500.0, 2, 0).unwrap();
+    tap(&mut g, &mut players, now + 3_500.0, 2, 0).unwrap();
+    let now = run_until(&mut g, &mut players, now + 3_500.0, |g| matches!(g.stage, Stage::Summit { .. }));
     assert_eq!(g.order[0], 2, "Cem stands on top");
     assert_eq!(players.iter().map(|p| p.score).collect::<Vec<_>>(), [0, 0, 5_000], "the hill changes no points");
     run_until(&mut g, &mut players, now, |g| g.stage == Stage::Final);

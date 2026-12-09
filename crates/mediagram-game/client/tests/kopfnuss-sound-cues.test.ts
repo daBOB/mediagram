@@ -18,7 +18,7 @@ const climb = (steps: [number, number][]) =>
       round: 1,
       quiz: "folge",
       climbers: steps.map(([player, step]) => ({ player, step })),
-      moment: { moment: "moved", first: null, second: [], braked: [], ends_at: 99_000 },
+      moment: { moment: "moved", climbs: [], ends_at: 99_000 },
     },
     0,
   );

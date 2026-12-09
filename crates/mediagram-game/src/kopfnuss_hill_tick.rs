@@ -57,7 +57,8 @@ impl Hill {
         }
         (self.brakes, self.critical) = land_throws(&mut self.steps, &here, &self.throws);
         if self.throws.is_empty() {
-            self.start_puzzle(0, players, now);
+            // A moment later, so a throw tapped as the window closed cannot buzz a puzzle nobody saw.
+            self.start_puzzle(0, players, now + self.cfg.gap_ms);
         } else {
             self.moment = Moment::Thrown { ends_at: now + self.cfg.news_ms };
         }

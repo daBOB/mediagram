@@ -27,7 +27,7 @@ export function HillPanel({ stage, players, conn }: { stage: HillStage; players:
       return (
         <aside className="hill-panel hill-window">
           <p className="hill-quiz">{QUIZ_NAMES[stage.quiz]}</p>
-          <p className="hill-note">Power-Plays: jetzt werfen! · {secs(m.closes_at)} s</p>
+          {m.holders.length > 0 && <p className="hill-note">Power-Plays: jetzt werfen! · {secs(m.closes_at)} s</p>}
         </aside>
       );
     case "thrown":
@@ -76,13 +76,12 @@ export function HillPanel({ stage, players, conn }: { stage: HillStage; players:
     case "moved":
       return (
         <aside className="hill-panel hill-moved">
-          {m.first === null && <p>Diesmal steigt niemand.</p>}
-          {m.first !== null && <p>{who(m.first)} +2</p>}
-          {m.second.map((id) => (
-            <p key={id}>{who(id)} +1</p>
-          ))}
-          {m.braked.map((id) => (
-            <p key={`braked ${id}`} className="hill-braked">Bremsklotz: {who(id)}</p>
+          {m.climbs.length === 0 && <p>Diesmal steigt niemand.</p>}
+          {m.climbs.map((c) => (
+            <p key={c.player}>
+              {who(c.player)} +{c.steps}
+              {c.braked > 0 && <span className="hill-braked"> · Bremsklotz{c.braked > 1 ? ` ×${c.braked}` : ""}</span>}
+            </p>
           ))}
         </aside>
       );

@@ -197,3 +197,13 @@ fn who_joins_starts_on_step_1_next_round() {
     run(&mut h, &four, now, |h| h.round == 2);
     assert_eq!(h.steps.get(&DANA), Some(&1));
 }
+
+#[test]
+fn a_late_tap_from_the_window_cannot_buzz_the_first_puzzle() {
+    let players = people(&[3, 2, 1]);
+    let mut h = hill(&players, &[]);
+    h.tick(&players, 4_000.0);
+    assert_eq!(h.moment, Moment::Puzzle { index: 0 });
+    assert_eq!(h.tap(ANA, 0, 4_050.0), Err(ActionError::Ignored), "the buzzers open a moment after the window");
+    assert_eq!(h.tap(ANA, 0, 4_400.0), Ok(()));
+}

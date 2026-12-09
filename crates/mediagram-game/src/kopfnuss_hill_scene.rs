@@ -2,15 +2,17 @@
 
 use crate::kopfnuss_hill::{Hill, Moment};
 use crate::kopfnuss_puzzle::{PuzzleRound, PuzzleStage};
-use crate::protocol::{BuzzSeat, BuzzSeatState, HillClock, HillGuess, HillMoment, HillSolution, PlayerId, ServerTime};
+use crate::protocol::{BuzzSeat, BuzzSeatState, HillClimb, HillClock, HillGuess, HillMoment, HillSolution, PlayerId, ServerTime};
 
 impl Hill {
     pub(crate) fn scene(&self, now: ServerTime) -> HillMoment {
         let question = || self.estimate.as_ref().map_or_else(String::new, |e| e.text.clone());
         match self.moment {
-            Moment::Window { closes_at, .. } => {
-                HillMoment::Window { closes_at, done: self.sheets.iter().filter(|(_, s)| s.done()).map(|(&p, _)| p).collect() }
-            }
+            Moment::Window { closes_at, .. } => HillMoment::Window {
+                closes_at,
+                holders: self.sheets.keys().copied().collect(),
+                done: self.sheets.iter().filter(|(_, s)| s.done()).map(|(&p, _)| p).collect(),
+            },
             Moment::Thrown { ends_at } => HillMoment::Thrown { throws: self.throws.clone(), critical: self.critical.clone(), ends_at },
             Moment::Puzzle { index } => match &self.puzzle {
                 Some(p) => self.puzzle_scene(p, index, now),
@@ -38,13 +40,13 @@ impl Hill {
     }
 
     fn moved(&self, ends_at: ServerTime) -> HillMoment {
-        let climbing: Vec<PlayerId> = self.first.iter().chain(&self.second).copied().collect();
-        HillMoment::Moved {
-            first: self.first,
-            second: self.second.clone(),
-            braked: climbing.into_iter().filter(|p| self.brakes.get(p).is_some_and(|&n| n > 0)).collect(),
-            ends_at,
-        }
+        let climbs = self
+            .first
+            .iter()
+            .chain(&self.second)
+            .map(|&player| HillClimb { player, steps: self.gain(player), braked: self.brakes.get(&player).copied().unwrap_or(0) })
+            .collect();
+        HillMoment::Moved { climbs, ends_at }
     }
 
     fn puzzle_scene(&self, p: &PuzzleRound, index: u8, now: ServerTime) -> HillMoment {

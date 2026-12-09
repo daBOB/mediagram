@@ -58,8 +58,8 @@ impl HillPlay {
 #[serde(tag = "moment", rename_all = "snake_case")]
 #[ts(export)]
 pub enum HillMoment {
-    /// The TV names the quiz drawn by lot; the phones with a power play in the bag may throw it.
-    Window { closes_at: ServerTime, done: Vec<PlayerId> },
+    /// The TV names the quiz drawn by lot; `holders` have a power play in the bag and may throw it.
+    Window { closes_at: ServerTime, holders: Vec<PlayerId>, done: Vec<PlayerId> },
     /// Who threw what at whom; `critical` fell back to step 1.
     Thrown { throws: Vec<HillThrow>, critical: Vec<PlayerId>, ends_at: ServerTime },
     Puzzle {
@@ -80,8 +80,8 @@ pub enum HillMoment {
     /// `a` and `b` are level at the top and type an estimate.
     Guess { a: PlayerId, b: PlayerId, question: String, closes_at: ServerTime, sent: Vec<PlayerId> },
     GuessReveal { question: String, answer: String, guesses: Vec<HillGuess>, first: PlayerId, ends_at: ServerTime },
-    /// The climbers move: first two steps, second one, less a Bremsklotz for those in `braked`.
-    Moved { first: Option<PlayerId>, second: Vec<PlayerId>, braked: Vec<PlayerId>, ends_at: ServerTime },
+    /// The climbers move: first, then second; nobody when `climbs` is empty.
+    Moved { climbs: Vec<HillClimb>, ends_at: ServerTime },
 }
 
 /// The countdown of the hint or stage showing.
@@ -103,6 +103,17 @@ pub struct HillSolution {
     pub rule: Option<String>,
     pub winner: Option<PlayerId>,
     pub points: u8,
+}
+
+/// How far a placed player climbs this round.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct HillClimb {
+    pub player: PlayerId,
+    /// Steps up, after the Bremsklötze.
+    pub steps: u8,
+    /// Bremsklötze on this climb.
+    pub braked: u8,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]

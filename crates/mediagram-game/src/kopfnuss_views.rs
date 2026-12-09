@@ -28,11 +28,21 @@ impl KopfnussGame {
                 };
                 let (prompt, options) = match sheet.step() {
                     Step::Vote => ("Welche Kategorie?".to_string(), buttons(self.categories.iter().cloned())),
+                    // A full bag offers no "Behalten": a key that does nothing would lock the phone's one tap.
                     Step::Target => (
-                        format!("{}: {}. Auf wen?", sheet.play.name(), sheet.play.hint()),
+                        match sheet.bag_full {
+                            true => format!("{}: {}. Auf wen? (Beutel voll)", sheet.play.name(), sheet.play.hint()),
+                            false => format!(
+                                "{}: {}. Auf wen? (Beutel: {} von {})",
+                                sheet.play.name(),
+                                sheet.play.hint(),
+                                self.bag.get(&player).copied().unwrap_or(0),
+                                self.cfg.bag_max
+                            ),
+                        },
                         buttons(
                             sheet.targets.iter().map(|&t| name(view.players, t).to_string())
-                                .chain([if sheet.bag_full { "Beutel voll" } else { "Behalten" }.to_string()]),
+                                .chain((!sheet.bag_full).then(|| "Behalten".to_string())),
                         ),
                     ),
                     Step::Done => {

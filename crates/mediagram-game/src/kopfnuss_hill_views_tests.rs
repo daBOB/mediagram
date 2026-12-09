@@ -2,7 +2,9 @@ use crate::game::ViewCtx;
 use crate::kopfnuss_hill::Hill;
 use crate::kopfnuss_hill::tests::{ANA, BEN, CEM, hill, people, skip_window, solve};
 use crate::kopfnuss_hill_material::PUZZLES;
-use crate::protocol::{HillClock, HillMoment, HillQuiz, PhoneScreen};
+use crate::kopfnuss_puzzle::PuzzleStage;
+use crate::kopfnuss_hill::Moment;
+use crate::protocol::{HillClimb, HillClock, HillMoment, HillQuiz, PhoneScreen};
 use crate::room_seats::Player;
 
 fn view(players: &[Player], now: f64) -> ViewCtx<'_> {
@@ -14,8 +16,9 @@ fn at_folge(players: &[Player]) -> (Hill, f64) {
     let mut h = hill(players, &[]);
     h.quiz = HillQuiz::Folge;
     h.puzzles = PUZZLES.iter().filter(|p| p.quiz == HillQuiz::Folge).take(2).cloned().collect();
-    let now = skip_window(&mut h, players, 0.0);
-    (h, now)
+    skip_window(&mut h, players, 0.0);
+    let Some(PuzzleStage::Open { since }) = h.puzzle.as_ref().map(|p| p.stage) else { panic!("no puzzle open") };
+    (h, since)
 }
 
 #[test]
@@ -86,4 +89,23 @@ fn the_clock_stops_on_the_floor() {
     assert_eq!(clock(&h, t + 5_000.0), HillClock::Running { ends_at: t + 15_000.0 });
     h.tap(ANA, 0, t + 5_000.0).unwrap();
     assert_eq!(clock(&h, t + 8_000.0), HillClock::Stopped { left_ms: 10_000.0 });
+}
+
+#[test]
+fn the_tv_shows_each_climb_after_its_bremskloetze() {
+    let players = people(&[3, 2, 1]);
+    let mut h = hill(&players, &[]);
+    (h.first, h.second, h.moment) = (Some(ANA), vec![BEN], Moment::Moved { ends_at: 9_000.0 });
+    h.brakes.insert(ANA, 2);
+    let climbs = vec![HillClimb { player: ANA, steps: 0, braked: 2 }, HillClimb { player: BEN, steps: 1, braked: 0 }];
+    assert_eq!(h.scene(0.0), HillMoment::Moved { climbs, ends_at: 9_000.0 });
+}
+
+#[test]
+fn the_window_says_who_may_throw() {
+    let players = people(&[3, 2, 1]);
+    let nobody = hill(&players, &[]).scene(0.0);
+    assert!(matches!(&nobody, HillMoment::Window { holders, .. } if holders.is_empty()), "{nobody:?}");
+    let ben = hill(&players, &[(BEN, 1)]).scene(0.0);
+    assert!(matches!(&ben, HillMoment::Window { holders, .. } if holders == &[BEN]), "{ben:?}");
 }
