@@ -4,6 +4,7 @@ import type { BidRange } from "./BidRange";
 import type { CardDesk } from "./CardDesk";
 import type { ChoiceOption } from "./ChoiceOption";
 import type { ChoiceStatus } from "./ChoiceStatus";
+import type { EstimateKeypad } from "./EstimateKeypad";
 import type { FluechtigPhone } from "./FluechtigPhone";
 import type { GameEntry } from "./GameEntry";
 import type { HotelCard } from "./HotelCard";
@@ -58,7 +59,7 @@ keys: Array<OutcomeKey>,
 /**
  * The running score under the result; off where a game scores only at the end.
  */
-show_score: boolean, } | { "kind": "cards", desk: CardDesk, } | { "kind": "fluechtig", phone: FluechtigPhone, } | { "kind": "price", keypad: PriceKeypad, } | { "kind": "letztes_wort", phone: LetztesWortPhone, } | { "kind": "tap_set", phone: TapSetPhone, } | { "kind": "nachtwache", phone: NachtwachePhone, } | { "kind": "final", rank: number, of: number, score: number, can_restart: boolean, 
+show_score: boolean, } | { "kind": "cards", desk: CardDesk, } | { "kind": "fluechtig", phone: FluechtigPhone, } | { "kind": "price", keypad: PriceKeypad, } | { "kind": "estimate", keypad: EstimateKeypad, } | { "kind": "letztes_wort", phone: LetztesWortPhone, } | { "kind": "tap_set", phone: TapSetPhone, } | { "kind": "nachtwache", phone: NachtwachePhone, } | { "kind": "final", rank: number, of: number, score: number, can_restart: boolean, 
 /**
  * The ending shows the place only, no points.
  */

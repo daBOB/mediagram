@@ -9,6 +9,7 @@ use crate::game::{Game, GameCtx};
 use crate::general::INSIDER;
 use crate::host::ROOM_CAP;
 use crate::kopfnuss::KopfnussGame;
+use crate::kopfnuss_hill_config::HillConfig;
 use crate::kopfnuss_show::QUESTIONS;
 use crate::kopfnuss_supply::QuestionSupply;
 use crate::protocol::{GameSpeed, LobbySettings, ServerTime};
@@ -24,7 +25,7 @@ pub struct KopfnussConfig {
     pub pick_ms: ServerTime,
     /// The TV shows the chosen category and the power plays landing.
     pub resolve_ms: ServerTime,
-    /// A tap opens the next pick step or climb question this much later, so the
+    /// A tap opens the next pick step this much later, so the
     /// second tap of a double tap cannot answer a screen nobody saw.
     pub next_gap_ms: ServerTime,
     /// Each item of the practice round before question 1; zero skips the round.
@@ -43,17 +44,8 @@ pub struct KopfnussConfig {
     pub skipped_ms: ServerTime,
     /// A drawing board away this long ends Kritzelei in the show.
     pub board_wait_ms: ServerTime,
-    /// Gipfelsturm: steps to the top.
-    pub steps: u8,
-    /// Head start by rank: 1st, 2nd, 3rd …; later ranks start at the bottom.
-    pub head_start: Vec<u8>,
-    /// A wrong answer keeps the next question shut this long.
-    pub lock_ms: ServerTime,
-    pub climb_ms: ServerTime,
-    /// Summit bonus per step reached; the podium's points follow the climb.
-    pub step_points: i32,
-    /// Questions in the finale's shared stream.
-    pub deck: usize,
+    /// Gipfelsturm's hill.
+    pub hill: HillConfig,
     /// How long the winner stands on the summit before the ceremony.
     pub summit_ms: ServerTime,
     /// How long the TV has for a bumper film: the film's 5.8 s and a moment for the page to start it.
@@ -79,12 +71,7 @@ impl Default for KopfnussConfig {
             standings_ms: 8000.0,
             skipped_ms: 4000.0,
             board_wait_ms: 60_000.0,
-            steps: 10,
-            head_start: vec![3, 2, 1],
-            lock_ms: 2000.0,
-            climb_ms: 90_000.0,
-            step_points: 100,
-            deck: 30,
+            hill: HillConfig::default(),
             summit_ms: 6_000.0,
             bumper_ms: 6200.0,
             seed: None,
@@ -93,12 +80,12 @@ impl Default for KopfnussConfig {
 }
 
 impl KopfnussConfig {
-    /// At the lobby's tempo: the vote, every question and the summit climb.
+    /// At the lobby's tempo: the vote, every question and the hill's clocks.
     pub fn at(mut self, speed: GameSpeed) -> Self {
         self.pick_ms = speed.stretch(self.pick_ms);
         self.burn_ms = speed.stretch(self.burn_ms);
         self.practice_ms = speed.stretch(self.practice_ms);
-        self.climb_ms = speed.stretch(self.climb_ms);
+        self.hill = self.hill.at(speed);
         self.quiz = self.quiz.at(speed);
         self.insider_quiz = self.insider_quiz.at(speed);
         self
@@ -106,7 +93,7 @@ impl KopfnussConfig {
 
     /// General questions one show can ask at most, so a spent night starts over in time.
     pub(crate) fn questions_needed(&self) -> usize {
-        usize::from(QUESTIONS) + self.deck
+        usize::from(QUESTIONS)
     }
 }
 

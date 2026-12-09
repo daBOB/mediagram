@@ -1,22 +1,22 @@
 use super::*;
 use crate::kopfnuss::tests::night;
 
-const ANA: PlayerId = 0;
-const BEN: PlayerId = 1;
-const CEM: PlayerId = 2;
-const DANA: PlayerId = 3;
+pub(crate) const ANA: PlayerId = 0;
+pub(crate) const BEN: PlayerId = 1;
+pub(crate) const CEM: PlayerId = 2;
+pub(crate) const DANA: PlayerId = 3;
 const NAMES: [&str; 4] = ["Ana", "Ben", "Cem", "Dana"];
 
-fn people(scores: &[i32]) -> Vec<Player> {
+pub(crate) fn people(scores: &[i32]) -> Vec<Player> {
     scores.iter().zip(0..).map(|(&score, id)| Player { score, ..Player::for_test(id, NAMES[id as usize], true) }).collect()
 }
 
-fn hill(players: &[Player], bag: &[(PlayerId, u8)]) -> Hill {
+pub(crate) fn hill(players: &[Player], bag: &[(PlayerId, u8)]) -> Hill {
     Hill::new(HillConfig::default(), players, bag.iter().copied().collect(), night(), 5, 0.0)
 }
 
 /// Ticks in 100 ms steps from `now` until `done` holds; returns the time it did.
-fn run(h: &mut Hill, players: &[Player], mut now: f64, done: impl Fn(&Hill) -> bool) -> f64 {
+pub(crate) fn run(h: &mut Hill, players: &[Player], mut now: f64, done: impl Fn(&Hill) -> bool) -> f64 {
     for _ in 0..10_000 {
         if done(h) {
             return now;
@@ -27,12 +27,12 @@ fn run(h: &mut Hill, players: &[Player], mut now: f64, done: impl Fn(&Hill) -> b
     panic!("stuck in {:?}", h.moment);
 }
 
-fn puzzle_open(h: &Hill) -> bool {
+pub(crate) fn puzzle_open(h: &Hill) -> bool {
     matches!(h.moment, Moment::Puzzle { .. })
 }
 
 /// The window passes with nobody throwing; returns when the first puzzle is open.
-fn skip_window(h: &mut Hill, players: &[Player], now: f64) -> f64 {
+pub(crate) fn skip_window(h: &mut Hill, players: &[Player], now: f64) -> f64 {
     run(h, players, now, puzzle_open)
 }
 
@@ -40,13 +40,13 @@ fn left_puzzle(index: u8) -> impl Fn(&Hill) -> bool {
     move |h| h.moment != Moment::Puzzle { index }
 }
 
-fn index(h: &Hill) -> u8 {
+pub(crate) fn index(h: &Hill) -> u8 {
     let Moment::Puzzle { index } = h.moment else { panic!("no puzzle open: {:?}", h.moment) };
     index
 }
 
 /// `player` buzzes at `now` and judges themself right; returns once the puzzle is over.
-fn solve(h: &mut Hill, players: &[Player], player: PlayerId, now: f64) -> f64 {
+pub(crate) fn solve(h: &mut Hill, players: &[Player], player: PlayerId, now: f64) -> f64 {
     let i = index(h);
     h.tap(player, 0, now).unwrap();
     h.tap(player, 0, now + 3_000.0).unwrap();
@@ -54,7 +54,7 @@ fn solve(h: &mut Hill, players: &[Player], player: PlayerId, now: f64) -> f64 {
 }
 
 /// Nobody gets the open puzzle; returns once it is over.
-fn let_pass(h: &mut Hill, players: &[Player], now: f64) -> f64 {
+pub(crate) fn let_pass(h: &mut Hill, players: &[Player], now: f64) -> f64 {
     let i = index(h);
     run(h, players, now, left_puzzle(i))
 }

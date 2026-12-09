@@ -12,7 +12,7 @@ use crate::kopfnuss_supply::QuestionSupply;
 use crate::protocol::LobbySettings;
 
 use crate::kopfnuss::{KopfnussGame, Stage};
-use crate::kopfnuss_climb::Climb;
+use crate::kopfnuss_hill::Hill;
 use crate::kopfnuss_picks::{Sheet, resolve_category};
 use crate::kopfnuss_power::{Landed, Sent, land};
 use crate::kopfnuss_show::{SHOW, StepKind};
@@ -48,7 +48,7 @@ impl KopfnussGame {
             landed: Landed::default(),
             quiz: None,
             from: None,
-            climb: None,
+            hill: None,
             order: Vec::new(),
             guest: None,
             rows: Vec::new(),
@@ -91,7 +91,7 @@ impl KopfnussGame {
         match SHOW[self.step].kind {
             StepKind::Questions { .. } => self.open_pick(players, now),
             StepKind::Guest { game, pays } => self.open_guest(game, pays, players, now),
-            StepKind::Climb => self.enter_climb(players, now),
+            StepKind::Climb => self.enter_hill(players, now),
         }
     }
 
@@ -187,10 +187,10 @@ impl KopfnussGame {
         }
     }
 
-    /// Gipfelsturm's clock starts with it, so it is made only now.
-    fn enter_climb(&mut self, players: &[Player], now: ServerTime) {
-        let deck = self.supply.deck(self.cfg.deck, &mut self.rng);
-        self.climb = Some(Climb::new(&self.cfg, deck, &mut self.rng, players, now));
-        self.stage = Stage::Climb;
+    /// Gipfelsturm starts from the points as they stand now, so the hill is made only now; the bag goes up with it.
+    fn enter_hill(&mut self, players: &[Player], now: ServerTime) {
+        let bag = std::mem::take(&mut self.bag);
+        self.hill = Some(Hill::new(self.cfg.hill.clone(), players, bag, self.night.clone(), self.rng.random(), now));
+        self.stage = Stage::Hill;
     }
 }

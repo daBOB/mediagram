@@ -1,6 +1,6 @@
 //! Kopfnuss: the show. It walks the steps of `kopfnuss_show::SHOW`: question rounds where players vote
 //! the category and throw power plays at each other's phones before every question, the other games as guest
-//! rounds, and Gipfelsturm at the end. The questions run in a contained buzzer `Quiz` (its timing, fair
+//! rounds, and Gipfelsturm's hill at the end. The questions run in a contained buzzer `Quiz` (its timing, fair
 //! taps and scoring); Kopfnuss adds the votes and power plays.
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -9,7 +9,8 @@ use rand::rngs::StdRng;
 
 use crate::factory::Night;
 use crate::game::{ActionError, Game, GameCtx, ViewCtx};
-use crate::kopfnuss_climb::Climb;
+use crate::kopfnuss_hill::{Hill, Moment as HillMoment};
+use crate::kopfnuss_hill_rules::finish_order;
 use crate::kopfnuss_config::KopfnussConfig;
 use crate::kopfnuss_guest::Guest;
 use crate::kopfnuss_picks::{Sheet, Step};
@@ -47,7 +48,7 @@ pub struct KopfnussGame {
     pub(crate) quiz: Option<Quiz>,
     /// The film or series the current insider question is about.
     pub(crate) from: Option<String>,
-    pub(crate) climb: Option<Climb>,
+    pub(crate) hill: Option<Hill>,
     pub(crate) order: Vec<PlayerId>,
     /// The guest round that runs, while one does.
     pub(crate) guest: Option<Guest>,
@@ -68,6 +69,9 @@ impl Game for KopfnussGame {
         if let (Stage::Guest, Some(guest)) = (self.stage, self.guest.as_mut()) {
             return guest.game.on_action(ctx, player, action);
         }
+        if let (Stage::Hill, Action::Estimate { hundredths }) = (self.stage, action) {
+            return self.hill.as_mut().map_or(Err(ActionError::Ignored), |h| h.estimate(player, *hundredths, ctx.now));
+        }
         let Action::Choose { index, .. } = *action else { return Err(ActionError::Ignored) };
         match self.stage {
             Stage::Pick { .. } => {
@@ -80,7 +84,7 @@ impl Game for KopfnussGame {
                 Err(ActionError::Ignored)
             }
             Stage::Question => self.quiz.as_mut().map_or(Err(ActionError::Ignored), |q| q.on_action(ctx, player, action)),
-            Stage::Climb => self.climb.as_mut().map_or(Err(ActionError::Ignored), |c| c.on_choose(player, index, ctx.now)),
+            Stage::Hill => self.hill.as_mut().map_or(Err(ActionError::Ignored), |h| h.tap(player, index, ctx.now)),
             Stage::Practice { ends_at, .. } => self.practice_tap(player, ctx.now, ends_at),
             _ => Err(ActionError::Ignored),
         }
@@ -112,12 +116,11 @@ impl Game for KopfnussGame {
                     self.end_question(ctx.players, now);
                 }
             }
-            Stage::Climb => {
-                let Some(climb) = self.climb.as_mut() else { return };
-                climb.on_tick(ctx.players, now);
-                if climb.winner.is_some() {
-                    self.order = climb.standings();
-                    climb.award(ctx.players, &self.order);
+            Stage::Hill => {
+                let Some(hill) = self.hill.as_mut() else { return };
+                hill.tick(ctx.players, now);
+                if hill.moment == HillMoment::Top {
+                    self.order = finish_order(&hill.steps, hill.winner, ctx.players);
                     self.stage = Stage::Summit { ends_at: now + self.cfg.summit_ms };
                 }
             }

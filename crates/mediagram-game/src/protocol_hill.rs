@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::protocol::PlayerId;
+use crate::protocol::{BuzzSeat, PlayerId, ServerTime};
 
 /// The quiz a Gipfelsturm round plays, drawn by lot.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -33,4 +33,95 @@ pub struct HillThrow {
     pub from: PlayerId,
     pub to: PlayerId,
     pub play: HillPlay,
+}
+
+impl HillQuiz {
+    pub fn name(self) -> &'static str {
+        match self {
+            HillQuiz::Folge => "Folge",
+            HillQuiz::Vokale => "Vokale",
+        }
+    }
+}
+
+impl HillPlay {
+    pub fn name(self) -> &'static str {
+        match self {
+            HillPlay::Ausrutscher => "Ausrutscher",
+            HillPlay::Bremsklotz => "Bremsklotz",
+        }
+    }
+}
+
+/// What the TV shows of the hill this moment.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(tag = "moment", rename_all = "snake_case")]
+#[ts(export)]
+pub enum HillMoment {
+    /// The TV names the quiz drawn by lot; the phones with a power play in the bag may throw it.
+    Window { closes_at: ServerTime, done: Vec<PlayerId> },
+    /// Who threw what at whom; `critical` fell back to step 1.
+    Thrown { throws: Vec<HillThrow>, critical: Vec<PlayerId>, ends_at: ServerTime },
+    Puzzle {
+        /// 1-based, of `of`.
+        index: u8,
+        of: u8,
+        /// What a Vokale's four items are.
+        category: Option<String>,
+        /// The hints so far, or a Vokale's four items without vowels; never one early.
+        shown: Vec<String>,
+        /// The hint or stage showing, from 0: a right answer now pays 3 − `stage`.
+        stage: u8,
+        clock: HillClock,
+        seats: Vec<BuzzSeat>,
+        /// Only once the puzzle is over.
+        solution: Option<HillSolution>,
+    },
+    /// `a` and `b` are level at the top and type an estimate.
+    Guess { a: PlayerId, b: PlayerId, question: String, closes_at: ServerTime, sent: Vec<PlayerId> },
+    GuessReveal { question: String, answer: String, guesses: Vec<HillGuess>, first: PlayerId, ends_at: ServerTime },
+    /// The climbers move: first two steps, second one, less a Bremsklotz for those in `braked`.
+    Moved { first: Option<PlayerId>, second: Vec<PlayerId>, braked: Vec<PlayerId>, ends_at: ServerTime },
+}
+
+/// The countdown of the hint or stage showing.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, TS)]
+#[serde(tag = "clock", rename_all = "snake_case")]
+#[ts(export)]
+pub enum HillClock {
+    Running { ends_at: ServerTime },
+    /// Someone has the floor.
+    Stopped { left_ms: ServerTime },
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct HillSolution {
+    /// A Folge's fourth item, or a Vokale's four.
+    pub answers: Vec<String>,
+    /// Why a Folge runs as it does.
+    pub rule: Option<String>,
+    pub winner: Option<PlayerId>,
+    pub points: u8,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct HillGuess {
+    pub player: PlayerId,
+    /// In hundredths; `None` = nothing sent.
+    pub value: Option<u32>,
+}
+
+/// The phone of one of the two level at the top: type a number, send it once.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct EstimateKeypad {
+    pub question: String,
+    pub opens_at: ServerTime,
+    pub closes_at: ServerTime,
+    /// The estimate this player sent, in hundredths, which locks the keypad.
+    pub sent: Option<u32>,
+    /// The largest number the keypad takes, in hundredths.
+    pub max: u32,
 }

@@ -24,7 +24,7 @@ fn clocks(speed: GameSpeed) -> Vec<f64> {
         quiz.answer_ms,
         poster.step_ms,
         kopfnuss.pick_ms,
-        kopfnuss.climb_ms,
+        kopfnuss.hill.hint_ms,
         kopfnuss.quiz.answer_ms,
         kopfnuss.insider_quiz.answer_ms,
         DreifelderConfig::default().at(speed).quiz.answer_ms,

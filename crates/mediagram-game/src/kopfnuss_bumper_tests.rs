@@ -28,7 +28,7 @@ fn gipfelsturm_starts_only_when_its_bumper_is_over() {
     let TvScene::Kopfnuss { scene } = g.tv_scene(&ViewCtx { now: 0.0, players: &players, leader: None }) else { panic!() };
     assert_eq!(scene.stage, KopfnussStage::Bumper { film: "climb".into(), title: "Gipfelsturm".into(), ends_at: 6200.0 });
     tick(&mut g, &mut players, 6200.0);
-    assert_eq!(g.stage, Stage::Climb);
+    assert_eq!(g.stage, Stage::Hill);
 }
 
 #[test]

@@ -72,8 +72,8 @@ impl KopfnussGame {
                     other => other,
                 }
             }
-            Stage::Climb => match &self.climb {
-                Some(climb) => climb.phone(player),
+            Stage::Hill => match &self.hill {
+                Some(hill) => hill.phone(view, player),
                 None => PhoneScreen::Wait { title: String::new(), text: None },
             },
             Stage::Summit { .. } => {
@@ -143,8 +143,14 @@ impl KopfnussGame {
                 },
                 _ => KopfnussStage::Final { order: self.order.clone() },
             },
-            Stage::Climb => match &self.climb {
-                Some(c) => KopfnussStage::Climb { steps: c.steps(), climbers: c.climbers(), ends_at: c.ends_at },
+            Stage::Hill => match &self.hill {
+                Some(h) => KopfnussStage::Hill {
+                    steps: h.cfg.steps,
+                    climbers: h.climbers(),
+                    round: h.round,
+                    quiz: h.quiz,
+                    moment: h.scene(view.now),
+                },
                 None => KopfnussStage::Final { order: self.order.clone() },
             },
             Stage::Summit { ends_at } => {

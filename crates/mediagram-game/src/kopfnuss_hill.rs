@@ -155,4 +155,4 @@ impl Hill {
 
 #[cfg(test)]
 #[path = "kopfnuss_hill_tests.rs"]
-mod tests;
+pub(crate) mod tests;
