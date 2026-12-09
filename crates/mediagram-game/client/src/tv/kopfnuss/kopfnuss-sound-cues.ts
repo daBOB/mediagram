@@ -69,6 +69,9 @@ function cues(scene: KopfnussScene, since: number): Cue[] {
       return st.climbers.map((c): Cue => ({ key: `step ${c.player} ${c.step}`, sound: "step", onlyChanges: true }));
     case "fact":
       return [{ key: "summit", sound: "summit", at: since }];
+    case "guest": // the guest's own screen brings its sounds
+    case "standings":
+    case "skipped":
     case "final":
       return [];
   }
