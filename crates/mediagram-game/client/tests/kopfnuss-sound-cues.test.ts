@@ -7,7 +7,7 @@ import type { KopfnussStage } from "../src/protocol/KopfnussStage";
 const scene = (stage: KopfnussStage, round = 1): KopfnussScene => ({ round, rounds: 7, stage });
 const pick = (done: number[]) => scene({ stage: "pick", categories: ["A", "B", "C"], done, closes_at: 99_000 });
 const question = (quizStage: object, q = 1) =>
-  scene({ stage: "question", category: "A", tricks: [], quiz: { round: q, rounds: 3, stage: quizStage } } as unknown as KopfnussStage);
+  scene({ stage: "question", category: "A", thrown: [], quiz: { round: q, rounds: 3, stage: quizStage } } as unknown as KopfnussStage);
 const open = { stage: "open", question: {}, opens_at: 10_000, closes_at: 22_000, answered: [] };
 const reveal = { stage: "reveal", question: {}, correct: 0, results: [], ends_at: 30_000 };
 const climb = (steps: [number, number][]) =>
@@ -28,11 +28,11 @@ test("a TV that first sees the picks half done does not click for those already 
   expect(names(soundsDue(s, pick([1, 2]), 1000))).toEqual(["round"]);
 });
 
-test("the chosen category sounds, then each trick lands in step with the TV's animation", () => {
+test("the chosen category sounds, then each power play lands in step with the TV's animation, every one with a zap", () => {
   const s = newSoundState();
   const hits = [
-    { from: 0, to: 1, trick: "spiegel", bounced: false },
-    { from: 1, to: 0, trick: "kleber", bounced: true },
+    { from: 0, to: 1, play: "eiszeit" },
+    { from: 1, to: 0, play: "lauffeuer" },
   ];
   const resolve = scene({ stage: "resolve", categories: ["A", "B", "C"], votes: [1, 1, 0], chosen: 0, hits, ends_at: 9000 } as KopfnussStage);
   // Cues are handed out a little ahead, so the first trick is scheduled with the category, for 100 ms later.
@@ -40,7 +40,13 @@ test("the chosen category sounds, then each trick lands in step with the TV's an
   expect(first.map((c) => [c.sound, c.at])).toEqual([["chosen", 5000], ["zap", 5100]]);
   expect(names(soundsDue(s, resolve, 5000 + 300))).toEqual([]);
   const second = soundsDue(s, resolve, 5000 + 100 + HIT_STEP_MS - 50);
-  expect(second.map((c) => [c.sound, c.at])).toEqual([["boing", 5000 + 100 + HIT_STEP_MS]]);
+  expect(second.map((c) => [c.sound, c.at])).toEqual([["zap", 5000 + 100 + HIT_STEP_MS]]);
+});
+
+test("the practice round plays no sounds of the show's own", () => {
+  const s = newSoundState();
+  const practice = scene({ stage: "practice", play: "eiszeit", how: "", index: 0, of: 5, done: [1], ends_at: 9000 } as KopfnussStage);
+  expect(soundsDue(s, practice, 1000)).toEqual([]);
 });
 
 test("the buttons going live beep, the last three seconds tick, the reveal rings", () => {

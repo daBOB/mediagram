@@ -4,11 +4,12 @@ import type { KopfnussStage } from "../protocol/KopfnussStage";
 import type { PlayerInfo } from "../protocol/PlayerInfo";
 import { ANSWER_COLORS, ANSWER_MARKS } from "../ui/answers";
 import { Token } from "../ui/Token";
-import { TRICK_NAMES } from "../ui/tricks";
+import { POWER_NAMES } from "../ui/power-plays";
 import { KopfnussClimb, KopfnussFact } from "./kopfnuss/KopfnussClimb";
 import { KopfnussArena } from "./kopfnuss/KopfnussArena";
 import { KopfnussBumper } from "./kopfnuss/KopfnussBumper";
 import { KopfnussStandings } from "./kopfnuss/KopfnussStandings";
+import { KopfnussPractice } from "./kopfnuss/KopfnussPractice";
 import type { ReactNode } from "react";
 import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
 import { soundsDue } from "./kopfnuss/kopfnuss-sound-cues";
@@ -38,11 +39,13 @@ export function TvKopfnuss({ scene, players, conn }: Props) {
       return show(<Vote stage={stage} round={round} players={players} conn={conn} />);
     case "guest":
       return show(null);
+    case "practice":
+      return show(<KopfnussPractice stage={stage} players={players} />);
     case "standings":
     case "skipped":
       return show(<KopfnussStandings stage={stage} players={players} />);
     case "question": {
-      const loads = new Map(stage.tricks.map((t) => [t.player, t.tricks]));
+      const thrown = new Map(stage.thrown.map((t) => [t.player, t.plays]));
       return show(
         <TvQuiz
           scene={stage.quiz}
@@ -51,8 +54,8 @@ export function TvKopfnuss({ scene, players, conn }: Props) {
           round={round}
           note={stage.from && `aus „${stage.from}“`}
           seatExtra={(id) =>
-            loads.get(id)?.length ? (
-              <span className="kn-seat-tricks">{loads.get(id)!.map((t) => TRICK_NAMES[t]).join(" · ")}</span>
+            thrown.get(id)?.length ? (
+              <span className="kn-seat-tricks">{thrown.get(id)!.map((p) => POWER_NAMES[p]).join(" · ")}</span>
             ) : null
           }
         />
@@ -88,11 +91,10 @@ function Vote({ stage, round, players, conn }: { stage: VoteStage; round: ReactN
         <p className="qtext">{resolved ? "Gewählt!" : "Welche Kategorie? Und wen ärgert ihr?"}</p>
         {resolved ? (
           <ul className="kn-hits">
-            {resolved.hits.length === 0 && <li>Keine Tricks diese Runde.</li>}
+            {resolved.hits.length === 0 && <li>Diesmal kein Power-Play.</li>}
             {resolved.hits.map((h, i) => (
-              <li key={i} className={h.bounced ? "is-bounced" : ""} style={{ animationDelay: `${i * 450}ms` }}>
-                {byId.get(h.from)?.name} → {byId.get(h.to)?.name}: <b>{TRICK_NAMES[h.trick]}</b>
-                {h.bounced && " – prallt ab!"}
+              <li key={i} style={{ animationDelay: `${i * 450}ms` }}>
+                {byId.get(h.from)?.name} → {byId.get(h.to)?.name}: <b>{POWER_NAMES[h.play]}</b>
               </li>
             ))}
           </ul>
