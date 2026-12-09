@@ -1,0 +1,47 @@
+/* Gipfelsturm's moment, on a card beside the pyramid: its narrow top leaves the upper left free. */
+.kn-hill {
+  position: relative;
+}
+
+.hill-panel {
+  position: absolute;
+  top: 12vh;
+  left: 2.4vw;
+  width: 30vw;
+  max-height: 80vh;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6vh;
+  padding: 2.4vh 1.8vw;
+  border-radius: 2.4vh;
+  background: rgba(57, 32, 78, 0.92);
+  color: #fff8f0;
+  font: 700 2.6vh/1.25 var(--body);
+}
+
+.hill-quiz { font: 800 9vh/1 var(--display); color: #d89c2f; }
+.hill-note { color: #91ddcf; }
+.hill-category { font: 800 3.4vh/1.1 var(--display); color: #d89c2f; }
+.hill-question { margin: 0; font: 800 3.8vh/1.15 var(--display); }
+.hill-answer { font: 800 6vh/1 var(--display); color: #d89c2f; }
+.hill-critical { font: 800 3.4vh/1.15 var(--display); color: #ff8a7a; }
+.hill-braked { color: #ff8a7a; }
+.hill-moved p { font: 800 4.4vh/1.1 var(--display); }
+.hill-throws, .hill-guesses { list-style: none; margin: 0; padding: 0; display: grid; gap: 1vh; font: 700 3.2vh/1.2 var(--body); }
+.hill-guesses .is-first { color: #d89c2f; }
+
+.hill-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2vh; }
+.hill-items.is-vokale { grid-template-columns: 1fr 1fr; }
+.hill-items li {
+  padding: 1.4vh 1vw;
+  border-radius: 1.6vh;
+  background: #fff8f0;
+  color: #39204e;
+  font: 800 4.4vh/1.05 var(--display);
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+.hill-items .is-next { background: transparent; border: 3px dashed #d89c2f; color: #d89c2f; }
+.hill-puzzle .br-seats { margin-top: auto; }

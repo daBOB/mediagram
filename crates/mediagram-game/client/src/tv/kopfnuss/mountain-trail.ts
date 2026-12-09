@@ -32,13 +32,16 @@ export function pointAt(share: number): Point {
 
 const SPREAD = 86;
 
+/** The hill's 20 steps stand on the drawing's ten tiers, two to a tier, until the hill of cubes exists. */
+export const slabOf = (step: number) => Math.ceil(step / 2);
+
 /** Where each climber stands: on their tier, side by side with anyone sharing it. */
-export function spots(climbers: { player: number; step: number }[], steps: number): Map<number, Point> {
-  const byStep = new Map<number, number[]>();
-  for (const c of climbers) byStep.set(c.step, [...(byStep.get(c.step) ?? []), c.player]);
+export function spots(climbers: { player: number; step: number }[]): Map<number, Point> {
+  const bySlab = new Map<number, number[]>();
+  for (const c of climbers) bySlab.set(slabOf(c.step), [...(bySlab.get(slabOf(c.step)) ?? []), c.player]);
   const at = new Map<number, Point>();
-  for (const [step, players] of byStep) {
-    const spot = pointAt(steps > 0 ? step / steps : 0);
+  for (const [slab, players] of bySlab) {
+    const spot = pointAt(slab / (TRAIL.length - 1));
     players.forEach((p, i) => at.set(p, { x: spot.x + (i - (players.length - 1) / 2) * SPREAD, y: spot.y }));
   }
   return at;

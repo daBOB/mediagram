@@ -14,8 +14,8 @@ test("arena selects the reveal set during quiz reveal", () => {
   expect(view.kind).toBe("reveal");
 });
 
-test("arena keeps player ids and maps climb steps", () => {
-  const view = arenaView(scene({ stage: "climb", climbers: [{ player: 7, step: 8 }, { player: 3, step: 2 }] }), players);
+test("the hill stands on the 3D pyramid, two steps to a slab", () => {
+  const view = arenaView(scene({ stage: "hill", climbers: [{ player: 7, step: 16 }, { player: 3, step: 3 }] }), players);
   expect(view.kind).toBe("climb");
   expect(view.players.map((p) => [p.id, p.step])).toEqual([[7, 8], [3, 2]]);
 });

@@ -5,7 +5,7 @@ import type { PlayerInfo } from "../protocol/PlayerInfo";
 import { ANSWER_COLORS, ANSWER_MARKS } from "../ui/answers";
 import { Token } from "../ui/Token";
 import { POWER_NAMES } from "../ui/power-plays";
-import { KopfnussClimb, KopfnussFact } from "./kopfnuss/KopfnussClimb";
+import { KopfnussFact, KopfnussHill } from "./kopfnuss/KopfnussHill";
 import { KopfnussArena } from "./kopfnuss/KopfnussArena";
 import { KopfnussBumper } from "./kopfnuss/KopfnussBumper";
 import { KopfnussStandings } from "./kopfnuss/KopfnussStandings";
@@ -61,8 +61,8 @@ export function TvKopfnuss({ scene, players, conn }: Props) {
         />
       );
     }
-    case "climb":
-      return show(<KopfnussClimb stage={stage} players={players} conn={conn} />);
+    case "hill":
+      return show(<KopfnussHill stage={stage} players={players} conn={conn} />);
     case "fact":
       return show(<KopfnussFact stage={stage} players={players} />);
     case "final":

@@ -1,6 +1,6 @@
 // Run with `bun test` in crates/mediagram-game/client.
 import { expect, test } from "bun:test";
-import { SUMMIT, TRAIL, pointAt, spots } from "../src/tv/kopfnuss/mountain-trail";
+import { SUMMIT, TRAIL, pointAt, slabOf, spots } from "../src/tv/kopfnuss/mountain-trail";
 
 test("the trail starts at the foot and ends on the summit", () => {
   expect(pointAt(0)).toEqual(TRAIL[0]);
@@ -22,14 +22,18 @@ test("every tier top lies inside its pyramid face", () => {
   }
 });
 
-test("climbers on different steps stand where their step is", () => {
-  const at = spots([{ player: 1, step: 0 }, { player: 2, step: 10 }], 10);
+test("two steps share a slab", () => {
+  expect([0, 1, 2, 3, 19, 20].map(slabOf)).toEqual([0, 1, 1, 2, 10, 10]);
+});
+
+test("climbers on different steps stand on their slab", () => {
+  const at = spots([{ player: 1, step: 0 }, { player: 2, step: 20 }]);
   expect(at.get(1)).toEqual(pointAt(0));
   expect(at.get(2)).toEqual(SUMMIT);
 });
 
-test("climbers sharing a step stand side by side, centred on it", () => {
-  const at = spots([{ player: 1, step: 3 }, { player: 2, step: 3 }, { player: 3, step: 3 }], 10);
+test("climbers sharing a slab stand side by side, centred on it", () => {
+  const at = spots([{ player: 1, step: 5 }, { player: 2, step: 6 }, { player: 3, step: 5 }]);
   const [a, b, c] = [at.get(1)!, at.get(2)!, at.get(3)!];
   const spot = pointAt(0.3);
   expect([a.y, b.y, c.y]).toEqual([spot.y, spot.y, spot.y]);

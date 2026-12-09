@@ -1,5 +1,12 @@
 // Preisfrage's numbers on screen: prices in euros, the phone's typing, the reveal's line.
 
+/** The keypad's keys, the comma and the backspace included. */
+export const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "⌫"];
+
+/** An estimate in hundredths as typed, German, no grouping: `1170` → `11,7`, `197100` → `1971`. */
+export const plain = (hundredths: number) =>
+  (hundredths / 100).toLocaleString("de-DE", { maximumFractionDigits: 2, useGrouping: false });
+
 /** `1219` → `12,19 €`. */
 export const euro = (cents: number) =>
   (cents / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";

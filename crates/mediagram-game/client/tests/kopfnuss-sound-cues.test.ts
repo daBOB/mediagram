@@ -11,7 +11,17 @@ const question = (quizStage: object, q = 1) =>
 const open = { stage: "open", question: {}, opens_at: 10_000, closes_at: 22_000, answered: [] };
 const reveal = { stage: "reveal", question: {}, correct: 0, results: [], ends_at: 30_000 };
 const climb = (steps: [number, number][]) =>
-  scene({ stage: "climb", steps: 10, climbers: steps.map(([player, step]) => ({ player, step })), ends_at: 99_000 }, 0);
+  scene(
+    {
+      stage: "hill",
+      steps: 20,
+      round: 1,
+      quiz: "folge",
+      climbers: steps.map(([player, step]) => ({ player, step })),
+      moment: { moment: "moved", first: null, second: [], braked: [], ends_at: 99_000 },
+    },
+    0,
+  );
 const names = (cues: { sound: string }[]) => cues.map((c) => c.sound);
 
 test("a new round chimes once, and each player finishing their picks clicks once", () => {

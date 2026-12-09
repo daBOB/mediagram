@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { useServerNow, type Connection } from "../net";
 import type { PriceKeypad } from "../protocol/PriceKeypad";
-import { euro, toCents, typeKey } from "../ui/price";
+import { KEYS, euro, toCents, typeKey } from "../ui/price";
 import "./price-keypad.css";
-
-const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "⌫"];
 
 /** Preisfrage on the phone: the article, a calculator keypad and one send. Locked once the guess is out. */
 export function PhonePriceKeypad({ keypad, conn }: { keypad: PriceKeypad; conn: Connection }) {

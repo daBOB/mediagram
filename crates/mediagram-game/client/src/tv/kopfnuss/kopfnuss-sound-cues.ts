@@ -67,7 +67,7 @@ function cues(scene: KopfnussScene, since: number): Cue[] {
         ...[3, 2, 1].map((s): Cue => ({ key: `tick ${id} ${s}`, sound: "tick", at: q.closes_at - s * 1000 })),
       ];
     }
-    case "climb":
+    case "hill":
       return st.climbers.map((c): Cue => ({ key: `step ${c.player} ${c.step}`, sound: "step", onlyChanges: true }));
     case "fact":
       return [{ key: "summit", sound: "summit", at: since }];
