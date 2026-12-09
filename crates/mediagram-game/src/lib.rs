@@ -29,6 +29,7 @@ mod kopfnuss_prizes;
 mod kopfnuss_show;
 mod kopfnuss_show_views;
 mod kopfnuss_guest;
+mod kopfnuss_hill_material;
 mod kopfnuss_stage;
 mod kopfnuss_supply;
 mod kopfnuss_views;
@@ -53,6 +54,7 @@ mod protocol_choice;
 mod protocol_dreifelder;
 mod protocol_client;
 mod protocol_kopfnuss;
+mod protocol_hill;
 mod protocol_pad;
 mod protocol_phone;
 #[cfg(test)]

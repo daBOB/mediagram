@@ -39,10 +39,14 @@ pub(crate) struct Shot {
     pub image: String,
 }
 
+/// Every entry of the Outquizzed pack; Gipfelsturm takes its estimates.
+pub(crate) fn outquizzed() -> Vec<Shot> {
+    serde_json::from_str(include_str!("../questions/outquizzed.json")).expect("bundled questions parse")
+}
+
 /// Only the entries with a picture.
 pub(crate) static SHOTS: LazyLock<Vec<Shot>> = LazyLock::new(|| {
-    let all: Vec<Shot> = serde_json::from_str(include_str!("../questions/outquizzed.json")).expect("bundled questions parse");
-    all.into_iter().filter(|s| s.kind == "bild" && !s.image.is_empty() && !s.correct.is_empty()).collect()
+    outquizzed().into_iter().filter(|s| s.kind == "bild" && !s.image.is_empty() && !s.correct.is_empty()).collect()
 });
 
 pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
