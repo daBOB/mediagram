@@ -1088,7 +1088,7 @@ html[data-surface="tv"] {
   color: #fff4e2;
 }
 
-/* ---------------------------------------------------------------- Kopfnuss tricks */
+/* ---------------------------------------------------------------- Kopfnuss power plays on the phone */
 
 .choice-tricks {
   display: flex;
@@ -1107,29 +1107,6 @@ html[data-surface="tv"] {
   box-shadow: inset 0 0 0 2px var(--pink);
   font-weight: 800;
   font-size: 0.9rem;
-}
-
-.key-label-mirror {
-  display: inline-block;
-  transform: scaleX(-1);
-}
-
-.keys-glued {
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-
-/* Kleber: the button fills from the bottom while it is held. */
-.key-holding::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: rgb(255 255 255 / 0.35);
-  transform-origin: bottom;
-  transform: scaleY(var(--hold, 0));
-  pointer-events: none;
 }
 
 /* Spielwiese probe: one dot per stick on a plain field, delay readout top-left */
