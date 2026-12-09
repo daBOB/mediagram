@@ -31,6 +31,7 @@ mod kopfnuss_show_views;
 mod kopfnuss_guest;
 mod kopfnuss_hill_config;
 mod kopfnuss_hill_material;
+mod kopfnuss_hill_rules;
 mod kopfnuss_puzzle;
 mod kopfnuss_stage;
 mod kopfnuss_supply;
