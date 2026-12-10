@@ -18,9 +18,9 @@ to `main`. Full phase-by-phase detail lives in
 
 ### First results (4,500 shows, made-up films and articles)
 - Every show reached its ceremony at 2–8 players in every mix and tempo: nothing stuck, crashed or broke a rule.
-- With bots that answer at once, an evening takes about 31 minutes at 4 players and 39 at 8; Gipfelsturm about 9 to 13 rounds.
-- Guest rounds bring about 70 % of the points, questions 17–19 %, Stammpublikum 11–13 %.
-- About half of Gipfelsturm's rounds end level at the top and go to the guessing; critical hits almost never happen; the player leading at the start of Gipfelsturm wins about 7 times in 10 at 4 players.
+- With bots that answer within seconds, an evening takes about 25 minutes at 2 players, 32 at 4 and 42 at 8; Gipfelsturm about 7, 10 and 14 rounds.
+- Guest rounds bring 65–77 % of the points, questions 13–21 %, Stammpublikum 9–14 %.
+- About half of Gipfelsturm's rounds end level at the top at 4 players (three in four at 8) and go to the guessing; critical hits almost never happen; the player leading when Gipfelsturm starts wins about 9 times in 10 at 2 players, 7 in 10 at 4 and 5 in 10 at 8.
 
 ## 0.219.0 (Spieltisch) — Kopfnuss: the new Gipfelsturm
 
