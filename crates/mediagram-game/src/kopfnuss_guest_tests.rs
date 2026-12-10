@@ -31,6 +31,16 @@ fn a_guest_round_plays_on_the_phones_and_pays_by_place() {
 }
 
 #[test]
+fn the_grip_keeps_showing_the_show_total_through_a_guest_round() {
+    let mut players = trio();
+    players[0].score = 2400;
+    let mut g = show_at(2, &mut players, 9, 0.0);
+    assert_eq!((players[0].score, g.grip_points(0)), (0, Some(2400)), "the round counts from 0, the grip does not");
+    run_until(&mut g, &mut players, 0.0, standings);
+    assert_eq!(g.grip_points(0), None, "after the round the room's score is the total again");
+}
+
+#[test]
 fn a_guest_cannot_overwrite_the_show_totals() {
     let mut players = trio();
     players[0].score = 5000;

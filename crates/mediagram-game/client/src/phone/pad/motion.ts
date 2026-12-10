@@ -34,6 +34,25 @@ export function parseBatch(json: string): MotionSample[] {
   }
 }
 
+type Hold = { orientation: "landscape" | "portrait"; rate: 0 | 60 | 100 };
+type Page = { hidden: boolean; addEventListener(type: "visibilitychange", heard: () => void): void; removeEventListener(type: "visibilitychange", heard: () => void): void };
+
+/**
+ * Has the app hold the screen in `orientation` and read its sensors at `rate` (0 reads none), and returns the
+ * release. Both apps let go when they go to the background, so the hold is taken again when the page shows.
+ */
+export function holdMotion(hold: Hold, page: Page = document): () => void {
+  const start = () => bridge()?.startMotion?.(JSON.stringify(hold));
+  const stop = () => bridge()?.stopMotion?.();
+  const onVisibility = () => (page.hidden ? stop() : start());
+  page.addEventListener("visibilitychange", onVisibility);
+  if (!page.hidden) start();
+  return () => {
+    page.removeEventListener("visibilitychange", onVisibility);
+    stop();
+  };
+}
+
 /**
  * Streams the phone's motion to `onSamples` while the page is visible. The app stops motion on
  * background, so the page starts it again when it comes back.
@@ -54,14 +73,9 @@ export function useMotion(
       },
     };
     g.mediagramMotion = listener;
-    const start = () => bridge()?.startMotion?.(JSON.stringify({ orientation, rate }));
-    const stop = () => bridge()?.stopMotion?.();
-    const onVisibility = () => (document.hidden ? stop() : start());
-    document.addEventListener("visibilitychange", onVisibility);
-    if (!document.hidden) start();
+    const release = holdMotion({ orientation, rate });
     return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      stop();
+      release();
       if (g.mediagramMotion === listener) delete g.mediagramMotion;
     };
   }, [orientation, rate]);

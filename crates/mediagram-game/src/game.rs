@@ -116,6 +116,12 @@ pub trait Game: Send {
         false
     }
 
+    /// The points the phone's grip shows for `player`, where they are not the room's score: a show keeps its
+    /// totals aside while a guest round counts its own from zero.
+    fn grip_points(&self, _player: PlayerId) -> Option<i32> {
+        None
+    }
+
     /// The right action on `player`'s current screen, for the simulation's bots; `None` where there is none
     /// to give. Only the simulation asks.
     fn sim_answer(&self, _view: &ViewCtx, _player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {

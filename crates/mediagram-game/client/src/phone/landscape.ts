@@ -4,7 +4,8 @@
 
 import { useEffect, useState } from "react";
 import type { PhoneScreen } from "../protocol/PhoneScreen";
-import { bridge, inApp } from "./app-bridge";
+import { inApp } from "./app-bridge";
+import { holdMotion } from "./pad/motion";
 
 type Point = [number, number];
 type Box = { left: number; top: number; right: number; bottom: number; width: number; height: number };
@@ -35,10 +36,10 @@ export function padHold(screen: PhoneScreen | null): "upright" | "sideways" | "n
 }
 
 /**
- * Keeps the controller sideways while no pad holds the phone itself; `screenKey` changes with every screen, so
- * the hold is taken again after a pad let go of it. True while the page has to lie on its side.
+ * Keeps the controller sideways while no pad holds the phone itself: a pad that leaves lets go, and the frame
+ * takes the hold again. True while the page has to lie on its side.
  */
-export function useLandscape(pad: "upright" | "sideways" | "none", screenKey: string): boolean {
+export function useLandscape(pad: "upright" | "sideways" | "none"): boolean {
   const [upright, setUpright] = useState(() => isUpright(window.innerWidth, window.innerHeight));
   useEffect(() => {
     const measure = () => setUpright(isUpright(window.innerWidth, window.innerHeight));
@@ -48,9 +49,8 @@ export function useLandscape(pad: "upright" | "sideways" | "none", screenKey: st
   useEffect(() => {
     if (pad !== "none" || !inApp()) return;
     // rate 0 reads no sensor: it only holds the screen, as the stick pad does
-    bridge()?.startMotion?.(JSON.stringify({ orientation: "landscape", rate: 0 }));
-    return () => bridge()?.stopMotion?.();
-  }, [pad, screenKey]);
+    return holdMotion({ orientation: "landscape", rate: 0 });
+  }, [pad]);
   const sideways = upright && pad !== "upright";
   useEffect(() => {
     document.documentElement.dataset.sideways = sideways ? "1" : "";

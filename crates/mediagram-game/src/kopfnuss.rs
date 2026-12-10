@@ -182,6 +182,10 @@ impl Game for KopfnussGame {
         matches!(self.stage, Stage::Hill | Stage::Summit { .. } | Stage::Final)
     }
 
+    fn grip_points(&self, player: PlayerId) -> Option<i32> {
+        self.guest.as_ref().and_then(|g| g.before.get(&player).copied())
+    }
+
     fn phone_buzz(&self, view: &ViewCtx, player: PlayerId) -> Option<Buzz> {
         self.guest.as_ref().and_then(|g| g.game.phone_buzz(view, player))
     }

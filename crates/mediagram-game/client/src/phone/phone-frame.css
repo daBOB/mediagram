@@ -25,6 +25,9 @@
   left: 0;
   width: 100vh;
   height: 100vw;
+  /* the part of the window a phone browser really shows, where it knows the unit */
+  width: 100dvh;
+  height: 100dvw;
   transform-origin: top left;
   transform: translateX(100vw) rotate(90deg);
 }

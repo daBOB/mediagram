@@ -102,7 +102,7 @@ export function PhoneApp() {
   const seated = joined && view ? view : null;
   const pad = padHold(seated?.screen ?? null);
   const framed = !mode.asBoard && pad !== "upright";
-  const sideways = useLandscape(mode.asBoard ? "sideways" : pad, `${seated?.screen.kind}:${seated?.screen.kind === "pad" ? seated.screen.pad : ""}`);
+  const sideways = useLandscape(mode.asBoard ? "sideways" : pad);
   const body = !joined ? (
     <JoinScreen name={name} setName={setName} onJoin={join} disabled={status !== "open"} />
   ) : view ? (
@@ -116,7 +116,7 @@ export function PhoneApp() {
       {mode.asBoard ? (
         <BoardPage screen={mode.screen} conn={conn} forward={mode.forward} onLeave={mode.leave} />
       ) : framed ? (
-        <PhoneFrame me={seated?.me ?? null} bag={seated?.bag ?? []} tricks={seated?.screen.kind === "choice" ? seated.screen.tricks : []} hidePoints={seated?.hide_points ?? false}>
+        <PhoneFrame me={seated?.me ?? null} total={seated?.points} bag={seated?.bag ?? []} tricks={seated?.screen.kind === "choice" ? seated.screen.tricks : []} hidePoints={seated?.hide_points ?? false}>
           {body}
         </PhoneFrame>
       ) : (

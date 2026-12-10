@@ -217,6 +217,9 @@ impl Game for Duel {
     fn hides_points(&self) -> bool {
         self.hide_points
     }
+    fn grip_points(&self, player: PlayerId) -> Option<i32> {
+        (player == 0).then_some(77)
+    }
     fn ranking(&self, players: &[crate::room_seats::Player]) -> Option<crate::protocol::Ranking> {
         let seated = players.iter().filter(|p| self.seats.as_ref().is_none_or(|s| s.contains(&p.id)));
         let ranking = |r: crate::protocol::Ranking| if self.hide_points { r.without_points() } else { r };
@@ -252,6 +255,7 @@ fn the_phone_is_told_its_bag_and_whether_points_are_hidden() {
     let (r, _) = duel_with(None, true);
     let Some(ServerMsg::Phone { view }) = r.view_for(1, 0.0) else { panic!("no phone view") };
     assert_eq!((view.bag, view.hide_points), (vec![crate::protocol::PowerPlay::Eiszeit], true));
+    assert_eq!(view.points, Some(77), "the game's own figure for the grip");
     let Some(ServerMsg::Phone { view }) = r.view_for(2, 0.0) else { panic!("no phone view") };
     assert!(view.bag.is_empty(), "Ben holds nothing");
     let (r, _) = duel(None);

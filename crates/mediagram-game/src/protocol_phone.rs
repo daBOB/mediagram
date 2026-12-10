@@ -24,6 +24,10 @@ pub struct PhoneView {
     /// The game keeps the points off the phones from now on, so the grip does not show them either.
     #[serde(default)]
     pub hide_points: bool,
+    /// The points the grip shows where they are not `me.score`: a show's total while a guest round counts its
+    /// own from zero.
+    #[serde(default)]
+    pub points: Option<i32>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]

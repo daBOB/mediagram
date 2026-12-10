@@ -16,4 +16,9 @@ bag: Array<PowerPlay>,
 /**
  * The game keeps the points off the phones from now on, so the grip does not show them either.
  */
-hide_points: boolean, };
+hide_points: boolean, 
+/**
+ * The points the grip shows where they are not `me.score`: a show's total while a guest round counts its
+ * own from zero.
+ */
+points: number | null, };

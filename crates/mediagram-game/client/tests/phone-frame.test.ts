@@ -26,3 +26,12 @@ test("a light grip is written on in dark ink, a dark one in white", () => {
   expect(gripInk("#2c6bed")).toBe("#ffffff");
   expect(gripInk("#ff6a3d")).toBe("#ffffff");
 });
+
+test("a turned page is as long as the window that is visible", async () => {
+  // a phone browser's toolbar never retracts over a page that cannot scroll: `vh` would reach under it and
+  // hide the right end of the frame, where the answer keys are
+  const css = await Bun.file(new URL("../src/phone/phone-frame.css", import.meta.url)).text();
+  const turned = css.slice(css.indexOf(".phone.framed.sideways {")).split("}")[0];
+  expect(turned).toMatch(/width:\s*100dvh/);
+  expect(turned.indexOf("100dvh")).toBeGreaterThan(turned.indexOf("width: 100vh"));
+});

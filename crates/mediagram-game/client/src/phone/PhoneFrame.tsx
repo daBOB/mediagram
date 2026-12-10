@@ -15,10 +15,11 @@ import "./phone-frame-pads.css";
 
 /**
  * The controller's shell around every screen: on the left a grip in the player's colour with who is playing,
- * their points, the power plays working on this phone right now and the three slots of their bag; beside it
+ * their points (`total` where the game keeps them apart from the running round's), the power plays working on
+ * this phone right now and the three slots of their bag; beside it
  * the screen itself. Before anyone has joined the grip is empty.
  */
-export function PhoneFrame({ me, bag, tricks, hidePoints, children }: { me: PlayerInfo | null; bag: PowerPlay[]; tricks: PowerLoad[]; hidePoints: boolean; children: ReactNode }) {
+export function PhoneFrame({ me, total, bag, tricks, hidePoints, children }: { me: PlayerInfo | null; total?: number | null; bag: PowerPlay[]; tricks: PowerLoad[]; hidePoints: boolean; children: ReactNode }) {
   const shell = me ? ({ "--player": me.color, "--grip-ink": gripInk(me.color) } as CSSProperties) : undefined;
   return (
     <div className="frame" style={shell}>
@@ -29,7 +30,8 @@ export function PhoneFrame({ me, bag, tricks, hidePoints, children }: { me: Play
               {me.avatar ? <img src={avatarHeadUrl(me.avatar)} alt="" onError={(e) => (e.currentTarget.style.visibility = "hidden")} /> : me.name.slice(0, 1)}
             </div>
             <div className="grip-name">{me.name}</div>
-            {!hidePoints && <div className="grip-points">{points(me.score)}</div>}
+            {/* a show's total where the game sends one: a guest round counts its own points from zero */}
+            {!hidePoints && <div className="grip-points">{points(total ?? me.score)}</div>}
             {tricks.map((t) => (
               <div key={t.play} className="grip-play">
                 {POWER_NAMES[t.play]}
