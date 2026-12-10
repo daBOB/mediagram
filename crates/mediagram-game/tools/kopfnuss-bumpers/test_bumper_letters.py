@@ -43,4 +43,10 @@ row = bumper_letters.row("hh hh", 15.6, bumper_letters.SIZE, cast)
 assert len(row) == 4
 assert near(box(row[1])[0] - box(row[0])[1], bumper_letters.GAP)
 assert near(box(row[2])[0] - box(row[1])[1], bumper_letters.SIZE / 2)
+
+# a letter with a tail under the line stands on its tail: the floor would swallow it, and QUAL would read OUAL
+row = bumper_letters.row("Qual", 15.6, 3.0, cast)
+lows = [min(v.co.y for v in obj.data.vertices) for obj, _ in row]
+assert all(low > -1e-3 for low in lows), lows
+assert near(lows[1], 0) and near(lows[3], 0), lows  # the others keep their line
 print("ok")

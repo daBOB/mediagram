@@ -1,6 +1,6 @@
 """The move every bumper shares: the name arrives letter by letter while the camera rises from the first letters
-to the whole name, the walnut peeks out, comes over to read it, then flies at the lens and swallows it. The dark of
-his mouth is the cut to the round."""
+to the whole name, the walnut peeks out and calls it, comes over to read it, then flies at the lens and swallows it.
+The dark of his mouth is the cut to the round."""
 import math
 import os
 from dataclasses import dataclass
@@ -13,7 +13,7 @@ import bumper_letters
 import kn_common
 import kn_host
 import kn_lighting
-from bumper_timeline import FPS, FRAMES, letter_frames
+from bumper_timeline import FPS, FRAMES, letter_frames, talk
 
 ROW_WIDTH, MAX_SIZE = 15.6, 3.0  # as wide as the first film's name; a short name's letters grow to 1.2 times its
 HOST_SIZE = 1.7
@@ -21,6 +21,7 @@ HINGE = Vector((0, .87, -.05))  # the jaw's hinge in the host's own space, near 
 EYES_UP = math.atan2(1.2, 9)    # how far above straight ahead the kit builds his gaze
 LUNGE_FROM, LUNGE_TO = 112, 140
 GAPE, TILT = 1.2, -.3           # how wide the jaw drops, and how far the head tips back with it
+SAYS = .5                       # how far it drops on a syllable of the name
 
 
 @dataclass
@@ -102,8 +103,9 @@ def host_at(place, name_mid, f):
     return pos, pos + (end_eye - ready), tilt, gape
 
 
-def shoot(place, name, scene):
-    """Stand the name, the walnut and the camera in the place and key frames 1 to FRAMES."""
+def shoot(place, name, scene, said_s=1.0):
+    """Stand the name, the walnut and the camera in the place and key frames 1 to FRAMES. His mouth moves for the
+    `said_s` seconds his voice needs to call the name."""
     cams, cast = (kn_common.collection("COL_Bumper_" + part, scene) for part in ("Cameras", "Cast"))
     row = bumper_letters.row(name, ROW_WIDTH, MAX_SIZE, cast)
     middle = (len(row) - 1) / 2
@@ -132,7 +134,7 @@ def shoot(place, name, scene):
         where, look, nod, gape = host_at(place, name_mid, f)
         host.location = where
         host.rotation_quaternion = facing(look - where, nod)
-        jaw.rotation_euler.x = gape
+        jaw.rotation_euler.x = max(gape, .08 + SAYS * talk(f / FPS, said_s))  # he calls the name, then goes on
         for obj in (cam, host):
             if obj.name in last and obj.rotation_quaternion.dot(last[obj.name]) < 0:
                 obj.rotation_quaternion.negate()  # the same turn, the short way round: no spin inside a frame's blur

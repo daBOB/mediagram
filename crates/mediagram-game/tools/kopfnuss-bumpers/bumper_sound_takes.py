@@ -1,12 +1,12 @@
-"""The announcer calling a round's name: one take per film, made on ElevenLabs and then listened to by a machine.
-The take is transcribed and has to say the name, or this fails.
+"""The host calling a round's name, in his own voice: one take per film, made on ElevenLabs and then listened to
+by a machine. The take is transcribed and has to say the name, or this fails.
 
 usage: uv run --with faster-whisper python bumper_sound_takes.py <film> [--again]
 
 Writes voice-<film>.mp3 into assets/game-night/kopfnuss-bumpers/sound/ (not in git; scripts/sync-game-assets.sh
 carries it). A take that exists is kept unless --again, so a second run spends nothing; a new
-take replaces it only once it has been heard to say the name. What made each take, and what was heard in it, is
-written to sound/manifest.json. The key is read from ~/Workspace/spieltisch/.env.
+take replaces it only once it has been heard to say the name. What made each take, what was heard in it and how
+long the name takes to say (the film moves the walnut's mouth for that long) is written to sound/manifest.json. The key is read from ~/Workspace/spieltisch/.env.
 """
 import json
 import os
@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SOUND = os.path.normpath(os.path.join(HERE, "../../../../assets/game-night/kopfnuss-bumpers/sound"))
 MANIFEST = os.path.join(SOUND, "manifest.json")
 API = "https://api.elevenlabs.io"
-VOICE, VOICE_ID, MODEL, SETTINGS = "brian", "nPczCjzI2devNBz1zQrb", "eleven_v3", {"stability": 0.5}
+VOICE, VOICE_ID, MODEL, SETTINGS = "DiMario", "DQ4rTqXxHr077oQgsA9D", "eleven_v3", {"stability": 0.5}  # the host
 
 
 def spoken_text(name):
@@ -65,6 +65,19 @@ def heard(path):
     return " ".join(s.text.strip() for s in segments)
 
 
+def said_seconds(path, floor=-42):
+    """How long the word in the take lasts: from the first hundredth of a second louder than `floor` dB under
+    its loudest sample to the last, as the sound mix cuts it."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(np.float64)
+    x /= np.abs(x).max()
+    level = np.array([10 * np.log10(np.mean(x[i:i + 160] ** 2) + 1e-12) for i in range(0, len(x) - 159, 160)])
+    loud = np.nonzero(level > floor)[0]
+    return round(float(loud[-1] + 1 - loud[0]) / 100, 2)
+
+
 def main():
     film, again = sys.argv[1], "--again" in sys.argv
     name, take = ROUNDS[film][0], f"voice-{film}"
@@ -88,6 +101,7 @@ def main():
     else:
         transcript = heard(target)
     manifest.setdefault(take, {})["transcript"] = transcript
+    manifest[take]["said_s"] = said_seconds(target)
     json.dump(manifest, open(MANIFEST, "w"), indent=1, ensure_ascii=False)
     if not says(transcript, name):
         sys.exit(f"{take}: the take says '{transcript}', not '{name}' (--again makes a new one)")
