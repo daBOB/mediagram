@@ -256,3 +256,12 @@ Rule: before a design gets its second picture, write one line per element: what 
 does with it. Two elements with the same job, or one with none, means the design is not ready to draw; settle
 it in words with the user first. And a look the user has chosen is fixed: when something else is tested on it
 (an effect, a state), it is drawn into exactly that picture, same shapes, same proportions, same rendering.
+
+## 2026-12-10 — Do not recommend away what the game does today
+
+Controller: asked which of the two sets of answer buttons should stay, I recommended four round buttons with
+marks only and the answers' texts on the TV alone. The user: "A is nonsense. WE SHOW THE SOLOTIONS AS CLICKABLE
+BUTTONS". The phone has always shown each answer as a button with its text; my pick would have removed that.
+Rule: when a redesign has to choose, first write down what the screen does today and treat that as kept unless
+the user asked to change it. An option that takes a working thing away is at most an alternative, named as a
+loss, never the recommendation.
