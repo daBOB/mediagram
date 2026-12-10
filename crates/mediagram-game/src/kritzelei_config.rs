@@ -1,7 +1,5 @@
 //! Kritzelei's numbers, in one place, and its catalogue entry.
 
-use rand::SeedableRng;
-use rand::rngs::StdRng;
 
 use crate::catalogue::{CatalogueEntry, Kids, Need, Seats};
 use crate::host::ROOM_CAP;
@@ -64,9 +62,9 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
     // One draws, at least one guesses.
     name: "Kritzelei", seats: Seats::Range(2, ROOM_CAP), timed: true, sized: true,
     kids: Kids::Plays, board: true, pads: false, needs: Need::Nothing,
-    start: |_, ctx, settings| {
+    start: |night, ctx, settings| {
         let cfg = KritzeleiConfig::default().at(settings.speed).sized(settings.length);
-        let mut rng = StdRng::from_os_rng();
+        let mut rng = night.rng();
         // Kids mode stays one mixed list of simple words; normal mode plays one topic.
         let (topic, words) = if settings.kids_only { (None, kids_deck(&mut rng)) } else { let (t, w) = topic_deck(&mut rng); (Some(t), w) };
         Box::new(KritzeleiGame::new(cfg, words, ctx.players, ctx.now).with_topic(topic))

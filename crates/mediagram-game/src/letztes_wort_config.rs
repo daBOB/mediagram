@@ -4,9 +4,8 @@
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
-use rand::rngs::StdRng;
 use rand::seq::SliceRandom;
-use rand::{Rng, SeedableRng};
+use rand::Rng;
 use serde::Deserialize;
 
 use crate::catalogue::{CatalogueEntry, Kids, Need, Seats};
@@ -24,10 +23,10 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
-    let cfg = LetztesWortConfig::default().at(settings.speed).sized(settings.length);
+    let cfg = LetztesWortConfig { seed: night.game_seed(), ..LetztesWortConfig::default().at(settings.speed).sized(settings.length) };
     // Two spares for rounds restarted when a host walks away; drawn prompts count as asked.
     let wanted = cfg.laps * ctx.players.len() + 2;
-    let prompts = letztes_wort_prompts(wanted, &mut StdRng::from_os_rng(), &mut night.history());
+    let prompts = letztes_wort_prompts(wanted, &mut night.rng(), &mut night.history());
     Box::new(LetztesWortGame::new(cfg, prompts, ctx.players, ctx.now))
 }
 

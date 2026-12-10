@@ -5,9 +5,8 @@
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
-use rand::rngs::StdRng;
 use rand::seq::IndexedRandom;
-use rand::{Rng, SeedableRng};
+use rand::Rng;
 use serde::Deserialize;
 
 use crate::catalogue::{CatalogueEntry, Kids, Need, Seats};
@@ -55,8 +54,8 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
-    let cfg = spruchreif_config().at(settings.speed).sized(settings.length);
-    let questions = spruchreif_questions(cfg.rounds, &mut StdRng::from_os_rng(), &mut night.history());
+    let cfg = QuizConfig { seed: night.game_seed(), ..spruchreif_config().at(settings.speed).sized(settings.length) };
+    let questions = spruchreif_questions(cfg.rounds, &mut night.rng(), &mut night.history());
     Box::new(Quiz::new(cfg, questions, ctx.now))
 }
 

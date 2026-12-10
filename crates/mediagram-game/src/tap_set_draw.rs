@@ -3,9 +3,8 @@
 
 use std::collections::HashSet;
 
-use rand::rngs::StdRng;
 use rand::seq::SliceRandom;
-use rand::{Rng, SeedableRng};
+use rand::Rng;
 
 use crate::factory::Night;
 use crate::game::{Game, GameCtx};
@@ -57,7 +56,7 @@ pub(crate) fn start_from<S: PackSet>(pack: &[S], night: &mut Night, ctx: &mut Ga
 /// A game of `sets` sets of `pack` at the lobby's tempo, as the Kopfnuss show plays one set.
 pub(crate) fn start_sets<S: PackSet>(pack: &[S], sets: usize, night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
     let cfg = TapSetConfig { sets, ..TapSetConfig::default().at(settings.speed) };
-    let mut rng = StdRng::from_os_rng();
+    let mut rng = night.rng();
     let tasks = draw(pack, cfg.sets, settings.kids_only, &mut rng, &mut night.history()).into_iter().map(PackSet::task).collect();
     Box::new(TapSetGame::new(cfg, tasks, ctx.players, ctx.now, rng))
 }

@@ -1,7 +1,5 @@
 //! Kopfnuss tuning: every count and timing of the show, in one place, and its catalogue entry.
 
-use rand::SeedableRng;
-use rand::rngs::StdRng;
 
 use crate::catalogue::{CatalogueEntry, Kids, Need, Seats};
 use crate::factory::Night;
@@ -105,9 +103,9 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
-    let cfg = KopfnussConfig::default().at(settings.speed);
+    let cfg = KopfnussConfig { seed: night.game_seed(), ..KopfnussConfig::default().at(settings.speed) };
     // Up to three film questions for the "Eure Filme" door; drawn now, so they are marked as asked tonight.
-    let films = night.films(3, &mut StdRng::from_os_rng());
+    let films = night.films(3, &mut night.rng());
     let supply = QuestionSupply::new(night.general(settings).clone(), films, night.used.clone(), cfg.questions_needed())
         .split_insider(INSIDER.clone());
     Box::new(KopfnussGame::new(cfg, supply, night.clone(), settings.clone(), ctx.players, ctx.now))
