@@ -61,32 +61,30 @@ impl Table {
         };
         let night = Night::new(pool, Arc::new(general_pack()), None, articles, None, Some(seed));
         let mut table = Self { room: Room::new(cfg, night_factory(night)), now: 0.0, phones: Vec::new(), tv: 0, board: None, next_conn: 0 };
-        table.tv = table.connect(Role::Tv, None, None);
+        table.tv = table.connect(Role::Tv, None, None).0;
         if board {
-            table.board = Some(table.connect(Role::Board, None, None));
+            table.board = Some(table.connect(Role::Board, None, None).0);
         }
         table
     }
 
-    fn connect(&mut self, role: Role, name: Option<&str>, token: Option<String>) -> ConnId {
+    /// A new connection greets the room as `role`; returns it and the token the room hands a phone.
+    fn connect(&mut self, role: Role, name: Option<&str>, token: Option<String>) -> (ConnId, Option<String>) {
         self.next_conn += 1;
         let conn = self.next_conn;
         // The TV page only runs on the box itself; phones and the board come over the network.
         self.room.connect(conn, role == Role::Tv);
         let hello = ClientMsg::Hello { role, name: name.map(Into::into), token, avatar: None, pad: None };
-        if let Some(ServerMsg::Welcome { token: Some(token), .. }) = self.room.handle_msg(conn, hello, self.now) {
-            if let Some(seat) = self.phones.iter_mut().find(|s| s.conn == conn) {
-                seat.token = Some(token);
-            } else if role == Role::Phone {
-                self.phones.push(Seat { conn, token: Some(token), here: true });
-            }
+        match self.room.handle_msg(conn, hello, self.now) {
+            Some(ServerMsg::Welcome { token, .. }) => (conn, token),
+            _ => (conn, None),
         }
-        conn
     }
 
     /// A new phone joins as `name`; returns its seat.
     pub(crate) fn join(&mut self, name: &str) -> usize {
-        self.connect(Role::Phone, Some(name), None);
+        let (conn, token) = self.connect(Role::Phone, Some(name), None);
+        self.phones.push(Seat { conn, token, here: true });
         self.phones.len() - 1
     }
 
@@ -101,10 +99,9 @@ impl Table {
 
     /// The phone at `seat` comes back on a new connection, with its token.
     pub(crate) fn rejoin(&mut self, seat: usize) {
-        let token = self.phones[seat].token.clone();
-        let conn = self.connect(Role::Phone, None, token);
+        let (conn, token) = self.connect(Role::Phone, None, self.phones[seat].token.clone());
         let s = &mut self.phones[seat];
-        (s.conn, s.here) = (conn, true);
+        (s.conn, s.here, s.token) = (conn, true, token.or(s.token.take()));
     }
 
     /// The phone at `seat` sends `action`; the game may ignore it, as it would a real tap.

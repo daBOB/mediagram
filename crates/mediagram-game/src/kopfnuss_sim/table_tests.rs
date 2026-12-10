@@ -22,3 +22,17 @@ fn a_phone_that_leaves_comes_back_as_the_same_player() {
     t.rejoin(ana);
     assert_eq!(t.phone(ana).map(|v| v.me.id), before);
 }
+
+#[test]
+fn a_phone_that_comes_back_keeps_its_one_seat() {
+    let mut t = Table::new(&Material::bundled(), 1, false);
+    let ana = t.join("Ana");
+    t.join("Ben");
+    for _ in 0..3 {
+        t.leave(ana);
+        t.rejoin(ana);
+    }
+    assert_eq!(t.phones.len(), 2, "no seat appears for a phone that came back");
+    t.leave(ana);
+    assert!((0..t.phones.len()).all(|s| !t.phones[s].here || t.phone(s).is_some()), "every phone still here has a screen");
+}
