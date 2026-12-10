@@ -36,7 +36,7 @@ pub struct LetztesWortGame {
     /// Who hosts each round, in seat order from a random start; round `r` is `order[(r - 1) % len]`.
     order: Vec<PlayerId>,
     /// The host's ask: they judge this round's answers, from when they took the round over.
-    ask: Ask,
+    pub(crate) ask: Ask,
     pub(crate) prompt: &'static Prompt,
     /// This round's right answers: the listed one (none: "Auch richtig") and who gave it.
     pub(crate) given: Vec<(Option<usize>, PlayerId)>,
@@ -127,7 +127,8 @@ impl Game for LetztesWortGame {
         let now = ctx.now;
         match self.stage {
             Stage::Open { .. } | Stage::Floor { .. } if self.ask.house_decides(ctx) => {
-                // Nobody can judge for an absent host: the next one present takes the round over afresh.
+                // A host who left, or let a buzzed answer go unjudged past its clock: the next one present
+                // takes the round over afresh.
                 if let Some(host) = Self::present_from(ctx.players, self.host(), true) {
                     self.start_round(host, now);
                 }
