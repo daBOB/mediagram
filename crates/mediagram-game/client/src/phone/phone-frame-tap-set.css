@@ -1,0 +1,91 @@
+/* Sizes in --u, the frame's unit. */
+
+/* Gleich und Gleich and Der Reihe nach: what is asked and the clock on the left, what is tapped on the right. */
+.frame-content > .screen.tap-set {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  column-gap: calc(16 * var(--u));
+  row-gap: calc(5 * var(--u));
+  align-items: start;
+  overflow: hidden;
+}
+
+.frame .tap-set > * {
+  grid-column: 1;
+  margin: 0;
+}
+
+.frame .tap-set > .ts-items,
+.frame .tap-set > .ts-push {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: stretch;
+  padding: 0 0 calc(6 * var(--u));
+}
+
+.frame .ts-round,
+.frame .ts-count {
+  font-size: calc(13 * var(--u));
+}
+
+.frame .ts-task {
+  font-size: calc(24 * var(--u));
+}
+
+.frame .tap-set > .ts-now {
+  grid-row: 5;
+  align-self: stretch;
+  min-height: 0;
+  margin: calc(4 * var(--u)) 0 calc(7 * var(--u));
+  padding: calc(8 * var(--u));
+  border-radius: calc(16 * var(--u));
+  font-size: calc(27 * var(--u));
+}
+
+.frame .tap-set > .ts-now.is-long {
+  font-size: calc(20 * var(--u));
+}
+
+.frame .ts-items {
+  gap: calc(7 * var(--u));
+  margin: 0;
+}
+
+/* the five items share the height, so all of them are on screen */
+.frame .ts-items > li {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.frame .ts-item {
+  flex: 1;
+  min-height: 0;
+  gap: calc(10 * var(--u));
+  padding: calc(3 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(14 * var(--u));
+  box-shadow: 0 calc(4 * var(--u)) 0 var(--card-edge);
+  font-size: calc(17 * var(--u));
+}
+
+.frame .ts-item b {
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+
+.frame .ts-push {
+  gap: calc(12 * var(--u));
+}
+
+.frame .ts-push button {
+  min-height: 0;
+  height: 100%;
+  border-radius: calc(22 * var(--u));
+  font-size: calc(24 * var(--u));
+}
+
+.frame .ts-push button.is-long {
+  font-size: calc(18 * var(--u));
+}

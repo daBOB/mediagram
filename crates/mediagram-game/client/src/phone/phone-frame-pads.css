@@ -1,0 +1,18 @@
+/* The stick and the wheel are held sideways like every other screen, so they play on the glass beside the
+   grip instead of across the whole screen. The aim and the throw are held upright and get no frame.
+   The stick's ring and knob stay placed by the touch's own position: these pads run in the apps, which hold
+   the screen sideways themselves, so the page is never turned under them. */
+.frame-content > :is(.pad-stick, .pad-wheel) {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-height: 0;
+  border-radius: calc(26 * var(--u));
+  background: var(--glass);
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) #0b0e1a, inset 0 calc(5 * var(--u)) calc(14 * var(--u)) #00000080, 0 calc(2 * var(--u)) 0 #ffffff40;
+}
+
+/* three keys with a word each: the word fits its key */
+.frame .pad-wheel .pad-btn {
+  font-size: 5.6vh;
+}

@@ -6,6 +6,12 @@ import { avatarHeadUrl } from "../ui/Token";
 import { POWER_MARKS, POWER_NAMES } from "../ui/power-plays";
 import { gripInk, points, slots } from "./phone-frame-parts";
 import "./phone-frame.css";
+import "./phone-frame-screens.css";
+import "./phone-frame-keypad.css";
+import "./phone-frame-tap-set.css";
+import "./phone-frame-last-word.css";
+import "./phone-frame-cards.css";
+import "./phone-frame-pads.css";
 
 /**
  * The controller's shell around every screen: on the left a grip in the player's colour with who is playing,
