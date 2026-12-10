@@ -244,3 +244,15 @@ Rule: a look test is finished to the look it is testing, or it is not shown. Whe
 plastic), whatever lies on it is drawn as a material too, with thickness, light and shadow, and it keeps the
 object under it readable. Draw one piece to that finish first and show it, before the other four. A caption
 that says "stand-in" does not make a rough picture a fair test.
+
+## 2026-12-10 — Decide what every part of a screen is for before drawing it a second time
+
+Controller, same day: after the flat power-play drawings failed I rendered the controller in 3D with slime on it.
+The user: "where is the toy plasctic look ?", "why do we have duplicate button ?", "you havnet think that trough
+at all". Both were true. The four answers stood on the controller twice, as bars on its screen and as four round
+buttons, from the first mockup on, and I had never decided which of them is pressed. And the render was a new
+look, not the one they had chosen.
+Rule: before a design gets its second picture, write one line per element: what it is for, and what the player
+does with it. Two elements with the same job, or one with none, means the design is not ready to draw; settle
+it in words with the user first. And a look the user has chosen is fixed: when something else is tested on it
+(an effect, a state), it is drawn into exactly that picture, same shapes, same proportions, same rendering.
