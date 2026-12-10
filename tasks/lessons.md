@@ -233,3 +233,14 @@ Rule: before designing a new look, open what the user has already called good an
 (the Hot Seat stage: a dark floor that takes light, one big prop on a plate with a glowing ring, one hard spot,
 footlights, the dark beyond); build the new thing in that language. For a show, a theme is staged in the studio.
 And when a batch of looks rests on one style choice nobody has seen yet, show one or two before building the batch.
+
+## 2026-12-10 — A look test drawn with stand-ins is judged as the look
+
+Controller: the user had chosen the toy plastic style for the phone controller and asked to see the power plays
+in it. I drew all five as flat vector shapes laid over the handheld (a green blob for slime, zigzag flames,
+striped lines for ropes, emoji for the avatar) and called them stand-ins. The user: "power plays in the toy
+plastic is crazy ugly".
+Rule: a look test is finished to the look it is testing, or it is not shown. When the style is a material (toy
+plastic), whatever lies on it is drawn as a material too, with thickness, light and shadow, and it keeps the
+object under it readable. Draw one piece to that finish first and show it, before the other four. A caption
+that says "stand-in" does not make a rough picture a fair test.
