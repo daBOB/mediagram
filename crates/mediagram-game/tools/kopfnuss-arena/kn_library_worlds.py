@@ -56,6 +56,8 @@ def add(M):
         # the studio arena of the guest rounds
         studioFloor=lacquer("StudioFloor", "#6c6c78", .35, .4), footlight=neon("Footlight", "#ffe9c4", 10),
         ringRed=neon("RingRed", "#ff5a36", 7), ringAmber=neon("RingAmber", "#ffb030", 7), ringSafe=neon("RingSafe", "#ff2a10", 7),
+        ringMint=neon("RingMint", "#56e3cf", 7), ringGreen=neon("RingGreen", "#7ed957", 7), ringBlue=neon("RingBlue", "#52a8ff", 7),
+        ringGold=neon("RingGold", "#ffd34e", 7), ringPink=neon("RingPink", "#ff4e9a", 7),
         printGlow=glow_card("PrintGlow", "#fff4e0", 1.6),
         # Evening
         marqueeBoard=glow_card("MarqueeBoard", "#fff1c9", .62), marqueeBulb=neon("MarqueeBulb", "#ffcf7a", 6),
@@ -98,6 +100,7 @@ def add(M):
         mirror=metal("Mirror", "#eef3f6", .02), checkerFloor=pattern("CheckerFloor", "#efe2c8", "#1b2440", .5,
                                                                     Roughness=.35, Coat_Weight=.3),
         circusWall=pattern("CircusWall", "#9e2338", "#e6d4b4", .9, "z", Roughness=.7),
+        mirrorSheen=neon("MirrorSheen", "#b9c8ff", .9), frameGold=lacquer("FrameGold", "#e8b23a", .3, .7),  # paint, not leaf: gold leaf mirrors the dark and comes out black
         owlFeather=lacquer("OwlFeather", "#8a6440", .8, .0), owlBelly=lacquer("OwlBelly", "#e8d6b0", .8, .0),
         owlEye=neon("OwlEye", "#ffb020", 3),
         # Darkroom

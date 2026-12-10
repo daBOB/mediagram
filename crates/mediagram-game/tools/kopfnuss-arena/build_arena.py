@@ -63,14 +63,14 @@ STAGES = {
     "Fact": ("Winner", (7, -19, 8), (0, .3, 2.2), 43),
     # the guest rounds' worlds: one camera each, named for its world
     "Evening": ("Evening", (.35, -18.5, 5.2), (0, 1.3, 2.9), 44),
-    "Desk": ("Desk", (0, -24, 9.5), (0, 2, 2.6), 40),
+    "Desk": ("Desk", (0, -21, 6.5), (0, 1.5, 3.2), 40),
     "Chamber": ("Chamber", (0, -25.5, 8.2), (0, 0, 4.4), 43),
-    "Orchard": ("Orchard", (0, -21, 6.5), (0, 2, 3.0), 38),
-    "Billboard": ("Billboard", (0, -21, 6.2), (-.5, 1.5, 3.4), 40),
+    "Orchard": ("Orchard", (0, -21, 6.5), (0, 1.5, 3.2), 40),
+    "Billboard": ("Billboard", (0, -21, 6.5), (0, 1.5, 3.2), 40),
     "Border": ("Border", (0, -21, 6.5), (0, 1.5, 3.2), 40),
-    "Council": ("Council", (0, -22, 9), (0, 1.5, 3.0), 40),
+    "Council": ("Council", (0, -21, 6.5), (0, 1.5, 3.2), 40),
     "Depot": ("Depot", (0, -21, 6.5), (0, 1.5, 3.2), 40),
-    "Mirrors": ("Mirrors", (0, -21, 6.5), (0, 2, 2.9), 40),
+    "Mirrors": ("Mirrors", (0, -21, 6.5), (0, 1.5, 3.2), 40),
     "Darkroom": ("Darkroom", (0, -21, 6.5), (0, 1.5, 3.2), 40),
 }
 

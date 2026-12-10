@@ -23,7 +23,7 @@ ALLOWED = {
     ("floating", "Pieces_"): "the chamber's cards fly in the air",
     ("floating", "ChamberBeatPuff"): "the beat's puff of cards is blown into the air",
     ("scale", "ChamberBeatPuff"): "the puff rests shrunk to nothing until its beat",
-    ("floating", "EspalierLeaves"): "leaf clusters sit just off the branches",
+    ("floating", "TreeLeaves"): "a leaf may sit just off its bough",
     ("floating", "SugarCloud"): "clouds float",
     ("z-fighting", "SugarCloud"): "a cloud's own puffs graze each other: one colour, baked into one picture",
     ("floating", "Rainbow"): "the rainbow's feet end in the cloud sea",
