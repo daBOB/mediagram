@@ -6,6 +6,7 @@ import { keyText } from "../key-grid";
 import { fraction, isSideways } from "../landscape";
 import { DoubleTap } from "./double-tap";
 import { Ice } from "./ice";
+import type { KeyFace } from "./ice-sheets";
 import { paint } from "./paint";
 import { freed, type PowerState } from "./power-gate";
 import { firstCut, iceLayers, ropesFor, slimeBackMs, strength, type Rect } from "./power-rules";
@@ -57,6 +58,8 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
   const last = useRef(new Map<number, Point>());
   /** Touches whose stroke has cut its one rope. */
   const spent = useRef(new Set<number>());
+  /** How the page draws the keys right now, read once per look, for seeing them through ice. */
+  const faces = useRef<{ of: string; list: KeyFace[] } | null>(null);
   const latest = useRef({ picked, onPick, screen });
   latest.current = { picked, onPick, screen };
 
@@ -79,7 +82,16 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
       if (goo) s.slime?.refill(now, slimeBackMs(goo.count));
       const rects = s.rects.map((r) => ({ x: r.x * w, y: r.y * h, w: r.w * w, h: r.h * h }));
       const at = light.current;
-      paint(ctx, { w, h, dpr, rects, now, opensAt: shown.opens_at, loads: shown.tricks, state: s, light: at && [at[0] * w, at[1] * h] });
+      const box = target.parentElement;
+      const look = `${box?.className}:${pw}x${ph}:${latest.current.picked}`;
+      if (s.ice && box && faces.current?.of !== look) {
+        const list = [...box.querySelectorAll<HTMLElement>(".key")].map((el): KeyFace => {
+          const [key, label] = [getComputedStyle(el), getComputedStyle(el.querySelector(".key-label") ?? el)];
+          return { label: el.querySelector(".key-label")?.textContent ?? "", fill: key.backgroundColor, ink: key.color, font: `${label.fontWeight} ${label.fontSize} ${label.fontFamily}` };
+        });
+        faces.current = { of: look, list };
+      }
+      paint(ctx, { w, h, dpr, rects, now, opensAt: shown.opens_at, loads: shown.tricks, state: s, light: at && [at[0] * w, at[1] * h], faces: faces.current?.list });
     };
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
