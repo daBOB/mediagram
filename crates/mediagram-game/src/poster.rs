@@ -80,6 +80,10 @@ impl PosterGame {
 }
 
 impl Game for PosterGame {
+    fn sim_answer(&self, _view: &ViewCtx, _player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
+        matches!(self.stage, Stage::Showing { .. }).then(|| crate::sim_answer::SimAnswer::Key(self.round().correct))
+    }
+
     fn on_action(&mut self, ctx: &mut GameCtx, player: PlayerId, action: &Action) -> Result<(), ActionError> {
         let Action::Choose { index, at } = *action else {
             return Err(ActionError::Ignored);

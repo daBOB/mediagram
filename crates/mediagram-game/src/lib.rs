@@ -106,6 +106,7 @@ mod kritzelei_topics;
 mod kritzelei_views;
 mod kritzelei_words;
 mod quiz;
+mod sim_answer;
 mod quiz_config;
 mod quiz_mix;
 mod quiz_views;
@@ -174,6 +175,7 @@ mod protocol_tap_set;
 mod protocol_nachtwache;
 
 pub use game::{ActionError, Game, GameCtx, GameFactory, ViewCtx};
+pub use sim_answer::SimAnswer;
 pub use host::{Host, HostConfig, start_game_night};
 pub use articles::{Article, ArticleList, MAX_CENTS, article_photo_url};
 pub use catalogue::{CATALOGUE, GameEntry};

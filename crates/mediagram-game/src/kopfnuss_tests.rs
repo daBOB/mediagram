@@ -444,3 +444,23 @@ fn an_estimate_reaches_the_hill() {
     g.on_action(&mut GameCtx { now: 100.0, players: &mut players }, 0, &Action::Estimate { hundredths: 197_100 }).unwrap();
     assert_eq!(g.hill.as_ref().unwrap().guesses[&0].0, 197_100);
 }
+
+#[test]
+fn kopfnuss_passes_the_answer_of_what_runs() {
+    use crate::sim_answer::SimAnswer;
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let view = ViewCtx { now: 0.0, players: &players, leader: None };
+    assert_eq!(g.sim_answer(&view, 0), None, "a vote has no right answer");
+    run_until(&mut g, &mut players, 0.0, |g| g.stage == Stage::Question);
+    let view = ViewCtx { now: 0.0, players: &players, leader: None };
+    assert_eq!(g.sim_answer(&view, 0), Some(SimAnswer::Key(g.quiz.as_ref().unwrap().round().correct)));
+    let mut g = show_at(13, &mut players, 9, 0.0);
+    let hill = g.hill.as_mut().unwrap();
+    hill.estimate = crate::kopfnuss_hill_material::ESTIMATES.first().cloned();
+    hill.moment = crate::kopfnuss_hill::Moment::Guess { a: 0, b: 1, opens_at: 0.0, closes_at: 20_000.0 };
+    let answer = hill.estimate.as_ref().unwrap().hundredths;
+    let view = ViewCtx { now: 0.0, players: &players, leader: None };
+    assert_eq!(g.sim_answer(&view, 1), Some(SimAnswer::Hundredths(answer)));
+    assert_eq!(g.sim_answer(&view, 2), None, "only the two guessers estimate");
+}

@@ -89,6 +89,10 @@ impl PreisfrageGame {
 }
 
 impl Game for PreisfrageGame {
+    fn sim_answer(&self, _view: &ViewCtx, _player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
+        self.article().map(|a| crate::sim_answer::SimAnswer::Cents(a.cents))
+    }
+
     fn on_action(&mut self, ctx: &mut GameCtx, player: PlayerId, action: &Action) -> Result<(), ActionError> {
         let Action::GuessPrice { cents } = *action else { return Err(ActionError::Ignored) };
         let Stage::Guessing { opens_at, .. } = self.stage else { return Err(ActionError::Ignored) };

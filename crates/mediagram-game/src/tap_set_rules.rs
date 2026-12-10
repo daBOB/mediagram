@@ -88,6 +88,18 @@ pub(crate) fn right(body: &Body, sheet: &Sheet) -> u8 {
 
 /// The most tapped items that stand in the right order compared with each other: `ranks` are
 /// the items' places in the right order, in the order they were tapped.
+/// The next tap that counts on `sheet`: the step it would be and its pick; `None` once the set is done.
+pub(crate) fn next_right(body: &Body, sheet: &Sheet) -> Option<(u8, u8)> {
+    let step = sheet.taps.len();
+    let shown = *sheet.order.get(step)?;
+    let pick = match body {
+        Body::Topics { names, .. } => names.get(usize::from(shown))?.1,
+        // The step-th item in the right order lies at the slot whose item is `step`.
+        Body::Order { .. } => sheet.order.iter().position(|&item| usize::from(item) == step)? as u8,
+    };
+    Some((step as u8, pick))
+}
+
 pub(crate) fn longest_run(ranks: &[u8]) -> u8 {
     // best[i]: the longest run that ends with the i-th tap. Five items need no faster way.
     let mut best: Vec<u8> = Vec::with_capacity(ranks.len());

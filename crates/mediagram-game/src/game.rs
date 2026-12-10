@@ -106,6 +106,12 @@ pub trait Game: Send {
         None
     }
 
+    /// The right action on `player`'s current screen, for the simulation's bots; `None` where there is none
+    /// to give. Only the simulation asks.
+    fn sim_answer(&self, _view: &ViewCtx, _player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
+        None
+    }
+
     /// Log lines recorded since the last call, which the host appends to a
     /// file so a night's decisions can be measured afterwards; most games keep none.
     fn take_log(&mut self) -> Vec<serde_json::Value> {
