@@ -52,8 +52,8 @@ export function IphoneSetupPage({ onClose }: { onClose: () => void }) {
   const guide = status?.guide;
   const error = status && !status.signed_in ? SIGNED_OUT : guide?.error;
   return (
-    <div className="tv-set tv-iph" role="dialog" aria-label={ipad ? "iPad als Zeichenbrett" : "iPhone-Controller"}>
-      <h2 className="tv-set-title">{ipad ? "iPad als Zeichenbrett" : "iPhone-Controller"}</h2>
+    <div className="tv-set tv-iph" role="dialog" aria-label={ipad ? "Tablet-App" : "iPhone-Controller"}>
+      <h2 className="tv-set-title">{ipad ? "Tablet-App" : "iPhone-Controller"}</h2>
       <ol className="tv-iph-steps">
         {STEPS.map((step, i) => {
           const text = step.split("iPhone").join(device);
