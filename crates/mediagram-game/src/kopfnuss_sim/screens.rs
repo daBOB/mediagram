@@ -3,7 +3,7 @@
 use rand::Rng;
 
 use super::bot::{Bot, Public};
-use super::power::{at_whom_on_the_hill, hill_play, vote};
+use super::power::{at_whom, at_whom_on_the_hill, hill_play, throw};
 use crate::protocol::{Action, ChoiceOption, LetztesWortPhone, PhoneScreen, PhoneView, ServerTime, TapSetPhone};
 use crate::sim_answer::SimAnswer;
 
@@ -52,7 +52,8 @@ pub(super) fn read(bot: &mut Bot, view: &PhoneView, answer: Option<SimAnswer>, p
                     }
                 }
                 ["Richtig", "Falsch"] => u8::from(!bot.knew),
-                _ if prompt.contains("Auf wen?") => vote(options, public, &mut bot.rng),
+                _ if prompt == "Power-Play werfen?" => throw(options, &mut bot.rng),
+                _ if prompt.contains("Auf wen?") => at_whom(options, public),
                 _ if prompt.starts_with("Dein Power-Play") => hill_play(me, public),
                 _ if prompt.ends_with(": auf wen?") => at_whom_on_the_hill(options, public),
                 _ => match answer {

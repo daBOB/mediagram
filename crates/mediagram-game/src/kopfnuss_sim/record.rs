@@ -36,7 +36,7 @@ pub struct HillRecord {
     pub rounds: u8,
     pub guesses: u32,
     pub critical_hits: u32,
-    /// Power plays kept at the votes.
+    /// Votes at which a bot held on to its power plays instead of throwing one.
     pub kept: u32,
     /// Power plays thrown on the hill.
     pub thrown: u32,
