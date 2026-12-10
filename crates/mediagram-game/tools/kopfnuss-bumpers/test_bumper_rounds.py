@@ -21,4 +21,7 @@ for title, film in titles.items():
 assert ROUNDS["questions"][0] == "Qual der Wahl"
 assert ROUNDS["stammpublikum"][0] == "Stammpublikum" and ROUNDS["climb"][0] == "Gipfelsturm"
 assert "hot-seat" in ROUNDS and "hot-seat" not in films  # kept for the round that is still to come
+# and a release looks for exactly those films
+STAGE = open(os.path.join(HERE, "../../../../scripts/stage-kopfnuss-bumpers.sh")).read()
+assert set(re.search(r"^FILMS=\(([^)]*)\)", STAGE, re.M).group(1).split()) == films, "the release's list is not the show's"
 print("ok")

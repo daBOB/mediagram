@@ -55,12 +55,12 @@ fn a_bumper_time_of_zero_plays_none() {
 }
 
 #[test]
-fn the_films_the_show_has_are_staged_into_the_app() {
+fn every_film_of_the_show_is_staged_into_the_app() {
     let script = include_str!("../../../scripts/stage-kopfnuss-bumpers.sh");
     let staged = script.lines().find(|l| l.starts_with("FILMS=(")).expect("the script lists its films");
     let words: Vec<&str> = staged.split(|c: char| !c.is_ascii_lowercase() && c != '-').collect();
-    // The other steps have no film yet; the TV shows their name instead.
-    for film in [SHOW[0].film, SHOW[13].film] {
-        assert!(words.contains(&film), "{film} is not staged");
+    // Every step's film is looked for; one that is not made yet is skipped there, and the TV shows the step's name.
+    for step in SHOW.iter() {
+        assert!(words.contains(&step.film), "{} is not staged", step.film);
     }
 }
