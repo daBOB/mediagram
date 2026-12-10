@@ -74,11 +74,12 @@ export function spotOf(set: ArenaSet, index: number, step: number): string {
   return `${set}Spot_${index + 1}`;
 }
 
-/** Where along a row of `places` player `index` of `count` stands: on a place of their own while there are
- *  enough, otherwise spread evenly from the first place to the last (a whole number is a place, a fraction lies
- *  between two), so a seventh player in a six-place world is still on the set. */
+/** Where along a row of `places` player `index` of `count` stands (a whole number is a place, a fraction lies
+ *  between two). A group smaller than the row stands in its middle, each on a place; a larger one is spread
+ *  evenly from the first place to the last, so a seventh player in a six-place world is still on the set. */
 export function rowPlace(index: number, count: number, places: number): number {
-  return count <= places || count < 2 ? index : (index * (places - 1)) / (count - 1);
+  if (count <= places) return index + Math.floor((places - count) / 2);
+  return (index * (places - 1)) / (count - 1);
 }
 
 export function arenaView(scene: KopfnussScene, players: PlayerInfo[]): ArenaView {

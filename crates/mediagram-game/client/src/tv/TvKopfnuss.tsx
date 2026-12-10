@@ -15,6 +15,8 @@ import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
 import { soundsDue } from "./kopfnuss/kopfnuss-sound-cues";
 import { TvQuiz } from "./TvQuiz";
 import "./kopfnuss/kopfnuss.css";
+import "./kopfnuss/kopfnuss-guest-cards.css";
+import "./kopfnuss/kopfnuss-guest-boards.css";
 
 type Props = { scene: KopfnussScene; players: PlayerInfo[]; conn: Connection };
 

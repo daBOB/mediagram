@@ -1,0 +1,148 @@
+/* The show's card rules (see kopfnuss-guest-cards.css) for the rounds whose screens are laid out in screen units:
+   Gleich und Gleich and Der Reihe nach, and the three with a picture board and a side (Eulenspiegel, Im Bilde,
+   Preisfrage). Each ends above the row where the players stand. */
+
+/* ------------------------------------------------------------ Gleich und Gleich, Der Reihe nach */
+
+.kn-show.is-3d + .kn-guest .tts-stage {
+  bottom: 36vh;
+  gap: 2vh;
+}
+
+/* the two topics stay as the phone's two keys read, only lower, so the chamber's players stand clear */
+.kn-show.is-3d + .kn-guest .tts-topic h2 {
+  padding-block: 5.5vh;
+}
+
+.kn-show.is-3d + .kn-guest .is-solved .tts-topic h2 {
+  padding-block: 2.2vh;
+}
+
+.kn-show.is-3d + .kn-guest .tts-line,
+.kn-show.is-3d + .kn-guest .tts-hint {
+  padding: 1.2vh 2.4vw;
+  border-radius: 2.6vh;
+  background: var(--kn-card);
+  box-shadow: var(--kn-card-shadow);
+}
+
+/* the solution's rows are lower too: five of them end above the players in the chamber */
+.kn-show.is-3d + .kn-guest .tts-order {
+  gap: 1vh;
+}
+
+.kn-show.is-3d + .kn-guest .tts-order li {
+  padding: 0.8vh 1.6vw;
+  font-size: 3.1vh;
+}
+
+.kn-show.is-3d + .kn-guest .tts-order b {
+  width: 4.6vh;
+  height: 4.6vh;
+  font-size: 2.8vh;
+}
+
+.kn-show.is-3d + .kn-guest .tts-names {
+  gap: 1vh;
+}
+
+.kn-show.is-3d + .kn-guest .tts-names li {
+  padding: 0.8vh 1.2vw;
+  font-size: 3vh;
+}
+
+/* who is done: a row under the players' feet, where the stage floor is empty */
+.kn-show.is-3d + .kn-guest .tts-players {
+  position: fixed;
+  right: 0;
+  bottom: 1.2vh;
+  left: 0;
+  margin: 0;
+  gap: 0 2vw;
+}
+
+.kn-show.is-3d + .kn-guest .tts-players li {
+  grid-auto-flow: column;
+  align-items: center;
+  padding: 0.5vh 1.2vw 0.5vh 0.5vh;
+  border-radius: 999px;
+  background: var(--kn-card);
+  font-size: 2.3vh;
+}
+
+/* ------------------------------------------------------------ Eulenspiegel, Im Bilde, Preisfrage: a board and a side */
+
+.kn-show.is-3d + .kn-guest .br-picture,
+.kn-show.is-3d + .kn-guest .pf-photo {
+  height: 47vh;
+}
+
+/* the photo is as tall as its board lets it be */
+.kn-show.is-3d + .kn-guest .pf-photo img {
+  height: 40vh;
+}
+
+.kn-show.is-3d + .kn-guest .br-side,
+.kn-show.is-3d + .kn-guest .pf-side {
+  bottom: auto;
+  min-height: 47vh;
+  padding: 2.4vh 1.8vw;
+  border-radius: 3vh;
+  background: var(--kn-card);
+  box-shadow: var(--kn-card-shadow);
+}
+
+.kn-show.is-3d + .kn-guest .br-side {
+  top: 15.7vh;
+  gap: 1.6vh;
+}
+
+.kn-show.is-3d + .kn-guest .pf-side {
+  top: 15.7vh;
+}
+
+/* the price reveal: the pins keep their room over the rail, the price gives some up, and who won what goes
+   to a row under the players' feet, so the side card still ends above their heads */
+.kn-show.is-3d + .kn-guest .pf-price {
+  margin-top: 1.4vh;
+  font-size: 9.5vh;
+}
+
+.kn-show.is-3d + .kn-guest .pf-line {
+  margin-top: 15vh;
+}
+
+.kn-show.is-3d + .kn-guest .pf-points {
+  position: fixed;
+  bottom: 1.2vh;
+  left: 50%;
+  max-width: 92vw;
+  margin: 0;
+  padding: 0.9vh 1.6vw;
+  border-radius: 2.4vh;
+  background: var(--kn-card);
+  font-size: 2.4vh;
+  justify-content: center;
+  transform: translateX(-50%);
+}
+
+/* eight seats in two rows of four inside the side card: smaller heads, closer together */
+.kn-show.is-3d + .kn-guest .br-seats,
+.kn-show.is-3d + .kn-guest .pf-players {
+  gap: 1.4vh 0.6vw;
+  margin-top: 2.4vh;
+}
+
+.kn-show.is-3d + .kn-guest .br-seats li,
+.kn-show.is-3d + .kn-guest .pf-players li {
+  min-width: 0;
+  width: calc(25% - 0.6vw);
+  font-size: 2vh;
+}
+
+.kn-show.is-3d + .kn-guest .br-seats .token,
+.kn-show.is-3d + .kn-guest .pf-players .token {
+  width: 7vh;
+  height: 7vh;
+}
+

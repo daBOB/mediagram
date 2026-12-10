@@ -90,5 +90,11 @@ test("more players than a world has places share its row from end to end", () =>
   expect([0, 1, 5].map((i) => rowPlace(i, 6, 6))).toEqual([0, 1, 5]); // everyone on a place of their own
   expect([rowPlace(0, 8, 6), rowPlace(7, 8, 6)]).toEqual([0, 5]); // eight in the six-place door hall: the ends stay
   expect(rowPlace(3, 8, 6)).toBeCloseTo(15 / 7); // and the others stand between the places
-  expect(rowPlace(0, 1, 6)).toBe(0);
+});
+
+test("a small group stands in the middle of the row, each on a place", () => {
+  expect([0, 1, 2, 3].map((i) => rowPlace(i, 4, 8))).toEqual([2, 3, 4, 5]);
+  expect([0, 1, 2].map((i) => rowPlace(i, 3, 8))).toEqual([2, 3, 4]); // an odd gap: half a step left, never between two places
+  expect([0, 1].map((i) => rowPlace(i, 2, 6))).toEqual([2, 3]);
+  expect(rowPlace(0, 1, 6)).toBe(2);
 });

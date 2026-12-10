@@ -4,19 +4,17 @@
 
 import type { ArenaKind, ArenaSet } from "./arena-view";
 
-/** Where the host hovers, by what the stage is doing (three.js coordinates). */
-export const HOST_POS: Record<ArenaKind, readonly [number, number, number]> = {
+/** Where the host hovers, by what the stage is doing (three.js coordinates). During a guest round he is off the
+ *  stage: its cards fill the upper part of the picture and the players the lower, and he would only peek out
+ *  from behind a card. */
+export const HOST_POS: Record<ArenaKind, readonly [number, number, number] | null> = {
   pick: [10.5, 3.6, -2.8],
   resolve: [-10.5, 3.6, -2.8],
   question: [0, 3.6, -2.3],
   reveal: [0, 3.6, -2.3],
   climb: [-9.5, 9, 1],
   fact: [5.4, 3.6, -0.9],
-  guest: [-6.9, 6.3, -2.4],
-};
-/** Worlds whose set would hide the host there: in the chamber the pipes fill the back, so the host comes forward. */
-export const HOST_IN: Partial<Record<ArenaSet, readonly [number, number, number]>> = {
-  Chamber: [-6.3, 7.7, 5],
+  guest: null,
 };
 /** The stage groups a world may carry are named for what the stage is doing: `Resolve_Stage`. */
 export const PRETTY: Record<ArenaKind, string> = {

@@ -435,7 +435,8 @@
 
 /* ------------------------------------------------------------ Between the show's steps */
 
-/* A guest round plays its own screen full size over the arena, on its own felt, with the TV page's margin. */
+/* A guest round plays its own screen full size over the arena, with the TV page's margin: on its own felt
+   while the 3D arena is not up, as cards over its world once it is (kopfnuss-guest-cards.css). */
 .kn-guest {
   position: fixed;
   inset: 0;

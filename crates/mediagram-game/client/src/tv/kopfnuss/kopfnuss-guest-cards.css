@@ -1,0 +1,142 @@
+/* In the show a guest round plays in its world: with the 3D arena up, the round's felt goes and its panels
+   float over the set as cards. Every panel ends above the row where the players stand (from about 64vh down),
+   and text that stood loose on the felt gets a dark card of its own, the one the hill's puzzle uses, so it reads
+   over any world. Without 3D, and when the same game is played on its own, nothing here applies. */
+
+.kn-show.is-3d + .kn-guest {
+  --kn-card: rgb(57 32 78 / 0.92);
+  --kn-card-shadow: 0 1.2vh 3vh rgb(3 3 13 / 0.45);
+  background: transparent;
+  color: #fff8f0;
+}
+
+/* ------------------------------------------------------------ The name of the round and its count, as pills */
+
+.kn-show.is-3d + .kn-guest .tv-quiz-head > *,
+.kn-show.is-3d + .kn-guest .tts-brand,
+.kn-show.is-3d + .kn-guest .tts-set,
+.kn-show.is-3d + .kn-guest .br-brand,
+.kn-show.is-3d + .kn-guest .br-count,
+.kn-show.is-3d + .kn-guest .pf-brand,
+.kn-show.is-3d + .kn-guest .pf-count {
+  padding: 0.7vh 1.3vw;
+  border-radius: 999px;
+  background: var(--kn-card);
+  color: #fff8f0;
+  text-shadow: none;
+}
+
+/* the felt's quiet green is too dark on the plum card */
+.kn-show.is-3d + .kn-guest .tts-hint,
+.kn-show.is-3d + .kn-guest .br-hint,
+.kn-show.is-3d + .kn-guest .pf-ask,
+.kn-show.is-3d + .kn-guest .poster-kick,
+.kn-show.is-3d + .kn-guest .poster-level,
+.kn-show.is-3d + .kn-guest .lw-sub,
+.kn-show.is-3d + .kn-guest .kz-hint {
+  color: #d9cfe6;
+}
+
+/* ------------------------------------------------------------ Quiz rounds: Spruchreif, Grenzfall */
+
+/* the answers close up under the question, so the players below stay in view */
+.kn-show.is-3d + .kn-guest .tv-answers {
+  align-content: start;
+}
+
+/* Grenzfall's outline is the whole question, but at its full size the answers would stand before the players */
+.kn-show.is-3d + .kn-guest .qimg[src^="data:image/svg"] {
+  height: 16vh;
+}
+
+.kn-show.is-3d + .kn-guest .tv-quiz {
+  gap: 1.1rem;
+}
+
+.kn-show.is-3d + .kn-guest .qcard.has-image {
+  padding: 1.4rem 2.2rem 1.1rem;
+}
+
+.kn-show.is-3d + .kn-guest .tv-table {
+  justify-self: center;
+  padding: 0.9vh 1.6vw;
+  border: 0;
+  border-radius: 2.4vh;
+  background: var(--kn-card);
+}
+
+/* ------------------------------------------------------------ Letztes Wort */
+
+.kn-show.is-3d + .kn-guest .lw-stage,
+.kn-show.is-3d + .kn-guest .lw-end {
+  align-self: start;
+}
+
+.kn-show.is-3d + .kn-guest .lw-side,
+.kn-show.is-3d + .kn-guest .lw-end {
+  padding: 2.4vh 1.8vw;
+  border-radius: 3vh;
+  background: var(--kn-card);
+  box-shadow: var(--kn-card-shadow);
+}
+
+.kn-show.is-3d + .kn-guest .lw-end {
+  justify-self: center;
+}
+
+/* ------------------------------------------------------------ Poster-Raten */
+
+.kn-show.is-3d + .kn-guest .tv-poster {
+  align-items: start;
+}
+
+.kn-show.is-3d + .kn-guest .poster-frame {
+  height: 58vh;
+}
+
+.kn-show.is-3d + .kn-guest .poster-side {
+  padding: 2.4vh 1.8vw;
+  border-radius: 3vh;
+  background: var(--kn-card);
+  box-shadow: var(--kn-card-shadow);
+}
+
+/* ------------------------------------------------------------ Kritzelei */
+
+.kn-show.is-3d + .kn-guest .tv-kz {
+  bottom: 36vh;
+  align-items: start;
+}
+
+/* the paper is as tall as leaves room for the word above and the result below, both in view at the reveal */
+.kn-show.is-3d + .kn-guest .kz-stage {
+  gap: 1.2vh;
+}
+
+.kn-show.is-3d + .kn-guest .kz-paper {
+  width: min(100%, 78.2vh);
+}
+
+.kn-show.is-3d + .kn-guest .kz-word,
+.kn-show.is-3d + .kn-guest .kz-result {
+  padding: 0.6vh 2vw;
+  border-radius: 999px;
+  background: var(--kn-card);
+}
+
+.kn-show.is-3d + .kn-guest .kz-word {
+  font-size: 6vh;
+}
+
+.kn-show.is-3d + .kn-guest .kz-banner {
+  position: fixed;
+  bottom: 2vh;
+}
+
+.kn-show.is-3d + .kn-guest .kz-left,
+.kn-show.is-3d + .kn-guest .kz-scores {
+  padding: 2.4vh 1.4vw;
+  border-radius: 3vh;
+  background: var(--kn-card);
+  box-shadow: var(--kn-card-shadow);
+}

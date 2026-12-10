@@ -6,7 +6,7 @@ import { arenaCast, disposeTree } from "./arena-cast";
 import { clock, confetti, skyTexture } from "./arena-fx";
 import { loadWorld, playBeat, releaseWorld, type World } from "./arena-stage";
 import type { ArenaSet, ArenaView } from "./arena-view";
-import { HOST_IN, HOST_POS, MOOD, PRETTY, WorldCache } from "./arena-worlds";
+import { HOST_POS, MOOD, PRETTY, WorldCache } from "./arena-worlds";
 
 /** Blender supplies the stage and fixed seats; React keeps all timing and game text authoritative. */
 export function startKopfnussArena(
@@ -142,8 +142,9 @@ export function startKopfnussArena(
       }
       cast.place(set, view, stage, camera, reduced.matches ? 0 : dt, now / 1000);
     }
-    if (host) {
-      const hp = HOST_IN[set] ?? HOST_POS[view.kind];
+    const hp = HOST_POS[view.kind];
+    if (host) host.visible = hp !== null;
+    if (host && hp) {
       host.position.set(hp[0], hp[1], hp[2]);
       if (!reduced.matches) host.position.y += Math.sin(now * 0.0014) * 0.12;
     }
