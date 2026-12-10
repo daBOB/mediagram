@@ -23,7 +23,7 @@ fn title(n: usize, kind: TitleKind) -> GameTitle {
         still: Some(PathBuf::from(format!("sample/{word}-{n}-still.jpg"))),
         directors: vec![format!("Regie {}", n % 13)],
         cast: (0..4).map(|c| format!("Darsteller {}", (n * 3 + c) % 37)).collect(),
-        kids_ok: n % 3 == 0,
+        kids_ok: n.is_multiple_of(3),
     }
 }
 
@@ -37,7 +37,7 @@ impl Material {
                 name: format!("Ding {n}"),
                 title: format!("Ein seltsames Ding Nummer {n}"),
                 cents: 299 + n * 1_187 % 24_000,
-                reviews: if n % 2 == 0 { 5 } else { 800 },
+                reviews: if n.is_multiple_of(2) { 5 } else { 800 },
             })
             .collect();
         Self { titles, articles: ArticleList { fetched: "2026-12-10T00:00:00Z".into(), articles } }
