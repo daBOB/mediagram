@@ -15,6 +15,12 @@ TEXTURES = {
     "marble_01": ("2k", ("Diffuse", "Rough")),
     "walnut_veneer_02": ("2k", ("Diffuse", "Rough")),
     "velour_velvet": ("1k", ("Diffuse", "Rough")),
+    "brick_wall_02": ("1k", ("Diffuse", "Rough")),
+    "asphalt_02": ("1k", ("Diffuse", "Rough")),
+    "concrete_floor_worn_001": ("1k", ("Diffuse", "Rough")),
+    "terracotta_floor_tiles": ("1k", ("Diffuse", "Rough")),
+    "corrugated_iron_02": ("1k", ("Diffuse", "Rough")),
+    "farm_soil": ("1k", ("Diffuse", "Rough")),
 }
 HDRIS = {"wooden_studio_05": "2k"}
 

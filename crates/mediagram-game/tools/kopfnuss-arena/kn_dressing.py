@@ -1,9 +1,13 @@
 """Set dressing shared by the Kopfnuss stages: curtains, mouldings, marquee bulbs, spotlights with beams."""
 import math
 
-from mathutils import Vector
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
 
-from kn_common import add_sphere, fx, place, pydata
+from kn_common import add_sphere, box, empty, fx, place, pydata
+
+FPS = 30  # the scene's frame rate, so a beat's seconds export as seconds
 
 
 def curtain(name, start, end, z0, z1, mat, coll, parent=None, folds=10, depth=.28, tex=.6):
@@ -108,3 +112,78 @@ def cyclorama(name, radius, start, end, height, mat, coll, parent=None, z=0.0, t
     wall = place(name, pydata(name, verts, faces), mat, coll, parent, smooth=True, tex=tex)
     wall["open"] = True
     return wall
+
+
+def row(y, z=0.0, count=8, step=1.75, bow=.15):
+    """Where a full room of players stands: a row across the stage, its ends a little nearer the camera."""
+    return [((i - (count - 1) / 2) * step, y - abs(i - (count - 1) / 2) * bow, z) for i in range(count)]
+
+
+def spots(prefix, points, coll, parent):
+    """The players' places, <prefix>Spot_1 … from the left as the stage camera sees them."""
+    return [empty(f"{prefix}Spot_{i + 1}", coll, parent, at=at) for i, at in enumerate(points)]
+
+
+def beat(set_name, obj, path, keys):
+    """The world's one move when the round's next item comes: `keys` are (seconds, value[, "CONSTANT"]) on one
+    property of one piece, and the last value is the first, so the move can play again and again. A key marked
+    CONSTANT holds until the next one: how a piece jumps unseen, off the picture. The piece is baked apart from
+    the rest of the set, so it can move."""
+    edit = bpy.context.preferences.edit
+    was = edit.keyframe_new_interpolation_type
+    try:
+        for key in keys:
+            edit.keyframe_new_interpolation_type = key[2] if len(key) > 2 else "BEZIER"
+            setattr(obj, path, key[1])
+            obj.keyframe_insert(path, frame=1 + round(key[0] * FPS))
+    finally:
+        edit.keyframe_new_interpolation_type = was
+    obj.animation_data.action.name = "Beat_" + set_name
+    setattr(obj, path, keys[0][1])
+    obj["beat"] = True
+    return obj
+
+
+def merge(name, parts, coll, parent=None, origin=(0, 0, 0)):
+    """Pieces made one mesh, so a beat moves them as one, with its origin (the pivot) at `origin` in the parent's
+    space. Parts are taken without their modifiers: build them unbevelled."""
+    bm, materials = bmesh.new(), []
+    for part in parts:
+        matrix, up = part.matrix_basis.copy(), part.parent
+        while up and up != parent:
+            matrix, up = up.matrix_basis @ matrix, up.parent
+        mesh = part.data.copy()
+        mesh.transform(Matrix.Translation(-Vector(origin)) @ matrix)
+        slots = []
+        for mat in mesh.materials:
+            if mat not in materials:
+                materials.append(mat)
+            slots.append(materials.index(mat))
+        before = len(bm.faces)
+        bm.from_mesh(mesh)
+        bm.faces.ensure_lookup_table()
+        for face in bm.faces[before:]:
+            face.material_index = slots[face.material_index] if slots else 0
+        bpy.data.meshes.remove(mesh)
+        data = part.data
+        bpy.data.objects.remove(part)
+        if not data.users:
+            bpy.data.meshes.remove(data)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    for mat in materials:
+        mesh.materials.append(mat)
+    return place(name, mesh, None, coll, parent, origin)
+
+
+def open_box(name, bottom, size, wall, mat, coll, parent=None):
+    """A box without a lid, standing on `bottom` (its floor's centre): a tray, a parcel. Unbevelled pieces, so
+    they can be merged."""
+    (x, y, z), (w, d, h) = bottom, size
+    up, tall = z + wall + (h - wall) / 2, h - wall  # the walls stand on the floor, so no two faces share a plane
+    return [box(name + "Floor", (x, y, z + wall / 2), (w, d, wall), mat, coll, parent, 0),
+            box(name + "Wall", (x, y - d / 2 + wall / 2, up), (w, wall, tall), mat, coll, parent, 0),
+            box(name + "Wall", (x, y + d / 2 - wall / 2, up), (w, wall, tall), mat, coll, parent, 0),
+            box(name + "Wall", (x - w / 2 + wall / 2, y, up), (wall, d - 2 * wall, tall), mat, coll, parent, 0),
+            box(name + "Wall", (x + w / 2 - wall / 2, y, up), (wall, d - 2 * wall, tall), mat, coll, parent, 0)]

@@ -1,6 +1,7 @@
 """The Kopfnuss stages' materials by name: which scan or shader each surface is made of, and in what colour."""
 import bpy
 
+import kn_library_worlds
 from kn_materials import ANSWERS, RAINBOW, candy, flat, glitter, lacquer, metal, neon, scan, sky
 
 BOW = ("#ff6fa5", "#ffb347", "#ffe45c", "#6fe0a8", "#6fb8ff")
@@ -43,4 +44,4 @@ def build():
         M[f"tier{i}"] = candy(f"Tier_{i + 1}", color)
     for i, color in enumerate(BOW):
         M[f"bow{i}"] = neon(f"Rainbow_{i}", color, 2.4)
-    return M
+    return kn_library_worlds.add(M)

@@ -53,7 +53,9 @@ def _crown(door, i, geo, M):
         ball("GoldFinial", (0, 0, peak + lift), (size,) * 3, M["gold"], geo, door)
 
 
-def build(root, geo, fxc, lights, M):
+def hall(root, geo, fxc, M, tag=""):
+    """The hall without its lamps. `tag` names a second hall's doors and effects apart from the first's; only the
+    first hall has the six category spots, a tagged one places its players itself."""
     # only as much floor and wall as the camera can see: every metre more is atlas the doors lose
     box("HallFloor", (0, .4, -.04), (30, 15.2, .18), M["marble"], geo, root, .0, tex=.55)
     box("HallWall", (0, 7.35, 5.0), (30, .3, 10.4), M["lilac"], geo, root, .0, tex=.3)
@@ -67,10 +69,10 @@ def build(root, geo, fxc, lights, M):
             moulding("HallPanel", (x + 1.8, 7.17, 4.5), 2.3, 5.4, M["ivory"], geo, root, .07, tex=.3)
     for side in (-1, 1):
         curtain("HallDrape", (side * 12.5, 5.2), (side * 9.0, 6.6), .05, 10.5, M["velvetNight"], geo, root, 5, .3, .35)
-    for i, (x, y) in enumerate(SPOTS):
+    for i, (x, y) in enumerate(SPOTS if not tag else ()):
         empty(f"CategorySpot_{i}", geo, root, at=(x, y, .05))
     for i in range(4):
-        door = empty(f"CategoryDoor_{i}", geo, root, at=((i - 1.5) * 3.6, 1.4, 0))
+        door = empty(f"{tag}CategoryDoor_{i}", geo, root, at=((i - 1.5) * 3.6, 1.4, 0))
         box("DoorPlinth", (0, -.1, .11), (3.3, 1.15, .14), M["marble"], geo, door, .03)
         for side in (-1, 1):
             box("DoorJamb", (side * 1.26, 0, 2.04), (.38, .55, 4.08), M["ivory"], geo, door, .06)
@@ -78,11 +80,14 @@ def build(root, geo, fxc, lights, M):
         _leaf(door, i, geo, fxc, M)
         _crown(door, i, geo, M)
 
-    resolve = empty("Resolve_Stage", fxc)
+    resolve = empty(f"{tag}Resolve_Stage", fxc)
     for i in range(4):
         points, _ = circle_points(((i - 1.5) * 3.6, .5, 1.1), 1.3, 0, math.pi, 48, vertical=True)
-        fx(tube(f"TrickArc_{i}", points, .07, None, fxc, resolve), "energy", ANSWERS[i])
+        fx(tube(f"{tag}TrickArc_{i}", points, .07, None, fxc, resolve), "energy", ANSWERS[i])
 
+
+def build(root, geo, fxc, lights, M):
+    hall(root, geo, fxc, M)
     light("LGT_Hall_Key", lights, (-5, -13, 13), "#fff0dc", 3200, 12, (0, 1, 2.5))
     light("LGT_Hall_Fill", lights, (9, -11, 6), "#d6ccff", 800, 10, (0, 1, 2.5))
     for j in range(-2, 3):
