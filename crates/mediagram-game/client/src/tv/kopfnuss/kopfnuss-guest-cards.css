@@ -37,6 +37,36 @@
   color: #d9cfe6;
 }
 
+/* ------------------------------------------------------------ Between two steps */
+
+/* the standings after a round, and a step that falls out: above the players like every card, on the same plum */
+.kn-show.is-3d .kn-between {
+  place-items: start center;
+  padding-top: 3vh;
+}
+
+.kn-show.is-3d .kn-between-card {
+  padding: 2.4vh 2.6rem;
+  background: rgb(57 32 78 / 0.92);
+  box-shadow: 0 1.2vh 3vh rgb(3 3 13 / 0.45);
+}
+
+/* eight rows and the title end above the players' heads */
+.kn-show.is-3d .kn-between-card h2 {
+  margin-bottom: 1.6vh;
+  font-size: 4.4vh;
+}
+
+.kn-show.is-3d .kn-standings {
+  gap: 0.9vh;
+  font-size: 3vh;
+}
+
+.kn-show.is-3d .kn-standings .token {
+  width: 4.6vh;
+  height: 4.6vh;
+}
+
 /* ------------------------------------------------------------ Quiz rounds: Spruchreif, Grenzfall */
 
 /* the answers close up under the question, so the players below stay in view */
