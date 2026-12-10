@@ -1,25 +1,11 @@
 use super::*;
-use crate::protocol::{Action, GameKind, QuizMode, TvScene};
-
-/// The leader of `t` picks Kopfnuss and starts it.
-pub(crate) fn start_kopfnuss(t: &mut Table, leader: usize) {
-    let configure = Action::Configure {
-        game: GameKind::Kopfnuss,
-        quiz_mode: QuizMode::Mixed,
-        speed: Default::default(),
-        length: Default::default(),
-        kids_only: false,
-        show_hideouts: true,
-    };
-    t.act(leader, configure);
-    t.act(leader, Action::StartGame);
-}
+use crate::protocol::TvScene;
 
 #[test]
 fn three_phones_start_kopfnuss_and_reach_its_first_step() {
     let mut t = Table::new(&Material::bundled(), 1, false);
     let seats: Vec<usize> = ["Ana", "Ben", "Cem"].into_iter().map(|n| t.join(n)).collect();
-    start_kopfnuss(&mut t, seats[0]);
+    t.start_kopfnuss(seats[0], Default::default());
     t.step(1_000.0);
     let scene = t.tv().map(|v| v.scene);
     assert!(matches!(scene, Some(TvScene::Kopfnuss { .. })), "{scene:?}");

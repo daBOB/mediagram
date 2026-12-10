@@ -8,7 +8,7 @@ use crate::factory::{Night, night_factory};
 use crate::game::ViewCtx;
 use crate::general::general_pack;
 use crate::host::ROOM_CAP;
-use crate::protocol::{Action, BoardScreen, ClientMsg, PhoneView, Role, ServerMsg, ServerTime, TvView};
+use crate::protocol::{Action, BoardAct, BoardScreen, ClientMsg, GameKind, GameSpeed, PhoneView, QuizMode, Role, ServerMsg, ServerTime, TvView};
 use crate::room::{ConnId, Room, RoomConfig};
 use crate::room_settings::Readiness;
 use crate::sim_answer::SimAnswer;
@@ -134,6 +134,27 @@ impl Table {
         match self.room.view_for(self.board?, self.now)? {
             ServerMsg::Board { screen } => Some(screen),
             _ => None,
+        }
+    }
+
+    /// The leader at `seat` picks Kopfnuss at `speed` and starts it, as in the lobby.
+    pub(crate) fn start_kopfnuss(&mut self, seat: usize, speed: GameSpeed) {
+        let configure = Action::Configure {
+            game: GameKind::Kopfnuss,
+            quiz_mode: QuizMode::Mixed,
+            speed,
+            length: Default::default(),
+            kids_only: false,
+            show_hideouts: true,
+        };
+        self.act(seat, configure);
+        self.act(seat, Action::StartGame);
+    }
+
+    /// The drawing board does `act`.
+    pub(crate) fn board_act(&mut self, act: BoardAct) {
+        if let Some(board) = self.board {
+            self.room.handle_msg(board, ClientMsg::Action { action: Action::Board { act } }, self.now);
         }
     }
 

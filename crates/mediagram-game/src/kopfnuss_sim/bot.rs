@@ -121,7 +121,7 @@ impl Bot {
 
     /// One tap in ten of a Fumbler goes to a key that is not there.
     pub(crate) fn stray(&mut self) -> Option<Action> {
-        (self.kind == BotKind::Fumbler && self.rng.random_bool(0.1)).then(|| Action::Choose { index: 40, at: 0.0 })
+        (self.kind == BotKind::Fumbler && self.rng.random_bool(0.1)).then_some(Action::Choose { index: 40, at: 0.0 })
     }
 }
 
