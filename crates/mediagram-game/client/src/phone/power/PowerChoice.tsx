@@ -3,7 +3,9 @@ import type { Connection } from "../../net";
 import type { PhoneScreen } from "../../protocol/PhoneScreen";
 import { DoubleTap } from "./double-tap";
 import { freed, type PowerState } from "./power-gate";
-import { cutsBy, ropesFor, strength, type Rect } from "./power-rules";
+import { isSideways, fraction } from "../landscape";
+import { Ice } from "./ice";
+import { firstCut, iceLayers, ropesFor, strength, type Rect } from "./power-rules";
 import { GlLayer } from "./gl-layer";
 import { paintFrame } from "./power-frame";
 import { buttonRects, loadOf, type Scene } from "./power-scene";
@@ -16,18 +18,19 @@ type Point = [number, number];
 /** How wide a finger wipes, in answer-area units. */
 const FINGER = 0.06;
 
-/** The covers as they arrive when the answers open: untouched frost and slime, every rope whole. */
+/** The covers as they arrive when the answers open: whole ice, untouched slime, every rope uncut. With ice
+ *  on the keys the goo is in the ice, so no slime lies on top. */
 function startState(screen: Choice): PowerState {
   const loads = screen.tricks;
   const rects = buttonRects(screen.options.length, loads, screen.opens_at);
   const ropes = loadOf(loads, "verschnuert");
-  const mask = (l: { count: number } | undefined) => (l ? new WipeMask(24, 32, strength(l.count)) : null);
+  const [ice, goo] = [loadOf(loads, "eiszeit"), loadOf(loads, "glibber")];
   return {
     rects,
     ropes: ropes ? ropesFor(ropes.count, screen.opens_at, rects) : [],
     cut: new Set(),
-    frost: mask(loadOf(loads, "eiszeit")),
-    slime: mask(loadOf(loads, "glibber")),
+    ice: ice ? new Ice(screen.options.length, iceLayers(ice.count)) : null,
+    slime: goo && !ice ? new WipeMask(24, 32, strength(goo.count)) : null,
   };
 }
 
@@ -37,8 +40,8 @@ const hit = (rects: Rect[], [x, y]: Point) => {
 };
 
 /**
- * The answer buttons under power plays, on one canvas. Rubbing wipes frost and slime, a swipe cuts ropes, the
- * finger lights the dark, and only a double tap on a freed button answers. What was wiped and cut lives in
+ * The answer buttons under power plays, on one canvas. Tapping breaks ice, rubbing wipes slime, a stroke cuts
+ * one rope, the finger lights the dark, and only a double tap on a freed button answers. What was wiped and cut lives in
  * refs, so a redraw keeps it; the screen is keyed by the question, so a new question starts afresh.
  */
 export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; conn: Connection; picked: number | null; onPick: (index: number) => void }) {
@@ -48,6 +51,8 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
   const taps = useRef(new DoubleTap());
   const light = useRef<Point | null>(null);
   const last = useRef(new Map<number, Point>());
+  /** Touches whose stroke has cut its one rope. */
+  const spent = useRef(new Set<number>());
   const latest = useRef({ picked, onPick });
   latest.current = { picked, onPick };
 
@@ -84,8 +89,7 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
   }, [conn]);
 
   const at = (e: PointerEvent<HTMLCanvasElement>): Point => {
-    const r = e.currentTarget.getBoundingClientRect();
-    return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+    return fraction(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect(), isSideways());
   };
   const open = () => conn.serverNow() >= screen.opens_at;
 
@@ -106,9 +110,12 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
     const prev = last.current.get(e.pointerId);
     if (!prev) return;
     const [p, s, now] = [at(e), state.current!, conn.serverNow()];
-    s.frost?.rub(prev, p, FINGER, now);
     s.slime?.rub(prev, p, FINGER, now);
-    cutsBy(prev, p, s.ropes).forEach((i) => s.cut.add(i));
+    const rope = spent.current.has(e.pointerId) ? null : firstCut(prev, p, s.ropes, s.cut);
+    if (rope !== null) {
+      s.cut.add(rope);
+      spent.current.add(e.pointerId);
+    }
     last.current.set(e.pointerId, p);
     light.current = p;
     taps.current.move(e.pointerId, e.clientX, e.clientY);
@@ -117,10 +124,16 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
   const onUp = (e: PointerEvent<HTMLCanvasElement>) => {
     if (!last.current.delete(e.pointerId)) return;
     const [p, s, now] = [at(e), state.current!, conn.serverNow()];
-    s.frost?.lift();
+    spent.current.delete(e.pointerId);
     s.slime?.lift();
     if (last.current.size === 0) light.current = null;
-    const button = taps.current.up(e.pointerId, now, hit(s.rects, p));
+    const on = hit(s.rects, p);
+    // a tap on a key with ice left goes to the ice, and is never the first half of a double tap
+    if (on !== null && s.ice && s.ice.left(on) > 0 && taps.current.wasTap(e.pointerId, now)) {
+      s.ice.tap(on, now, p);
+      return taps.current.forget(e.pointerId);
+    }
+    const button = taps.current.up(e.pointerId, now, on);
     if (button !== null && latest.current.picked === null && freed(button, screen.tricks, s, now)) latest.current.onPick(button);
   };
 
@@ -128,7 +141,7 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
     <canvas
       ref={canvas}
       className="power-area"
-      aria-label="Deine Antworten unter einem Power-Play: freiwischen, dann doppelt tippen"
+      aria-label="Deine Antworten unter einem Power-Play: freimachen, dann doppelt tippen"
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}

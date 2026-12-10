@@ -34,7 +34,7 @@ export function paintFrame(target: HTMLCanvasElement, gl: GlTarget | null, flat:
   }
   const dark = loadOf(scene.loads, "lichtkegel");
   live.layer.draw(flat, {
-    frost: open ? mask(scene.state.frost, scene.now, Infinity) : null,
+    frost: null,
     slime: open ? mask(scene.state.slime, scene.now, backMs) : null,
     fire: open && loadOf(scene.loads, "lauffeuer") ? fireShare(scene) : -1,
     dark: open && !!dark,

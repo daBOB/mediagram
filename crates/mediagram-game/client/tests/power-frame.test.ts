@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { FRAGMENT, type Looks } from "../src/phone/power/gl-layer";
 import { paintFrame } from "../src/phone/power/power-frame";
 import { buttonRects, type Scene } from "../src/phone/power/power-scene";
-import { WipeMask } from "../src/phone/power/wipe-mask";
+import { Ice } from "../src/phone/power/ice";
 
 /** A canvas whose 2D context records every call, as the browser's would receive them. */
 function fakeCanvas() {
@@ -20,7 +20,7 @@ const loads = [{ play: "eiszeit" as const, count: 1, burns_at: null }];
 const scene = (): Scene => ({
   options,
   loads,
-  state: { rects: buttonRects(4, loads, 1000), ropes: [], cut: new Set(), frost: new WipeMask(4, 4, 1), slime: null },
+  state: { rects: buttonRects(4, loads, 1000), ropes: [], cut: new Set(), ice: new Ice(4, 1), slime: null },
   opensAt: 1000,
   now: 4000,
   light: null,

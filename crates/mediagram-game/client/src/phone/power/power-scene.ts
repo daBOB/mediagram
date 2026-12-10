@@ -123,7 +123,13 @@ export function drawFlatCovers(ctx: CanvasRenderingContext2D, w: number, h: numb
     ctx.fillRect(0, h * (1 - burn), w, h * burn);
   }
   if (scene.state.slime) drawMask(ctx, w, h, scene.state.slime, "70, 190, 60", 0.95);
-  if (scene.state.frost) drawMask(ctx, w, h, scene.state.frost, "225, 240, 250", 0.97);
+  const ice = scene.state.ice;
+  scene.state.rects.forEach((r, b) => {
+    const left = ice?.left(b) ?? 0;
+    if (!left) return;
+    ctx.fillStyle = `rgba(225, 240, 250, ${Math.min(0.97, 0.55 + 0.2 * left)})`;
+    ctx.fillRect(r.x * w, r.y * h, r.w * w, r.h * h);
+  });
   const dark = loadOf(scene.loads, "lichtkegel");
   if (!dark) return;
   // Through the fire every button shows: the dark only dims it.
