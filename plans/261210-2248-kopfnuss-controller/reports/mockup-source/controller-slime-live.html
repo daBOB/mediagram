@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kopfnuss controller, toy plastic: Glibber, animated</title>
+<style>
+/* The toy plastic look of controller-three-styles (row A), unchanged: same body, screen, avatar disc, slots and
+   BUZZ button. One thing is different: the four answers stand on the controller once, as the buttons themselves. */
+@font-face { font-family: "Bricolage"; src: url("BricolageGrotesque-800.ttf"); font-weight: 800; }
+:root { --blue: #2c6bed; --orange: #f2862e; --yellow: #f6c731; --pink: #e5487f; --ink: #1b2440; --player: #ff6a3d; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #15171c; color: #f2efe8; font-family: "Bricolage", system-ui, sans-serif; font-weight: 800; padding: 28px; width: 1760px; }
+.pair { display: flex; gap: 40px; }
+.phone { width: 820px; height: 378px; border-radius: 34px; display: grid; grid-template-columns: 180px 1fr 180px; overflow: hidden; position: relative;
+  background: linear-gradient(160deg, #ff8a5f, var(--player) 55%, #e2542a); box-shadow: inset 0 3px 0 #ffffff55, inset 0 -6px 0 #00000026, 0 14px 30px #0008; }
+.phone.asks { grid-template-columns: 150px 1fr 366px; }
+.grip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 14px; color: #fff; }
+.screen { margin: 14px 4px; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  background: #171b2e; box-shadow: inset 0 0 0 3px #0b0e1c, 0 2px 0 #ffffff55; color: #f6f1e6; }
+.top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.clock { padding: 4px 12px; border-radius: 99px; font-size: 16px; background: #f6f1e6; color: var(--ink); }
+.bar { height: 10px; border-radius: 99px; overflow: hidden; background: #ffffff22; } .bar b { display: block; height: 100%; width: 62%; background: var(--yellow); }
+.prompt { font-size: 23px; line-height: 1.15; flex: 1; display: flex; align-items: center; }
+.who { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: #fff6e5; box-shadow: inset 0 -4px 0 #00000022, 0 3px 0 #00000030; }
+.who img { width: 92%; height: 92%; object-fit: contain; }
+.name { font-size: 20px; } .points { font-size: 15px; opacity: .85; }
+.bag { display: flex; gap: 7px; } .slot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; background: #00000026; box-shadow: inset 0 2px 3px #0005; color: #fff; }
+.buzz { width: 148px; height: 148px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; color: var(--ink); background: var(--yellow);
+  box-shadow: inset 0 4px 0 #ffffff70, inset 0 -6px 0 #00000035, 0 5px 0 #00000045, 0 9px 12px #0006; }
+.big { font-size: 30px; line-height: 1.1; } .hint { font: 500 16px system-ui, sans-serif; opacity: .8; }
+
+/* the four answers: each one a moulded key with its mark and its text, pressed with the thumb */
+.keys { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; padding: 18px 18px 22px 8px; }
+.key { border-radius: 24px; padding: 12px 14px 14px; position: relative; display: grid; place-items: center; text-align: center; font-size: 23px; line-height: 1.08; color: var(--ink);
+  box-shadow: inset 0 4px 0 #ffffff70, inset 0 -6px 0 #00000035, 0 5px 0 #00000045, 0 9px 12px #0006; overflow-wrap: anywhere; }
+.key i { position: absolute; left: 14px; top: 11px; font-style: normal; font-size: 19px; opacity: .72; }
+.b0 { background: var(--blue); color: #fff; } .b1 { background: var(--orange); } .b2 { background: var(--yellow); } .b3 { background: var(--pink); color: #fff; }
+h2 { font-size: 26px; margin: 0 0 6px; } p.note { font: 500 17px system-ui, sans-serif; color: #b9b6ae; margin-bottom: 16px; max-width: 1500px; }
+.fire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.one { transform: scale(1.9); transform-origin: top left; margin-bottom: 360px; }
+.play { font-size: 12px; background: #1b2440; color: #fff; padding: 4px 10px; border-radius: 99px; }
+</style>
+</head>
+<body>
+<h2>Glibber on the toy plastic controller, as it runs</h2>
+<p class="note">Slime covers the four answers from the first moment. A finger wipes one of them clear: once most of it shows, the key can be pressed (its rim lights up). The finger lifts, and in a second and a half the slime has closed again. Then the picture starts again. Drawn live on a canvas.</p>
+<div class="pair one">
+  <div class="phone asks">
+    <div class="grip"><div class="who"><img src="fox-head.png" alt=""></div><div class="name">Fuchs</div><div class="points">2.400 Punkte</div><div class="play">Glibber von Hexe</div><div class="bag"><div class="slot">❄</div><div class="slot">🔥</div><div class="slot"></div></div></div>
+    <div class="screen"><div class="top"><span>Runde 2 · Frage 3</span><span class="clock">18 s</span></div><div class="bar"><b></b></div>
+      <div class="prompt">Die Freiheitsstatue war ein Geschenk aus welchem Land?</div></div>
+    <div class="keys"><div class="key b0"><i>●</i>Frankreich</div><div class="key b1"><i>▲</i>Jamaica</div><div class="key b2"><i>■</i>Kanada</div><div class="key b3"><i>◆</i>Japan</div></div>
+  <canvas class="fire" width="1640" height="756"></canvas>
+  </div>
+</div>
+<script>
+// Glibber as the phone would draw it: one canvas over the four answer keys. The slime is a field of soft blobs that
+// run together; every frame is drawn from the time alone (no state), so ?t=3.2 shows the still at 3.2 seconds.
+const KEYS = [[462, 18], [639, 18], [462, 194], [639, 194]], KW = 163, KH = 162, ROUND = 24;
+const WIPE_FROM = 1.0, STROKE = 0.42, STROKES = [44, 78, 112, 146], BACK = 1.5, LOOP = 6.0;   // the game lets it flow back in 1.5 s
+const LIFT = WIPE_FROM + STROKES.length * STROKE;
+const canvas = document.querySelector("canvas.fire"), g = canvas.getContext("2d");
+g.scale(2, 2);
+const RX = 436, RY = 0, W = 384, H = 378;                       // the part of the phone the slime can reach
+const field = new Float32Array(W * H), high = new Float32Array(W * H), layer = document.createElement("canvas");
+layer.width = W; layer.height = H;
+const paint = layer.getContext("2d"), image = paint.createImageData(W, H), px = image.data;
+function rng(seed) { return () => ((seed = (seed + 0x6d2b79f5) | 0, seed ^= seed >>> 15, seed = Math.imul(seed, seed | 1), seed ^= seed + Math.imul(seed ^ (seed >>> 7), seed | 61), ((seed ^ (seed >>> 14)) >>> 0) / 4294967296)); }
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+
+const r = rng(5), blobs = [];
+for (let y = 34; y <= 346; y += 31) for (let x = 478; x <= 790; x += 31) blobs.push({ x: x + r() * 18 - 9, y: y + r() * 18 - 9, R: 46 + r() * 16, a: r() * 6.28, w: 0.5 + r() * 0.8, m: 0.34 + r() * 0.5 });
+const drips = [478, 531, 590, 668, 722, 781].map((x) => ({ x: x + r() * 10 - 5, every: 3.2 + r() * 2.4, from: r() * 5, reach: 14 + r() * 12, R: 20 + r() * 6 }));
+
+function finger(t) {   // where the wiping finger is: four strokes to and fro across the first key
+  const k = Math.floor((t - WIPE_FROM) / STROKE);
+  if (t < WIPE_FROM || k >= STROKES.length) return null;
+  const u = ease((t - WIPE_FROM) / STROKE - k), from = k % 2 ? 610 : 478, to = k % 2 ? 478 : 610;
+  return [from + (to - from) * u, 18 + STROKES[k] + 5 * Math.sin(u * 3.1)];
+}
+
+function add(cx, cy, R, weight) {   // one blob into the field: full in its middle, nothing at R
+  const x0 = Math.max(0, Math.floor(cx - R - RX)), x1 = Math.min(W - 1, Math.ceil(cx + R - RX)), y0 = Math.max(0, Math.floor(cy - R - RY)), y1 = Math.min(H - 1, Math.ceil(cy + R - RY));
+  for (let y = y0; y <= y1; y++) for (let x = x0, row = y * W; x <= x1; x++) {
+    const dx = x + RX - cx, dy = y + RY - cy, q = 1 - (dx * dx + dy * dy) / (R * R);
+    if (q > 0) field[row + x] += weight * q * q;
+  }
+}
+
+function draw(now) {
+  const t = now % LOOP, gone = 1;   // it covers the answers in full from the first moment, and again when the picture starts over
+  g.clearRect(0, 0, 820, 378);
+  field.fill(0);
+  for (const b of blobs) add(b.x + 2.4 * Math.sin(now * b.w + b.a), b.y + 2.4 * Math.cos(now * b.w * 0.8 + b.a), b.R, b.m);
+  for (const d of drips) {                                         // slow drops that hang at the lower edge and let go
+    const u = ((now + d.from) % d.every) / d.every, shown = 1;
+    if (shown > 0) { add(d.x, 356 + d.reach * u * 0.5, d.R * shown, 0.7); add(d.x, 360 + d.reach * u, d.R * 0.72 * shown * (1 - 0.35 * u), 0.8); }
+  }
+  // the lane the finger has wiped: it stays clear while the finger is down and closes again after it lifts
+  const open = t < LIFT ? 1 : 1 - ease((t - LIFT) / BACK);
+  if (t > WIPE_FROM && open > 0) for (let s = WIPE_FROM; s <= Math.min(t, LIFT - 0.001); s += 0.022) { const at = finger(s); add(at[0], at[1], 30, -1.25 * open); }
+  // the field as slime: its height swells where blobs pile up, it is lit from the upper left, and it shines
+  const T = 0.5, lx = -0.42, ly = -0.6, lz = 0.68, hx = -0.229, hy = -0.327, hz = 0.917;   // the light, and halfway between it and the eye
+  let clear = 0;
+  for (let i = 0; i < field.length; i++) { const over = field[i] - T + 0.05; high[i] = over > 0 ? 1 - 1 / (1 + 0.75 * over) : 0; }
+  for (let y = 1; y < H - 1; y++) for (let x = 1, i = y * W + 1; x < W - 1; x++, i++) {
+    const v = field[i], o = i * 4;
+    if (v < T - 0.05) { px[o + 3] = 0; continue; }
+    const depth = high[i], nx = (high[i - 1] - high[i + 1]) * 23, ny = (high[i - W] - high[i + W]) * 23, len = Math.sqrt(nx * nx + ny * ny + 1);
+    const lit = clamp((nx * lx + ny * ly + lz) / len), half = clamp((nx * hx + ny * hy + hz) / len);
+    const shine = 0.75 * Math.pow(half, 44) + 0.2 * Math.pow(half, 13), shade = 0.46 + 0.74 * lit, thin = clamp(depth * 5);
+    px[o] = Math.min(255, (36 + 96 * depth) * shade + 255 * shine);
+    px[o + 1] = Math.min(255, (150 + 96 * depth) * shade + 255 * shine);
+    px[o + 2] = Math.min(255, (14 + 44 * depth) * shade + 230 * shine);
+    px[o + 3] = 255 * clamp((v - T + 0.05) / 0.07) * (0.8 + 0.2 * thin) * gone;   // thin at its very edge, opaque over the answers
+  }
+  const [kx, ky] = KEYS[0];
+  for (let y = ky + 6; y < ky + KH - 6; y += 3) for (let x = kx + 6; x < kx + KW - 6; x += 3) if (field[(y - RY) * W + x - RX] < T) clear++;
+  const free = clear / (((KH - 12) / 3) * ((KW - 12) / 3)) >= 0.6 && t > WIPE_FROM && t < LIFT + BACK;
+  paint.putImageData(image, 0, 0);
+  g.save();
+  g.shadowColor = "rgba(8, 30, 4, 0.5)"; g.shadowBlur = 9; g.shadowOffsetY = 5;   // it has thickness: a shadow on the keys under it
+  g.drawImage(layer, RX, RY);
+  g.restore();
+  if (free) {   // a key wiped clear enough can be pressed again: its rim lights up
+    g.beginPath(); g.roundRect(kx - 2, ky - 2, KW + 4, KH + 4, ROUND + 2);
+    g.strokeStyle = `rgba(255, 255, 255, ${0.65 + 0.3 * Math.sin(now * 9)})`; g.lineWidth = 3.5; g.stroke();
+  }
+  const at = finger(t);
+  if (at) {     // where the finger is
+    g.beginPath(); g.arc(at[0], at[1], 17, 0, 6.283); g.fillStyle = "rgba(255, 255, 255, 0.28)"; g.fill();
+    g.strokeStyle = "rgba(255, 255, 255, 0.85)"; g.lineWidth = 2.2; g.stroke();
+  }
+}
+
+const still = new URLSearchParams(location.search).get("t");
+if (still !== null) draw(Number(still));
+else (function tick(ms) { draw(ms / 1000); requestAnimationFrame(tick); })(performance.now());
+</script>
+</body>
+</html>

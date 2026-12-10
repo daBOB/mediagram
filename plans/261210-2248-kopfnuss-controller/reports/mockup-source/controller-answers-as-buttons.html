@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kopfnuss controller, toy plastic: the answers are the buttons</title>
+<style>
+/* The toy plastic look of controller-three-styles (row A), unchanged: same body, screen, avatar disc, slots and
+   BUZZ button. One thing is different: the four answers stand on the controller once, as the buttons themselves. */
+@font-face { font-family: "Bricolage"; src: url("BricolageGrotesque-800.ttf"); font-weight: 800; }
+:root { --blue: #2c6bed; --orange: #f2862e; --yellow: #f6c731; --pink: #e5487f; --ink: #1b2440; --player: #ff6a3d; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #15171c; color: #f2efe8; font-family: "Bricolage", system-ui, sans-serif; font-weight: 800; padding: 28px; width: 1760px; }
+.pair { display: flex; gap: 40px; }
+.phone { width: 820px; height: 378px; border-radius: 34px; display: grid; grid-template-columns: 180px 1fr 180px; overflow: hidden; position: relative;
+  background: linear-gradient(160deg, #ff8a5f, var(--player) 55%, #e2542a); box-shadow: inset 0 3px 0 #ffffff55, inset 0 -6px 0 #00000026, 0 14px 30px #0008; }
+.phone.asks { grid-template-columns: 150px 1fr 366px; }
+.grip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 14px; color: #fff; }
+.screen { margin: 14px 4px; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  background: #171b2e; box-shadow: inset 0 0 0 3px #0b0e1c, 0 2px 0 #ffffff55; color: #f6f1e6; }
+.top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.clock { padding: 4px 12px; border-radius: 99px; font-size: 16px; background: #f6f1e6; color: var(--ink); }
+.bar { height: 10px; border-radius: 99px; overflow: hidden; background: #ffffff22; } .bar b { display: block; height: 100%; width: 62%; background: var(--yellow); }
+.prompt { font-size: 23px; line-height: 1.15; flex: 1; display: flex; align-items: center; }
+.who { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: #fff6e5; box-shadow: inset 0 -4px 0 #00000022, 0 3px 0 #00000030; }
+.who img { width: 92%; height: 92%; object-fit: contain; }
+.name { font-size: 20px; } .points { font-size: 15px; opacity: .85; }
+.bag { display: flex; gap: 7px; } .slot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; background: #00000026; box-shadow: inset 0 2px 3px #0005; color: #fff; }
+.buzz { width: 148px; height: 148px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; color: var(--ink); background: var(--yellow);
+  box-shadow: inset 0 4px 0 #ffffff70, inset 0 -6px 0 #00000035, 0 5px 0 #00000045, 0 9px 12px #0006; }
+.big { font-size: 30px; line-height: 1.1; } .hint { font: 500 16px system-ui, sans-serif; opacity: .8; }
+
+/* the four answers: each one a moulded key with its mark and its text, pressed with the thumb */
+.keys { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; padding: 18px 18px 22px 8px; }
+.key { border-radius: 24px; padding: 12px 14px 14px; position: relative; display: grid; place-items: center; text-align: center; font-size: 23px; line-height: 1.08; color: var(--ink);
+  box-shadow: inset 0 4px 0 #ffffff70, inset 0 -6px 0 #00000035, 0 5px 0 #00000045, 0 9px 12px #0006; overflow-wrap: anywhere; }
+.key i { position: absolute; left: 14px; top: 11px; font-style: normal; font-size: 19px; opacity: .72; }
+.b0 { background: var(--blue); color: #fff; } .b1 { background: var(--orange); } .b2 { background: var(--yellow); } .b3 { background: var(--pink); color: #fff; }
+h2 { font-size: 26px; margin: 0 0 6px; } p.note { font: 500 17px system-ui, sans-serif; color: #b9b6ae; margin-bottom: 16px; max-width: 1500px; }
+</style>
+</head>
+<body>
+<h2>Toy plastic: the answers are the buttons</h2>
+<p class="note">Left: who I am. Middle: the question and the clock. Right: what I press. Each answer stands there once, as a key with its text in the middle and its mark in the corner. A buzz round has the one BUZZ button instead, as before.</p>
+<div class="pair" id="pair">
+  <div class="phone asks">
+    <div class="grip"><div class="who"><img src="fox-head.png" alt=""></div><div class="name">Fuchs</div><div class="points">2.400 Punkte</div><div class="bag"><div class="slot">❄</div><div class="slot">🔥</div><div class="slot"></div></div></div>
+    <div class="screen"><div class="top"><span>Runde 2 · Frage 3</span><span class="clock">18 s</span></div><div class="bar"><b></b></div>
+      <div class="prompt">Die Freiheitsstatue war ein Geschenk aus welchem Land?</div></div>
+    <div class="keys"><div class="key b0"><i>●</i>Frankreich</div><div class="key b1"><i>▲</i>Jamaica</div><div class="key b2"><i>■</i>Kanada</div><div class="key b3"><i>◆</i>Japan</div></div>
+  </div>
+  <div class="phone">
+    <div class="grip"><div class="who"><img src="fox-head.png" alt=""></div><div class="name">Fuchs</div><div class="points">Stufe 12 von 20</div><div class="bag"><div class="slot">❄</div><div class="slot"></div><div class="slot"></div></div></div>
+    <div class="screen"><div class="top"><span>Gipfelsturm · Vokale</span><span class="clock">31 s</span></div><div class="bar"><b></b></div>
+      <div class="prompt"><div><div class="big">Alle vier nennen!</div><div class="hint">Wer zuerst drückt, antwortet laut.</div></div></div></div>
+    <div class="grip"><div class="buzz">BUZZ!</div></div>
+  </div>
+</div>
+</body>
+</html>

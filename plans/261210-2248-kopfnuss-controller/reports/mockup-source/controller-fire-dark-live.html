@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kopfnuss controller, toy plastic: Lauffeuer and Lichtkegel together</title>
+<style>
+/* The toy plastic look of controller-three-styles (row A), unchanged: same body, screen, avatar disc, slots and
+   BUZZ button. One thing is different: the four answers stand on the controller once, as the buttons themselves. */
+@font-face { font-family: "Bricolage"; src: url("BricolageGrotesque-800.ttf"); font-weight: 800; }
+:root { --blue: #2c6bed; --orange: #f2862e; --yellow: #f6c731; --pink: #e5487f; --ink: #1b2440; --player: #ff6a3d; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #15171c; color: #f2efe8; font-family: "Bricolage", system-ui, sans-serif; font-weight: 800; padding: 28px; width: 1760px; }
+.pair { display: flex; gap: 40px; }
+.phone { width: 820px; height: 378px; border-radius: 34px; display: grid; grid-template-columns: 180px 1fr 180px; overflow: hidden; position: relative;
+  background: linear-gradient(160deg, #ff8a5f, var(--player) 55%, #e2542a); box-shadow: inset 0 3px 0 #ffffff55, inset 0 -6px 0 #00000026, 0 14px 30px #0008; }
+.phone.asks { grid-template-columns: 150px 1fr 366px; }
+.grip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 14px; color: #fff; }
+.screen { margin: 14px 4px; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  background: #171b2e; box-shadow: inset 0 0 0 3px #0b0e1c, 0 2px 0 #ffffff55; color: #f6f1e6; }
+.top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.clock { padding: 4px 12px; border-radius: 99px; font-size: 16px; background: #f6f1e6; color: var(--ink); }
+.bar { height: 10px; border-radius: 99px; overflow: hidden; background: #ffffff22; } .bar b { display: block; height: 100%; width: 62%; background: var(--yellow); }
+.prompt { font-size: 23px; line-height: 1.15; flex: 1; display: flex; align-items: center; }
+.who { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: #fff6e5; box-shadow: inset 0 -4px 0 #00000022, 0 3px 0 #00000030; }
+.who img { width: 92%; height: 92%; object-fit: contain; }
+.name { font-size: 20px; } .points { font-size: 15px; opacity: .85; }
+.bag { display: flex; gap: 7px; } .slot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; background: #00000026; box-shadow: inset 0 2px 3px #0005; color: #fff; }
+.buzz { width: 148px; height: 148px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; color: var(--ink); background: var(--yellow);
+  box-shadow: inset 0 4px 0 #ffffff70, inset 0 -6px 0 #00000035, 0 5px 0 #00000045, 0 9px 12px #0006; }
+.big { font-size: 30px; line-height: 1.1; } .hint { font: 500 16px system-ui, sans-serif; opacity: .8; }
+
+/* the four answers: each one a moulded key with its mark and its text, pressed with the thumb */
+.keys { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; padding: 18px 18px 22px 8px; }
+.key { border-radius: 24px; padding: 12px 14px 14px; position: relative; display: grid; place-items: center; text-align: center; font-size: 23px; line-height: 1.08; color: var(--ink);
+  box-shadow: inset 0 4px 0 #ffffff70, inset 0 -6px 0 #00000035, 0 5px 0 #00000045, 0 9px 12px #0006; overflow-wrap: anywhere; }
+.key i { position: absolute; left: 14px; top: 11px; font-style: normal; font-size: 19px; opacity: .72; }
+.b0 { background: var(--blue); color: #fff; } .b1 { background: var(--orange); } .b2 { background: var(--yellow); } .b3 { background: var(--pink); color: #fff; }
+h2 { font-size: 26px; margin: 0 0 6px; } p.note { font: 500 17px system-ui, sans-serif; color: #b9b6ae; margin-bottom: 16px; max-width: 1500px; }
+.fire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.one { transform: scale(1.9); transform-origin: top left; margin-bottom: 360px; }
+.play { font-size: 12px; background: #1b2440; color: #fff; padding: 4px 10px; border-radius: 99px; }
+.keys { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 10px; }
+.key { font-size: 16px; border-radius: 18px; padding: 8px 6px 10px; box-shadow: inset 0 3px 0 #ffffff70, inset 0 -5px 0 #00000035, 0 4px 0 #00000045, 0 7px 10px #0006; }
+.key i { left: 9px; top: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h2>Lauffeuer and Lichtkegel together on the toy plastic controller</h2>
+<p class="note">The answer block is dark and the answers sit in four of nine places, but every answer burns. The flames show in the dark and light next to nothing around them: they tell where the answers are, not which is which. The finger carries its own light, finds its answer and taps it twice. When the fires are out it is dark again. Drawn live on a canvas.</p>
+<div class="pair one">
+  <div class="phone asks">
+    <div class="grip"><div class="who"><img src="fox-head.png" alt=""></div><div class="name">Fuchs</div><div class="points">2.400 Punkte</div><div class="play">Lauffeuer + Lichtkegel<span id="times"></span></div><div class="bag"><div class="slot">❄</div><div class="slot">🔥</div><div class="slot"></div></div></div>
+    <div class="screen"><div class="top"><span>Runde 2 · Frage 3</span><span class="clock">18 s</span></div><div class="bar"><b></b></div>
+      <div class="prompt">Die Freiheitsstatue war ein Geschenk aus welchem Land?</div></div>
+    <div class="keys"><div class="key b0"><i>●</i>Frankreich</div><div class="key b1"><i>▲</i>Jamaica</div><div class="key b2"><i>■</i>Kanada</div><div class="key b3"><i>◆</i>Japan</div></div>
+  <canvas class="fire" width="1640" height="756"></canvas>
+  </div>
+</div>
+<script>
+// Lauffeuer and Lichtkegel together, as the phone would draw them: the answer block is dark and the four answers
+// sit in four of nine places, but every answer burns. A fire is seen in the dark and lights a little of what is
+// right beside it, no more: it shows where the answers are, and only the finger's light shows which is which. Drawn from the time alone: ?t=3.2 is a still.
+const params = new URLSearchParams(location.search);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+const wobble = (x) => Math.sin(x * 1.3 + 1.7) * 0.5 + Math.sin(x * 2.9 + 0.3) * 0.3 + Math.sin(x * 5.3 + 2.1) * 0.2;   // -1 .. 1, never the same twice
+const PANEL = [456, 8, 356, 362, 28], LIGHT = PANEL[2] / 8;   // the dark over the answer block; the finger's light is a quarter of it across
+const CELLS = [7, 2, 3, 5];                                   // where the four answers sit among the nine places this time
+const KW = 320 / 3, KH = 318 / 3, ROUND = 18, SMALL = 0.68;   // the keys are smaller here, and so are their flames
+const corner = (cell) => [462 + (cell % 3) * (KW + 10), 18 + Math.floor(cell / 3) * (KH + 10)];
+const middle = (cell) => { const [x, y] = corner(cell); return [x + KW / 2, y + KH / 2]; };
+const BURN = 6.0, DARK_AGAIN = 0.7, LOOP = BURN + DARK_AGAIN;   // the game burns the keys down in 6 seconds; then the fires are out
+const canvas = document.querySelector("canvas.fire"), g = canvas.getContext("2d");
+g.scale(2, 2);
+const shade = document.createElement("canvas"), sh = shade.getContext("2d");
+shade.width = 1640; shade.height = 756; sh.scale(2, 2);
+document.querySelectorAll(".key").forEach((el, i) => { el.style.gridColumn = (CELLS[i] % 3) + 1; el.style.gridRow = Math.floor(CELLS[i] / 3) + 1; });
+function rng(seed) { return () => ((seed = (seed + 0x6d2b79f5) | 0, seed ^= seed >>> 15, seed = Math.imul(seed, seed | 1), seed ^= seed + Math.imul(seed ^ (seed >>> 7), seed | 61), ((seed ^ (seed >>> 14)) >>> 0) / 4294967296)); }
+
+// the finger: it comes down in the middle, looks at one answer, goes to its own and taps it twice before it burns
+const DOWN = 0.7, TAPS = [2.3, 2.52], UP = 3.5;
+const way = [[DOWN, 4], [1.3, 3], [1.55, 3], [2.0, 7]].map(([at, cell]) => [at, middle(cell)]);
+function finger(t) {
+  const i = way.findIndex(([at]) => t < at);
+  if (i <= 0) return way[i < 0 ? way.length - 1 : 0][1];
+  const [t0, a] = way[i - 1], [t1, b] = way[i], u = ease((t - t0) / (t1 - t0));
+  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+}
+
+// every key's fire: its tongues, the cracks in what it has burnt, its sparks
+const fires = CELLS.map((cell, k) => {
+  const [kx, ky] = corner(cell), r = rng(11 + k * 7), tongues = [], cracks = [], sparks = [];
+  for (let x = 10; x < KW - 8; x += 11 + r() * 7) {
+    const edge = Math.min(x, KW - x) / (KW / 2);
+    tongues.push({ x, h: (40 + r() * 52) * (0.7 + 0.3 * edge) * SMALL, w: (11 + r() * 8) * 0.85, lean: (r() * 18 - 9) * edge * SMALL, phase: r() * 6.28, speed: 2.2 + r() * 2.4 });
+  }
+  for (let i = 0; i < 6; i++) {
+    const pts = [[10 + r() * (KW - 20), 14 + r() * (KH - 26)]];
+    for (let j = 0, n = 2 + Math.floor(r() * 2); j < n; j++) pts.push([pts[j][0] + r() * 18 - 9, Math.min(KH - 6, pts[j][1] + 3 + r() * 5)]);
+    cracks.push(pts);
+  }
+  for (let i = 0; i < 9; i++) sparks.push({ x: 6 + r() * (KW - 12), every: 0.7 + r() * 0.8, from: r() * 2, rise: (70 + r() * 80) * SMALL, drift: r() * 20 - 10, size: 0.8 + r() * 1.1 });
+  return { kx, ky, tongues, cracks, sparks };
+});
+function front(fire, x, share, t) {   // how high the fire has eaten into this key at x: a ragged line that crawls
+  const ragged = 5 * Math.sin(x * 0.09 + fire.ky + t * 0.9) + 3 * Math.sin(x * 0.23 + 1.3 - t * 1.4) + 1.6 * Math.sin(x * 0.51 + t * 2.1);
+  return clamp(fire.ky + KH * (1 - share) + ragged * clamp(share * 12) * clamp((1 - share) * 12), fire.ky - 2, fire.ky + KH + 2);
+}
+function tongue(cx, base, height, width, lean, phase, t) {   // one flame: fat low down, drawn out into a tip that curls
+  const left = [], right = [];
+  for (let k = 0; k <= 26; k++) {
+    const u = k / 26, half = width * Math.pow(Math.sin(Math.PI * Math.pow(u, 0.62)), 0.9) * Math.pow(1 - u, 0.55) * (0.55 + 0.45 * (1 - u));
+    const sway = lean * Math.pow(u, 1.7) + width * 0.3 * Math.sin(u * 5.2 + phase + t * 6.0) * u, y = base - height * u;
+    left.push([cx + sway - half, y]); right.push([cx + sway + half, y]);
+  }
+  g.beginPath();
+  left.concat(right.reverse()).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+  g.closePath();
+}
+
+function burnt(fire, share, strength, now) {   // what is burnt: black under the line, with cracks that glow near it, only where the key is
+  const { kx, ky } = fire, line = [];
+  for (let x = 0; x <= KW; x += 4) line.push([kx + x, front(fire, kx + x, share, now)]);
+  g.save();
+  g.beginPath(); g.roundRect(kx, ky, KW, KH, ROUND); g.clip();
+  const soot = g.createLinearGradient(0, line[0][1] - 14, 0, ky + KH);
+  soot.addColorStop(0, "#2e1810"); soot.addColorStop(0.5, "#170e0b"); soot.addColorStop(1, "#0b0808");
+  g.beginPath(); line.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.lineTo(kx + KW, ky + KH + 4); g.lineTo(kx, ky + KH + 4); g.closePath();
+  g.fillStyle = soot; g.fill();
+  g.lineCap = "round";
+  for (const pts of fire.cracks) {
+    const behind = ky + pts[0][1] - front(fire, kx + pts[0][0], share, now);
+    if (behind < 6) continue;
+    const glow = clamp(1 - behind / 40, 0.16) * (0.8 + 0.2 * wobble(now * 3 + pts[0][0])) * (share < 1 ? 1 : 0.5);
+    g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(kx + x, ky + y) : g.moveTo(kx + x, ky + y)));
+    g.strokeStyle = `rgba(255, 120, 24, ${glow * 0.55})`; g.lineWidth = 2.8; g.stroke();
+    g.strokeStyle = `rgba(255, 214, 110, ${glow})`; g.lineWidth = 0.9; g.stroke();
+  }
+  if (strength > 0) {
+    g.beginPath(); line.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.strokeStyle = `rgba(255, 90, 12, ${0.55 * strength})`; g.lineWidth = 7; g.stroke();
+    g.strokeStyle = `rgba(255, 224, 138, ${strength})`; g.lineWidth = 1.8; g.stroke();
+  }
+  g.restore();
+}
+
+function flames(fire, share, strength, now) {   // the fire itself: it is the light here, so the dark does not dim it
+  const { kx, ky } = fire, mid = front(fire, kx + KW / 2, share, now), flicker = 0.85 + 0.15 * wobble(now * 5 + ky);
+  g.save();
+  g.globalCompositeOperation = "lighter";
+  const heat = g.createRadialGradient(kx + KW / 2, mid, 0, kx + KW / 2, mid, 42);
+  heat.addColorStop(0, `rgba(255, 176, 32, ${0.07 * strength * flicker})`); heat.addColorStop(0.55, `rgba(255, 106, 16, ${0.025 * strength * flicker})`); heat.addColorStop(1, "rgba(255, 90, 16, 0)");
+  g.fillStyle = heat; g.fillRect(kx - 42, mid - 42, KW + 84, 84);
+  g.restore();
+  // three coats on the same tongues, each shorter and narrower, so every flame is hot in its middle
+  const coats = [[1, 1, 95, [[0, "#ff7a12"], [0.45, "#f4420c"], [1, "#c81e0a"]]], [0.66, 0.68, 62, [[0, "#ffd23a"], [0.6, "#ffa51a"], [1, "#ff7a12"]]], [0.38, 0.4, 36, [[0, "#fffbe0"], [0.6, "#fff0a0"], [1, "#ffd23a"]]]];
+  coats.forEach(([tall, wide, reach, stops], which) => {
+    g.save();
+    if (!which) { g.shadowColor = "rgba(255, 96, 16, 0.8)"; g.shadowBlur = 3; }
+    for (const f of fire.tongues) {
+      const base = front(fire, kx + f.x, share, now) + 6, lick = 0.7 + 0.3 * wobble(now * f.speed + f.phase);
+      const paint = g.createLinearGradient(0, base, 0, base - reach * SMALL * strength);
+      stops.forEach(([stop, colour]) => paint.addColorStop(stop, colour));
+      g.fillStyle = paint;
+      tongue(kx + f.x, base, f.h * tall * strength * lick, f.w * wide * (0.9 + 0.1 * lick), (f.lean + 4 * Math.sin(now * 2.3 + f.phase)) * tall, f.phase, now);
+      g.fill();
+    }
+    g.restore();
+  });
+  for (const s of fire.sparks) {   // sparks: each one rises from the line again and again
+    const life = ((now + s.from) % s.every) / s.every, x = kx + s.x + s.drift * life + 3 * Math.sin(life * 9 + s.from);
+    g.beginPath(); g.arc(x, front(fire, kx + s.x, share, now) - 10 - s.rise * life, s.size * (1 - life * 0.5), 0, 6.283);
+    g.fillStyle = `rgba(255, 214, 106, ${strength * (1 - life) * 0.95})`; g.fill();
+  }
+}
+
+function draw(now) {
+  const t = now % LOOP, share = clamp(t / BURN);
+  const strength = clamp(t / 0.5) * clamp((1 - share) / 0.12);   // the fire catches, burns, and dies when nothing is left
+  const down = t >= DOWN && t < UP, [x, y] = finger(t);
+  g.clearRect(0, 0, 820, 378);
+  for (const fire of fires) burnt(fire, share, strength, now);
+  // the dark, with a hole of light around every fire (dim, flickering) and around the finger (clear)
+  sh.globalCompositeOperation = "source-over";
+  sh.clearRect(0, 0, 820, 378); sh.beginPath(); sh.roundRect(...PANEL); sh.fillStyle = "#070a17"; sh.fill();
+  sh.globalCompositeOperation = "destination-out";
+  for (const fire of fires) {
+    const cx = fire.kx + KW / 2, cy = front(fire, cx, share, now), lit = (0.1 + 0.03 * wobble(now * 6 + fire.kx + fire.ky)) * clamp(strength * 1.5);
+    const hole = sh.createRadialGradient(cx, cy, 0, cx, cy, 36);
+    hole.addColorStop(0, `rgba(0, 0, 0, ${lit})`); hole.addColorStop(0.5, `rgba(0, 0, 0, ${lit * 0.55})`); hole.addColorStop(1, "rgba(0, 0, 0, 0)");
+    sh.fillStyle = hole; sh.fillRect(cx - 36, cy - 36, 72, 72);
+  }
+  if (down) {
+    const hole = sh.createRadialGradient(x, y, LIGHT * 0.66, x, y, LIGHT);
+    hole.addColorStop(0, "rgba(0, 0, 0, 1)"); hole.addColorStop(1, "rgba(0, 0, 0, 0)");
+    sh.fillStyle = hole; sh.fillRect(x - LIGHT, y - LIGHT, 2 * LIGHT, 2 * LIGHT);
+  }
+  g.drawImage(shade, 0, 0, 820, 378);
+  if (strength > 0) for (const fire of fires) flames(fire, share, strength, now);
+  if (t >= TAPS[1]) {   // tapped twice: the answer is locked, its rim lights up
+    const [kx, ky] = corner(CELLS[0]);
+    g.beginPath(); g.roundRect(kx - 2, ky - 2, KW + 4, KH + 4, ROUND + 2);
+    g.strokeStyle = `rgba(255, 255, 255, ${0.7 + 0.25 * Math.sin(now * 9)})`; g.lineWidth = 3.5; g.stroke();
+  }
+  if (!down) return;
+  g.beginPath(); g.arc(x, y, LIGHT * 0.9, 0, 6.283); g.strokeStyle = "rgba(255, 236, 170, 0.25)"; g.lineWidth = 3; g.stroke();   // the warm rim of the finger's light
+  const press = Math.max(0, ...TAPS.map((at) => 1 - Math.abs(t - at) / 0.09));   // the finger, pressing at each tap
+  g.beginPath(); g.arc(x, y, 17 - 4 * press, 0, 6.283);
+  g.fillStyle = `rgba(255, 255, 255, ${0.22 + 0.3 * press})`; g.fill(); g.strokeStyle = "rgba(255, 255, 255, 0.85)"; g.lineWidth = 2.2; g.stroke();
+}
+
+const still = params.get("t");
+if (still !== null) draw(Number(still));
+else (function tick(ms) { draw(ms / 1000); requestAnimationFrame(tick); })(performance.now());
+</script>
+</body>
+</html>
