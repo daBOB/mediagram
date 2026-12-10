@@ -5,6 +5,18 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.223.0 (Spieltisch) — Avatars and 3D stages made for the funstation
+
+### Changed
+- The 3D stages draw at the screen's own resolution: on the funstation 3840x2160, where the Kopfnuss arena drew at 960x540 and the podium and table games at 1920x1080. Each drops once to a lower scale if it runs under ~32 fps; a pause or a run of avatar loads does not count as running slow. Measured on the funstation with four avatars, neither the arena (45–67 fps) nor the podium (86) had to. Zündstoff ran 50 fps, but still with flat figures (see below).
+- Avatar colour maps are 4096 instead of 2048, normal maps 2048 instead of 1024 (the app grows from 242 to 387 MB).
+- On a GPU with BC7 the avatars' textures load as BC7. The funstation's driver offers ASTC too, which three.js took first, but only unpacks it in software at four times the memory.
+
+### Fixed
+- Releases shipped the avatars from November (five clips, WebP textures): the release script built them only when the avatars folder existed, and the tool did nothing once the Meshy files had moved to the home server. It now always rebuilds them, swapping the old ones out only for a finished set, and the tool stops when it finds no avatars.
+- Zündstoff loads the avatars' KTX2 textures. It could read only the old WebP copies, so with copies made since 0.192.8 every seat showed a flat figure.
+- The Kopfnuss arena's confetti keeps its size at a higher drawing scale, where it would have shrunk to a quarter.
+
 ## 0.216.0 (Spieltisch) — Kopfnuss becomes the show, with Stammpublikum, Eulenspiegel and Im Bilde
 
 ### Added

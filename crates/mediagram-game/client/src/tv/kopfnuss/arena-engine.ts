@@ -1,8 +1,9 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { bakeStudioLook } from "../ceremony/ceremony-studio-look";
+import { renderScale } from "../render-scale";
 import { arenaCast, disposeTree } from "./arena-cast";
-import { clock, confetti, dressStage, skyTexture } from "./arena-fx";
+import { clock, confetti, dressStage, pixelRatio, skyTexture } from "./arena-fx";
 import { ARENA_SET, type ArenaKind, type ArenaSet, type ArenaView } from "./arena-view";
 
 const HOST_POS = {
@@ -37,7 +38,7 @@ export function startKopfnussArena(
     onReady(false);
     return () => {};
   }
-  renderer.setPixelRatio(1); // dense 3D figures never spend TV fill rate on HiDPI
+  const sharpness = renderScale(renderer);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   const scene = new THREE.Scene();
@@ -114,6 +115,8 @@ export function startKopfnussArena(
   const frame = (now: number) => {
     if (!alive) return;
     raf = requestAnimationFrame(frame);
+    sharpness.frame(now);
+    pixelRatio.value = sharpness.value; // the confetti keeps its size on screen whatever the scale
     const dt = Math.min((now - last) / 1000, 0.06);
     last = now;
     const view = getView();

@@ -29,13 +29,15 @@ APK=$OUT/spieltisch-release.apk
 # must not stand in for it, nor its dex metadata for this one's.
 rm -rf "$OUT"/*.apk "$OUT"/baselineProfiles
 
-# The 3D avatars for the game-night ceremony are generated, gitignored and
-# made only where assets/game-night/avatars exists; without them the app
-# would ship flat figures and nobody would notice.
+# The 3D avatars every 3D game loads are generated and gitignored, and made afresh for each release from the
+# Meshy files (scripts/sync-game-assets.sh pull): the tool refuses when they are missing. Copies an older build
+# left behind must never stand in: 0.211.0 shipped November's five-clip WebP copies that way, and without any
+# the app ships flat figures. They are made outside the app's assets, and the old ones give way only to a finished set.
 AVATARS=android/spieltisch/src/main/assets/game-avatars
-if [ -d assets/game-night/avatars ]; then
-  bun crates/mediagram-game/tools/make-ceremony-avatars.mjs --out="$AVATARS"
-fi
+FRESH=android/spieltisch/build/game-avatars-fresh
+rm -rf "$FRESH"
+bun crates/mediagram-game/tools/make-ceremony-avatars.mjs --out="$FRESH"
+rm -rf "$AVATARS" && mv "$FRESH" "$AVATARS"
 if [ "$(ls "$AVATARS"/*.glb 2>/dev/null | wc -l)" -lt 22 ]; then
   echo "refusing to release: $AVATARS must hold all 22 .glb (bun crates/mediagram-game/tools/make-ceremony-avatars.mjs --out=$AVATARS, needs assets/game-night/avatars)" >&2
   exit 1

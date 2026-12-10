@@ -1,13 +1,13 @@
-// Makes the TV copy of each game-night avatar from its 2K game copy (the awards podium and Zündstoff): only the clips they
-// play, all ~51k triangles (the TV box draws three at ~44 fps at full resolution; the user's floor is 30, and 30k
-// looked low-poly), colour and normal maps re-unwrapped into padded charts and baked from the 4K master's maps
-// (rebake-texture-atlas.mjs) into KTX2 UASTC (KHR_texture_basisu; the page needs KTX2Loader): colour 2048, normal 1024
-// (fabric folds and fur relief; an avatar is ~600 px tall on the TV). Every 3D avatar copy uses UASTC (user,
-// 2026-11-15): it stays compressed in GPU memory, sharper at 2048 than WebP at 1024 and in less memory. Compressed
-// with EXT_meshopt_compression (the page needs MeshoptDecoder). No metallic/roughness map: the look is matte Lambert.
-// Usage: bun crates/mediagram-game/tools/make-ceremony-avatars.mjs [--tris=N] [--tex=2048] [--ntex=1024] [--out=dir]
+// Makes the TV copy of each game-night avatar from its 2K game copy, which every 3D game loads (the awards podium,
+// the Kopfnuss arena, Zündstoff): only the clips they play, all ~51k triangles (Meshy's full mesh), colour and normal
+// maps re-unwrapped into padded charts and baked from the 4K master's maps (rebake-texture-atlas.mjs) into KTX2 UASTC
+// (KHR_texture_basisu; the page needs KTX2Loader): colour 4096, normal 2048. Made for the funstation, where 3D is
+// played (the TV box's 3D is deprecated, user 2026-11-15): its stages draw at the screen's own 3840x2160, a podium avatar
+// stands ~800 px tall there, and its GPU keeps the maps as BC7 (~27 MB each with mipmaps). Every 3D avatar copy uses
+// UASTC (user, 2026-11-15). Compressed with EXT_meshopt_compression (the page needs MeshoptDecoder). No
+// metallic/roughness map: the look is matte Lambert.
+// Usage: bun crates/mediagram-game/tools/make-ceremony-avatars.mjs [--tris=N] [--tex=4096] [--ntex=2048] [--out=dir]
 //   [--in=dir] [--clips=a,b,...] [--padding=6] [--detail=1] [--ao=0] [id ...]
-// The Kopfnuss arena's copies: --tris=20000 --detail=1.5 --ao=0.7 --padding=4 --out=<dir> --clips=...
 // Needs KTX-Software's `ktx` on PATH. --detail=N keeps N times the body's triangle density on the face and hands; --ao=S multiplies ambient
 // occlusion at strength S (0..1) into the colour map.
 // Reads assets/game-night/avatars/<id>/<id>.glb and <id>-master.glb (kept out of git; --in elsewhere), writes
@@ -29,13 +29,13 @@ const IN_DIR = opt('in', here('../../../assets/game-night/avatars/')).replace(/\
 // The podium's five, then Zündstoff's throw, catch, miss, pick-up and blast, then Spielwiese's run and cart steering.
 const KEEP = opt('clips', 'Idle_15,victory,Happy_Jump,Cheer_With_One_Hand_Up,Shrug,Over_Shoulder_Throw,Leap_Right_And_Catch,Jump_To_Catch_And_Fall,Male_Bend_Over_Pick_Up,Falling_Down,Run_03,Sit_Steer').split(',');
 const TRIS = Number(opt('tris', Infinity));
-// texels between charts; 4 at 2048 lets the charts cover 64% of the map instead of 43% at 6 (block-aligned for KTX2)
+// texels between charts; 4 lets the charts cover 64% of a 2048 map instead of 43% at 6 (block-aligned for KTX2)
 const PADDING = Number(opt('padding', 6));
 const DETAIL = Number(opt('detail', 1));
 const AO = Number(opt('ao', 0));
 if (!(DETAIL >= 1) || !(AO >= 0 && AO <= 1)) throw new Error('--detail is 1 or more, --ao between 0 and 1');
-const TEX = Number(opt('tex', 2048));
-const NTEX = Number(opt('ntex', 1024));
+const TEX = Number(opt('tex', 4096));
+const NTEX = Number(opt('ntex', 2048));
 // absolute: the KTX2 step runs in the client's folder
 const OUT_DIR = resolve(opt('out', here('../../../android/spieltisch/src/main/assets/game-avatars/'))) + '/';
 if (!(TRIS > 0) || !(TEX > 0) || !(NTEX > 0) || !(PADDING >= 0)) throw new Error('--tris, --tex, --ntex and --padding must be positive numbers');
@@ -59,7 +59,8 @@ const io = new NodeIO().registerExtensions(extensions.ALL_EXTENSIONS)
 const triangles = (root) => root.listMeshes().flatMap((m) => m.listPrimitives())
   .reduce((n, p) => n + p.getIndices().getCount() / 3, 0);
 
-const all = readdirSync(IN_DIR).filter((id) => existsSync(`${IN_DIR}${id}/${id}.glb`)).sort();
+const all = (existsSync(IN_DIR) ? readdirSync(IN_DIR) : []).filter((id) => existsSync(`${IN_DIR}${id}/${id}.glb`)).sort();
+if (all.length === 0) throw new Error(`no avatars in ${IN_DIR} (scripts/sync-game-assets.sh pull fetches them)`);
 const ids = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 if (ids.length === 0) ids.push(...all);
 for (const id of ids) if (!all.includes(id)) throw new Error(`no ${IN_DIR}${id}/${id}.glb`);

@@ -6,6 +6,8 @@ import * as THREE from "three";
 
 /** Seconds, advanced by the engine each frame (it stands still under reduced motion). */
 export const clock = { value: 0 };
+/** The renderer's pixel ratio, set by the engine: point sizes are drawing-buffer pixels, tuned at ratio 1. */
+export const pixelRatio = { value: 1 };
 
 // glTF stores V top-down; the effects are written in Blender's bottom-up V, where 0 is a beam's lamp or a column's foot.
 const VERTEX = `varying vec2 vUv; varying vec3 vN, vV;
@@ -98,13 +100,13 @@ export function confetti(count = 600, area = 16, height = 10): THREE.Points {
   geometry.setAttribute("position", new THREE.BufferAttribute(seeds, 3));
   geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   const material = new THREE.ShaderMaterial({
-    uniforms: { uTime: clock },
-    vertexShader: `uniform float uTime; attribute vec3 color; varying vec3 vC; varying float vSpin;
+    uniforms: { uTime: clock, uPixelRatio: pixelRatio },
+    vertexShader: `uniform float uTime, uPixelRatio; attribute vec3 color; varying vec3 vC; varying float vSpin;
       void main(){
         float fall = fract(position.y - uTime * (0.10 + 0.08 * position.z));
         vec3 p = vec3(position.x + sin(uTime * 1.7 + position.z * 20.0) * 0.5, fall * ${height.toFixed(1)}, -3.0 + position.z * 8.0);
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
-        gl_PointSize = min(170.0 / -mv.z, 12.0);
+        gl_PointSize = min(170.0 / -mv.z, 12.0) * uPixelRatio;
         vC = color; vSpin = uTime * 4.0 + position.z * 30.0;
         gl_Position = projectionMatrix * mv;
       }`,
