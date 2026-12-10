@@ -12,7 +12,7 @@ const rects: Rect[] = [
   { x: 0.5, y: 0.5, w: 0.5, h: 0.5 },
 ];
 const load = (play: PowerLoad["play"], burns_at: number | null = null): PowerLoad => ({ play, count: 1, burns_at });
-const state = (over: Partial<PowerState> = {}): PowerState => ({ rects, ropes: [], cut: new Set(), ice: null, slime: null, ...over });
+const state = (over: Partial<PowerState> = {}): PowerState => ({ rects, ropes: [], cut: new Set(), cutAt: new Map(), ice: null, slime: null, ...over });
 
 /** Ice of `layers` on four keys, with `taps` taps on key 0, the last of them at time `at`. */
 function tapped(layers: number, taps: number, at = 0): Ice {

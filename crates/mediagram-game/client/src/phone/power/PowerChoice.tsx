@@ -1,14 +1,15 @@
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
 import type { Connection } from "../../net";
 import type { PhoneScreen } from "../../protocol/PhoneScreen";
+import { ANSWER_MARKS } from "../../ui/answers";
+import { keyText } from "../key-grid";
+import { fraction, isSideways } from "../landscape";
 import { DoubleTap } from "./double-tap";
-import { freed, type PowerState } from "./power-gate";
-import { isSideways, fraction } from "../landscape";
 import { Ice } from "./ice";
-import { firstCut, iceLayers, ropesFor, strength, type Rect } from "./power-rules";
-import { GlLayer } from "./gl-layer";
-import { paintFrame } from "./power-frame";
-import { buttonRects, loadOf, type Scene } from "./power-scene";
+import { paint } from "./paint";
+import { freed, type PowerState } from "./power-gate";
+import { firstCut, iceLayers, ropesFor, slimeBackMs, strength, type Rect } from "./power-rules";
+import { buttonRects, loadOf } from "./power-scene";
 import { WipeMask } from "./wipe-mask";
 import "./power-choice.css";
 
@@ -29,6 +30,7 @@ function startState(screen: Choice): PowerState {
     rects,
     ropes: ropes ? ropesFor(ropes.count, screen.opens_at, rects) : [],
     cut: new Set(),
+    cutAt: new Map(),
     ice: ice ? new Ice(screen.options.length, iceLayers(ice.count)) : null,
     slime: goo && !ice ? new WipeMask(24, 32, strength(goo.count)) : null,
   };
@@ -38,11 +40,13 @@ const hit = (rects: Rect[], [x, y]: Point) => {
   const i = rects.findIndex((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
   return i < 0 ? null : i;
 };
+const place = (r: Rect): CSSProperties => ({ left: `${r.x * 100}%`, top: `${r.y * 100}%`, width: `${r.w * 100}%`, height: `${r.h * 100}%` });
 
 /**
- * The answer buttons under power plays, on one canvas. Tapping breaks ice, rubbing wipes slime, a stroke cuts
- * one rope, the finger lights the dark, and only a double tap on a freed button answers. What was wiped and cut lives in
- * refs, so a redraw keeps it; the screen is keyed by the question, so a new question starts afresh.
+ * The answer keys under power plays: the keys where they sit, and over them one canvas that draws what lies on
+ * them and takes every touch. Tapping breaks ice, rubbing wipes slime, a stroke cuts one rope, the finger
+ * lights the dark, and only a double tap on a freed key answers. What was done lives in refs, so a redraw
+ * keeps it; the screen is keyed by the question, so a new question starts afresh.
  */
 export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; conn: Connection; picked: number | null; onPick: (index: number) => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -53,48 +57,39 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
   const last = useRef(new Map<number, Point>());
   /** Touches whose stroke has cut its one rope. */
   const spent = useRef(new Set<number>());
-  const latest = useRef({ picked, onPick });
-  latest.current = { picked, onPick };
+  const latest = useRef({ picked, onPick, screen });
+  latest.current = { picked, onPick, screen };
 
-  const shown = useRef(screen);
-  shown.current = screen;
-
-  // One graphics layer per question, on its own canvas; the visible canvas stays 2D so the flat drawing can
-  // always take over.
   useEffect(() => {
     const target = canvas.current;
     if (!target) return;
-    const glCanvas = document.createElement("canvas");
-    const layer = GlLayer.create(glCanvas);
-    const gl = layer && { layer, canvas: glCanvas };
-    const flat = document.createElement("canvas");
     let frame = 0;
     const draw = () => {
       frame = requestAnimationFrame(draw);
-      const screen = shown.current;
+      const ctx = target.getContext("2d");
+      if (!ctx) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const now = conn.serverNow();
-      const s = state.current!;
-      const open = now >= screen.opens_at;
-      // Before the answers open nothing is on the buttons yet, and the dark does not give their places away.
-      const before: PowerState = { ...s, rects: buttonRects(screen.options.length, [], screen.opens_at), ropes: [] };
-      const scene: Scene = { options: screen.options, loads: open ? screen.tricks : [], state: open ? s : before, opensAt: screen.opens_at, now, light: light.current, picked: latest.current.picked };
-      paintFrame(target, gl, flat, scene, open, Math.round(target.clientWidth * dpr), Math.round(target.clientHeight * dpr));
+      const [w, h] = [target.clientWidth, target.clientHeight];
+      const [pw, ph] = [Math.round(w * dpr), Math.round(h * dpr)];
+      if (target.width !== pw || target.height !== ph) [target.width, target.height] = [pw, ph];
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const [s, now, shown] = [state.current!, conn.serverNow(), latest.current.screen];
+      // slime flows back here, so what is drawn is what the double tap is judged on
+      const goo = loadOf(shown.tricks, "glibber");
+      if (goo) s.slime?.refill(now, slimeBackMs(goo.count));
+      const rects = s.rects.map((r) => ({ x: r.x * w, y: r.y * h, w: r.w * w, h: r.h * h }));
+      const at = light.current;
+      paint(ctx, { w, h, dpr, rects, now, opensAt: shown.opens_at, loads: shown.tricks, state: s, light: at && [at[0] * w, at[1] * h] });
     };
     frame = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(frame);
-      layer?.dispose();
-    };
+    return () => cancelAnimationFrame(frame);
   }, [conn]);
 
-  const at = (e: PointerEvent<HTMLCanvasElement>): Point => {
-    return fraction(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect(), isSideways());
-  };
-  const open = () => conn.serverNow() >= screen.opens_at;
+  const at = (e: PointerEvent<HTMLCanvasElement>): Point => fraction(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect(), isSideways());
+  const open = conn.serverNow() >= screen.opens_at;
 
   const onDown = (e: PointerEvent<HTMLCanvasElement>) => {
-    if (!open()) return;
+    if (conn.serverNow() < screen.opens_at) return;
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
@@ -113,7 +108,10 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
     s.slime?.rub(prev, p, FINGER, now);
     const rope = spent.current.has(e.pointerId) ? null : firstCut(prev, p, s.ropes, s.cut);
     if (rope !== null) {
+      const { a, b } = s.ropes[rope];
+      const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
       s.cut.add(rope);
+      s.cutAt.set(rope, { at: now, u: Math.min(1, Math.max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy))) });
       spent.current.add(e.pointerId);
     }
     last.current.set(e.pointerId, p);
@@ -137,16 +135,27 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
     if (button !== null && latest.current.picked === null && freed(button, screen.tricks, s, now)) latest.current.onPick(button);
   };
 
+  // Before the answers open the keys sit as on the TV, and the dark does not give their places away.
+  const rects = open ? state.current.rects : buttonRects(screen.options.length, [], screen.opens_at);
+  const small = open && !!loadOf(screen.tricks, "lichtkegel");
   return (
-    <canvas
-      ref={canvas}
-      className="power-area"
-      aria-label="Deine Antworten unter einem Power-Play: freimachen, dann doppelt tippen"
-      onPointerDown={onDown}
-      onPointerMove={onMove}
-      onPointerUp={onUp}
-      onPointerCancel={onUp}
-      onContextMenu={(e) => e.preventDefault()}
-    />
+    <div className={`keys keys-power${open ? " keys-open" : ""}`}>
+      {screen.options.map((o, i) => (
+        <div key={i} className={`key key-${o.color} key-text-${keyText(o.label, small ? 8 : 4)}${picked === i ? " key-picked" : ""}${picked !== null && picked !== i ? " key-dim" : ""}`} style={place(rects[i])} aria-hidden="true">
+          <span className="key-mark">{ANSWER_MARKS[o.color]}</span>
+          <span className="key-label">{o.label}</span>
+        </div>
+      ))}
+      <canvas
+        ref={canvas}
+        className="power-layer"
+        aria-label={`Deine Antworten unter einem Power-Play: ${screen.options.map((o) => o.label).join(", ")}. Freimachen, dann doppelt tippen`}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+        onContextMenu={(e) => e.preventDefault()}
+      />
+    </div>
   );
 }

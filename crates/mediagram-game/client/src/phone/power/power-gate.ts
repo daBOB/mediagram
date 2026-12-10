@@ -9,7 +9,15 @@ import { ICE_REST_MS, slimeBackMs, WIPED, type Rect, type Rope } from "./power-r
 import type { WipeMask } from "./wipe-mask";
 
 /** What the finger has done to the covers this question, and where the buttons sit. */
-export type PowerState = { rects: Rect[]; ropes: Rope[]; cut: Set<number>; ice: Ice | null; slime: WipeMask | null };
+export type PowerState = {
+  rects: Rect[];
+  ropes: Rope[];
+  cut: Set<number>;
+  /** When each cut rope was cut and how far along it (0 at its top), for its ends falling. */
+  cutAt: Map<number, { at: number; u: number }>;
+  ice: Ice | null;
+  slime: WipeMask | null;
+};
 
 export function freed(button: number, loads: PowerLoad[], state: PowerState, now: number): boolean {
   const on = (play: PowerPlay) => loads.find((l) => l.play === play);

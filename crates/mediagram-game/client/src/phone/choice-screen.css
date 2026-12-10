@@ -91,10 +91,3 @@
   font-size: calc(12 * var(--u));
   color: #b9c2dc;
 }
-
-/* under power plays the answer block is theirs */
-.frame .choice .power-area {
-  margin: 0;
-  min-height: 0;
-  height: 100%;
-}
