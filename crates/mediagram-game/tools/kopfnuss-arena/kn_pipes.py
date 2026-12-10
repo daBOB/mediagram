@@ -53,10 +53,10 @@ def flange(at, direction, radius, M, coll, parent=None, depth=.3, bolts=12):
         a = math.tau * k / bolts
         for face in (-1, 1):
             spot = Vector(at) + (side * math.cos(a) + up * math.sin(a)) * radius * 1.1 + Vector(direction) * face * depth * .5
-            ball("PipeBolt", spot, (.075,) * 3, M["copper"], coll, parent, segments=10)
+            ball("PipeBolt", spot, (.075,) * 3, M["copper"], coll, parent, segments=8)
 
 
-def pipe(name, points, radius, mat, coll, parent=None, bend=1.0, sides=36, tex=1.0):
+def pipe(name, points, radius, mat, coll, parent=None, bend=1.0, sides=28, tex=1.0):
     line = route(points, bend) if len(points) > 2 else [Vector(p) for p in points]
     tube(name, line, radius, mat, coll, parent, sides=sides, tex=tex)
     return line

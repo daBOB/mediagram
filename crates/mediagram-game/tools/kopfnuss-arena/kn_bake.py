@@ -12,6 +12,8 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
+import kn_bake_parts
+
 OUT = os.path.expanduser("~/.cache/kopfnuss-arena/bake")
 PASSES = {"EMIT", "DIRECT", "INDIRECT", "DIFFUSE", "GLOSSY", "TRANSMISSION"}
 
@@ -31,8 +33,10 @@ def _piece(src, depsgraph, eyes, materials):
     bm = bmesh.new()
     bm.from_mesh(mesh)
     true = bm.verts.layers.float_vector.new("true_position")
+    moves = bm.faces.layers.int.new("beat")  # the faces of the set's moving prop, cut out again after the bake
     for face in bm.faces:
         face.material_index = slots[face.material_index] if slots else 0
+        face[moves] = 1 if src.get("beat") else 0
     for v in bm.verts:
         v[true] = v.co
     unseen = set()
@@ -110,20 +114,6 @@ def _unwrap(obj, view_layer, layout, key):
     return uv, cached
 
 
-def _baked_material(name, path):
-    """The baked picture as the surface's own light. glTF carries it as an emissive map on a black material;
-    the TV shows that map as it is, untouched by its lights."""
-    mat = bpy.data.materials.new("KN_Baked_" + name)
-    nodes, links = mat.node_tree.nodes, mat.node_tree.links
-    nodes.clear()
-    out, glow, tex = nodes.new("ShaderNodeOutputMaterial"), nodes.new("ShaderNodeEmission"), nodes.new("ShaderNodeTexImage")
-    tex.image = bpy.data.images.load(path, check_existing=False)
-    links.new(tex.outputs["Color"], glow.inputs["Color"])
-    links.new(glow.outputs["Emission"], out.inputs["Surface"])
-    mat.use_backface_culling = False  # drapes and the sky are seen from either side
-    return mat
-
-
 def bake_set(scene, name, size=2048, samples=128, reuse=False):
     """Join, unwrap and bake one set. Returns the baked object, in its own COL_<name>_Baked collection.
     `reuse` takes the atlas and layout already in the cache instead of rendering. Changed geometry is noticed
@@ -137,7 +127,8 @@ def bake_set(scene, name, size=2048, samples=128, reuse=False):
     view_layer.update()
     # by name: a collection hands out its objects in an order that differs from run to run, and the cached
     # layout only fits a mesh joined in the same order
-    sources = sorted((o for o in geo.all_objects if o.type == "MESH"), key=lambda o: o.name)
+    sources = sorted((o for o in geo.all_objects if o.type == "MESH" and not o.get("fx")), key=lambda o: o.name)
+    held = kn_bake_parts.pose_beats(sources, scene)
     eyes = [c.matrix_world.translation.copy() for c in bpy.data.collections[f"COL_{name}_Cameras"].objects]
     mesh = _join("SM_" + name, sources, bpy.context.evaluated_depsgraph_get(), eyes)
     obj = bpy.data.objects.new("SM_" + name, mesh)
@@ -158,9 +149,11 @@ def bake_set(scene, name, size=2048, samples=128, reuse=False):
         _render(scene, name, mesh, geo, size, samples, path)
         np.savez(layout, uv=uv, key=key)
     mesh.materials.clear()
-    mesh.materials.append(_baked_material(name, path))
+    mesh.materials.append(kn_bake_parts.baked_material(name, path))
     mesh.polygons.foreach_set("material_index", [0] * len(mesh.polygons))
     mesh.update()
+    kn_bake_parts.split_beat(obj, held, baked, name)
+    kn_bake_parts.release_fx(geo, bpy.data.collections[f"COL_{name}_FX"])
     print("KN_BAKED", name, len(mesh.polygons), "faces from", len(sources), "pieces ->", path)
     return obj
 

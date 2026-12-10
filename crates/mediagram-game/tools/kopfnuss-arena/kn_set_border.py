@@ -7,7 +7,7 @@ from mathutils import Vector
 
 import kn_studio
 from kn_common import ball, box, cylinder, prism, ring, tube
-from kn_dressing import beat, merge
+from kn_beat import beat, merge
 
 WORLD = kn_studio.WORLD
 PIVOT = kn_studio.RISER + Vector((-5.2, 0, 3.3))  # the boom's hinge, on its post

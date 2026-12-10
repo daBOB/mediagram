@@ -6,7 +6,7 @@ from mathutils import Vector
 
 import kn_studio
 from kn_common import box, cylinder, tube
-from kn_dressing import beat, merge
+from kn_beat import beat, merge
 
 WORLD = kn_studio.WORLD
 TIP = kn_studio.RISER + Vector((-1.5, -.8, .07))  # the pencil's point, on the paper

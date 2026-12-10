@@ -49,6 +49,9 @@ export const EFFECTS: Record<string, string> = {
   halo: `vec2 p = (vUv - 0.5) * 2.0; float r = length(p);
     float rays = pow(0.5 + 0.5 * cos(atan(p.y, p.x) * 10.0 + uTime * 0.6), 3.0) * smoothstep(1.0, 0.15, r);
     vec3 c = uColor * (pow(smoothstep(1.0, 0.0, r), 2.0) * 0.55 + rays * 0.3) * (0.85 + 0.15 * sin(uTime * 2.0));`,
+  // a pane of glass: clear where you look straight through it, a sheen where it curves away
+  glass: `float rim = pow(1.0 - abs(dot(vN, vV)), 2.5);
+    vec3 c = uColor * (0.04 + rim * 0.5);`,
 };
 
 function effect(kind: string, color: string, phase: number): THREE.ShaderMaterial {

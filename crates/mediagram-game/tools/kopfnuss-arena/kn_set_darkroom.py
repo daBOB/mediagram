@@ -7,7 +7,8 @@ from mathutils import Vector
 
 import kn_studio
 from kn_common import box, tube
-from kn_dressing import beat, merge, open_box
+from kn_beat import beat, merge
+from kn_dressing import open_box
 from kn_lighting import light
 
 WORLD = kn_studio.WORLD

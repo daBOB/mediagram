@@ -4,15 +4,16 @@ from mathutils import Vector
 
 import kn_studio
 from kn_common import add_sphere, box, cylinder, place, pydata, tube
-from kn_dressing import beat, merge
+from kn_beat import beat, merge
 from kn_pipes import lathe
 
 WORLD = kn_studio.WORLD
 POT = kn_studio.RISER + Vector((-3.6, .4, 0))
 BOUGH = [POT + Vector(p) for p in ((0, 0, 1.2), (-.2, 0, 3.2), (.3, 0, 4.9), (1.6, 0, 6.1), (3.8, 0, 6.6), (6.2, 0, 6.3), (7.6, 0, 5.8))]
 TWIGS = ((BOUGH[2], Vector((-1.4, 0, 1.3))), (BOUGH[3], Vector((.2, .3, 1.3))), (BOUGH[5], Vector((1.0, -.2, 1.1))))
-PEAR = ((.02, .02), (.16, -.08), (.3, -.4), (.44, -.85), (.64, -1.3), (.86, -1.75), (.96, -2.15), (.9, -2.55), (.66, -2.9),
-        (.3, -3.06), (.02, -3.1))  # a pear's outline, hanging from its stalk: radius and depth
+# a pear's outline, hanging from its stalk: radius and depth, from the bottom up so that its faces look outward
+PEAR = ((.02, -3.1), (.3, -3.06), (.66, -2.9), (.9, -2.55), (.96, -2.15), (.86, -1.75), (.64, -1.3), (.44, -.85), (.3, -.4),
+        (.16, -.08), (.02, .02))
 HANG = (BOUGH[4] + Vector((-.5, -.1, -.25)), BOUGH[5] + Vector((.3, -.1, -.2)))  # where the two pears' stalks leave the bough
 BASKET = Vector((HANG[1].x, HANG[1].y, kn_studio.RISER.z))
 
@@ -57,6 +58,8 @@ def build(root, geo, fxc, lights, M):
     ripe = _fruit("OrchardBeatPear", HANG[1], root, geo, M)
     basket = lathe("PearBasket", [(.02, 0), (1.3, 0), (1.75, 1.4), (1.62, 1.44), (1.2, .12), (.02, .12)], M["wicker"], geo, root, 48)
     basket.location = BASKET
-    # the beat: the ripe pear drops into the basket, then hangs ripe again on the bough
-    beat("Orchard", ripe, "location", [(0, HANG[1]), (.5, BASKET + Vector((0, 0, 3.55)), "CONSTANT"), (1.2, HANG[1])])
+    # the beat: the ripe pear drops into the basket and shrinks away there; a new one grows on the bough
+    landed = BASKET + Vector((0, 0, 3.55))
+    beat("Orchard", ripe, "location", [(0, HANG[1]), (15 / 30, landed), (24 / 30, landed), (26 / 30, HANG[1]), (36 / 30, HANG[1])],
+         scale=[(0, (1, 1, 1)), (20 / 30, (1, 1, 1)), (24 / 30, (.001,) * 3), (26 / 30, (.001,) * 3), (36 / 30, (1, 1, 1))])
     kn_studio.rim("Orchard", lights, "#7ed957", 4200)

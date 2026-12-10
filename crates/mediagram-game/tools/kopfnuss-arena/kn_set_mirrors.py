@@ -6,7 +6,8 @@ from mathutils import Matrix, Vector
 
 import kn_studio
 from kn_common import ball, box, cylinder, place, pydata
-from kn_dressing import beat, merge, moulding
+from kn_beat import beat, merge
+from kn_dressing import moulding
 
 WORLD = kn_studio.WORLD
 WIDTH, HEIGHT, LIFT = 3.4, 4.6, .7  # the mirror's glass, and how high it stands off the riser

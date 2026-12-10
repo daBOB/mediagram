@@ -7,7 +7,8 @@ import bpy
 from mathutils import Vector
 
 from kn_common import add_sphere, ball, box, cylinder, empty, place, prism, pydata, ring
-from kn_dressing import beat, fx_quad, merge
+from kn_beat import beat, merge
+from kn_dressing import fx_quad
 from kn_lighting import light
 from kn_materials import lacquer
 
@@ -48,7 +49,7 @@ def hill(geo, M, parent=None):
                              tier, geo, parent, 0, tex=.05)
                 column.rotation_euler.z = math.pi / 4
             # a hair smaller than its cell and a hair out of true, so the hill reads as stacked, not carved
-            cube = box("HillCube", cell + Vector((0, 0, (step - .5) * EDGE)), (EDGE - .03, EDGE - .03, EDGE), tier, geo, parent, .05)
+            cube = box("HillCube", cell + Vector((0, 0, (step - .5) * EDGE)), (EDGE - .03, EDGE - .03, EDGE), tier, geo, parent, .05, segments=2)
             cube.rotation_euler.z = math.pi / 4 + math.radians(rng.uniform(-1.2, 1.2))
         side = CORNER + k * U * EDGE + Vector((0, 0, (step - .5) * EDGE - .17)) + U * (EDGE / 2 + .012)
         _label(f"ClimbNumber_{step}", str(step), side, .46, M["cream"], geo, parent).rotation_euler.z = math.pi / 4
@@ -94,7 +95,7 @@ def build(root, geo, fxc, lights, M):
     for k in range(13):  # a wreath of cloud the island rises out of
         a = math.radians(k * 360 / 13 + 12)
         reach = rng.uniform(19.0, 21.5)
-        _cloud((math.cos(a) * reach, math.sin(a) * reach, rng.uniform(-2.2, -1.2)), rng.uniform(2.6, 3.6), 20 + k, geo, root, M)
+        _cloud((math.cos(a) * reach, math.sin(a) * reach, rng.uniform(-2.2, -1.2)), rng.uniform(2.6, 3.6), 20 + k, geo, root, M, segments=12)
     for k in range(12):  # and the cloud sea behind it, falling away below
         at = (rng.uniform(-60, 60), rng.uniform(26, 80), rng.uniform(-16, -3))
         _cloud(at, rng.uniform(4.0, 7.0), 40 + k, geo, root, M, tex=.1, segments=10)  # far and soft: few texels, few faces

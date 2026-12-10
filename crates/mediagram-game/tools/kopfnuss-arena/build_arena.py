@@ -23,6 +23,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import kn_bake
+import kn_bake_parts
+import kn_beat
 import kn_common
 import kn_dressing
 import kn_export
@@ -126,7 +128,7 @@ def _render_settings(scene):
 def build():
     """Build the four set scenes with materials, lights, world and stage cameras, and the host. Always all of
     them: the material library is rebuilt each time, and a set left out would keep slots pointing at nothing."""
-    for module in (kn_common, kn_materials, kn_library_worlds, kn_library, kn_lighting, kn_dressing, kn_pipes, kn_studio, kn_host,
+    for module in (kn_common, kn_materials, kn_library_worlds, kn_library, kn_lighting, kn_dressing, kn_beat, kn_pipes, kn_studio, kn_host, kn_bake_parts,
                    kn_bake, kn_export, kn_preview, *SETS.values()):
         importlib.reload(module)
     M = kn_library.build()
@@ -158,9 +160,8 @@ def build():
 
 
 def bake(size=2048, samples=160, rebake=None, out=PUBLIC):
-    """Build afresh, bake every set and write the two GLBs the TV loads into `out`. With `rebake`, only the
-    named sets are rendered again and the rest reuse their cached atlas. Always a whole arena: the TV needs
-    all four sets in the one file."""
+    """Build afresh, bake every set and write one file per world (world-<set>.glb), and the host's, into `out`.
+    With `rebake`, only the named sets are rendered again and the rest reuse their cached atlas."""
     unknown = [name for name in rebake or () if name not in SETS and name != "none"]
     if unknown:
         raise SystemExit(f"--rebake: no set named {unknown}. The sets are {list(SETS)}; 'none' only exports again.")
@@ -169,7 +170,8 @@ def bake(size=2048, samples=160, rebake=None, out=PUBLIC):
         kn_bake.bake_set(bpy.data.scenes["KN_Set_" + name], name, size, samples,
                          reuse=rebake is not None and name not in rebake)
     os.makedirs(out, exist_ok=True)
-    kn_export.export_arena(os.path.join(out, "kopfnuss-arena.glb"), list(SETS))
+    for name in SETS:
+        kn_export.export_world(os.path.join(out, f"world-{name.lower()}.glb"), name)
     kn_export.export_host(os.path.join(out, "showmaster.glb"))
 
 

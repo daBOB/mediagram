@@ -7,7 +7,7 @@ from mathutils import Vector
 
 import kn_studio
 from kn_common import box, cylinder, ring, tube
-from kn_dressing import beat, merge
+from kn_beat import beat, merge
 from kn_lighting import light
 from kn_pipes import lathe
 

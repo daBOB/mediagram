@@ -6,7 +6,8 @@ from mathutils import Vector
 
 import kn_studio
 from kn_common import box, cylinder
-from kn_dressing import beat, merge, open_box
+from kn_beat import beat, merge
+from kn_dressing import open_box
 from kn_lighting import light
 
 WORLD = kn_studio.WORLD
@@ -41,8 +42,10 @@ def _parcel(root, geo, M):
               box("ParcelLabel", PARCEL + Vector((1.25, -D / 2 - .009, 1.5)), (1.3, .02, .9), M["pastePaper"], geo, root, 0)]
     parcel = merge("DepotBeatParcel", parts, geo, root, PARCEL)
     # the beat: the parcel rides off to the right, and the next one rides in from the left
-    off = Vector((17, 0, 0))
-    beat("Depot", parcel, "location", [(0, PARCEL), (.45, PARCEL + off, "CONSTANT"), (.5, PARCEL - off), (1.4, PARCEL)])
+    off = Vector((17, 0, 0))  # out of the picture on either side; it changes sides shrunk to nothing
+    beat("Depot", parcel, "location", [(0, PARCEL), (13 / 30, PARCEL + off), (16 / 30, PARCEL - off), (42 / 30, PARCEL)],
+         scale=[(0, (1, 1, 1)), (13 / 30, (1, 1, 1)), (14 / 30, (.001,) * 3), (16 / 30, (.001,) * 3), (17 / 30, (1, 1, 1)),
+                (42 / 30, (1, 1, 1))])
 
 
 def build(root, geo, fxc, lights, M):

@@ -5,8 +5,9 @@ import random
 
 from mathutils import Euler, Vector
 
-from kn_common import ball, box, cylinder, empty, place, pydata, ring, tube
-from kn_dressing import beat, bulbs, cyclorama, row, spots
+from kn_common import ball, box, cylinder, fx, place, pydata, ring, tube
+from kn_beat import beat
+from kn_dressing import bulbs, cyclorama, row, spots
 from kn_lighting import light
 from kn_pipes import flange, hoop_x, lathe, pipe
 
@@ -36,9 +37,10 @@ def _chamber(root, geo, M):
         blade.rotation_euler = Euler((.3, 0, a))
     cylinder("FanHub", (0, 0, BASE + .17), .3, .16, M["brass"], geo, root, 24)
     ring("BlowerRim", (0, 0, BASE + .1), 1.62, .08, M["brass"], geo, root, count=64)
-    lathe("ChamberGlass", [(R, BASE + .1), (R, WALL_TOP)], M["glass"], geo, root)
+    # the glass is drawn by the TV, see-through, so the players inside show: it is tagged, not baked
+    fx(lathe("ChamberGlass", [(R, BASE + .1), (R, WALL_TOP)], M["glass"], geo, root), "glass", "#bfeee6")
     rise = [WALL_TOP + DOME * math.sin(math.pi / 2 * k / 16) for k in range(17)]
-    lathe("ChamberDome", [(dome_radius(z), z) for z in rise], M["glass"], geo, root)
+    fx(lathe("ChamberDome", [(dome_radius(z), z) for z in rise], M["glass"], geo, root), "glass", "#bfeee6")
     for z, thick in ((BASE + .14, .17), (WALL_TOP, .15)):
         ring("ChamberHoop", (0, 0, z), R, thick, M["brass"], geo, root, count=128)
     ring("ChamberNeck", (0, 0, WALL_TOP + DOME), NECK, .2, M["brass"], geo, root, count=64)
@@ -59,8 +61,8 @@ def _pipework(root, geo, M):
     """Three huge pipes, each bolted to a port of its own: straight up from the dome's neck, and out of each
     side wall and up. Nothing bends towards or away from the camera, and no pipe ends in another."""
     top = WALL_TOP + DOME
-    tube("DomeNeck", [(0, 0, top - .05), (0, 0, top + .6)], NECK + .1, M["brass"], geo, root, sides=48)
-    tube("PipeTop", [(0, 0, top + .1), (0, 0, 22)], 1.5, M["copper"], geo, root, sides=40)
+    tube("DomeNeck", [(0, 0, top - .05), (0, 0, top + .6)], NECK + .1, M["brass"], geo, root, sides=32)
+    tube("PipeTop", [(0, 0, top + .1), (0, 0, 22)], 1.5, M["copper"], geo, root, sides=28)
     for z in (top + .8, top + 3.7, top + 6.7):
         flange((0, 0, z), (0, 0, 1), 1.5, M, geo, root)
     for side in (-1, 1):
@@ -69,8 +71,8 @@ def _pipework(root, geo, M):
         box("PortPlate", (wall, 0, PORT_Z), (.34, 3.3, 3.2), M["brass"], geo, root, .07)
         for dy in (-1.4, 1.4):
             for dz in (-1.35, 1.35):
-                ball("PortBolt", (wall + side * .2, dy, PORT_Z + dz), (.09,) * 3, M["copper"], geo, root, segments=10)
-        tube("PortNozzle", [(wall - side * .3, 0, PORT_Z), (wall + side * .85, 0, PORT_Z)], 1.33, M["brass"], geo, root, sides=40)
+                ball("PortBolt", (wall + side * .2, dy, PORT_Z + dz), (.09,) * 3, M["copper"], geo, root, segments=6)
+        tube("PortNozzle", [(wall - side * .3, 0, PORT_Z), (wall + side * .85, 0, PORT_Z)], 1.33, M["brass"], geo, root, sides=28)
         hoop_x("PortRim", (wall - side * .3, 0, PORT_Z), 1.33, .09, M["brass"], geo, root)
         pipe("PipeSide", [(wall - side * .2, 0, PORT_Z), (side * RISER_X, 0, PORT_Z), (side * RISER_X, 0, 22)], 1.15,
              M["copper"], geo, root, 2.0)
@@ -92,7 +94,7 @@ def _pipework(root, geo, M):
     ball("ValveHub", (vx, vy, PORT_Z), (.14,) * 3, M["brass"], geo, root, segments=12)
     # far behind, a main along the hall's wall: the three pipes pass in front of it, they do not join it
     arc = [(math.cos(a) * 18.7, math.sin(a) * 18.7, 10.4) for a in (math.pi * k / 96 for k in range(97))]
-    tube("WallMain", arc, .8, M["copper"], geo, root, sides=24, tex=.4)
+    tube("WallMain", arc, .8, M["copper"], geo, root, sides=16, tex=.4)
 
 
 def _hall(root, geo, M):
@@ -144,7 +146,7 @@ def _pieces(root, geo, M, rng):
         faces += [tuple(len(verts) + i for i in f) for f in part_faces]
         verts += part_verts
     burst = place("ChamberBeatPuff", pydata("ChamberBeatPuff", verts, faces), M["paperCard"], geo, root, mouth)
-    beat("Chamber", burst, "scale", [(0, (.001,) * 3), (.35, (1.1,) * 3), (.9, (1,) * 3), (1.3, (.001,) * 3)])
+    beat("Chamber", burst, "scale", [(0, (.001,) * 3), (.35, (1.1,) * 3), (.9, (1,) * 3), (1.3, (.001,) * 3)], bake=1.0)
 
 
 def build(root, geo, fxc, lights, M):
