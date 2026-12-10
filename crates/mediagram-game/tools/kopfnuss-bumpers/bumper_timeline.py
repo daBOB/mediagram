@@ -13,6 +13,7 @@ FIRST_LANDS, LAST_LANDS = 17, 47  # the frames on which a name's first and last 
 FLIGHT = 11            # frames a letter is on its way before it stands
 HIT_S = 52.5 / FPS     # the name is complete: the sting's big chord
 VOICE_S = HIT_S + .12  # the announcer calls it
+LUNGE_FROM = 112       # the walnut leaves for the lens: by then he has to be done calling the name
 SHUT_FRAME = 138       # the walnut's jaw closes over the lens: the boom
 
 

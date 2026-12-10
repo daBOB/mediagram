@@ -13,13 +13,13 @@ import bumper_letters
 import kn_common
 import kn_host
 import kn_lighting
-from bumper_timeline import FPS, FRAMES, letter_frames, talk
+from bumper_timeline import FPS, FRAMES, LUNGE_FROM, letter_frames, talk
 
 ROW_WIDTH, MAX_SIZE = 15.6, 3.0  # as wide as the first film's name; a short name's letters grow to 1.2 times its
 HOST_SIZE = 1.7
 HINGE = Vector((0, .87, -.05))  # the jaw's hinge in the host's own space, near enough
 EYES_UP = math.atan2(1.2, 9)    # how far above straight ahead the kit builds his gaze
-LUNGE_FROM, LUNGE_TO = 112, 140
+LUNGE_TO = 140
 GAPE, TILT = 1.2, -.3           # how wide the jaw drops, and how far the head tips back with it
 SAYS = .5                       # how far it drops on a syllable of the name
 

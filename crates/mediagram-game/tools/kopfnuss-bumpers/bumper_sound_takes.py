@@ -17,12 +17,14 @@ import urllib.error
 import urllib.request
 
 from bumper_rounds import ROUNDS
+from bumper_timeline import FPS, LUNGE_FROM, VOICE_S
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOUND = os.path.normpath(os.path.join(HERE, "../../../../assets/game-night/kopfnuss-bumpers/sound"))
 MANIFEST = os.path.join(SOUND, "manifest.json")
 API = "https://api.elevenlabs.io"
 VOICE, VOICE_ID, MODEL, SETTINGS = "DiMario", "DQ4rTqXxHr077oQgsA9D", "eleven_v3", {"stability": 0.5}  # the host
+LONGEST = LUNGE_FROM / FPS - VOICE_S  # seconds from the call to the lunge: a name said slower keeps his mouth moving as he goes
 
 
 def spoken_text(name):
@@ -72,10 +74,21 @@ def said_seconds(path, floor=-42):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
                          capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).astype(np.float64)
+    if not len(x) or not np.abs(x).max():
+        return 0.0
     x /= np.abs(x).max()
     level = np.array([10 * np.log10(np.mean(x[i:i + 160] ** 2) + 1e-12) for i in range(0, len(x) - 159, 160)])
     loud = np.nonzero(level > floor)[0]
-    return round(float(loud[-1] + 1 - loud[0]) / 100, 2)
+    return round(float(loud[-1] + 1 - loud[0]) / 100, 2) if len(loud) else 0.0
+
+
+def unfit(said):
+    """Why a take of that length cannot be used, or nothing."""
+    if said <= 0:
+        return "is silent: nothing in it is loud enough to be a word"
+    if said > LONGEST:
+        return f"needs {said} s for the name, and the walnut has {LONGEST:.2f} s before he lunges"
+    return None
 
 
 def main():
@@ -94,6 +107,9 @@ def main():
         if not says(transcript, name):
             sys.exit(f"{take}: the new take says '{transcript}', not '{name}'. It is left as {fresh}; "
                      "the take in use is untouched (--again makes another)")
+        said = said_seconds(fresh)
+        if unfit(said):
+            sys.exit(f"{take}: the new take {unfit(said)}. It is left as {fresh}; the take in use is untouched (--again makes another)")
         os.replace(fresh, target)
         manifest[take] = {"service": "ElevenLabs text to speech", "voice": VOICE, "voice_id": VOICE_ID, "model": MODEL,
                           "text": text, "settings": SETTINGS, "made": time.strftime("%Y-%m-%d"), "bytes": len(audio)}
@@ -101,10 +117,13 @@ def main():
     else:
         transcript = heard(target)
     manifest.setdefault(take, {})["transcript"] = transcript
-    manifest[take]["said_s"] = said_seconds(target)
+    said = said_seconds(target)
+    manifest[take]["said_s"] = said
     json.dump(manifest, open(MANIFEST, "w"), indent=1, ensure_ascii=False)
     if not says(transcript, name):
         sys.exit(f"{take}: the take says '{transcript}', not '{name}' (--again makes a new one)")
+    if unfit(said):
+        sys.exit(f"{take}: the take {unfit(said)} (--again makes a new one)")
     print(f"{take}: says '{transcript}'")
 
 

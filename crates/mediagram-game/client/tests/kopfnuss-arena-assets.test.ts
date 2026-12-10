@@ -15,7 +15,8 @@ interface Gltf {
   nodes: Node[];
   materials: { name?: string; emissiveTexture?: unknown }[];
   images?: unknown[];
-  animations?: { name?: string }[];
+  animations?: { name?: string; samplers?: { input: number }[] }[];
+  accessors?: { max?: number[] }[];
 }
 const DIR = new URL("../public/kopfnuss/", import.meta.url).pathname;
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -101,6 +102,18 @@ test("a world with a move for the next question carries it as one clip named for
   for (const [set, world] of Object.entries(WORLDS)) {
     const clips = ((await glb(file(set))).animations ?? []).map((a) => a.name);
     expect(clips).toEqual(world.beat ? [`Beat_${set}`] : []);
+  }
+});
+
+test("a move takes as long in the file as the kit keys it: its seconds are seconds on the TV", async () => {
+  const keyed: Record<string, number> = { Pyramid: 1.0, Council: 1.2, Orchard: 1.2, Chamber: 1.3, Depot: 1.4, Border: 1.5 };
+  for (const [set, world] of Object.entries(WORLDS)) {
+    if (!world.beat) continue;
+    const gltf = await glb(file(set));
+    const ends = gltf.animations![0].samplers!.map((s) => gltf.accessors![s.input].max![0]);
+    const seconds = Math.max(...ends);
+    expect([set, seconds <= 1.6]).toEqual([set, true]); // a move is a beat, not a scene
+    if (keyed[set]) expect([set, Math.abs(seconds - keyed[set]) < 0.05]).toEqual([set, true]);
   }
 });
 
