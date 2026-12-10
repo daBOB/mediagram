@@ -16,7 +16,7 @@ export function KopfnussPractice({ stage, players }: { stage: Practice; players:
         </h2>
         <p className="kn-practice-name">{POWER_NAMES[stage.play]}</p>
         <p className="kn-practice-how">{stage.how}</p>
-        <p className="kn-practice-vote">Vor jeder Frage bekommst du ein Power-Play und wirfst es auf jemanden.</p>
+        <p className="kn-practice-vote">Jede Quizrunde bringt dir ein Power-Play. Wirf es vor einer Frage auf jemanden oder heb es dir auf.</p>
         <ul className="kn-practice-done" aria-label="Schon geschafft">
           {players
             .filter((p) => done.has(p.id))

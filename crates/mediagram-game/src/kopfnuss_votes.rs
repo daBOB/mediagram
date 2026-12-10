@@ -10,9 +10,10 @@ use crate::protocol::{PlayerId, PowerPlay, ServerTime};
 use crate::room_seats::Player;
 
 impl KopfnussGame {
-    /// A quiz round opens: one power play by lot for everyone at the table whose bag has room.
+    /// A quiz round opens: one power play by lot for everyone at the table whose bag has room. A phone that is
+    /// away for the moment is dealt to as well: phones fall asleep just then, while everyone watches the TV.
     pub(crate) fn deal_round(&mut self, players: &[Player]) {
-        for p in players.iter().filter(|p| p.connected()) {
+        for p in players {
             let held = self.bag.entry(p.id).or_default();
             if held.len() < usize::from(self.cfg.bag_max) {
                 held.push(*PowerPlay::ALL.choose(&mut self.rng).expect("five power plays"));

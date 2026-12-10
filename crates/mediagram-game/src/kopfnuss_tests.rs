@@ -197,12 +197,19 @@ fn a_guest_round_deals_nothing() {
 }
 
 #[test]
-fn a_latecomer_is_dealt_nothing_until_the_next_round() {
+fn a_phone_that_is_away_at_the_deal_still_gets_its_power_play() {
     let mut players = trio();
     players[2] = Player::for_test(2, "Cem", false);
+    let g = game(&mut players);
+    assert_eq!(g.bag[&2].len(), 1, "Cem sits at the table: a phone asleep for that moment loses nothing");
+}
+
+#[test]
+fn a_latecomer_is_dealt_nothing_until_the_next_round() {
+    let mut players: Vec<Player> = trio().into_iter().take(2).collect();
     let mut g = game(&mut players);
-    assert_eq!(g.bag.get(&2), None, "away at the deal");
-    players[2] = Player::for_test(2, "Cem", true);
+    players.push(Player::for_test(2, "Cem", true));
+    assert_eq!(g.bag.get(&2), None, "not at the table at the deal");
     let now = run_until(&mut g, &mut players, 0.0, |g| g.asked == 1 && matches!(g.stage, Stage::Pick { .. }));
     assert!(g.sheets[&2].bag.is_empty(), "back for the second vote, still nothing to throw");
     tap(&mut g, &mut players, now + 100.0, 2, 0).unwrap();
