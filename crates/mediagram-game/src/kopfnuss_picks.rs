@@ -1,4 +1,4 @@
-//! A Kopfnuss vote: each phone votes a category and throws the power play it got by lot at someone,
+//! A Kopfnuss vote: each phone votes a category and may throw one power play from its bag at someone,
 //! and the host settles the vote once the clock runs out.
 
 use rand::Rng;
@@ -7,10 +7,12 @@ use rand::seq::IndexedRandom;
 
 use crate::protocol::{PlayerId, PowerPlay, ServerTime};
 
-/// Where a phone is in its two taps.
+/// Where a phone is in its taps.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Step {
     Vote,
+    /// Which of the bag's power plays to throw, or none.
+    Throw,
     Target,
     Done,
 }
@@ -18,27 +20,33 @@ pub(crate) enum Step {
 /// One player's picks this round.
 #[derive(Debug, Clone)]
 pub(crate) struct Sheet {
-    /// The power play this player got by lot.
-    pub play: PowerPlay,
-    /// Who this player may target, frozen when the round starts.
+    /// What this player holds as the vote opens: they may throw one of these.
+    pub bag: Vec<PowerPlay>,
+    /// Who this player may target, frozen when the vote opens.
     pub targets: Vec<PlayerId>,
     pub vote: Option<u8>,
+    /// Which of the bag's power plays they throw.
+    pub thrown: Option<u8>,
+    /// They throw nothing at this vote.
+    pub passed: bool,
     pub target: Option<PlayerId>,
-    /// The power play went into the bag instead of at someone.
-    pub kept: bool,
-    /// The bag holds as many as it may, so "Behalten" is closed.
-    pub bag_full: bool,
     /// When the current step's buttons opened; the phone keys its screen by it.
     pub step_at: ServerTime,
 }
 
 impl Sheet {
+    /// The power play being thrown, once chosen.
+    pub(crate) fn play(&self) -> Option<PowerPlay> {
+        self.thrown.and_then(|i| self.bag.get(usize::from(i)).copied())
+    }
+
     pub(crate) fn step(&self) -> Step {
-        match (self.vote, self.target) {
-            (None, _) => Step::Vote,
-            // Nobody to throw at: voting is all there is.
-            _ if self.targets.is_empty() || self.kept => Step::Done,
-            (_, None) => Step::Target,
+        match (self.vote, self.thrown, self.target) {
+            (None, ..) => Step::Vote,
+            // Nothing to throw or nobody to throw at: voting is all there is.
+            _ if self.bag.is_empty() || self.targets.is_empty() || self.passed => Step::Done,
+            (_, None, _) => Step::Throw,
+            (_, _, None) => Step::Target,
             _ => Step::Done,
         }
     }
@@ -53,9 +61,10 @@ impl Sheet {
         let i = usize::from(index);
         match self.step() {
             Step::Vote if i < offered_categories => self.vote = Some(index),
+            Step::Throw if i < self.bag.len() => self.thrown = Some(index),
+            // The key after the bag throws nothing: what is held stays for a later vote or for Gipfelsturm.
+            Step::Throw if i == self.bag.len() => self.passed = true,
             Step::Target if i < self.targets.len() => self.target = Some(self.targets[i]),
-            // The key after the targets keeps the power play for Gipfelsturm.
-            Step::Target if i == self.targets.len() && !self.bag_full => self.kept = true,
             _ => return false,
         }
         self.step_at = now + gap;

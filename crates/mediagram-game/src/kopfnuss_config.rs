@@ -28,7 +28,7 @@ pub struct KopfnussConfig {
     pub next_gap_ms: ServerTime,
     /// Each item of the practice round before question 1; zero skips the round.
     pub practice_ms: ServerTime,
-    /// Power plays a player can keep for Gipfelsturm.
+    /// Power plays a player can hold at once.
     pub bag_max: u8,
     /// Lauffeuer burns the buttons down this long after the answers open, divided by its strength.
     pub burn_ms: ServerTime,

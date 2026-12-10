@@ -60,24 +60,32 @@ pub(crate) fn scene(g: &KopfnussGame, players: &[Player]) -> crate::protocol::Ko
     scene
 }
 
-/// Player `p` votes the first door and throws at the first player offered, half a second apart; returns
-/// the time of the last tap.
+/// Player `p` votes the first door, throws the first power play in their bag at the first player offered, half
+/// a second apart; with nothing to throw the vote is all. Returns the time of the last tap.
 fn pick_all(g: &mut KopfnussGame, players: &mut [Player], now: f64, p: PlayerId) -> f64 {
-    for i in 0..2 {
-        tap(g, players, now + 500.0 * f64::from(i), p, 0).unwrap();
+    tap(g, players, now, p, 0).unwrap();
+    for i in 1..3 {
+        let _ = tap(g, players, now + 500.0 * f64::from(i), p, 0);
     }
-    now + 500.0
+    now + 1000.0
+}
+
+/// Gives `p` a bag of just `play`, on their sheet too, as if dealt before this vote opened.
+fn holds(g: &mut KopfnussGame, p: PlayerId, play: PowerPlay) {
+    g.bag.insert(p, vec![play]);
+    g.sheets.get_mut(&p).unwrap().bag = vec![play];
 }
 
 /// Ana (0) and Cem (2) throw `ana` and `cem` at Ben (1).
 fn both_at_ben(g: &mut KopfnussGame, players: &mut [Player], ana: PowerPlay, cem: PowerPlay) -> f64 {
-    g.sheets.get_mut(&0).unwrap().play = ana;
-    g.sheets.get_mut(&2).unwrap().play = cem;
+    holds(g, 0, ana);
+    holds(g, 2, cem);
     for (p, ben) in [(0, 0), (2, 1)] {
         tap(g, players, 100.0, p, 0).unwrap();
-        tap(g, players, 600.0 + f64::from(p), p, ben).unwrap();
+        tap(g, players, 600.0 + f64::from(p), p, 0).unwrap();
+        tap(g, players, 1100.0 + f64::from(p), p, ben).unwrap();
     }
-    run_until(g, players, 700.0, |g| matches!(g.stage, Stage::Resolve { .. }))
+    run_until(g, players, 1200.0, |g| matches!(g.stage, Stage::Resolve { .. }))
 }
 
 fn question_text(g: &KopfnussGame) -> String {
@@ -129,7 +137,7 @@ fn pick_screens_open_at_strictly_later_times() {
 fn power_plays_ride_on_the_hit_phone_for_its_question() {
     let mut players = trio();
     let mut g = game(&mut players);
-    g.sheets.get_mut(&0).unwrap().play = PowerPlay::Glibber;
+    holds(&mut g, 0, PowerPlay::Glibber);
     let last = pick_all(&mut g, &mut players, 100.0, 0);
     let hit = g.sheets[&0].target.unwrap();
     let mut now = run_until(&mut g, &mut players, last, |g| g.stage == Stage::Question);
@@ -149,14 +157,58 @@ fn power_plays_ride_on_the_hit_phone_for_its_question() {
 }
 
 #[test]
-fn each_vote_gives_one_play_by_lot() {
+fn a_quiz_round_deals_one_power_play_to_everyone() {
     let mut seen = HashSet::new();
     for seed in 0..200 {
         let mut players = trio();
         let g = show_at(0, &mut players, seed, 0.0);
-        seen.extend(g.sheets.values().map(|s| s.play));
+        assert!(g.bag.values().all(|held| held.len() == 1), "{:?}", g.bag);
+        assert_eq!(g.bag.len(), 3);
+        seen.extend(g.bag.values().flatten().copied());
     }
-    assert_eq!(seen.len(), PowerPlay::ALL.len());
+    assert_eq!(seen.len(), PowerPlay::ALL.len(), "by lot, every kind turns up");
+}
+
+#[test]
+fn the_next_votes_of_a_round_deal_nothing() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let now = run_until(&mut g, &mut players, 0.0, |g| g.asked == 1 && matches!(g.stage, Stage::Pick { .. }));
+    run_until(&mut g, &mut players, now, |g| g.asked == 2 && matches!(g.stage, Stage::Pick { .. }));
+    assert!(g.bag.values().all(|held| held.len() == 1), "nobody threw, nobody was dealt again: {:?}", g.bag);
+}
+
+#[test]
+fn three_quiz_rounds_fill_a_bag_nobody_threw_from() {
+    let mut players = trio();
+    let g = show_at(0, &mut players, 9, 0.0).starting_at(3, &mut players, 0.0);
+    assert_eq!(g.bag[&0].len(), 2);
+    let mut g = g.starting_at(5, &mut players, 0.0);
+    assert_eq!(g.bag[&0].len(), 3);
+    g.deal_round(&players);
+    assert_eq!(g.bag[&0].len(), 3, "a full bag takes no more");
+}
+
+#[test]
+fn a_guest_round_deals_nothing() {
+    let mut players = trio();
+    let g = show_at(0, &mut players, 9, 0.0).starting_at(1, &mut players, 0.0);
+    assert!(g.bag.values().all(|held| held.len() == 1), "{:?}", g.bag);
+}
+
+#[test]
+fn a_latecomer_is_dealt_nothing_until_the_next_round() {
+    let mut players = trio();
+    players[2] = Player::for_test(2, "Cem", false);
+    let mut g = game(&mut players);
+    assert_eq!(g.bag.get(&2), None, "away at the deal");
+    players[2] = Player::for_test(2, "Cem", true);
+    let now = run_until(&mut g, &mut players, 0.0, |g| g.asked == 1 && matches!(g.stage, Stage::Pick { .. }));
+    assert!(g.sheets[&2].bag.is_empty(), "back for the second vote, still nothing to throw");
+    tap(&mut g, &mut players, now + 100.0, 2, 0).unwrap();
+    assert_eq!(g.sheets[&2].step(), Step::Done);
+    let g = g.starting_at(3, &mut players, 0.0);
+    assert_eq!(g.bag[&2].len(), 1, "the next quiz round deals to them too");
 }
 
 #[test]
@@ -358,50 +410,50 @@ fn the_final_ranking_hides_points() {
     assert_eq!(ranking.places.iter().map(|p| p.player).collect::<Vec<_>>(), g.order);
 }
 
-/// Ana (0) votes and keeps her power play; Ben and Cem vote and throw. Returns when the vote resolved.
-fn ana_keeps(g: &mut KopfnussGame, players: &mut [Player], now: f64) -> f64 {
+/// Ana (0) votes and throws nothing; Ben and Cem vote and throw. Returns when the vote resolved.
+fn ana_passes(g: &mut KopfnussGame, players: &mut [Player], now: f64) -> f64 {
     tap(g, players, now, 0, 0).unwrap();
-    tap(g, players, now + 500.0, 0, 2).unwrap();
+    tap(g, players, now + 500.0, 0, 1).unwrap();
     pick_all(g, players, now, 1);
     pick_all(g, players, now, 2);
-    run_until(g, players, now + 600.0, |g| matches!(g.stage, Stage::Resolve { .. }))
+    run_until(g, players, now + 1100.0, |g| matches!(g.stage, Stage::Resolve { .. }))
 }
 
 #[test]
-fn a_kept_power_play_is_a_charge_and_never_lands() {
+fn a_power_play_not_thrown_stays_in_the_bag() {
     let mut players = trio();
     let mut g = game(&mut players);
-    ana_keeps(&mut g, &mut players, 100.0);
-    assert_eq!(g.bag.get(&0), Some(&1));
+    let held = g.bag[&0].clone();
+    ana_passes(&mut g, &mut players, 100.0);
+    assert_eq!(g.bag[&0], held);
     assert!(g.hits.iter().all(|h| h.from != 0), "{:?}", g.hits);
-    let PhoneScreen::Wait { text: Some(news), .. } = phone(&g, &players, 0) else { panic!() };
-    assert!(news.contains("Behalten: 1 im Beutel."), "{news}");
 }
 
 #[test]
-fn the_bag_holds_three() {
+fn a_throw_leaves_the_bag_and_lands_on_its_target() {
     let mut players = trio();
     let mut g = game(&mut players);
-    g.bag.insert(0, 3);
-    run_until(&mut g, &mut players, 0.0, |g| matches!(g.stage, Stage::Resolve { .. }));
-    let now = run_until(&mut g, &mut players, 0.0, |g| g.asked == 1 && matches!(g.stage, Stage::Pick { .. }));
-    assert!(g.sheets[&0].bag_full);
-    tap(&mut g, &mut players, now + 100.0, 0, 0).unwrap();
-    let PhoneScreen::Choice { prompt, options, .. } = phone(&g, &players, 0) else { panic!() };
-    assert!(options.iter().all(|o| o.label != "Behalten" && o.label != "Beutel voll"), "no key that does nothing: {options:?}");
-    assert!(prompt.unwrap_or_default().ends_with("(Beutel voll)"));
-    assert_eq!(tap(&mut g, &mut players, now + 600.0, 0, 2), Err(ActionError::Ignored));
+    holds(&mut g, 0, PowerPlay::Glibber);
+    let last = pick_all(&mut g, &mut players, 100.0, 0);
+    let hit = g.sheets[&0].target.unwrap();
+    run_until(&mut g, &mut players, last, |g| matches!(g.stage, Stage::Resolve { .. }));
+    assert!(g.bag[&0].is_empty(), "thrown is gone: {:?}", g.bag);
+    assert_eq!(g.landed.counts[&hit][&PowerPlay::Glibber], 1);
 }
 
 #[test]
-fn the_target_step_shows_the_bag() {
+fn the_throw_step_offers_the_bag_and_a_pass() {
     let mut players = trio();
     let mut g = game(&mut players);
-    g.bag.insert(0, 1);
+    holds(&mut g, 0, PowerPlay::Eiszeit);
     tap(&mut g, &mut players, 100.0, 0, 0).unwrap();
     let PhoneScreen::Choice { prompt, options, .. } = phone(&g, &players, 0) else { panic!() };
-    assert!(prompt.unwrap_or_default().ends_with("(Beutel: 1 von 3)"));
-    assert_eq!(options.last().map(|o| o.label.as_str()), Some("Behalten"));
+    assert_eq!(prompt.as_deref(), Some("Power-Play werfen?"));
+    assert_eq!(options.iter().map(|o| o.label.as_str()).collect::<Vec<_>>(), ["Eiszeit", "Nicht werfen"]);
+    tap(&mut g, &mut players, 600.0, 0, 0).unwrap();
+    let PhoneScreen::Choice { prompt, options, .. } = phone(&g, &players, 0) else { panic!() };
+    assert!(prompt.unwrap_or_default().starts_with("Eiszeit: "));
+    assert_eq!(options.iter().map(|o| o.label.as_str()).collect::<Vec<_>>(), ["Ben", "Cem"]);
 }
 
 fn hill_moment(g: &KopfnussGame) -> crate::kopfnuss_hill::Moment {
@@ -428,12 +480,13 @@ fn the_show_ends_on_the_hill() {
 }
 
 #[test]
-fn the_bag_goes_up_the_hill() {
+fn the_hill_gets_the_bag_as_a_count() {
     let mut players = trio();
     let mut g = show_at(0, &mut players, 9, 0.0);
-    g.bag.insert(0, 2);
+    g.bag.insert(0, vec![PowerPlay::Eiszeit, PowerPlay::Lauffeuer]);
     let g = g.starting_at(13, &mut players, 0.0);
     assert_eq!(g.hill.as_ref().unwrap().bag.get(&0), Some(&2));
+    assert_eq!(g.bag[&0].len(), 2, "the kinds stay with the show, for the phone to show");
 }
 
 #[test]

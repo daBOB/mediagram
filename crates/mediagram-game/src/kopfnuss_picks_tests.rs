@@ -44,50 +44,60 @@ fn no_votes_picks_one_of_the_offered() {
 }
 
 fn sheet() -> Sheet {
-    Sheet { play: PowerPlay::Glibber, targets: vec![1, 2], vote: None, target: None, kept: false, bag_full: false, step_at: 0.0 }
+    let bag = vec![PowerPlay::Eiszeit, PowerPlay::Glibber];
+    Sheet { bag, targets: vec![1, 2], vote: None, thrown: None, passed: false, target: None, step_at: 0.0 }
 }
 
 #[test]
-fn the_vote_is_category_then_target() {
+fn a_full_sheet_goes_vote_throw_target_done() {
     let mut s = sheet();
     assert_eq!(s.step(), Step::Vote);
-    assert!(s.tap(2, 3, 100.0, 400.0, 150.0));
-    assert_eq!(s.step(), Step::Target);
+    assert!(s.tap(1, 3, 100.0, 400.0, 150.0));
+    assert_eq!(s.step(), Step::Throw);
     assert!(s.tap(1, 3, 600.0, 400.0, 150.0));
-    assert_eq!((s.vote, s.target, s.step()), (Some(2), Some(2), Step::Done));
+    assert_eq!((s.thrown, s.play(), s.step()), (Some(1), Some(PowerPlay::Glibber), Step::Target));
+    assert!(s.tap(0, 3, 1100.0, 400.0, 150.0));
+    assert_eq!((s.vote, s.target, s.step()), (Some(1), Some(1), Step::Done));
 }
 
 #[test]
 fn a_double_tap_cannot_pick_the_next_step_unseen() {
     let mut s = sheet();
     assert!(s.tap(0, 3, 100.0, 400.0, 150.0));
-    assert_eq!(s.step_at, 500.0, "the target step opens a beat later");
+    assert_eq!(s.step_at, 500.0, "the throw step opens a beat later");
     assert!(!s.tap(1, 3, 200.0, 400.0, 150.0), "second tap of a double tap");
-    assert_eq!(s.target, None);
+    assert_eq!(s.thrown, None);
     assert!(s.tap(1, 3, 380.0, 400.0, 150.0), "within the early tolerance");
-    assert_eq!(s.target, Some(2));
+    assert_eq!(s.thrown, Some(1));
 }
 
 #[test]
-fn nobody_to_throw_at_means_voting_is_all() {
+fn nobody_to_throw_at_skips_the_throw() {
     let mut s = Sheet { targets: vec![], ..sheet() };
     assert!(s.tap(0, 3, 100.0, 400.0, 150.0));
     assert_eq!(s.step(), Step::Done);
 }
 
 #[test]
-fn behalten_follows_the_targets_and_ends_the_sheet() {
-    let mut s = sheet();
+fn an_empty_bag_ends_the_sheet_at_the_vote() {
+    let mut s = Sheet { bag: vec![], ..sheet() };
     assert!(s.tap(0, 3, 100.0, 400.0, 150.0));
-    assert!(s.tap(2, 3, 600.0, 400.0, 150.0), "the key after the two targets");
-    assert!(s.kept);
-    assert_eq!((s.target, s.step()), (None, Step::Done));
+    assert_eq!((s.step(), s.play()), (Step::Done, None));
 }
 
 #[test]
-fn a_full_bag_cannot_keep() {
-    let mut s = Sheet { bag_full: true, ..sheet() };
+fn the_key_after_the_bag_passes() {
+    let mut s = Sheet { bag: vec![PowerPlay::Eiszeit], ..sheet() };
+    assert!(s.tap(0, 3, 100.0, 400.0, 150.0));
+    assert!(s.tap(1, 3, 600.0, 400.0, 150.0), "the key after the one power play");
+    assert!(s.passed);
+    assert_eq!((s.play(), s.target, s.step()), (None, None, Step::Done));
+}
+
+#[test]
+fn a_tap_past_the_pass_key_is_no_button() {
+    let mut s = Sheet { bag: vec![PowerPlay::Eiszeit], ..sheet() };
     assert!(s.tap(0, 3, 100.0, 400.0, 150.0));
     assert!(!s.tap(2, 3, 600.0, 400.0, 150.0));
-    assert_eq!((s.kept, s.step()), (false, Step::Target));
+    assert_eq!(s.step(), Step::Throw);
 }

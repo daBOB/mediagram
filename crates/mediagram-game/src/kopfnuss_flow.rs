@@ -89,7 +89,10 @@ impl KopfnussGame {
     /// What follows the current step's bumper.
     pub(crate) fn enter_step(&mut self, players: &mut [Player], now: ServerTime) {
         match SHOW[self.step].kind {
-            StepKind::Questions { .. } => self.open_pick(players, now),
+            StepKind::Questions { .. } => {
+                self.deal_round(players);
+                self.open_pick(players, now);
+            }
             StepKind::Guest { game, pays } => self.open_guest(game, pays, players, now),
             StepKind::Climb => self.enter_hill(players, now),
         }
@@ -103,6 +106,16 @@ impl KopfnussGame {
     /// Whether the current step asks insider questions.
     pub(crate) fn insider(&self) -> bool {
         matches!(SHOW.get(self.step).map(|s| s.kind), Some(StepKind::Questions { insider: true, .. }))
+    }
+
+    /// A quiz round opens: one power play by lot for everyone at the table whose bag has room.
+    pub(crate) fn deal_round(&mut self, players: &[Player]) {
+        for p in players.iter().filter(|p| p.connected()) {
+            let held = self.bag.entry(p.id).or_default();
+            if held.len() < usize::from(self.cfg.bag_max) {
+                held.push(*PowerPlay::ALL.choose(&mut self.rng).expect("five power plays"));
+            }
+        }
     }
 
     /// The doors of the next vote, and the vote sheets for whoever is here now.
@@ -119,10 +132,9 @@ impl KopfnussGame {
         self.sheets = players
             .iter()
             .map(|p| {
-                let play = *PowerPlay::ALL.choose(&mut self.rng).expect("five power plays");
                 let targets = targets.iter().copied().filter(|&t| t != p.id).collect();
-                let bag_full = self.bag.get(&p.id).is_some_and(|&n| n >= self.cfg.bag_max);
-                (p.id, Sheet { play, targets, vote: None, target: None, kept: false, bag_full, step_at: now })
+                let bag = self.bag.get(&p.id).cloned().unwrap_or_default();
+                (p.id, Sheet { bag, targets, vote: None, thrown: None, passed: false, target: None, step_at: now })
             })
             .collect();
         self.stage = Stage::Pick { closes_at: now + self.cfg.pick_ms };
@@ -136,16 +148,19 @@ impl KopfnussGame {
         let last: Vec<_> = here().filter(|p| p.score == lowest).map(|p| p.id).collect();
         self.chosen = resolve_category(&votes, &last, self.categories.len(), &mut self.rng);
         self.votes = (0..self.categories.len() as u8).map(|c| votes.iter().filter(|v| v.1 == c).count() as u8).collect();
-        let sent = self
+        let sent: Vec<Sent> = self
             .sheets
             .iter()
-            .filter_map(|(&from, s)| Some(Sent { at: s.step_at, from, play: s.play, to: s.target? }))
+            .filter_map(|(&from, s)| Some(Sent { at: s.step_at, from, play: s.play()?, to: s.target? }))
             .collect();
-        (self.landed, self.hits) = land(sent);
-        for (&p, _) in self.sheets.iter().filter(|(_, s)| s.kept) {
-            let charges = self.bag.entry(p).or_insert(0);
-            *charges = (*charges + 1).min(self.cfg.bag_max);
+        // What is thrown leaves its thrower's bag.
+        for s in &sent {
+            let held = self.bag.entry(s.from).or_default();
+            if let Some(i) = held.iter().position(|&p| p == s.play) {
+                held.remove(i);
+            }
         }
+        (self.landed, self.hits) = land(sent);
         self.stage = Stage::Resolve { ends_at: now + self.cfg.resolve_ms };
     }
 
@@ -187,9 +202,10 @@ impl KopfnussGame {
         }
     }
 
-    /// Gipfelsturm starts from the points as they stand now, so the hill is made only now; the bag goes up with it.
+    /// Gipfelsturm starts from the points as they stand now, so the hill is made only now. Every power play
+    /// still held is one throw up there, whatever its kind; the kinds stay here for the phones to show.
     fn enter_hill(&mut self, players: &[Player], now: ServerTime) {
-        let bag = std::mem::take(&mut self.bag);
+        let bag = self.bag.iter().map(|(&p, held)| (p, held.len() as u8)).collect();
         self.hill = Some(Hill::new(self.cfg.hill.clone(), players, bag, self.night.clone(), self.rng.random(), now));
         self.stage = Stage::Hill;
     }
