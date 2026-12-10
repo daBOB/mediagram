@@ -55,3 +55,11 @@ fn a_panic_is_caught_with_its_seed() {
     assert!(matches!(record.end, End::Crash(ref why) if why.contains("test crash")), "{:?}", record.end);
     assert_eq!(record.seed, 5);
 }
+
+#[test]
+fn with_posters_articles_and_the_board_every_step_plays() {
+    let record = play_show(&ShowSetup { material: Material::sample(), board: Some(true), ..setup(6, 4, Mix::Normal) });
+    finishes(&record);
+    let fell_out: Vec<(&str, &str)> = record.steps.iter().filter_map(|s| Some((s.title.as_str(), s.fell_out.as_deref()?))).collect();
+    assert!(fell_out.is_empty(), "{fell_out:?}");
+}

@@ -6,6 +6,7 @@ mod bot;
 mod power;
 mod record;
 mod report;
+mod sample;
 mod screens;
 mod seats;
 mod show;

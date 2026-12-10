@@ -3,7 +3,7 @@
 //! crash and broken rule with its seed.
 //!
 //! cargo run --release -p mediagram-game --bin kopfnuss-sim -- [--shows 200] [--players 2,4,6,8]
-//!   [--mix normal|messy|chaos|all] [--titles <file>] [--articles <dir>] [--tempo normal|relaxed|speedrun]
+//!   [--mix normal|messy|chaos|all] [--titles <file>] [--articles <dir> | --sample] [--tempo normal|relaxed|speedrun]
 //!   [--replay <seed> --players <n> --mix <mix>]
 
 use mediagram_game::kopfnuss_sim::{Material, Mix, ShowSetup, play_show, report};
@@ -34,7 +34,8 @@ fn main() -> std::io::Result<()> {
     };
     let titles = flag("--titles").map(|p| load_titles(&p)).transpose()?.unwrap_or_default();
     let articles = flag("--articles").map(|d| load_articles(&d).map(|(list, _)| list)).transpose()?.unwrap_or_default();
-    let material = Material { titles, articles };
+    // Without the library's title list or an article folder, `--sample` plays made-up films and articles.
+    let material = if args.iter().any(|a| a == "--sample") { Material::sample() } else { Material { titles, articles } };
     let setup = |seed, players, mix| ShowSetup { seed, players, mix, material: material.clone(), board: None, log: false, speed };
 
     if let Some(seed) = flag("--replay") {
