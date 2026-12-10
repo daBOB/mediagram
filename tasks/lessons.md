@@ -265,3 +265,12 @@ BUTTONS". The phone has always shown each answer as a button with its text; my p
 Rule: when a redesign has to choose, first write down what the screen does today and treat that as kept unless
 the user asked to change it. An option that takes a working thing away is at most an alternative, named as a
 loss, never the recommendation.
+
+## 2026-12-10 — A correction on one of a set goes to the whole set before the next one is shown
+
+Controller power plays, shown one at a time. On the ropes the user said "dont fade in ropes". I changed the
+ropes and then still showed the goo pouring in, and drew the ice creeping in, so the user had to say it again:
+"the goo starts fullcovered". The game had the answer all along: its covers are there when the answers open.
+Rule: when the user corrects one of several things of the same kind, check every sibling against the
+correction at once, the ones already shown and the ones still to draw, and say which ones changed. Before
+inventing how something arrives, read what the game does today.
