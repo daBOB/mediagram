@@ -8,3 +8,12 @@ export const POWER_NAMES: Record<PowerPlay, string> = {
   lauffeuer: "Lauffeuer",
   lichtkegel: "Lichtkegel",
 };
+
+/** One small mark per power play, for a slot of the bag on the controller's grip. */
+export const POWER_MARKS: Record<PowerPlay, string> = {
+  eiszeit: "❄️",
+  glibber: "🟢",
+  verschnuert: "➰",
+  lauffeuer: "🔥",
+  lichtkegel: "🔦",
+};

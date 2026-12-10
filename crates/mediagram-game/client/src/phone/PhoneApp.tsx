@@ -1,26 +1,17 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useConnection, type Connection } from "../net";
+import { useConnection } from "../net";
 import type { PhoneScreen } from "../protocol/PhoneScreen";
 import type { PhoneView } from "../protocol/PhoneView";
 import type { ServerMsg } from "../protocol/ServerMsg";
 import { BoardPage } from "./BoardPage";
-import { CardsDesk } from "./CardsDesk";
-import { ChoiceScreen } from "./ChoiceScreen";
-import { OutcomeScreen } from "./OutcomeScreen";
-import { PhoneFluechtig } from "./PhoneFluechtig";
-import { PhoneLobby } from "./PhoneLobby";
-import { PhoneLetztesWort } from "./PhoneLetztesWort";
-import { PhoneTapSet } from "./PhoneTapSet";
-import { PhoneNachtwache } from "./PhoneNachtwache";
-import { PhoneEstimate } from "./PhoneEstimate";
-import { PhonePriceKeypad } from "./PhonePriceKeypad";
-import { PhoneSheet } from "./PhoneSheet";
-import { PadScreen } from "./pad/PadScreen";
+import { PhoneFrame } from "./PhoneFrame";
+import { Centered, Screen } from "./PhoneScreens";
 import { buzz, memory as store } from "./app-bridge";
 import { motionSupport } from "./pad/motion";
 import { rememberAvatar, rememberedAvatar } from "./avatar-memory";
 import { buzzForView } from "./buzz-moments";
 import { goFullscreen } from "./phone-fullscreen";
+import { padHold, useLandscape } from "./landscape";
 import { useBoardMode } from "./use-board-mode";
 
 const NAME_KEY = "spieltisch.name";
@@ -107,16 +98,29 @@ export function PhoneApp() {
     conn.rehello();
   };
 
+  // The frame goes round every screen but two kinds: the iPad as drawing board, and the motion pads held upright.
+  const seated = joined && view ? view : null;
+  const pad = padHold(seated?.screen ?? null);
+  const framed = !mode.asBoard && pad !== "upright";
+  const sideways = useLandscape(mode.asBoard ? "sideways" : pad, `${seated?.screen.kind}:${seated?.screen.kind === "pad" ? seated.screen.pad : ""}`);
+  const body = !joined ? (
+    <JoinScreen name={name} setName={setName} onJoin={join} disabled={status !== "open"} />
+  ) : view ? (
+    <Screen view={view} conn={conn} onBecomeBoard={mode.become} />
+  ) : (
+    <Centered title="Einen Moment" text="Du wirst an den Tisch gesetzt." />
+  );
+
   return (
-    <main className="phone">
+    <main className={`phone${framed ? " framed" : ""}${framed && sideways ? " sideways" : ""}`}>
       {mode.asBoard ? (
         <BoardPage screen={mode.screen} conn={conn} forward={mode.forward} onLeave={mode.leave} />
-      ) : !joined ? (
-        <JoinScreen name={name} setName={setName} onJoin={join} disabled={status !== "open"} />
-      ) : view ? (
-        <Screen view={view} conn={conn} onBecomeBoard={mode.become} />
+      ) : framed ? (
+        <PhoneFrame me={seated?.me ?? null} bag={seated?.bag ?? []} tricks={seated?.screen.kind === "choice" ? seated.screen.tricks : []} hidePoints={seated?.hide_points ?? false}>
+          {body}
+        </PhoneFrame>
       ) : (
-        <Centered title="Einen Moment" text="Du wirst an den Tisch gesetzt." />
+        body
       )}
       {status !== "open" && (joined || mode.asBoard) && <p className="banner">Verbindung zum Fernseher wird wiederhergestellt …</p>}
       {toast && (
@@ -153,69 +157,5 @@ function JoinScreen(props: {
         {props.disabled ? "Suche den Fernseher …" : "Mitspielen"}
       </button>
     </form>
-  );
-}
-
-function Screen({ view, conn, onBecomeBoard }: { view: PhoneView; conn: Connection; onBecomeBoard: () => void }) {
-  const { me, screen } = view;
-  const act = (action: Parameters<Connection["send"]>[0]) => conn.send(action);
-
-  switch (screen.kind) {
-    case "lobby":
-      return <PhoneLobby me={me} screen={screen} conn={conn} onBecomeBoard={onBecomeBoard} />;
-    case "wait":
-      return <Centered title={screen.title} text={screen.text} />;
-    case "choice":
-      return <ChoiceScreen key={screen.opens_at} screen={screen} conn={conn} />;
-    case "cards":
-      return <CardsDesk desk={screen.desk} conn={conn} />;
-    case "sheet":
-      return <PhoneSheet screen={screen} conn={conn} />;
-    case "fluechtig":
-      return <PhoneFluechtig phone={screen.phone} me={me} conn={conn} />;
-    case "price":
-      // keyed by the article, so the next one starts with an empty keypad
-      return <PhonePriceKeypad key={screen.keypad.opens_at} keypad={screen.keypad} conn={conn} />;
-    case "estimate":
-      // keyed by when it opened, so a new estimate starts with an empty keypad
-      return <PhoneEstimate key={screen.keypad.opens_at} keypad={screen.keypad} conn={conn} />;
-    case "letztes_wort":
-      return <PhoneLetztesWort phone={screen.phone} conn={conn} />;
-    case "tap_set":
-      // keyed by the set, so the next one starts with no tap on its way
-      return <PhoneTapSet key={screen.phone.view === "wait" ? "wait" : screen.phone.opens_at} phone={screen.phone} conn={conn} />;
-    case "nachtwache":
-      return <PhoneNachtwache phone={screen.phone} conn={conn} />;
-    case "pad":
-      return <PadScreen screen={screen} conn={conn} />;
-    case "outcome":
-      return <OutcomeScreen screen={screen} score={me.score} />;
-    case "final":
-      return (
-        <section className="screen final">
-          <p className="rank" aria-label={`Platz ${screen.rank} von ${screen.of}`}>
-            {screen.rank}.
-          </p>
-          <p className="screen-text">
-            Platz {screen.rank} von {screen.of}{screen.hide_points ? "" : ` mit ${screen.score} Punkten`}
-          </p>
-          {screen.can_restart ? (
-            <button className="cta" onClick={() => act({ t: "action", action: { t: "back_to_lobby" } })}>
-              Zurück zur Lobby
-            </button>
-          ) : (
-            <p className="hint">Die Spielleitung entscheidet, wie es weitergeht.</p>
-          )}
-        </section>
-      );
-  }
-}
-
-function Centered({ title, text }: { title: string; text?: string | null }) {
-  return (
-    <section className="screen">
-      <h1 className="screen-title">{title}</h1>
-      {text && <p className="screen-text">{text}</p>}
-    </section>
   );
 }
