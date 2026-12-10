@@ -40,7 +40,7 @@ test("each step of the show plays in its world", () => {
 });
 
 test("a guest round stands on its world's own eight spots, seen by its world's camera", () => {
-  const view = arenaView(scene({ stage: "guest", scene: { kind: "quiz" } }, "Spruchreif"), players);
+  const view = arenaView(scene({ stage: "guest", scene: { kind: "quiz", scene: { round: 1, rounds: 5 } } }, "Spruchreif"), players);
   expect([view.kind, view.set, view.camera, view.hold]).toEqual(["guest", "Orchard", "Camera_Orchard", ["Orchard"]]);
   expect([spotOf("Orchard", 0, 0), spotOf("Orchard", 7, 0)]).toEqual(["OrchardSpot_1", "OrchardSpot_8"]);
   expect([spotOf("Doors", 2, 0), spotOf("Quiz", 2, 0), spotOf("Winner", 2, 0)]).toEqual(["CategorySpot_2", "PlayerSpot_2", "WinnerSpot"]);
@@ -82,7 +82,7 @@ test("the card after a guest round and a step that falls out stay in the step's 
 test("a step the arena has no world for waits in the door hall", () => {
   const practice = arenaView(scene({ stage: "practice", play: "glibber", how: "", index: 1, of: 5, done: [], ends_at: 0 }, "Übungsrunde"), players);
   expect([practice.kind, practice.set, practice.camera]).toEqual(["pick", "Doors", "Camera_Pick"]);
-  const unknown = arenaView(scene({ stage: "guest", scene: { kind: "quiz" } }, "Ein neues Spiel"), players);
+  const unknown = arenaView(scene({ stage: "guest", scene: { kind: "quiz", scene: { round: 1, rounds: 5 } } }, "Ein neues Spiel"), players);
   expect([unknown.kind, unknown.set, unknown.camera]).toEqual(["pick", "Doors", "Camera_Pick"]);
 });
 

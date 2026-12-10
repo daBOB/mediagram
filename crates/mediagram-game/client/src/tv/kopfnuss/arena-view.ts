@@ -1,6 +1,7 @@
 import type { KopfnussScene } from "../../protocol/KopfnussScene";
 import type { KopfnussStage } from "../../protocol/KopfnussStage";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
+import { beatOf } from "./arena-beat";
 
 /** What the stage is doing: Kopfnuss's own steps, or a guest round playing as cards over its world. */
 export type ArenaKind = "pick" | "resolve" | "question" | "reveal" | "climb" | "fact" | "guest";
@@ -102,7 +103,7 @@ export function arenaView(scene: KopfnussScene, players: PlayerInfo[]): ArenaVie
     kind,
     set,
     camera: cameraOf(set, kind),
-    beat: 0,
+    beat: beatOf(scene),
     hold,
     winner: stage.stage === "fact" ? stage.winner : null,
     players: players.map((p) => ({ id: p.id, avatar: p.avatar, color: p.color, step: steps.get(p.id) ?? 1 })),

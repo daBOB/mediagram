@@ -1,13 +1,12 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { bakeStudioLook } from "../ceremony/ceremony-studio-look";
+import { BeatPlayer } from "./arena-beat";
 import { arenaCast, disposeTree } from "./arena-cast";
-import { clock, confetti, dressStage, skyTexture } from "./arena-fx";
+import { clock, confetti, skyTexture } from "./arena-fx";
+import { loadWorld, playBeat, releaseWorld, type World } from "./arena-stage";
 import type { ArenaSet, ArenaView } from "./arena-view";
-import { HOST_IN, HOST_POS, MOOD, PRETTY, WorldCache, worldUrl } from "./arena-worlds";
-
-/** A loaded world: its set, with what the engine looks up in it found once. */
-type World = THREE.Group & { userData: { set: ArenaSet; groups: THREE.Object3D[] } };
+import { HOST_IN, HOST_POS, MOOD, PRETTY, WorldCache } from "./arena-worlds";
 
 /** Blender supplies the stage and fixed seats; React keeps all timing and game text authoritative. */
 export function startKopfnussArena(
@@ -45,19 +44,10 @@ export function startKopfnussArena(
   const look = bakeStudioLook(renderer, camera);
   const loader = new GLTFLoader();
   const worlds = new WorldCache<World>(
-    async (set) => {
-      const root = (await loader.loadAsync(worldUrl(set as ArenaSet))).scene as World;
-      dressStage(root, renderer.capabilities.getMaxAnisotropy());
-      root.userData.set = set as ArenaSet;
-      root.userData.groups = [];
-      root.traverse((o) => void (o.name.endsWith("_Stage") && root.userData.groups.push(o)));
-      return root;
-    },
-    (root) => {
-      root.removeFromParent();
-      disposeTree(root, true);
-    },
+    (set) => loadWorld(loader, set as ArenaSet, renderer.capabilities.getMaxAnisotropy()),
+    releaseWorld,
   );
+  const beats = new BeatPlayer();
   const cast = arenaCast(scene, renderer, look.dress);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const targetPos = camera.position.clone();
@@ -133,7 +123,11 @@ export function startKopfnussArena(
     flakes.visible = view.kind === "fact" && !reduced.matches; // frozen confetti would only hang in the air
     if (!reduced.matches) clock.value = (now - started) / 1000;
     void cast.sync(view);
+    const moved = beats.next(view.beat);
     if (stage) {
+      // one move per question, in the world the question plays in; never for a viewer who asked for stillness
+      if (moved && !reduced.matches && stage.userData.set === view.set) playBeat(stage);
+      stage.userData.mixer.update(dt);
       for (const group of stage.userData.groups) group.visible = group.name.endsWith(`${PRETTY[view.kind]}_Stage`);
       const source = stage.getObjectByName(view.camera) as THREE.PerspectiveCamera | undefined;
       if (source) {
