@@ -12,6 +12,8 @@ export type IphoneStatus = {
   signed_in: boolean;
   /** A phone funstation has never installed on is on the cable: the lobby asks to set it up. */
   new_device: boolean;
+  /** One of the new ones is an iPad: the lobby offers it as Kritzelei's drawing board. */
+  new_ipad: boolean;
   guide: IphoneGuide | null;
   devices: IphoneDevice[];
   problem: string | null;
@@ -52,9 +54,12 @@ export function sanitize(raw: unknown): IphoneStatus | null {
   if (guide === undefined || !textOrNull(raw.problem) || !Array.isArray(raw.devices) || !raw.devices.every(deviceOk)) return null;
   // a service from before the lobby asked has no such field: no new phone
   if (raw.new_device !== undefined && typeof raw.new_device !== "boolean") return null;
+  if (raw.new_ipad !== undefined && typeof raw.new_ipad !== "boolean") return null;
   const devices = (raw.devices as IphoneDevice[]).map(({ name, days_left, plug_in }) => ({ name, days_left, plug_in }));
   const new_device = raw.new_device === true;
-  return { version: 1, at: raw.at, signed_in: raw.signed_in, new_device, guide, devices, problem: raw.problem as string | null };
+  const new_ipad = new_device && raw.new_ipad === true;
+  const problem = raw.problem as string | null;
+  return { version: 1, at: raw.at, signed_in: raw.signed_in, new_device, new_ipad, guide, devices, problem };
 }
 
 const bridge = (): Bridge | undefined => (globalThis as { window?: Window }).window?.SpieltischIphone;

@@ -49,6 +49,16 @@ class ServiceTest(ServiceCase):
         self.tick(svc)
         self.assertFalse(self.phone.sent[-1]["new_device"])
 
+    def test_new_ipad_is_announced_as_one(self):
+        svc = self.service()
+        self.phone.devices = [Seen("A", False)]
+        self.tick(svc)
+        self.assertFalse(self.phone.sent[-1]["new_ipad"])
+        self.phone.devices = [Seen("A", False), Seen("B", False)]
+        self.tick(svc)
+        self.assertTrue(self.phone.sent[-1]["new_ipad"])
+        self.assertEqual(self.phone.count("install") + self.phone.count("pair"), 0)
+
     def test_known_phone_is_not_announced(self):
         self.know_anna()
         svc = self.service()

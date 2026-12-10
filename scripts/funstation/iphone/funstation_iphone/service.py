@@ -22,6 +22,7 @@ class Service:
         self.known = store.load()
         self.plug = Plug()
         self.names: dict[str, str] = {}
+        self.ipads: dict[str, bool] = {}
         self.error: tuple[str, str] | None = None  # (udid, reason) of the last failed install
         self.signed_in = False
         self.auth_at: float | None = None
@@ -34,6 +35,7 @@ class Service:
         on = {s.udid for s in usb}
         self.plug.forget_gone(on)
         self.names = {u: n for u, n in self.names.items() if u in on}
+        self.ipads = {u: k for u, k in self.ipads.items() if u in on}
         if self.error and self.error[0] not in on:
             self.error = None
         # Spieltisch's heartbeat only decides something while a phone is on the cable; reading it
@@ -92,11 +94,16 @@ class Service:
     def _send(self, usb: list[Seen], beat: Heartbeat, installing: str | None) -> None:
         state = self._guide(usb, installing) if beat.guide_open else None
         # paired or not: the TV asks without a name, and only its OK opens the guide (the consent)
-        new_device = any(s.udid not in self.known for s in usb)
+        new = [s.udid for s in usb if s.udid not in self.known]
+        for udid in new:
+            if udid not in self.ipads:
+                self.ipads[udid] = self.phone.is_ipad(udid)
+        # an iPad becomes Kritzelei's drawing board by itself, so the TV offers it as one
+        new_ipad = any(self.ipads[u] for u in new)
         now = self.clock.now()
-        key = status_json(0, self.signed_in, state, self.known, new_device)
+        key = status_json(0, self.signed_in, state, self.known, bool(new), new_ipad)
         # the time stamp changes every poll, so only the rest decides whether anything changed
         if key == self.sent_key and now - self.sent_at < RESEND_S:
             return
-        self.phone.broadcast(status_json(int(now), self.signed_in, state, self.known, new_device))
+        self.phone.broadcast(status_json(int(now), self.signed_in, state, self.known, bool(new), new_ipad))
         self.sent_key, self.sent_at = key, now

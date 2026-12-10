@@ -37,6 +37,9 @@ class FakePhone:
     def name(self, udid):
         return {"A": "Annas iPhone", "B": "iPad (Malen)"}.get(udid, udid)
 
+    def is_ipad(self, udid):
+        return udid == "B"
+
     def devmode(self, udid):
         return self.devmode_on
 

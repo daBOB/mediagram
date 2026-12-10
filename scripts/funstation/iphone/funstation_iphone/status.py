@@ -49,8 +49,9 @@ def guide(first: Seen | None, name: str | None, plug: Plug, installing: str | No
 
 
 def status_json(now: int, signed_in: bool, guide_state: dict | None, known: dict[str, Known],
-                new_device: bool = False) -> str:
-    """`new_device`: a phone funstation has never installed on is on the cable; the TV lobby asks."""
+                new_device: bool = False, new_ipad: bool = False) -> str:
+    """`new_device`: a phone funstation has never installed on is on the cable; the TV lobby asks.
+    `new_ipad`: one of those is an iPad, which the TV offers as Kritzelei's drawing board."""
     devices = [
         {"name": k.name, "days_left": left, "plug_in": left <= PLUG_IN_DAYS}
         for k in sorted(known.values(), key=lambda k: k.name)
@@ -61,6 +62,7 @@ def status_json(now: int, signed_in: bool, guide_state: dict | None, known: dict
         "at": now,
         "signed_in": signed_in,
         "new_device": new_device,
+        "new_ipad": new_ipad,
         "guide": guide_state,
         "devices": devices,
         "problem": problem(signed_in, known, now),

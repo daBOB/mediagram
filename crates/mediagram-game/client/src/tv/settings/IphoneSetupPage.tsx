@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { deviceLine, setGuideOpen, useIphoneStatus, type Step } from "./iphone-setup";
 
 const STEPS = [
@@ -42,13 +42,21 @@ export function IphoneSetupPage({ onClose }: { onClose: () => void }) {
     };
   }, [onClose]);
 
+  // sticky: once installed the iPad is no longer new, but the guide's last steps still speak of it
+  const [ipad, setIpad] = useState(false);
+  useEffect(() => {
+    if (status?.new_ipad) setIpad(true);
+  }, [status?.new_ipad]);
+  const device = ipad ? "iPad" : "iPhone";
+
   const guide = status?.guide;
   const error = status && !status.signed_in ? SIGNED_OUT : guide?.error;
   return (
-    <div className="tv-set tv-iph" role="dialog" aria-label="iPhone-Controller">
-      <h2 className="tv-set-title">iPhone-Controller</h2>
+    <div className="tv-set tv-iph" role="dialog" aria-label={ipad ? "iPad als Zeichenbrett" : "iPhone-Controller"}>
+      <h2 className="tv-set-title">{ipad ? "iPad als Zeichenbrett" : "iPhone-Controller"}</h2>
       <ol className="tv-iph-steps">
-        {STEPS.map((text, i) => {
+        {STEPS.map((step, i) => {
+          const text = step.split("iPhone").join(device);
           const s = guide?.steps[i];
           return (
             <li key={i} className={`tv-iph-step is-${s ?? "todo"}`}>
