@@ -8,6 +8,7 @@ import { fraction, isSideways } from "../landscape";
 import { DoubleTap } from "./double-tap";
 import { Ice } from "./ice";
 import type { KeyFace } from "./ice-sheets";
+import { lifted } from "./lifted";
 import { paint } from "./paint";
 import { freed, type PowerState } from "./power-gate";
 import { firstCut, iceLayers, ropesFor, slimeBackMs, strength, type Rect } from "./power-rules";
@@ -139,15 +140,10 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
     spent.current.delete(e.pointerId);
     s.slime?.lift();
     if (last.current.size === 0) light.current = null;
-    const on = hit(s.rects, p);
-    // a tap on a key with ice left goes to the ice, and is never the first half of a double tap
-    if (on !== null && s.ice && s.ice.left(on) > 0 && taps.current.wasTap(e.pointerId, now)) {
-      // the hand feels each tap land, and the layer give way
-      buzz(s.ice.tap(on, now, p) === "break" ? "bump" : "hit");
-      return taps.current.forget(e.pointerId);
-    }
-    const button = taps.current.up(e.pointerId, now, on);
-    if (button !== null && latest.current.picked === null && freed(button, screen.tricks, s, now)) latest.current.onPick(button);
+    const did = lifted(taps.current, s.ice, e.pointerId, hit(s.rects, p), now, p);
+    // the hand feels each tap on ice land, and the layer give way
+    if (did === "crack" || did === "break") return buzz(did === "break" ? "bump" : "hit");
+    if (did !== null && latest.current.picked === null && freed(did, screen.tricks, s, now)) latest.current.onPick(did);
   };
 
   // Before the answers open the keys sit as on the TV, and the dark does not give their places away.

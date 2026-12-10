@@ -79,7 +79,7 @@ const kept = new Map<string, Sheet>();
 
 /** The ice over key `key` of size `rect`, `layers` thick; `outer` while its outermost, frosted layer is on. */
 export function sheetOf(key: number, rect: Rect, layers: number, outer: boolean, goo: boolean, face: KeyFace, dpr: number): Sheet {
-  const id = [key, layers, outer, goo, Math.round(rect.w), Math.round(rect.h), dpr, face.label, face.font].join("|");
+  const id = [key, layers, outer, goo, Math.round(rect.w), Math.round(rect.h), dpr, face.label, face.font, face.fill, face.ink].join("|");
   const have = kept.get(id);
   if (have) return have;
   if (kept.size > 40) kept.clear();

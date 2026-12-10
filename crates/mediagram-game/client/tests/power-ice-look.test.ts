@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { cracksFor, piecesFor } from "../src/phone/power/ice-cracks";
-import { iceLook } from "../src/phone/power/ice-sheets";
+import { iceLook, sheetOf } from "../src/phone/power/ice-sheets";
 import { coverAt } from "../src/phone/power/paint-slime";
 
 const rect = { x: 10, y: 20, w: 163, h: 162 };
@@ -49,4 +49,25 @@ test("slime lies where the mask is untouched and is gone where it is wiped", () 
   bytes[1 * 4 + 1] = 0;   // the cell whose middle is at (0.375, 0.375)
   expect(coverAt(bytes, 4, 4, 0.375, 0.375)).toBeCloseTo(0, 5);
   expect(coverAt(bytes, 4, 4, 0.5, 0.5)).toBeGreaterThan(0.5);
+});
+
+test("a key that lights up gets a new sheet of ice", () => {
+  // the sheet carries the key's own colours and answer, seen through the ice
+  const g = globalThis as Record<string, unknown>;
+  const had = g.document;
+  const brush = () =>
+    new Proxy({} as Record<string | symbol, unknown>, {
+      get: (t, k) => (k in t ? t[k] : () => (String(k).startsWith("create") ? { addColorStop() {} } : undefined)),
+      set: (t, k, v) => ((t[k] = v), true),
+    });
+  g.document = { createElement: () => ({ width: 0, height: 0, getContext: brush }) };
+  try {
+    const face = { label: "Gelb", font: "800 23px Bricolage" };
+    const unlit = sheetOf(0, rect, 1, true, false, { ...face, fill: "rgba(23, 27, 46, 0.85)", ink: "rgb(44, 107, 237)" }, 2);
+    const lit = sheetOf(0, rect, 1, true, false, { ...face, fill: "rgb(246, 199, 49)", ink: "rgb(27, 36, 64)" }, 2);
+    expect(lit).not.toBe(unlit);
+    expect(sheetOf(0, rect, 1, true, false, { ...face, fill: "rgb(246, 199, 49)", ink: "rgb(27, 36, 64)" }, 2)).toBe(lit);
+  } finally {
+    g.document = had;
+  }
 });
