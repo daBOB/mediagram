@@ -53,7 +53,11 @@ impl Watch {
 
     /// Looks at the table once; `Some` when the show is over, one way or another.
     pub(super) fn observe(&mut self, table: &Table, now: ServerTime) -> Option<End> {
-        let tv = table.tv()?;
+        // Stuck is checked before anything else, so a show that never starts or drops out of Kopfnuss ends too.
+        let still = now - self.last_change >= STILL_MS || now >= LONGEST_MS;
+        let Some(tv) = table.tv() else {
+            return still.then(|| End::Stuck { step: "no TV".into(), scene: String::new() });
+        };
         let phones: Vec<Option<PhoneScreen>> = (0..table.phones.len()).map(|s| table.phone(s).map(|v| v.screen)).collect();
         for (seat, screen) in phones.iter().enumerate() {
             if table.phones[seat].here && screen.is_none() {
@@ -74,13 +78,15 @@ impl Watch {
             }
             return Some(End::Ceremony);
         }
-        let TvScene::Kopfnuss { scene } = &tv.scene else { return None };
+        let TvScene::Kopfnuss { scene } = &tv.scene else {
+            let scene: String = format!("{:?}", tv.scene).chars().take(400).collect();
+            return still.then(|| End::Stuck { step: self.part.clone().unwrap_or_else(|| "lobby".into()), scene });
+        };
         if self.part.as_deref() != Some(scene.part.as_str()) {
             self.close_step(&tv, now);
             (self.part, self.part_since, self.part_points) = (Some(scene.part.clone()), now, total(&tv));
         }
         self.stage(&tv, &scene.stage);
-        let still = now - self.last_change >= STILL_MS || now >= LONGEST_MS;
         still.then(|| End::Stuck { step: scene.part.clone(), scene: format!("{:?}", scene.stage).chars().take(400).collect() })
     }
 

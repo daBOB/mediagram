@@ -11,6 +11,7 @@ mod screens;
 mod seats;
 mod show;
 mod table;
+mod tv_read;
 mod watch;
 
 pub use bot::BotKind;

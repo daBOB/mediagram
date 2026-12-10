@@ -111,11 +111,21 @@ impl Bot {
 
     /// A random tap of a Chaos player, whatever its screen shows; never a lobby or settings action.
     pub(crate) fn chaos(&mut self) -> Action {
+        // Also what no phone would send: nothing, past the keypad's end, a key that is not there.
         match self.rng.random_range(0..4) {
-            0 => Action::Choose { index: self.rng.random_range(0..6), at: 0.0 },
-            1 => Action::GuessPrice { cents: self.rng.random_range(1..100_000) },
-            2 => Action::Estimate { hundredths: self.rng.random_range(1..1_000_000) },
-            _ => Action::SetTap { step: self.rng.random_range(0..8), pick: self.rng.random_range(0..8) },
+            0 => Action::Choose { index: self.rng.random_range(0..=40), at: 0.0 },
+            1 => Action::GuessPrice { cents: self.edge(crate::MAX_CENTS) },
+            2 => Action::Estimate { hundredths: self.edge(crate::kopfnuss_hill_material::ESTIMATE_MAX) },
+            _ => Action::SetTap { step: self.rng.random_range(0..=10), pick: self.rng.random_range(0..=10) },
+        }
+    }
+
+    /// A number for a keypad that takes 1 to `max`: nothing, one past the end, or anything up to twice it.
+    fn edge(&mut self, max: u32) -> u32 {
+        match self.rng.random_range(0..3) {
+            0 => 0,
+            1 => max + 1,
+            _ => self.rng.random_range(1..=2 * max),
         }
     }
 

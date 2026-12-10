@@ -75,7 +75,7 @@ fn keeps(step: usize) -> f64 {
 #[test]
 fn a_bot_keeps_a_third_then_two_thirds() {
     assert!((0.28..0.39).contains(&keeps(3)), "{}", keeps(3));
-    assert!((0.61..0.72).contains(&keeps(11)), "{}", keeps(11));
+    assert!((0.61..0.72).contains(&keeps(5)), "Stammpublikum's votes are the show's last: {}", keeps(5));
 }
 
 #[test]
@@ -132,4 +132,29 @@ fn a_buzzer_bot_judges_itself_as_it_knew() {
         }
     }
     assert!((120..180).contains(&buzzes), "a sharp bot knows three in four: {buzzes}");
+}
+
+#[test]
+fn an_order_bot_taps_only_free_slots() {
+    use crate::protocol::TapSetPhone;
+    let mut bot = Bot::new(BotKind::Sharp, 9);
+    for n in 0..200u32 {
+        let at = f64::from(n) * 100_000.0;
+        let taken = vec![Some(0), None, Some(1), None, None];
+        let phone = TapSetPhone::Order { title: "Der Reihe nach".into(), task: "Was war zuerst?".into(), opens_at: at, closes_at: at + 45_000.0, step: 2, of: 5, items: vec![String::new(); 5], taken };
+        let taps = bot.decide(&view(PhoneScreen::TapSet { phone }), Some(SimAnswer::Tap { step: 2, pick: 0 }), &public(&[], &[], 4), at);
+        if let Some((_, Action::SetTap { pick, .. })) = taps.first() {
+            assert!(![0, 2].contains(pick), "slot {pick} is taken");
+        }
+    }
+}
+
+#[test]
+fn chaos_also_sends_what_no_phone_would() {
+    let mut bot = Bot::new(BotKind::Chaos, 10);
+    let actions: Vec<Action> = (0..2_000).map(|_| bot.chaos()).collect();
+    assert!(actions.iter().any(|a| matches!(a, Action::GuessPrice { cents: 0 })), "a price of nothing");
+    assert!(actions.iter().any(|a| matches!(a, Action::GuessPrice { cents } if *cents > crate::MAX_CENTS)), "a price past the keypad");
+    assert!(actions.iter().any(|a| matches!(a, Action::Estimate { hundredths } if *hundredths > 10_000_000)), "an estimate past the keypad");
+    assert!(actions.iter().any(|a| matches!(a, Action::Choose { index, .. } if *index > 10)), "a key that is not there");
 }

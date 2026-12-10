@@ -16,9 +16,10 @@ pub(crate) fn percentile(sorted: &[f64], p: f64) -> f64 {
     sorted[rank.min(sorted.len()) - 1]
 }
 
-fn spread(mut values: Vec<f64>) -> String {
+fn spread(mut values: Vec<f64>, decimals: usize) -> String {
     values.sort_by(f64::total_cmp);
-    format!("median {:.0}, 90th percentile {:.0}, longest {:.0}", percentile(&values, 0.5), percentile(&values, 0.9), values.last().copied().unwrap_or(0.0))
+    let (median, p90, most) = (percentile(&values, 0.5), percentile(&values, 0.9), values.last().copied().unwrap_or(0.0));
+    format!("median {median:.decimals$}, 90th percentile {p90:.decimals$}, longest {most:.decimals$}")
 }
 
 fn mean(values: impl Iterator<Item = f64>) -> f64 {
@@ -68,7 +69,7 @@ fn group(out: &mut String, players: usize, mix: Mix, shows: &[&ShowRecord]) {
         let fell = reasons.len();
         reasons.sort_unstable();
         reasons.dedup();
-        let _ = writeln!(out, "  {title:<18} {} min; fell out {fell}× {reasons:?}", spread(played));
+        let _ = writeln!(out, "  {title:<18} {} min; fell out {fell}× {reasons:?}", spread(played, 1));
     }
     let mut by_kind: BTreeMap<&str, f64> = BTreeMap::new();
     for s in finished.iter().flat_map(|r| &r.steps) {
@@ -78,7 +79,13 @@ fn group(out: &mut String, players: usize, mix: Mix, shows: &[&ShowRecord]) {
     let shares: Vec<String> = by_kind.iter().map(|(k, v)| format!("{k} {:.0} %", 100.0 * v / all)).collect();
     let _ = writeln!(out, "points: {}", shares.join(", "));
     let gap = finished.iter().filter_map(|r| Some(f64::from(r.before_hill.first()? - r.before_hill.last()?)));
-    let _ = writeln!(out, "gap first to last before Gipfelsturm: {}", spread(gap.collect()));
+    let _ = writeln!(out, "gap first to last before Gipfelsturm: {}", spread(gap.collect(), 0));
+    let ends = |pick: fn(&[i32]) -> Option<&i32>| {
+        let mut v: Vec<f64> = finished.iter().filter_map(|r| pick(&r.totals).map(|&t| f64::from(t))).collect();
+        v.sort_by(f64::total_cmp);
+        percentile(&v, 0.5)
+    };
+    let _ = writeln!(out, "totals at the end: first median {:.0}, last median {:.0}", ends(|t| t.first()), ends(|t| t.last()));
     hill(out, &finished);
     for r in shows.iter().filter(|r| r.end != End::Ceremony || !r.broken.is_empty()) {
         let _ = writeln!(out, "  ! seed {} ({players} players, {mix:?}): {:?} {:?}", r.seed, r.end, r.broken);
@@ -87,7 +94,7 @@ fn group(out: &mut String, players: usize, mix: Mix, shows: &[&ShowRecord]) {
 
 fn hill(out: &mut String, finished: &[&&ShowRecord]) {
     let hills: Vec<_> = finished.iter().filter_map(|r| r.hill.as_ref()).collect();
-    let _ = writeln!(out, "Gipfelsturm rounds: {}", spread(hills.iter().map(|h| f64::from(h.rounds)).collect()));
+    let _ = writeln!(out, "Gipfelsturm rounds: {}", spread(hills.iter().map(|h| f64::from(h.rounds)).collect(), 0));
     let per = |f: fn(&super::record::HillRecord) -> u32| mean(hills.iter().map(|h| f64::from(f(h))));
     let _ = writeln!(
         out,

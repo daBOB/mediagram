@@ -29,3 +29,10 @@ fn the_median_and_percentile_of_one_show_are_that_show() {
     assert_eq!((percentile(&[55.0], 0.5), percentile(&[55.0], 0.9)), (55.0, 55.0));
     assert_eq!((percentile(&[30.0, 40.0, 90.0], 0.5), percentile(&[30.0, 40.0, 90.0], 0.9)), (40.0, 90.0));
 }
+
+#[test]
+fn the_report_gives_the_totals_at_the_end_and_steps_to_a_tenth() {
+    let text = report(&[show(1, 30.0, End::Ceremony)]);
+    assert!(text.contains("totals at the end: first median 6000, last median 3000"), "{text}");
+    assert!(text.contains("Qual der Wahl      median 15.0"), "{text}");
+}

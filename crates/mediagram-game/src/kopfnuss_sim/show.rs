@@ -8,13 +8,13 @@ use rand::{Rng, SeedableRng};
 
 use super::board_bot::BoardBot;
 use super::bot::{BotKind, Public};
+use super::tv_read::{StepCounter, public};
 use super::record::{Mix, ShowRecord, End};
 use super::screens::screen_key;
 use super::seats::{Pending, SimPlayer, seat_players};
 use super::table::{Material, TICK_MS, Table};
 use super::watch::Watch;
-use crate::kopfnuss_show::SHOW;
-use crate::protocol::{Action, BoardAct, GameSpeed, KopfnussStage, PhoneScreen, ServerTime, TvScene, TvView};
+use crate::protocol::{Action, BoardAct, GameSpeed, PhoneScreen, ServerTime, TvScene};
 
 #[derive(Clone)]
 pub struct ShowSetup {
@@ -58,6 +58,7 @@ fn run(setup: &ShowSetup) -> ShowRecord {
     let mut board_bot = board.then(|| BoardBot::new(rng.random()));
     let mut board_act: Option<(ServerTime, BoardAct)> = None;
     let (mut watch, mut record, mut kept, mut next_watch) = (Watch::default(), ShowRecord::empty(setup.seed, setup.players, setup.mix), 0, 0.0);
+    let mut counter = StepCounter::default();
     let end = loop {
         table.step(TICK_MS);
         let now = table.now;
@@ -72,7 +73,15 @@ fn run(setup: &ShowSetup) -> ShowRecord {
             }
         }
         let Some(tv) = table.tv() else { continue };
-        let public = public(&tv, &players);
+        let part = match &tv.scene {
+            TvScene::Kopfnuss { scene } => scene.part.clone(),
+            _ => String::new(),
+        };
+        let (before, step) = (counter.step, counter.at(&part));
+        if setup.log && before != Some(step) && !part.is_empty() && part != "Übungsrunde" {
+            record.log.push(format!("{:>8.1}s step {part}", now / 1000.0));
+        }
+        let public = public(&tv, &players, step);
         for p in &mut players {
             play(p, &mut table, &public, setup.log.then_some(&mut record.log), &mut kept);
         }
@@ -80,6 +89,9 @@ fn run(setup: &ShowSetup) -> ShowRecord {
             board_act = bot.decide(&screen, now).or(board_act);
         }
         if let Some((_, act)) = board_act.take_if(|(at, _)| *at <= now) {
+            if setup.log {
+                record.log.push(format!("{:>8.1}s board {act:?}", now / 1000.0));
+            }
             table.board_act(act);
         }
     };
@@ -92,26 +104,8 @@ fn run(setup: &ShowSetup) -> ShowRecord {
     ShowRecord { end, minutes: table.now / 60_000.0, steps: watch.steps, totals, before_hill, hill, broken: watch.broken, ..record }
 }
 
-/// What the whole table can see on the TV, and how good each player is.
-fn public(tv: &TvView, players: &[SimPlayer]) -> Public {
-    let name_of = |id| tv.players.iter().find(|p| p.id == id).map(|p| p.name.clone());
-    let (steps, show_step) = match &tv.scene {
-        TvScene::Kopfnuss { scene } => {
-            let steps = match &scene.stage {
-                KopfnussStage::Hill { climbers, .. } => climbers.iter().filter_map(|c| Some((name_of(c.player)?, c.step))).collect(),
-                _ => Vec::new(),
-            };
-            (steps, SHOW.iter().position(|s| s.title == scene.part).unwrap_or(0))
-        }
-        _ => (Vec::new(), 0),
-    };
-    let scores = tv.players.iter().map(|p| (p.name.clone(), p.score)).collect();
-    let rates = players.iter().map(|p| (p.name.to_string(), p.bot.kind.rate())).collect();
-    Public { scores, steps, rates, show_step }
-}
-
 /// One player's tick: arriving, leaving, napping, then reading its phone and sending what is due.
-fn play(p: &mut SimPlayer, table: &mut Table, public: &Public, log: Option<&mut Vec<String>>, kept: &mut u32) {
+fn play(p: &mut SimPlayer, table: &mut Table, public: &Public, mut log: Option<&mut Vec<String>>, kept: &mut u32) {
     let now = table.now;
     let Some(seat) = p.seat else {
         if p.joins_at_step.is_some_and(|step| public.show_step >= step) {
@@ -149,12 +143,14 @@ fn play(p: &mut SimPlayer, table: &mut Table, public: &Public, log: Option<&mut 
     let Some(view) = table.phone(seat) else { return };
     let key = screen_key(&view.screen);
     if key != p.screen {
+        if let (Some(log), Some(seen)) = (log.as_deref_mut(), &key) {
+            log.push(format!("{:>8.1}s {} ({:?}) sees {seen}", now / 1000.0, p.name, p.bot.kind));
+        }
         p.screen = key;
         p.screen_changed();
         let taps = p.bot.decide(&view, table.answer(seat), public, now);
         p.pending.extend(taps.into_iter().enumerate().map(|(i, (at, action))| Pending { at, action, sticky: i > 0 }));
     }
-    let mut log = log;
     for action in p.due(now) {
         // A phone stamps a tap with when it was made.
         let action = match action {

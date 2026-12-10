@@ -7,8 +7,9 @@ use rand::rngs::StdRng;
 use super::bot::Public;
 use crate::protocol::ChoiceOption;
 
-/// From this show step on (Spruchreif and after), a bot keeps two in three.
-const LATE_STEP: usize = 10;
+/// From this show step on, a bot keeps two in three: the votes come at steps 0, 3 and 5, and Stammpublikum's
+/// (step 5) are the show's last before Gipfelsturm.
+const LATE_STEP: usize = 5;
 
 /// A key's player's standing in `of`, lowest when unknown.
 fn standing<T: Copy + Ord + Default>(of: &[(String, T)], name: &str) -> T {

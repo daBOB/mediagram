@@ -79,14 +79,20 @@ pub(super) fn read(bot: &mut Bot, view: &PhoneView, answer: Option<SimAnswer>, p
             Some((keypad.opens_at, Action::Estimate { hundredths }))
         }
         PhoneScreen::TapSet { phone } => {
-            let (opens_at, step, picks) = match phone {
-                TapSetPhone::Topics { opens_at, step, .. } => (*opens_at, *step, 2),
-                TapSetPhone::Order { opens_at, step, of, .. } => (*opens_at, *step, *of),
+            // A slot already tapped cannot be tapped again: the game refuses it.
+            let (opens_at, step, free): (_, _, Vec<u8>) = match phone {
+                TapSetPhone::Topics { opens_at, step, .. } => (*opens_at, *step, vec![0, 1]),
+                TapSetPhone::Order { opens_at, step, taken, .. } => {
+                    (*opens_at, *step, taken.iter().enumerate().filter(|(_, t)| t.is_none()).map(|(i, _)| i as u8).collect())
+                }
                 TapSetPhone::Wait { .. } => return None,
             };
+            if free.is_empty() {
+                return None;
+            }
             let pick = match answer {
-                Some(SimAnswer::Tap { step: s, pick }) if s == step && bot.knows() => pick,
-                _ => bot.rng.random_range(0..picks.max(1)),
+                Some(SimAnswer::Tap { step: s, pick }) if s == step && free.contains(&pick) && bot.knows() => pick,
+                _ => free[bot.rng.random_range(0..free.len())],
             };
             Some((opens_at, Action::SetTap { step, pick }))
         }

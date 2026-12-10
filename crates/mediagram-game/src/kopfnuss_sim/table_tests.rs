@@ -36,3 +36,13 @@ fn a_phone_that_comes_back_keeps_its_one_seat() {
     t.leave(ana);
     assert!((0..t.phones.len()).all(|s| !t.phones[s].here || t.phone(s).is_some()), "every phone still here has a screen");
 }
+
+#[test]
+fn a_show_that_never_starts_is_stuck_not_endless() {
+    let mut t = Table::new(&Material::bundled(), 1, false);
+    t.join("Ana");
+    let mut watch = super::super::watch::Watch::default();
+    assert_eq!(watch.observe(&t, 0.0), None);
+    let end = watch.observe(&t, 6.0 * 3_600_000.0);
+    assert!(matches!(end, Some(crate::kopfnuss_sim::End::Stuck { .. })), "{end:?}");
+}
