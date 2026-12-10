@@ -274,3 +274,12 @@ ropes and then still showed the goo pouring in, and drew the ice creeping in, so
 Rule: when the user corrects one of several things of the same kind, check every sibling against the
 correction at once, the ones already shown and the ones still to draw, and say which ones changed. Before
 inventing how something arrives, read what the game does today.
+
+## 2026-12-10 — A number worked out from the user's words is said back as a number
+
+Eiszeit: the user wrote "tap 8 times each layer" and "1 time reeze has 2 layer". I multiplied that to 16 taps
+a button, drew it, and named the 16 only two answers later, where the user stopped me: "you havent count
+correctly. why 16 times the ice layer ?". Rule: when I work out a figure the user never said (a product, a
+total, a length of time), I say that figure back in the same reply, in one line, before anything is drawn
+from it. And when the user waves a question dialog away and answers in their own words, I go on with the
+reading that fits all their words and say plainly which reading it is, instead of asking again.
