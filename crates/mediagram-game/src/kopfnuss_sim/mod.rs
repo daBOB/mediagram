@@ -5,6 +5,7 @@ mod board_bot;
 mod bot;
 mod power;
 mod record;
+mod report;
 mod screens;
 mod seats;
 mod show;
@@ -13,5 +14,6 @@ mod watch;
 
 pub use bot::BotKind;
 pub use record::{End, HillRecord, Mix, ShowRecord, StepRecord};
+pub use report::report;
 pub use show::{ShowSetup, play_show};
 pub use table::Material;

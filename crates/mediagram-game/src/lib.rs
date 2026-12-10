@@ -30,6 +30,7 @@ mod kopfnuss_show_views;
 mod kopfnuss_guest;
 mod kopfnuss_hill;
 pub mod kopfnuss_sim;
+pub mod material_files;
 mod kopfnuss_hill_config;
 mod kopfnuss_hill_material;
 mod kopfnuss_hill_rules;

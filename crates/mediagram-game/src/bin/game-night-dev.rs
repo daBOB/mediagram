@@ -5,38 +5,13 @@
 //! loads Preisfrage's articles and photos from a folder that
 //! `bun run fetch --dry-run <dir>` (tools/preisfrage-articles) wrote.
 
-use std::path::PathBuf;
-use std::sync::Arc;
-
-use mediagram_game::{ArticleList, GameTitle, ImageKind, ImageLookup, start_game_night};
+use mediagram_game::material_files::{load_articles, load_titles};
+use mediagram_game::{ArticleList, start_game_night};
 use qrcode::QrCode;
 use qrcode::render::unicode;
 
 fn env_or<T: std::str::FromStr>(key: &str, default: T) -> T {
     std::env::var(key).ok().and_then(|v| v.parse().ok()).unwrap_or(default)
-}
-
-const WORKSPACE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../..");
-
-fn load_titles(path: &str) -> std::io::Result<Vec<GameTitle>> {
-    let mut titles: Vec<GameTitle> = serde_json::from_str(&std::fs::read_to_string(path)?)?;
-    for t in &mut titles {
-        for image in [&mut t.poster, &mut t.still].into_iter().flatten() {
-            *image = std::path::Path::new(WORKSPACE).join(&*image);
-        }
-    }
-    Ok(titles)
-}
-
-/// The list in `dir` and a lookup that answers each photo from beside it.
-fn load_articles(dir: &str) -> std::io::Result<(ArticleList, ImageLookup)> {
-    let list = ArticleList::from_json(&std::fs::read_to_string(PathBuf::from(dir).join("articles.json"))?)?;
-    let dir = PathBuf::from(dir);
-    let lookup: ImageLookup = Arc::new(move |asin, kind| {
-        let photo = dir.join(format!("photos-{asin}.jpg"));
-        Box::pin(async move { (kind == ImageKind::Article && photo.is_file()).then_some(photo) })
-    });
-    Ok((list, lookup))
 }
 
 #[tokio::main]
