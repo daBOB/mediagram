@@ -53,6 +53,10 @@ def add(M):
         chamberFloor=lacquer("ChamberFloor", "#0a242a", .1, 1.0),
         chamberWall=sky("ChamberWall", ((0, "#0d3a42"), (.45, "#12525b"), (1, "#061a1f")), low=0.0, high=17.0),
         glass=glass("Glass", "#d9f7f0"), paperCard=glow_card("PaperCard", "#fff6e2", .5),
+        # the studio arena of the guest rounds
+        studioFloor=lacquer("StudioFloor", "#6c6c78", .35, .4), footlight=neon("Footlight", "#ffe9c4", 10),
+        ringRed=neon("RingRed", "#ff5a36", 7), ringAmber=neon("RingAmber", "#ffb030", 7), ringSafe=neon("RingSafe", "#ff2a10", 7),
+        printGlow=glow_card("PrintGlow", "#fff4e0", 1.6),
         # Evening
         marqueeBoard=glow_card("MarqueeBoard", "#fff1c9", .62), marqueeBulb=neon("MarqueeBulb", "#ffcf7a", 6),
         # Desk

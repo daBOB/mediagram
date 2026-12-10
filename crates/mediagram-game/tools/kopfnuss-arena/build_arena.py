@@ -47,6 +47,7 @@ import kn_set_orchard
 import kn_set_pyramid
 import kn_set_quiz
 import kn_set_winner
+import kn_studio
 
 SETS = {"Doors": kn_set_doors, "Quiz": kn_set_quiz, "Pyramid": kn_set_pyramid, "Winner": kn_set_winner,
         "Evening": kn_set_evening, "Desk": kn_set_desk, "Chamber": kn_set_chamber, "Orchard": kn_set_orchard,
@@ -66,11 +67,11 @@ STAGES = {
     "Chamber": ("Chamber", (0, -25.5, 8.2), (0, 0, 4.4), 43),
     "Orchard": ("Orchard", (0, -21, 6.5), (0, 2, 3.0), 38),
     "Billboard": ("Billboard", (0, -21, 6.2), (-.5, 1.5, 3.4), 40),
-    "Border": ("Border", (0, -20, 5.8), (0, 3, 2.4), 40),
+    "Border": ("Border", (0, -21, 6.5), (0, 1.5, 3.2), 40),
     "Council": ("Council", (0, -22, 9), (0, 1.5, 3.0), 40),
-    "Depot": ("Depot", (0, -21, 7.5), (0, 1.5, 2.4), 40),
+    "Depot": ("Depot", (0, -21, 6.5), (0, 1.5, 3.2), 40),
     "Mirrors": ("Mirrors", (0, -21, 6.5), (0, 2, 2.9), 40),
-    "Darkroom": ("Darkroom", (0, -20, 6.5), (0, 2, 2.4), 40),
+    "Darkroom": ("Darkroom", (0, -21, 6.5), (0, 1.5, 3.2), 40),
 }
 
 
@@ -125,7 +126,7 @@ def _render_settings(scene):
 def build():
     """Build the four set scenes with materials, lights, world and stage cameras, and the host. Always all of
     them: the material library is rebuilt each time, and a set left out would keep slots pointing at nothing."""
-    for module in (kn_common, kn_materials, kn_library_worlds, kn_library, kn_lighting, kn_dressing, kn_pipes, kn_host,
+    for module in (kn_common, kn_materials, kn_library_worlds, kn_library, kn_lighting, kn_dressing, kn_pipes, kn_studio, kn_host,
                    kn_bake, kn_export, kn_preview, *SETS.values()):
         importlib.reload(module)
     M = kn_library.build()

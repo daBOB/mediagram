@@ -223,3 +223,13 @@ stair-step borders from growing each land along its links).
 Rule: a map is done when it passes the checks and also looks like a map. Before showing one, judge the territory
 shapes on their own, as a player would: compact, no slivers or arms, borders that wind but do not zigzag. Measure
 it too (roundness, elongation, smallest and largest area), and compare with the original's board side by side.
+
+## 2026-12-10 — A round's theme is a set piece in the studio, not a place to go
+
+Kopfnuss worlds: I turned each guest round's theme into a literal location (a glasshouse, a road at dusk, a depot
+hall, a darkroom) built from plain boxes, and showed eleven of them at once. The user: "the stages are mostly ugly
+as hell. we are in a TV studio arena. for example the hot seat stage is awesome."
+Rule: before designing a new look, open what the user has already called good and write down what it is made of
+(the Hot Seat stage: a dark floor that takes light, one big prop on a plate with a glowing ring, one hard spot,
+footlights, the dark beyond); build the new thing in that language. For a show, a theme is staged in the studio.
+And when a batch of looks rests on one style choice nobody has seen yet, show one or two before building the batch.
