@@ -12,7 +12,7 @@ export const HOST_POS: Record<ArenaKind, readonly [number, number, number] | nul
   resolve: [-10.5, 3.6, -2.8],
   question: [0, 3.6, -2.3],
   reveal: [0, 3.6, -2.3],
-  climb: [-9.5, 9, 1],
+  climb: [9.5, 9, 1], // right of the hill: its puzzle card stands on the left
   fact: [5.4, 3.6, -0.9],
   guest: null,
 };

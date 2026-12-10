@@ -82,6 +82,14 @@ export function rowPlace(index: number, count: number, places: number): number {
   return (index * (places - 1)) / (count - 1);
 }
 
+/** How many cubes to the side of the step's own place the `peer`-th climber on hill step `step` stands: the first
+ *  on it, then right, left, right again. A step has 21 minus its number cubes, so high up they close ranks, and on
+ *  the summit's single cube they stand as one rather than beside the hill. */
+export function hillPlace(peer: number, step: number): number {
+  const reach = Math.max(0, Math.floor((20 - step) / 2));
+  return Math.min(reach, (peer + 1) >> 1) * (peer % 2 ? 1 : -1) || 0;
+}
+
 export function arenaView(scene: KopfnussScene, players: PlayerInfo[]): ArenaView {
   const stage = scene.stage;
   // under a bumper the arena already stands where the coming step begins, so the film's last frame cuts into it

@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
-import { arenaView, rowPlace, spotOf, worldOfPart } from "../src/tv/kopfnuss/arena-view";
+import { readFileSync } from "node:fs";
+import { arenaView, hillPlace, rowPlace, spotOf, worldOfPart } from "../src/tv/kopfnuss/arena-view";
 import type { KopfnussScene } from "../src/protocol/KopfnussScene";
 import type { PlayerInfo } from "../src/protocol/PlayerInfo";
 
@@ -97,4 +98,20 @@ test("a small group stands in the middle of the row, each on a place", () => {
   expect([0, 1, 2].map((i) => rowPlace(i, 3, 8))).toEqual([2, 3, 4]); // an odd gap: half a step left, never between two places
   expect([0, 1].map((i) => rowPlace(i, 2, 6))).toEqual([2, 3]);
   expect(rowPlace(0, 1, 6)).toBe(2);
+});
+
+test("every step the show can name has a world: a renamed step must not fall back to the door hall unseen", () => {
+  const show = readFileSync(new URL("../../src/kopfnuss_show.rs", import.meta.url), "utf8");
+  const titles = [...show.matchAll(/(?:guest\(|title: )"([^"]+)"/g)].map((m) => m[1]);
+  expect(new Set(titles).size).toBe(13);
+  for (const title of titles) {
+    const world = worldOfPart(title, "guest");
+    expect([title, world === "Doors" ? title === "Qual der Wahl" : world !== null]).toEqual([title, true]);
+  }
+});
+
+test("climbers who share a step stand on its cubes, never beside the hill", () => {
+  expect([0, 1, 2].map((peer) => hillPlace(peer, 3))).toEqual([0, 1, -1]); // step 3 has 18 cubes: room for all
+  expect([0, 1, 2].map((peer) => hillPlace(peer, 20))).toEqual([0, 0, 0]); // the summit is one cube
+  expect([0, 1, 2, 3].map((peer) => hillPlace(peer, 18))).toEqual([0, 1, -1, 1]); // three cubes: one each side at most
 });

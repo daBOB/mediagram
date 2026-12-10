@@ -6,7 +6,7 @@ import { avatarFigureUrl } from "../../ui/Token";
 import { Performer, flatFigure, loadAvatar, loadFigure } from "../ceremony/ceremony-avatar";
 import type { StudioLook } from "../ceremony/ceremony-studio-look";
 import { blobShadow, shadowTexture } from "./arena-fx";
-import { rowPlace, spotOf, type ArenaSet, type ArenaView } from "./arena-view";
+import { hillPlace, rowPlace, spotOf, type ArenaSet, type ArenaView } from "./arena-view";
 
 type CastMember = { holder: THREE.Group; performer: Performer | null; avatar: string | null };
 
@@ -116,8 +116,7 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
         ? stage.getObjectByName(spotOf(set, index, p.step))?.getWorldPosition(new THREE.Vector3())
         : row[Math.floor(at)]?.clone().lerp(row[Math.ceil(at)] ?? row[Math.floor(at)], at % 1);
       if (!pos) continue; // a world still without its places leaves the player where they stood
-      const peer = (steps.get(p.step) ?? [id]).indexOf(id);
-      pos.x += ((peer + 1) >> 1) * (peer % 2 ? 1 : -1) * 1.2;
+      pos.x += hillPlace((steps.get(p.step) ?? [id]).indexOf(id), p.step) * 1.2;
       member.holder.position.copy(pos);
       member.holder.rotation.y = Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z);
       member.performer?.update(dt, seconds);

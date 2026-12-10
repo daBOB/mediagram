@@ -51,25 +51,6 @@
   font-size: 3vh;
 }
 
-/* who is done: a row under the players' feet, where the stage floor is empty */
-.kn-show.is-3d + .kn-guest .tts-players {
-  position: fixed;
-  right: 0;
-  bottom: 1.2vh;
-  left: 0;
-  margin: 0;
-  gap: 0 2vw;
-}
-
-.kn-show.is-3d + .kn-guest .tts-players li {
-  grid-auto-flow: column;
-  align-items: center;
-  padding: 0.5vh 1.2vw 0.5vh 0.5vh;
-  border-radius: 999px;
-  background: var(--kn-card);
-  font-size: 2.3vh;
-}
-
 /* ------------------------------------------------------------ Eulenspiegel, Im Bilde, Preisfrage: a board and a side */
 
 .kn-show.is-3d + .kn-guest .br-picture,
@@ -95,6 +76,15 @@
 .kn-show.is-3d + .kn-guest .br-side {
   top: 15.7vh;
   gap: 1.6vh;
+}
+
+/* the solution's card is a little smaller, so a long question with its solution still ends above the players */
+.kn-show.is-3d + .kn-guest .br-solution {
+  padding: 1.4vh 1.4vw;
+}
+
+.kn-show.is-3d + .kn-guest .br-answer {
+  font-size: 4.4vh;
 }
 
 .kn-show.is-3d + .kn-guest .pf-side {
@@ -123,26 +113,6 @@
   background: var(--kn-card);
   font-size: 2.4vh;
   justify-content: center;
+  width: max-content; /* or it shrinks to half the screen, measured from its left: 50% */
   transform: translateX(-50%);
 }
-
-/* eight seats in two rows of four inside the side card: smaller heads, closer together */
-.kn-show.is-3d + .kn-guest .br-seats,
-.kn-show.is-3d + .kn-guest .pf-players {
-  gap: 1.4vh 0.6vw;
-  margin-top: 2.4vh;
-}
-
-.kn-show.is-3d + .kn-guest .br-seats li,
-.kn-show.is-3d + .kn-guest .pf-players li {
-  min-width: 0;
-  width: calc(25% - 0.6vw);
-  font-size: 2vh;
-}
-
-.kn-show.is-3d + .kn-guest .br-seats .token,
-.kn-show.is-3d + .kn-guest .pf-players .token {
-  width: 7vh;
-  height: 7vh;
-}
-

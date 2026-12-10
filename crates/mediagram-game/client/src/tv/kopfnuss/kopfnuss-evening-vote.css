@@ -1,0 +1,24 @@
+/* Stammpublikum votes in the evening hall. The house lights are down there, so what the day hall writes in dark
+   ink on its pale wall is cream with a dark edge here. The category names move onto the four lit boards over the
+   doors (the evening camera sees the hall a little closer than the day camera, so the boards stand further in),
+   a size smaller so a long name stays on its board, with a pale glow for the letters that do not. */
+.kn-category-show.is-3d[data-set="Evening"] .tv-quiz-head,
+.kn-category-show.is-3d[data-set="Evening"] .tv-cat,
+.kn-category-show.is-3d[data-set="Evening"] .tv-round,
+.kn-category-show.is-3d[data-set="Evening"] .tv-seat,
+.kn-category-show.is-3d[data-set="Evening"] .tv-seat-name,
+.kn-category-show.is-3d[data-set="Evening"] .tv-seat-score {
+  color: #fff8f0;
+  text-shadow: 0 2px 5px #03030d;
+}
+
+/* measured from the TV page's own margin: the boards' middles lie at 26, 42, 59 and 75 % of the screen */
+.kn-category-show.is-3d[data-set="Evening"] .tv-answers {
+  right: 13.6vw;
+  left: 14.7vw;
+}
+
+.kn-category-show.is-3d[data-set="Evening"] .tv-answer {
+  font-size: clamp(0.9rem, 1.3vw, 1.6rem);
+  text-shadow: 0 0 0.25em #fff8f0, 0 0 0.6em #fff8f0;
+}
