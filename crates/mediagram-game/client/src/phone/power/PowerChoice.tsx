@@ -2,6 +2,7 @@ import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react"
 import type { Connection } from "../../net";
 import type { PhoneScreen } from "../../protocol/PhoneScreen";
 import { ANSWER_MARKS } from "../../ui/answers";
+import { buzz } from "../app-bridge";
 import { keyText } from "../key-grid";
 import { fraction, isSideways } from "../landscape";
 import { DoubleTap } from "./double-tap";
@@ -125,6 +126,7 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
       s.cut.add(rope);
       s.cutAt.set(rope, { at: now, u: Math.min(1, Math.max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy))) });
       spent.current.add(e.pointerId);
+      buzz("bump");
     }
     last.current.set(e.pointerId, p);
     light.current = p;
@@ -140,7 +142,8 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
     const on = hit(s.rects, p);
     // a tap on a key with ice left goes to the ice, and is never the first half of a double tap
     if (on !== null && s.ice && s.ice.left(on) > 0 && taps.current.wasTap(e.pointerId, now)) {
-      s.ice.tap(on, now, p);
+      // the hand feels each tap land, and the layer give way
+      buzz(s.ice.tap(on, now, p) === "break" ? "bump" : "hit");
       return taps.current.forget(e.pointerId);
     }
     const button = taps.current.up(e.pointerId, now, on);
