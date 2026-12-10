@@ -47,16 +47,16 @@ export function IphoneSetupPage({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     if (status?.new_ipad) setIpad(true);
   }, [status?.new_ipad]);
-  const device = ipad ? "iPad" : "iPhone";
 
   const guide = status?.guide;
   const error = status && !status.signed_in ? SIGNED_OUT : guide?.error;
   return (
-    <div className="tv-set tv-iph" role="dialog" aria-label={ipad ? "Tablet-App" : "iPhone-Controller"}>
-      <h2 className="tv-set-title">{ipad ? "Tablet-App" : "iPhone-Controller"}</h2>
+    <div className="tv-set tv-iph" role="dialog" aria-label={ipad ? "Zeichenbrett" : "iPhone-Controller"}>
+      <h2 className="tv-set-title">{ipad ? "Zeichenbrett" : "iPhone-Controller"}</h2>
       <ol className="tv-iph-steps">
         {STEPS.map((step, i) => {
-          const text = step.split("iPhone").join(device);
+          // an iPad gets the Zeichenbrett app, an iPhone the Spieltisch app
+          const text = ipad ? step.split("iPhone").join("iPad").split("Spieltisch").join("Zeichenbrett") : step;
           const s = guide?.steps[i];
           return (
             <li key={i} className={`tv-iph-step is-${s ?? "todo"}`}>

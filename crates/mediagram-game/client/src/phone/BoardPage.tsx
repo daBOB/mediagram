@@ -2,7 +2,7 @@ import { useEffect, type CSSProperties } from "react";
 import { useServerNow, type Connection } from "../net";
 import type { BoardAct } from "../protocol/BoardAct";
 import type { BoardScreen } from "../protocol/BoardScreen";
-import { listenToBoard } from "./app-bridge";
+import { boardOnly, listenToBoard } from "./app-bridge";
 
 type Props = { screen: BoardScreen | null; conn: Connection; forward: (act: BoardAct) => void; onLeave: () => void };
 type Look = Extract<BoardScreen, { kind: "look" }>;
@@ -17,7 +17,7 @@ export function BoardPage({ screen, conn, forward, onLeave }: Props) {
     <section className="screen">
       <h1 className="screen-title">{wait ? wait.title : "Zeichenbrett"}</h1>
       {wait?.text && <p className="screen-text">{wait.text}</p>}
-      {wait?.can_leave && (
+      {wait?.can_leave && !boardOnly() && (
         <button className="cta" onClick={onLeave}>
           Doch mitspielen
         </button>

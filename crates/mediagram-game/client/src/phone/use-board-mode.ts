@@ -3,7 +3,7 @@ import type { Connection, Status } from "../net";
 import type { BoardScreen } from "../protocol/BoardScreen";
 import type { ClientMsg } from "../protocol/ClientMsg";
 import type { ServerMsg } from "../protocol/ServerMsg";
-import { boardCapable, memory } from "./app-bridge";
+import { boardCapable, boardOnly, memory } from "./app-bridge";
 import { NativeBoardFeed } from "./board-native";
 
 // "board" or "player" once someone chose; unset, the app on an iPad is the board
@@ -18,7 +18,7 @@ type Conn = Pick<Connection, "serverNow" | "send" | "rehello">;
  * „Doch mitspielen“; browsers and phones never are. Kept apart so PhoneApp only dispatches to it.
  */
 export class BoardMode {
-  asBoard = boardCapable() && memory.get(CHOICE_KEY) !== "player";
+  asBoard = boardCapable() && (boardOnly() || memory.get(CHOICE_KEY) !== "player");
   screen: BoardScreen | null = null;
   readonly forward: NativeBoardFeed["forward"];
   private feed: NativeBoardFeed;
@@ -78,10 +78,14 @@ export class BoardMode {
         this.feed.draw(msg);
         return true;
       case "error":
-        // the box refused the board (another device holds it): play for now, keep the choice; PhoneApp toasts why
+        // the box refused the board (another device holds it): play for now, keep the choice; PhoneApp toasts why.
+        // The Zeichenbrett app never plays: it stays the empty board until the app reconnects.
         if (!this.welcomed) {
-          this.stop();
-          this.conn.rehello();
+          if (boardOnly()) this.stop(true);
+          else {
+            this.stop();
+            this.conn.rehello();
+          }
         }
         return false;
       default:
@@ -89,8 +93,8 @@ export class BoardMode {
     }
   }
 
-  private stop() {
-    this.asBoard = false;
+  private stop(keepBoard = false) {
+    this.asBoard = keepBoard;
     // a board token outlives neither a lobby nor a refusal
     memory.set(BOARD_TOKEN_KEY, null);
     this.feed.stop();

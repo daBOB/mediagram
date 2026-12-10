@@ -52,11 +52,12 @@ class Service:
     def _install(self, udid: str, usb: list[Seen], beat: Heartbeat) -> None:
         name = self._name(udid)
         self._send(usb, beat, udid)
-        error = self.phone.install(udid, self.ipa)
+        ipa = self._ipa(udid)
+        error = self.phone.install(udid, ipa)
         if error == JUST_REGISTERED:
             # once more in this same pass: a new phone must not wait 5 minutes for its first install
             self.clock.sleep(REGISTER_WAIT_S)
-            error = self.phone.install(udid, self.ipa)
+            error = self.phone.install(udid, ipa)
         now = int(self.clock.now())
         if error is None:
             log.info("installed on %s", name)
@@ -74,6 +75,16 @@ class Service:
                 old = self.known[udid]
                 self.known[udid] = Known(name=old.name, signed_at=old.signed_at, failures=old.failures + 1)
         self.store.save(self.known)
+
+    def _ipad(self, udid: str) -> bool:
+        if udid not in self.ipads:
+            self.ipads[udid] = self.phone.is_ipad(udid)
+        return self.ipads[udid]
+
+    def _ipa(self, udid: str) -> Path:
+        """An iPad gets Zeichenbrett, the drawing board app; an iPhone gets Spieltisch."""
+        board = self.ipa.with_name("Zeichenbrett.ipa")
+        return board if self._ipad(udid) and board.exists() else self.ipa
 
     def _name(self, udid: str) -> str:
         if udid not in self.names:
@@ -95,11 +106,8 @@ class Service:
         state = self._guide(usb, installing) if beat.guide_open else None
         # paired or not: the TV asks without a name, and only its OK opens the guide (the consent)
         new = [s.udid for s in usb if s.udid not in self.known]
-        for udid in new:
-            if udid not in self.ipads:
-                self.ipads[udid] = self.phone.is_ipad(udid)
-        # an iPad becomes Kritzelei's drawing board by itself, so the TV offers it as one
-        new_ipad = any(self.ipads[u] for u in new)
+        # an iPad gets the drawing board app, so the TV offers that instead
+        new_ipad = any(self._ipad(u) for u in new)
         now = self.clock.now()
         key = status_json(0, self.signed_in, state, self.known, bool(new), new_ipad)
         # the time stamp changes every poll, so only the rest decides whether anything changed

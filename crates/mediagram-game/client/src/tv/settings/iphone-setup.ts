@@ -12,7 +12,7 @@ export type IphoneStatus = {
   signed_in: boolean;
   /** A phone funstation has never installed on is on the cable: the lobby asks to set it up. */
   new_device: boolean;
-  /** One of the new ones is an iPad: the lobby offers it as Kritzelei's drawing board. */
+  /** One of the new ones is an iPad: the lobby offers to install Zeichenbrett, the drawing board app. */
   new_ipad: boolean;
   guide: IphoneGuide | null;
   devices: IphoneDevice[];
