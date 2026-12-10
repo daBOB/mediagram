@@ -106,6 +106,16 @@ pub trait Game: Send {
         None
     }
 
+    /// The power plays `player` holds, for their phone to show.
+    fn phone_bag(&self, _player: PlayerId) -> Vec<crate::protocol::PowerPlay> {
+        Vec::new()
+    }
+
+    /// Whether the phones keep the points off their screens from now on.
+    fn hides_points(&self) -> bool {
+        false
+    }
+
     /// The right action on `player`'s current screen, for the simulation's bots; `None` where there is none
     /// to give. Only the simulation asks.
     fn sim_answer(&self, _view: &ViewCtx, _player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {

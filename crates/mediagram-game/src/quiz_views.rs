@@ -24,6 +24,7 @@ impl Quiz {
         match self.stage {
             Stage::Intro { opens_at, closes_at } | Stage::Open { opens_at, closes_at } => {
                 PhoneScreen::Choice {
+                    question: Some(self.round().text.clone()),
                     prompt: Some(self.round().category.clone()),
                     options: self
                         .round()

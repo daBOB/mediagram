@@ -456,6 +456,41 @@ fn the_throw_step_offers_the_bag_and_a_pass() {
     assert_eq!(options.iter().map(|o| o.label.as_str()).collect::<Vec<_>>(), ["Ben", "Cem"]);
 }
 
+#[test]
+fn a_kopfnuss_question_names_its_round() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let mut now = run_until(&mut g, &mut players, 0.0, |g| g.asked == 1 && g.stage == Stage::Question);
+    loop {
+        if let PhoneScreen::Choice { prompt, question, .. } = phone(&g, &players, 0) {
+            assert_eq!(prompt.as_deref(), Some("Qual der Wahl · Frage 2"));
+            assert_eq!(question, Some(question_text(&g)));
+            break;
+        }
+        now += 100.0;
+        tick(&mut g, &mut players, now);
+        assert_eq!(g.stage, Stage::Question, "the question ended before its answer screen came");
+    }
+}
+
+#[test]
+fn on_the_hill_the_bag_shrinks_with_every_throw() {
+    let mut players = trio();
+    let mut g = show_at(0, &mut players, 9, 0.0);
+    g.bag.insert(0, vec![PowerPlay::Eiszeit, PowerPlay::Lauffeuer]);
+    let mut g = g.starting_at(13, &mut players, 0.0);
+    assert_eq!(g.phone_bag(0).len(), 2);
+    g.hill.as_mut().unwrap().bag.insert(0, 1);
+    assert_eq!(g.phone_bag(0), vec![PowerPlay::Eiszeit], "one thrown up there, one left to show");
+}
+
+#[test]
+fn the_hill_hides_points_on_the_phone() {
+    let mut players = trio();
+    assert!(!game(&mut players).hides_points(), "points show through the rounds");
+    assert!(show_at(13, &mut players, 9, 0.0).hides_points());
+}
+
 fn hill_moment(g: &KopfnussGame) -> crate::kopfnuss_hill::Moment {
     g.hill.as_ref().expect("on the hill").moment
 }

@@ -171,19 +171,15 @@ impl Game for KopfnussGame {
     }
 
     fn sim_answer(&self, view: &ViewCtx, player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
-        use crate::sim_answer::SimAnswer;
-        match self.stage {
-            // Every practice item's first answer is the right one, and any answer passes.
-            Stage::Practice { .. } => Some(SimAnswer::Key(0)),
-            Stage::Question => self.quiz.as_ref()?.sim_answer(view, player),
-            Stage::Guest => self.guest.as_ref()?.game.sim_answer(view, player),
-            Stage::Hill => {
-                let hill = self.hill.as_ref()?;
-                let crate::kopfnuss_hill::Moment::Guess { a, b, .. } = hill.moment else { return None };
-                [a, b].contains(&player).then(|| SimAnswer::Hundredths(hill.estimate.as_ref().map_or(0, |e| e.hundredths)))
-            }
-            _ => None,
-        }
+        self.answer_for_sim(view, player)
+    }
+
+    fn phone_bag(&self, player: PlayerId) -> Vec<PowerPlay> {
+        self.held(player)
+    }
+
+    fn hides_points(&self) -> bool {
+        matches!(self.stage, Stage::Hill | Stage::Summit { .. } | Stage::Final)
     }
 
     fn phone_buzz(&self, view: &ViewCtx, player: PlayerId) -> Option<Buzz> {

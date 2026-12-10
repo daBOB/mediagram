@@ -41,6 +41,7 @@ impl KopfnussGame {
                     }
                 };
                 PhoneScreen::Choice {
+                    question: None,
                     prompt: Some(prompt),
                     options,
                     opens_at: sheet.step_at,
@@ -58,9 +59,10 @@ impl KopfnussGame {
             Stage::Question => {
                 let Some(quiz) = &self.quiz else { return PhoneScreen::Wait { title: String::new(), text: None } };
                 match quiz.phone_view(player) {
-                    PhoneScreen::Choice { prompt, options, opens_at, closes_at, picked, numbered, status, .. } => {
+                    PhoneScreen::Choice { question, options, opens_at, closes_at, picked, numbered, status, .. } => {
                         PhoneScreen::Choice {
-                            prompt,
+                            question,
+                            prompt: Some(format!("{} · Frage {}", SHOW[self.step].title, self.asked + 1)),
                             options,
                             opens_at,
                             closes_at,
@@ -88,6 +90,24 @@ impl KopfnussGame {
             }
             Stage::Guest | Stage::Standings { .. } | Stage::Skipped { .. } => self.show_phone(view, player),
             Stage::Final => unasked(),
+        }
+    }
+
+    /// The right action on `player`'s screen, for the simulation's bots.
+    pub(crate) fn answer_for_sim(&self, view: &ViewCtx, player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
+        use crate::game::Game as _;
+        use crate::sim_answer::SimAnswer;
+        match self.stage {
+            // Every practice item's first answer is the right one, and any answer passes.
+            Stage::Practice { .. } => Some(SimAnswer::Key(0)),
+            Stage::Question => self.quiz.as_ref()?.sim_answer(view, player),
+            Stage::Guest => self.guest.as_ref()?.game.sim_answer(view, player),
+            Stage::Hill => {
+                let hill = self.hill.as_ref()?;
+                let crate::kopfnuss_hill::Moment::Guess { a, b, .. } = hill.moment else { return None };
+                [a, b].contains(&player).then(|| SimAnswer::Hundredths(hill.estimate.as_ref().map_or(0, |e| e.hundredths)))
+            }
+            _ => None,
         }
     }
 

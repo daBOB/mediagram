@@ -6,12 +6,12 @@ use crate::sim_answer::SimAnswer;
 
 fn view(screen: PhoneScreen) -> PhoneView {
     let me = PlayerInfo { id: 1, name: "Ana".into(), color: "#fff".into(), avatar: None, score: 0, connected: true, leader: false };
-    PhoneView { me, screen, buzz: None }
+    PhoneView { me, screen, buzz: None, bag: vec![], hide_points: false }
 }
 
 fn choice(prompt: &str, labels: &[&str], opens_at: f64) -> PhoneScreen {
     let options = labels.iter().map(|l| ChoiceOption { label: l.to_string(), color: AnswerColor::Yellow }).collect();
-    PhoneScreen::Choice { prompt: Some(prompt.into()), options, opens_at, closes_at: None, picked: None, tricks: vec![], numbered: false, status: None }
+    PhoneScreen::Choice { question: None, prompt: Some(prompt.into()), options, opens_at, closes_at: None, picked: None, tricks: vec![], numbered: false, status: None }
 }
 
 fn public(scores: &[(&str, i32)], steps: &[(&str, u8)], show_step: usize) -> Public {

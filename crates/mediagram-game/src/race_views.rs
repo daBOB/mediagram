@@ -56,6 +56,7 @@ impl RaceGame {
         }
         match &self.stage {
             Stage::Roll { ask, tries, again } => PhoneScreen::Choice {
+                question: None,
                 prompt: Some(roll_prompt(self.seats[me].three_tries(), *tries, *again).into()),
                 options: vec![ChoiceOption { label: "Würfeln".into(), color: AnswerColor::Blue }],
                 opens_at: ask.opened_at(),
@@ -71,6 +72,7 @@ impl RaceGame {
                 0 => wait(format!("Eine {value}"), Some("Kein Zug möglich.".into())),
                 1 => wait(format!("Eine {value}!"), self.labels(view, moves).pop()),
                 _ => PhoneScreen::Choice {
+                    question: None,
                     prompt: Some(format!("Eine {value}! Welche Figur?")),
                     options: self
                         .labels(view, moves)

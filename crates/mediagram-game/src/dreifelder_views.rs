@@ -17,6 +17,7 @@ impl DreifelderGame {
             ("Raus – rate mit".into(), ChoiceStatus { text: format!("Zählt für deinen Platz · noch {alive} von {all} dabei"), out: true })
         };
         PhoneScreen::Choice {
+            question: None,
             prompt: Some(prompt),
             options: round.options.iter().zip(AnswerColor::ALL).map(|(l, color)| ChoiceOption { label: l.clone(), color }).collect(),
             opens_at,

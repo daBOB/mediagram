@@ -25,6 +25,7 @@ impl PosterGame {
                 show_score: true,
             },
             Stage::Showing { started_at, closes_at } => PhoneScreen::Choice {
+                question: None,
                 prompt: Some(if round.series { "Welche Serie?" } else { "Welcher Film?" }.into()),
                 options: round
                     .options

@@ -2,9 +2,18 @@
 import type { Buzz } from "./Buzz";
 import type { PhoneScreen } from "./PhoneScreen";
 import type { PlayerInfo } from "./PlayerInfo";
+import type { PowerPlay } from "./PowerPlay";
 
 export type PhoneView = { me: PlayerInfo, screen: PhoneScreen, 
 /**
  * A vibration to play with this view.
  */
-buzz: Buzz | null, };
+buzz: Buzz | null, 
+/**
+ * The power plays this player holds, for the grip's slots; empty in every game without them.
+ */
+bag: Array<PowerPlay>, 
+/**
+ * The game keeps the points off the phones from now on, so the grip does not show them either.
+ */
+hide_points: boolean, };

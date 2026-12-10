@@ -29,6 +29,7 @@ impl BuzzRoundGame {
             _ if self.out.contains(&player) => wait("Daneben", Some("Bei diesem Bild bist du raus.")),
             _ if self.passed.contains(&player) => wait("Gepasst", Some("Warte auf die anderen.")),
             Stage::Open { opens_at, closes_at } => PhoneScreen::Choice {
+                question: None,
                 prompt: Some(picture.ask.clone()),
                 options: keys([("BUZZ!", AnswerColor::Yellow), ("Passe", AnswerColor::Blue)]),
                 opens_at,
@@ -46,6 +47,7 @@ impl BuzzRoundGame {
                 let also = if picture.also.is_empty() { String::new() } else { format!(" (auch: {})", picture.also.join(", ")) };
                 let opens_at = since + self.cfg.reveal_ms;
                 PhoneScreen::Choice {
+                    question: None,
                     prompt: Some(format!("Lösung: {}{also}", picture.answer)),
                     options: keys([("Richtig", AnswerColor::Blue), ("Falsch", AnswerColor::Orange)]),
                     opens_at,

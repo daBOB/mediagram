@@ -7,7 +7,7 @@ use ts_rs::TS;
 
 use crate::protocol::{
     AvatarSlot, BidRange, Buzz, CardDesk, ChoiceOption, ChoiceStatus, FluechtigPhone, GameEntry, HotelCard, LetztesWortPhone,
-    EstimateKeypad, LobbySettings, NachtwachePhone, OutcomeKey, PadKind, PlayerInfo, PriceKeypad, ServerTime, SheetLine, TapSetPhone, Tone, PowerLoad,
+    EstimateKeypad, LobbySettings, NachtwachePhone, OutcomeKey, PadKind, PlayerInfo, PriceKeypad, ServerTime, SheetLine, TapSetPhone, Tone, PowerLoad, PowerPlay,
 };
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -18,6 +18,12 @@ pub struct PhoneView {
     /// A vibration to play with this view.
     #[serde(default)]
     pub buzz: Option<Buzz>,
+    /// The power plays this player holds, for the grip's slots; empty in every game without them.
+    #[serde(default)]
+    pub bag: Vec<PowerPlay>,
+    /// The game keeps the points off the phones from now on, so the grip does not show them either.
+    #[serde(default)]
+    pub hide_points: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -49,6 +55,8 @@ pub enum PhoneScreen {
     /// Without `closes_at` the choice waits as long as it takes (no clock).
     Choice {
         prompt: Option<String>,
+        /// The question itself, shown large on the phone; None where the prompt is all there is to read.
+        question: Option<String>,
         options: Vec<ChoiceOption>,
         opens_at: ServerTime,
         closes_at: Option<ServerTime>,

@@ -211,6 +211,12 @@ impl Game for Duel {
     fn seats(&self) -> Option<Vec<PlayerId>> {
         self.seats.clone()
     }
+    fn phone_bag(&self, player: PlayerId) -> Vec<crate::protocol::PowerPlay> {
+        if player == 0 { vec![crate::protocol::PowerPlay::Eiszeit] } else { vec![] }
+    }
+    fn hides_points(&self) -> bool {
+        self.hide_points
+    }
     fn ranking(&self, players: &[crate::room_seats::Player]) -> Option<crate::protocol::Ranking> {
         let seated = players.iter().filter(|p| self.seats.as_ref().is_none_or(|s| s.contains(&p.id)));
         let ranking = |r: crate::protocol::Ranking| if self.hide_points { r.without_points() } else { r };
@@ -239,6 +245,18 @@ fn duel_with(seats: Option<Vec<PlayerId>>, hide_points: bool) -> (Room, String) 
     assert!(action(&mut r, 9, race).is_empty());
     assert!(action(&mut r, 9, Action::StartGame).is_empty());
     (r, ben)
+}
+
+#[test]
+fn the_phone_is_told_its_bag_and_whether_points_are_hidden() {
+    let (r, _) = duel_with(None, true);
+    let Some(ServerMsg::Phone { view }) = r.view_for(1, 0.0) else { panic!("no phone view") };
+    assert_eq!((view.bag, view.hide_points), (vec![crate::protocol::PowerPlay::Eiszeit], true));
+    let Some(ServerMsg::Phone { view }) = r.view_for(2, 0.0) else { panic!("no phone view") };
+    assert!(view.bag.is_empty(), "Ben holds nothing");
+    let (r, _) = duel(None);
+    let Some(ServerMsg::Phone { view }) = r.view_for(1, 0.0) else { panic!("no phone view") };
+    assert!(!view.hide_points);
 }
 
 fn phone(r: &Room, conn: ConnId) -> PhoneScreen {

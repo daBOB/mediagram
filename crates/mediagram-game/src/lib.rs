@@ -41,6 +41,7 @@ mod kopfnuss_puzzle;
 mod kopfnuss_stage;
 mod kopfnuss_supply;
 mod kopfnuss_views;
+mod kopfnuss_votes;
 pub mod game;
 mod game_log;
 pub mod general;
