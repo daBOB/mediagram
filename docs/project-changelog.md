@@ -10,6 +10,11 @@ to `main`. Full phase-by-phase detail lives in
 ### Fixed
 - Seven of the host's lines are bound to a case their group does not say, and were left unsaid once the lines' list labelled them. The TV now names those cases: two or more wrong answers ("Ihr seid sehr menschlich"), any question after the show's first ("Das hier war aber kein Anfang mehr"), a climber alone in front by one step ("Eine Nasenlänge voraus"), and a Kritzelei drawing that someone guessed ("Erkannt!").
 
+## 0.232.0 (Spieltisch) — Kopfnuss: the walnut has a word when the Schiedsrichter moves points
+
+### Added
+- When the TV shows a correction by the Schiedsrichter in Kopfnuss, the host says one of his lines for it ("Die Regie greift ein …", "Punkte verschoben …"). He keeps quiet about it while an answer clock runs, and a correction that comes while he is still talking goes by without a word.
+
 ## 0.231.0 (Spieltisch) — Kopfnuss: the walnut speaks, and the phone's small faults
 
 ### Added
@@ -32,10 +37,39 @@ to `main`. Full phase-by-phase detail lives in
 - Dreifelder, Letztes Wort and Zündstoff keep the points off the grip, like the other games without a running score.
 - A quiz round that falls out for lack of questions deals no power play.
 
+## 0.230.0 (Spieltisch) — the Schiedsrichter: a player who can correct points
+
+### Added
+- The leader picks a Schiedsrichter in the lobby, by default themselves. In a game that player's phone has "Punkte prüfen" under the bag: the five newest questions or turns with who got how many points. A question's points can be cancelled ("Streichen"), moved to another player, or given to a player whose answer was right after all, with the points a correct answer would have earned at their time. Each question can be corrected once.
+- The TV shows every correction for six seconds ("Korrektur: …"), so the room sees what changed.
+- Quiz, Plakat, Preisfrage, Kritzelei, Letztes Wort and Kopfnuss (its own questions and its guest rounds) report what they scored; a round that is over closes its questions for corrections. Games that keep no running score have nothing to correct.
+
+### Fixed
+- Preisfrage's totals follow the round's points from the reveal on, so a corrected point shows in the total.
+
+## 0.229.4 (Spieltisch) — the lobby keeps the game's settings, the avatars get a view of their own
+
+### Changed
+- In the landscape frame the lobby is one column of the game's settings and the start button. "Avatar wählen" opens the avatars in their own view, together with the screen-lock tip and the Android app link; the lobby had been crowded with 22 avatars beside the settings.
+
 ## 0.229.3 (Spieltisch) — shelf art for the five newest minigames
 
 ### Added
 - Letztes Wort, Gleich und Gleich, Der Reihe nach, Eulenspiegel and Im Bilde have a poster and a backdrop on the shelf; they were the only games without. Made like the rest of the set: each picture starts from a rule of its game, and the title sits in the scene (a departure board, a T-shirt, wall tiles, a sack, a framed embroidery).
+
+## 0.224.0 – 0.229.2 (Spieltisch) — Zeichenbrett on the iPad, the Spieltisch app for Android phones, and the merge
+
+### Added
+- Zeichenbrett, the iPad's own drawing board app (0.225.0): an iPad on funstation's cable gets it instead of the Spieltisch player app. The TV asks "Neues iPad erkannt – Zeichenbrett installieren?". The app is always the drawing board and never falls back to playing.
+- Android phones that joined in the browser see "Spieltisch-App installieren", on the join screen (0.226.0) and in the lobby (0.227.0), and download the controller app from the box at `/spieltisch.apk`. iPhones and the apps never see the link.
+
+### Changed
+- The TV's Kritzelei paper takes about 70% of the screen width instead of 55% (0.229.1).
+- 0.229.0 merges the Kopfnuss show branches, the funstation avatars, the iPad and Android apps, and the unmerged 0.217.1 work into main. 0.224.0 only renumbers past the funstation avatars build.
+
+### Fixed
+- Android 17 no longer puts a "choose a device" picker between the controller app and the TV: the app targets API 36 (0.228.0).
+- A phone that kept its page open while the box was updated reloads the new page when it reconnects, instead of going on with the old controller (0.229.2).
 
 ## 0.223.0 (Spieltisch) — Avatars and 3D stages made for the funstation
 
