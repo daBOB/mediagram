@@ -35,11 +35,11 @@
   max-width: none;
 }
 
-/* The lobby: what there is to read and set on the left, the avatars on the right. Who you are stands on the
-   grip, so the large token and the name are not repeated here. */
+/* The lobby: what there is to read and set, in one column; the avatars have a view of their own behind
+   „Avatar wählen“. Who you are stands on the grip, so the large token and the name are not repeated here. */
 .frame-content > .screen.lobby {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr);
   column-gap: calc(16 * var(--u));
   row-gap: calc(5 * var(--u));
   align-content: center;
@@ -77,9 +77,6 @@
 }
 
 .frame-content > .lobby > .avatar-picker {
-  grid-column: 2;
-  grid-row: 1 / span 14;
-  align-self: center;
   max-width: none;
 }
 
@@ -101,8 +98,9 @@
   margin-bottom: calc(6 * var(--u));
 }
 
+/* the avatars' own view: all 22 in two rows across the glass */
 .frame .lobby .avatar-grid {
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(11, 1fr);
   gap: calc(5 * var(--u));
 }
 
