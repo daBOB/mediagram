@@ -67,6 +67,16 @@ with tempfile.TemporaryDirectory() as tmp:
     assert open(cut, "rb").read() == good, "a film that fails its check must not take the place of one that passed"
     assert os.listdir(at("cut")) == ["climb.mp4"], "and nothing of it stays in the folder a release reads"
 
+    # a busy picture (confetti, glitter) takes more room than a calm one: its film is cut smaller until it fits
+    busy = at("busy")
+    os.makedirs(busy)
+    subprocess.run([*QUIET, "-f", "lavfi", "-i", "testsrc2=s=1920x1080:r=30,noise=alls=9:allf=t", "-frames:v", "150",
+                    os.path.join(busy, "f%04d.png")], check=True)
+    crowded = at("cut", "questions.mp4")
+    assert passes(os.path.join(HERE, "cut-bumper-film.sh"), busy, sound, crowded, "--final"), "a busy film still ships, at the best quality that fits"
+    assert os.path.getsize(crowded) <= 3_000_000
+    os.remove(crowded)
+
     # a release ships the films of the show that exist, and says which are missing
     shutil.copy(red, at("films", "questions.mp4"))
     film(at("films", "climb.mp4"), "blue", size="960x540")
