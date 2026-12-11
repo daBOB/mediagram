@@ -3,4 +3,4 @@
 /**
  * The quiz a Gipfelsturm round plays, drawn by lot.
  */
-export type HillQuiz = "folge" | "vokale" | "verbindung";
+export type HillQuiz = "folge" | "vokale" | "verbindung" | "qual_der_wahl" | "stammpublikum" | "preisfrage" | "grenzfall" | "eulenspiegel" | "im_bilde" | "der_reihe_nach" | "letztes_wort" | "kritzelei" | "spruchreif" | "gleich_und_gleich" | "poster_raten";

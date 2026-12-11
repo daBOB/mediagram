@@ -78,6 +78,9 @@ pub struct KopfnussScene {
     pub rounds: u8,
     /// The name of the show's current step, e.g. "Qual der Wahl" or "Stammpublikum".
     pub part: String,
+    /// The game a Gipfelsturm round is playing, by the name of its own step: the TV shows it on that game's
+    /// stage. None outside such a game.
+    pub drawn: Option<String>,
     /// The step pays double (Stammpublikum).
     pub double: bool,
     pub stage: KopfnussStage,

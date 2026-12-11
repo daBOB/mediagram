@@ -11,8 +11,6 @@ use crate::kopfnuss_supply::QuestionSupply;
 use crate::protocol::LobbySettings;
 
 use crate::kopfnuss::{KopfnussGame, Stage};
-use crate::kopfnuss_hill::{Hill, Moment as HillMoment};
-use crate::kopfnuss_hill_rules::finish_order;
 use crate::kopfnuss_power::Landed;
 use crate::kopfnuss_show::{SHOW, StepKind};
 use crate::protocol::ServerTime;
@@ -156,26 +154,6 @@ impl KopfnussGame {
             self.open_pick(players, now, false);
         } else {
             self.next_step(players, now);
-        }
-    }
-
-    /// Gipfelsturm starts from the points as they stand now, so the hill is made only now. Every power play
-    /// still held is one throw up there, whatever its kind; the kinds stay here for the phones to show.
-    fn enter_hill(&mut self, players: &[Player], now: ServerTime) {
-        // the head start is read from the points now: earlier questions can no longer be corrected
-        self.booked.push(crate::points_book::Booked::Close);
-        let bag = self.bag.iter().map(|(&p, held)| (p, held.len() as u8)).collect();
-        self.hill = Some(Hill::new(self.cfg.hill.clone(), players, bag, self.night.clone(), self.rng.random(), now));
-        self.stage = Stage::Hill;
-    }
-
-    /// The hill's clock; with someone on top the show goes to the summit.
-    pub(crate) fn hill_tick(&mut self, players: &mut [Player], now: ServerTime) {
-        let Some(hill) = self.hill.as_mut() else { return };
-        hill.tick(players, now);
-        if hill.moment == HillMoment::Top {
-            self.order = finish_order(&hill.steps, hill.winner, players);
-            self.stage = Stage::Summit { ends_at: now + self.cfg.summit_ms };
         }
     }
 }

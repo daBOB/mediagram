@@ -14,6 +14,10 @@ impl Hill {
                 done: self.sheets.iter().filter(|(_, s)| s.done()).map(|(&p, _)| p).collect(),
             },
             Moment::Thrown { ends_at } => HillMoment::Thrown { throws: self.throws.clone(), critical: self.critical.clone(), ends_at },
+            // The show starts the game in the same tick; until then, and for the beat after it, the card that
+            // names it stands.
+            Moment::Game => HillMoment::Window { closes_at: now, holders: Vec::new(), done: Vec::new() },
+            Moment::Back { ends_at } => HillMoment::Window { closes_at: ends_at, holders: Vec::new(), done: Vec::new() },
             Moment::Puzzle { index } => match &self.puzzle {
                 Some(p) => self.puzzle_scene(p, index, now),
                 None => self.moved(now),
@@ -28,6 +32,7 @@ impl Hill {
                     .first
                     .iter()
                     .chain(&self.second)
+                    .filter(|player| !self.level.contains(player))
                     .map(|&player| HillGuess { player, value: self.guesses.get(&player).map(|g| g.0) })
                     .collect(),
                 first: self.first.unwrap_or_default(),

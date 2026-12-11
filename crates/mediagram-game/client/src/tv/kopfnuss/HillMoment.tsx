@@ -11,7 +11,24 @@ import "../buzz-round/buzz-round.css";
 type HillStage = Extract<KopfnussStage, { stage: "hill" }>;
 type PuzzleMoment = Extract<HillStage["moment"], { moment: "puzzle" }>;
 
-export const QUIZ_NAMES: Record<HillQuiz, string> = { folge: "Folge", vokale: "Vokale", verbindung: "Verbindung" };
+/** The quizzes a round can draw: the hill's own puzzles, and the show's games by the names of their steps. */
+export const QUIZ_NAMES: Record<HillQuiz, string> = {
+  folge: "Folge",
+  vokale: "Vokale",
+  verbindung: "Verbindung",
+  qual_der_wahl: "Qual der Wahl",
+  stammpublikum: "Stammpublikum",
+  preisfrage: "Preisfrage",
+  grenzfall: "Grenzfall",
+  eulenspiegel: "Eulenspiegel",
+  im_bilde: "Im Bilde",
+  der_reihe_nach: "Der Reihe nach",
+  letztes_wort: "Letztes Wort",
+  kritzelei: "Kritzelei",
+  spruchreif: "Spruchreif",
+  gleich_und_gleich: "Gleich und Gleich",
+  poster_raten: "Poster-Raten",
+};
 const PLAY_NAMES: Record<HillPlay, string> = { ausrutscher: "Ausrutscher", bremsklotz: "Bremsklotz" };
 const points = (n: number) => `${n} ${n === 1 ? "Punkt" : "Punkte"}`;
 

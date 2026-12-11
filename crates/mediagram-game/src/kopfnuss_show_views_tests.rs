@@ -15,7 +15,7 @@ fn the_tv_wraps_the_guests_scene() {
     let mut g = show_at(0, &mut players, 9, 0.0);
     g.step = 11;
     let game = BuzzRoundGame::new(BuzzRoundConfig::default(), "Eulenspiegel", vec![picture("a", "Mitgift")], &players, 0.0);
-    g.guest = Some(Guest { game: Box::new(game), pays: Pays::Own, before: BTreeMap::new(), draws: false, board_away_since: None });
+    g.guest = Some(Guest { game: Box::new(game), pays: Pays::Own, before: BTreeMap::new(), draws: false, board_away_since: None, hill: None });
     g.stage = Stage::Guest;
     let KopfnussStage::Guest { scene: inner } = scene(&g, &players).stage else { panic!("not a guest") };
     assert!(matches!(*inner, TvScene::BuzzRound { ref scene } if scene.title == "Eulenspiegel"));

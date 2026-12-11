@@ -179,7 +179,7 @@ impl Game for KopfnussGame {
     }
 
     fn hides_points(&self) -> bool {
-        matches!(self.stage, Stage::Hill | Stage::Summit { .. } | Stage::Final)
+        matches!(self.stage, Stage::Hill | Stage::Summit { .. } | Stage::Final) || self.on_hill()
     }
 
     fn grip_points(&self, player: PlayerId) -> Option<i32> {

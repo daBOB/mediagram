@@ -61,6 +61,7 @@ impl Hill {
                 wait("Power-Plays", Some(text))
             }
             Moment::Puzzle { .. } => self.puzzle.as_ref().map_or_else(|| wait("", None), |p| self.puzzle_phone(p, view, player)),
+            Moment::Game | Moment::Back { .. } => wait(self.quiz.name(), None),
             Moment::Guess { a, b, opens_at, closes_at } if player == a || player == b => PhoneScreen::Estimate {
                 keypad: EstimateKeypad {
                     question: self.estimate.as_ref().map_or_else(String::new, |e| e.text.clone()),
@@ -99,6 +100,7 @@ impl Hill {
                     HillQuiz::Folge => "Was kommt als Nächstes?",
                     HillQuiz::Vokale => "Alle vier nennen!",
                     HillQuiz::Verbindung => "Was verbindet sie?",
+                    _ => "",
                 };
                 choice(ask.into(), vec![ChoiceOption { label: "BUZZ!".into(), color: AnswerColor::Yellow }], since, None)
             }

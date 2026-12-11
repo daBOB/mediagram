@@ -1,6 +1,7 @@
 //! Gipfelsturm on the hill, round by round: the TV names the quiz drawn by lot while holders throw from
-//! the bag, two puzzles of that quiz place the players, a tie at the top is settled by an estimate, first
-//! climbs two steps and second one. The first to the top wins.
+//! the bag, two rounds of that quiz place the players, a tie at the top is settled by an estimate, first
+//! climbs two steps and second one. The first to the top wins. The quiz is a puzzle of the hill's own, played
+//! here, or one of the show's games, which the show runs and whose points it hands back.
 
 use std::collections::BTreeMap;
 
@@ -19,8 +20,23 @@ use crate::room_seats::Player;
 
 /// Puzzles a round plays.
 pub(crate) const PUZZLES_PER_ROUND: usize = 2;
-/// The quizzes a round is drawn from by lot.
-pub(crate) const QUIZZES: [HillQuiz; 3] = [HillQuiz::Folge, HillQuiz::Vokale, HillQuiz::Verbindung];
+/// The quizzes a round can draw by lot. Folge has left the lot; its puzzles stay.
+pub(crate) const QUIZZES: [HillQuiz; 14] = [
+    HillQuiz::Vokale,
+    HillQuiz::Verbindung,
+    HillQuiz::QualDerWahl,
+    HillQuiz::Stammpublikum,
+    HillQuiz::Preisfrage,
+    HillQuiz::Grenzfall,
+    HillQuiz::Eulenspiegel,
+    HillQuiz::ImBilde,
+    HillQuiz::DerReiheNach,
+    HillQuiz::LetztesWort,
+    HillQuiz::Kritzelei,
+    HillQuiz::Spruchreif,
+    HillQuiz::GleichUndGleich,
+    HillQuiz::PosterRaten,
+];
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) enum Moment {
@@ -30,6 +46,10 @@ pub(crate) enum Moment {
     /// The TV shows who threw what at whom.
     Thrown { ends_at: ServerTime },
     Puzzle { index: u8 },
+    /// The round's quiz is a game of the show: the show plays it and reports with `Hill::game_done`.
+    Game,
+    /// Back from that game: the hill stands as it was for a beat, then the places are made.
+    Back { ends_at: ServerTime },
     /// `a` and `b` are level at the top and type an estimate.
     Guess { a: PlayerId, b: PlayerId, opens_at: ServerTime, closes_at: ServerTime },
     GuessReveal { ends_at: ServerTime },
@@ -46,6 +66,8 @@ pub(crate) struct Hill {
     pub(crate) bag: BTreeMap<PlayerId, u8>,
     pub(crate) round: u8,
     pub(crate) quiz: HillQuiz,
+    /// What can be drawn now, as the show last said: a game that cannot be played tonight is not in it.
+    pub(crate) lot: Vec<HillQuiz>,
     pub(crate) puzzles: Vec<Puzzle>,
     pub(crate) moment: Moment,
     pub(crate) sheets: BTreeMap<PlayerId, HillSheet>,
@@ -55,12 +77,14 @@ pub(crate) struct Hill {
     /// Bremsklötze on this round's climb.
     pub(crate) brakes: BTreeMap<PlayerId, u8>,
     pub(crate) puzzle: Option<PuzzleRound>,
-    /// This round's points, in the order of each player's first right answer.
-    pub(crate) scored: Vec<(PlayerId, u8)>,
+    /// This round's points, in the order of each player's first right answer, or in a game's own order.
+    pub(crate) scored: Vec<(PlayerId, u32)>,
     pub(crate) estimate: Option<Estimate>,
     pub(crate) guesses: BTreeMap<PlayerId, (u32, ServerTime)>,
     pub(crate) first: Option<PlayerId>,
     pub(crate) second: Vec<PlayerId>,
+    /// Level at the top with the two who guess, in a game many can score in: they climb as second does.
+    pub(crate) level: Vec<PlayerId>,
     pub(crate) winner: Option<PlayerId>,
     pub(crate) rng: StdRng,
     /// The night's question history the puzzles and estimates are drawn through.
@@ -69,7 +93,7 @@ pub(crate) struct Hill {
 
 impl Hill {
     /// Everyone on their start step, and round 1 open.
-    pub(crate) fn new(cfg: HillConfig, players: &[Player], bag: BTreeMap<PlayerId, u8>, night: Night, seed: u64, now: ServerTime) -> Self {
+    pub(crate) fn new(cfg: HillConfig, players: &[Player], bag: BTreeMap<PlayerId, u8>, night: Night, lot: Vec<HillQuiz>, seed: u64, now: ServerTime) -> Self {
         let leader = players.iter().map(|p| p.score).max().unwrap_or(0);
         let mut hill = Self {
             steps: players.iter().map(|p| (p.id, start_step(p.score, leader, cfg.start_step))).collect(),
@@ -77,6 +101,7 @@ impl Hill {
             bag,
             round: 0,
             quiz: HillQuiz::Folge,
+            lot,
             puzzles: Vec::new(),
             moment: Moment::Top,
             sheets: BTreeMap::new(),
@@ -89,6 +114,7 @@ impl Hill {
             guesses: BTreeMap::new(),
             first: None,
             second: Vec::new(),
+            level: Vec::new(),
             winner: None,
             rng: StdRng::seed_from_u64(seed),
             night,
@@ -102,15 +128,20 @@ impl Hill {
         players.iter().filter(|p| p.connected() && self.steps.contains_key(&p.id)).map(|p| p.id).collect()
     }
 
-    /// The next round: a quiz by lot and two puzzles of it, a step-1 seat for whoever is new, and a
-    /// throw for each holder here.
+    /// The next round: a quiz by lot, never the one of the round before while there is another, with its two
+    /// puzzles if it is one of the hill's own; a step-1 seat for whoever is new, and a throw for each holder here.
     pub(crate) fn open_round(&mut self, players: &[Player], now: ServerTime) {
         self.round += 1;
         for p in players.iter().filter(|p| p.connected()) {
             self.steps.entry(p.id).or_insert(1);
         }
-        self.quiz = *QUIZZES.choose(&mut self.rng).expect("the lot is not empty");
-        self.puzzles = draw_puzzles(self.quiz, PUZZLES_PER_ROUND, &mut self.rng, &mut self.night.history());
+        let fresh: Vec<HillQuiz> = self.lot.iter().copied().filter(|&quiz| quiz != self.quiz).collect();
+        // an empty lot cannot stop the hill: the puzzles are always there
+        self.quiz = fresh.choose(&mut self.rng).or(self.lot.first()).copied().unwrap_or(HillQuiz::Vokale);
+        self.puzzles = match self.quiz.is_puzzle() {
+            true => draw_puzzles(self.quiz, PUZZLES_PER_ROUND, &mut self.rng, &mut self.night.history()),
+            false => Vec::new(),
+        };
         (self.puzzle, self.estimate, self.first, self.winner) = (None, None, None, None);
         self.throws.clear();
         self.critical.clear();
@@ -118,6 +149,7 @@ impl Hill {
         self.scored.clear();
         self.guesses.clear();
         self.second.clear();
+        self.level.clear();
         let here = self.here(players);
         self.sheets = here
             .iter()
@@ -155,6 +187,11 @@ impl Hill {
         Ok(())
     }
 }
+
+#[path = "kopfnuss_hill_games.rs"]
+mod games;
+#[path = "kopfnuss_hill_scene.rs"]
+mod scene;
 
 #[cfg(test)]
 #[path = "kopfnuss_hill_tests.rs"]

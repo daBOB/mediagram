@@ -16,6 +16,19 @@ pub enum HillQuiz {
     Vokale,
     /// Four things that have something in common, two of them shown at first; name what connects them.
     Verbindung,
+    // The show's own games, two rounds of each: the two question rounds, then the guest rounds.
+    QualDerWahl,
+    Stammpublikum,
+    Preisfrage,
+    Grenzfall,
+    Eulenspiegel,
+    ImBilde,
+    DerReiheNach,
+    LetztesWort,
+    Kritzelei,
+    Spruchreif,
+    GleichUndGleich,
+    PosterRaten,
 }
 
 /// What a player throws on the hill: it works on the target's climb, not on their phone.
@@ -43,7 +56,24 @@ impl HillQuiz {
             HillQuiz::Folge => "Folge",
             HillQuiz::Vokale => "Vokale",
             HillQuiz::Verbindung => "Verbindung",
+            HillQuiz::QualDerWahl => "Qual der Wahl",
+            HillQuiz::Stammpublikum => "Stammpublikum",
+            HillQuiz::Preisfrage => "Preisfrage",
+            HillQuiz::Grenzfall => "Grenzfall",
+            HillQuiz::Eulenspiegel => "Eulenspiegel",
+            HillQuiz::ImBilde => "Im Bilde",
+            HillQuiz::DerReiheNach => "Der Reihe nach",
+            HillQuiz::LetztesWort => "Letztes Wort",
+            HillQuiz::Kritzelei => "Kritzelei",
+            HillQuiz::Spruchreif => "Spruchreif",
+            HillQuiz::GleichUndGleich => "Gleich und Gleich",
+            HillQuiz::PosterRaten => "Poster-Raten",
         }
+    }
+
+    /// A puzzle of the hill's own, played on the pyramid; every other kind is a game of the show.
+    pub fn is_puzzle(self) -> bool {
+        matches!(self, HillQuiz::Folge | HillQuiz::Vokale | HillQuiz::Verbindung)
     }
 }
 

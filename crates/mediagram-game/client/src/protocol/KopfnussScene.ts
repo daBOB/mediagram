@@ -15,6 +15,11 @@ rounds: number,
  */
 part: string, 
 /**
+ * The game a Gipfelsturm round is playing, by the name of its own step: the TV shows it on that game's
+ * stage. None outside such a game.
+ */
+drawn: string | null, 
+/**
  * The step pays double (Stammpublikum).
  */
 double: boolean, stage: KopfnussStage, };

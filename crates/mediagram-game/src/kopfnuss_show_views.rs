@@ -4,7 +4,7 @@
 use crate::game::{ViewCtx, unasked};
 use crate::kopfnuss::{KopfnussGame, Stage};
 use crate::kopfnuss_show::SHOW;
-use crate::protocol::{KopfnussStage, PhoneScreen, PlayerId};
+use crate::protocol::{KopfnussStage, PhoneScreen, PlayerId, TvScene};
 
 impl KopfnussGame {
     pub(crate) fn step_title(&self) -> String {
@@ -31,7 +31,14 @@ impl KopfnussGame {
 
     pub(crate) fn show_stage(&self, view: &ViewCtx) -> KopfnussStage {
         match (self.stage, &self.guest) {
-            (Stage::Guest, Some(guest)) => KopfnussStage::Guest { scene: Box::new(guest.game.tv_scene(view)) },
+            (Stage::Guest, Some(guest)) => match (guest.hill.as_deref(), guest.game.tv_scene(view)) {
+                // the show's own questions, drawn on the hill, are asked on the studio floor as in the show
+                (Some(asks @ [_, ..]), TvScene::Quiz { scene }) => {
+                    let (category, from) = asks.get(usize::from(scene.round).saturating_sub(1)).or(asks.last()).cloned().unwrap_or_default();
+                    KopfnussStage::Question { category, quiz: scene, thrown: Vec::new(), from }
+                }
+                (_, scene) => KopfnussStage::Guest { scene: Box::new(scene) },
+            },
             (Stage::HotSeat, _) if self.hot_seat.as_ref().and_then(|h| h.scene()).is_some() => {
                 KopfnussStage::HotSeat { scene: self.hot_seat.as_ref().and_then(|h| h.scene()).expect("checked in the guard") }
             }

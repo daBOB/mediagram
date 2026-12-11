@@ -138,6 +138,8 @@ fn when_the_time_is_up_the_seat_is_paid_then_the_bets() {
         r.tap(3000.0, player, stake).unwrap();
     }
     r.tick(4000.0);
+    // through the run a bettor's phone keeps their own bet in sight
+    assert!(matches!(r.phone(0), PhoneScreen::Wait { text: Some(ref text), .. } if text == "Dein Tipp: 3 bis 4 · 500 Punkte"));
     for (i, right) in [true, true, false, true].into_iter().enumerate() {
         r.answer(6000.0 + 3000.0 * i as f64, right);
     }

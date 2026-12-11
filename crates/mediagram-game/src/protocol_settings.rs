@@ -95,6 +95,11 @@ pub enum GameLength {
     #[default]
     Normal,
     Long,
+    /// Exactly this many, whatever the game's own count: a Gipfelsturm round plays two rounds of the game it
+    /// draws. No lobby offers it and it never travels.
+    #[serde(skip)]
+    #[ts(skip)]
+    Exactly(usize),
 }
 
 impl GameLength {
@@ -104,6 +109,7 @@ impl GameLength {
             GameLength::Short => n.div_ceil(2),
             GameLength::Normal => n,
             GameLength::Long => (n * 3).div_ceil(2),
+            GameLength::Exactly(count) => count,
         }
     }
 }

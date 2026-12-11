@@ -85,6 +85,11 @@ impl QuestionSupply {
         self.general.iter().filter(|q| titles.contains_key(&q.text)).collect()
     }
 
+    /// Whether the library gives insider questions at all tonight.
+    pub(crate) fn has_insider(&self) -> bool {
+        !self.insider_questions().is_empty()
+    }
+
     /// `count` categories by lot among those with an unasked insider question. When fewer are left,
     /// the categories that ran out start over first, so the doors stay full.
     pub(crate) fn offer_insider(&mut self, count: usize, rng: &mut StdRng) -> Vec<String> {

@@ -33,7 +33,7 @@ export function TvKopfnuss({ scene, players, conn, note }: Props) {
   const { stage } = scene;
   const round = (
     <>
-      {`${scene.part} · Frage ${scene.round} von ${scene.rounds}`}
+      {`${scene.drawn ?? scene.part} · Frage ${scene.round} von ${scene.rounds}`}
       {scene.double && <span className="kn-double">Doppelte Punkte</span>}
     </>
   );

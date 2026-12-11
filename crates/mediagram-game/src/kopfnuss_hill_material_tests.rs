@@ -29,6 +29,7 @@ fn the_pack_holds_20_vokale_29_folge_and_30_verbindung() {
                 assert!(p.rule.is_some(), "{}", p.id);
             }
             HillQuiz::Verbindung => assert_eq!((p.shown.len(), p.answers.len()), (4, 1), "{}", p.id),
+            _ => panic!("{} is a game of the show, not a puzzle", p.id),
         }
     }
 }

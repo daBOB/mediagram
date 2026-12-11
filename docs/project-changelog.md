@@ -5,6 +5,18 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.235.0 (Spieltisch) — Kopfnuss: the Gipfelsturm draws its quiz from all the show's games
+
+### Changed
+- A Gipfelsturm round draws its quiz from fourteen kinds now: Qual der Wahl, Stammpublikum, Preisfrage, Grenzfall, Eulenspiegel, Im Bilde, Der Reihe nach, Letztes Wort, Kritzelei, Spruchreif, Gleich und Gleich and Poster-Raten, and the puzzles Vokale and Verbindung. Folge has left the lot; its puzzles stay in the pack. Before, the hill quizzed only from the puzzles.
+- Two rounds of the drawn game are played: two questions, pictures, articles, posters, proverbs, countries or sets; in Kritzelei two drawings by two drawers drawn by lot; in Letztes Wort two questions. The game's own points place the players: the most points climbs two steps, the next most one, and two level at the top guess, as before. Who scored nothing does not place.
+- The drawn game plays on its own stage, with its own cards on the TV and its own screens on the phones, and the picture returns to the pyramid for the climb. Qual der Wahl and Stammpublikum are asked on the studio floor without a vote: two questions straight, the category by lot.
+- A game that cannot be played at that moment is not in the lot: no posters, no articles, no drawing board, fewer than three players for Letztes Wort, no insider questions. No game is drawn twice in a row while there is another. The show's totals are set aside while the game counts its own points and come back after it; they stay hidden on the hill.
+- In a game many can score alike in, more than two can be level at the top. Then the first two in the game's order guess, as two level always did, and everyone else level with them climbs one step with the second. Before this rule a third player level at the top would have climbed nothing.
+- After a drawn game the pyramid stands for two seconds as it was before the climbers move, so the climb is seen, its step sounds and the walnut has his line. The question sounds of Qual der Wahl and Stammpublikum play in every round that draws them, not only in the first.
+- The Gipfelsturm takes longer for it. In 300 simulated shows for each table size its median is 13 minutes with four players (9 before), 17 with six (10) and 22 with eight (12). With the Hot Seat an evening comes to about 41 minutes for four and 62 for eight. The leader at the hill's start wins less often: 61 in 100 shows of four (65 before), 32 in 100 shows of eight (47 before). All 4,500 simulated shows reached the ceremony.
+- Hot Seat: a bettor's phone keeps their own bet in sight while the seat answers ("Dein Tipp: 3 bis 4 · 500 Punkte"). Before, it only said to look at the TV.
+
 ## 0.234.1 (Spieltisch) — Kopfnuss: the Hot Seat after its review
 
 ### Fixed

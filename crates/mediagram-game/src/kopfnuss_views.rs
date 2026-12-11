@@ -185,13 +185,10 @@ impl KopfnussGame {
             Stage::Guest | Stage::HotSeat | Stage::Standings { .. } | Stage::Skipped { .. } => self.show_stage(view),
             Stage::Final => KopfnussStage::Final { order: self.order.clone() },
         };
-        let scene = KopfnussScene {
-            round: if in_rounds { question_number(self.step, self.asked).unwrap_or(0) } else { 0 },
-            rounds: QUESTIONS,
-            part: if matches!(self.stage, Stage::Practice { .. }) { "Übungsrunde" } else { SHOW.get(self.step).map_or("", |s| s.title) }.into(),
-            double: self.insider(),
-            stage,
-        };
+        let show = (if in_rounds { question_number(self.step, self.asked).unwrap_or(0) } else { 0 }, QUESTIONS);
+        let (round, rounds) = self.hill_question(&stage).unwrap_or(show);
+        let part = if matches!(self.stage, Stage::Practice { .. }) { "Übungsrunde" } else { SHOW.get(self.step).map_or("", |s| s.title) };
+        let scene = KopfnussScene { round, rounds, part: part.into(), drawn: self.hill_drawn(), double: self.insider(), stage };
         TvScene::Kopfnuss { scene }
     }
 }

@@ -104,7 +104,7 @@ export function hostMoment(before: KopfnussScene | null, scene: KopfnussScene, p
       // the beat after a guest round's film is his: he names what is coming
       return entered ? { groups: [`Before ${scene.part}`], until: st.ends_at, key: `before ${scene.part}` } : null;
     case "guest":
-      return guestMoment(was?.stage === "guest" ? was.scene : null, st.scene, scene.part, intro);
+      return guestMoment(was?.stage === "guest" ? was.scene : null, st.scene, scene.drawn ?? scene.part, intro);
     case "standings": {
       if (!entered) return null;
       // the round's film follows, and in it he keeps his mouth shut

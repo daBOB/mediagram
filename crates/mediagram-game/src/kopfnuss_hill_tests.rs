@@ -12,7 +12,7 @@ pub(crate) fn people(scores: &[i32]) -> Vec<Player> {
 }
 
 pub(crate) fn hill(players: &[Player], bag: &[(PlayerId, u8)]) -> Hill {
-    Hill::new(HillConfig::default(), players, bag.iter().copied().collect(), night(), 5, 0.0)
+    Hill::new(HillConfig::default(), players, bag.iter().copied().collect(), night(), vec![HillQuiz::Folge, HillQuiz::Vokale], 5, 0.0)
 }
 
 /// Ticks in 100 ms steps from `now` until `done` holds; returns the time it did.

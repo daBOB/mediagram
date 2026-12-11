@@ -61,7 +61,7 @@ pub(crate) enum Placing {
 
 /// `scored` holds the players with points, in the order of their first right answer. Only they place:
 /// the most points is first, everyone on the next most is second, two level at the top guess.
-pub(crate) fn place(scored: &[(PlayerId, u8)]) -> Placing {
+pub(crate) fn place(scored: &[(PlayerId, u32)]) -> Placing {
     let mut order = scored.to_vec();
     // Stable, so the earlier scorer stays ahead of an equal one.
     order.sort_by_key(|&(_, points)| Reverse(points));

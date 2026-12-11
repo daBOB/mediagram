@@ -63,7 +63,10 @@ function cues(scene: KopfnussScene, since: number): Cue[] {
       ];
     case "question": {
       const q = st.quiz.stage;
-      const id = `${r} ${st.quiz.round}`;
+      // on the Gipfelsturm the two questions count 1 and 2 again in every round that draws them: there the
+      // question's own clock tells one from the next, or the second such round would be silent
+      const clock = q.stage === "reveal" ? q.ends_at : q.stage === "final" ? 0 : q.opens_at;
+      const id = scene.drawn ? `${scene.drawn} ${clock}` : `${r} ${st.quiz.round}`;
       if (q.stage === "reveal") return [{ key: `reveal ${id}`, sound: "reveal", at: since }];
       if (q.stage !== "intro" && q.stage !== "open") return [];
       return [

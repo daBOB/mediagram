@@ -110,10 +110,12 @@ export function hillPlace(peer: number, step: number): number {
 export function arenaView(scene: KopfnussScene, players: PlayerInfo[]): ArenaView {
   const stage = scene.stage;
   // under a bumper the arena already stands where the coming step begins, so the film's last frame cuts into it
-  const part = stage.stage === "bumper" ? stage.title : scene.part;
+  // a game drawn on the Gipfelsturm plays in its own world, and the pyramid comes back for the climb
+  const part = stage.stage === "bumper" ? stage.title : (scene.drawn ?? scene.part);
   const own = worldsOfPart(part);
   const set = worldOfPart(part, stage.stage) ?? own[0];
-  const hold = [...new Set([set, ...own])];
+  // while a drawn game plays, its one world and the pyramid's stay loaded: the round returns there for the climb
+  const hold = [...new Set(scene.drawn ? [set, ...worldsOfPart(scene.part)] : [set, ...own])];
   const kind: ArenaKind =
     set === "Winner"
       ? "fact"

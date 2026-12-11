@@ -24,6 +24,8 @@ pub struct HillConfig {
     pub gap_ms: ServerTime,
     /// Taps arriving this early are accepted, to absorb clock-sync error.
     pub early_ms: ServerTime,
+    /// After a game of the show the TV is back on the hill this long before the climbers move, so the climb is seen.
+    pub back_ms: ServerTime,
     /// The two level at the top type their estimate within this.
     pub guess_ms: ServerTime,
     pub guess_reveal_ms: ServerTime,
@@ -43,6 +45,7 @@ impl Default for HillConfig {
             verdict_ms: 15_000.0,
             solution_ms: 6_000.0,
             gap_ms: 400.0,
+            back_ms: 2000.0,
             early_ms: 150.0,
             guess_ms: 20_000.0,
             guess_reveal_ms: 6_000.0,

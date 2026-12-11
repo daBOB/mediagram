@@ -135,3 +135,12 @@ test("climbers who share a step stand on its cubes, never beside the hill", () =
   expect([0, 1, 2].map((peer) => hillPlace(peer, 20))).toEqual([0, 0, 0]); // the summit is one cube
   expect([0, 1, 2, 3].map((peer) => hillPlace(peer, 18))).toEqual([0, 1, -1, 1]); // three cubes: one each side at most
 });
+
+test("a game drawn on the Gipfelsturm plays in its own world, and the pyramid stays loaded for the climb", () => {
+  const drawn = (stage: unknown, game: string) => ({ ...scene(stage, "Gipfelsturm"), drawn: game }) as KopfnussScene;
+  const guest = arenaView(drawn({ stage: "guest", scene: { kind: "quiz", scene: { round: 1 } } }, "Spruchreif"), players);
+  expect([guest.kind, guest.set, guest.hold]).toEqual(["guest", "Orchard", ["Orchard", "Pyramid", "Winner"]]);
+  // the show's own questions are asked on the studio floor there too
+  const asked = arenaView(drawn({ stage: "question", quiz: { stage: { stage: "reveal" } } }, "Qual der Wahl"), players);
+  expect([asked.kind, asked.set]).toEqual(["reveal", "Quiz"]);
+});

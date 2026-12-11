@@ -22,6 +22,9 @@ pub(crate) struct Guest {
     pub draws: bool,
     /// Since when the drawing board is away, while it is.
     pub board_away_since: Option<ServerTime>,
+    /// The game was drawn by a Gipfelsturm round: it pays nothing, its points go back to the hill. For the
+    /// show's own two questions, the category of each and the film or series an insider question is from.
+    pub hill: Option<Vec<(String, Option<String>)>>,
 }
 
 type Start = fn(&mut Night, &mut GameCtx, &LobbySettings) -> Box<dyn Game>;
@@ -91,7 +94,7 @@ impl KopfnussGame {
         let settings = LobbySettings { game: kind, length: guest_length(kind), ..self.settings.clone() };
         let mut game = guest_start(kind)(&mut self.night, &mut GameCtx { now, players }, &settings);
         game.on_board_presence(now, self.board_present);
-        self.guest = Some(Guest { game, pays, before, draws: entry(kind).board, board_away_since: None });
+        self.guest = Some(Guest { game, pays, before, draws: entry(kind).board, board_away_since: None, hill: None });
         self.stage = Stage::Guest;
     }
 
@@ -113,6 +116,9 @@ impl KopfnussGame {
     /// The round's points become prizes or stay as they are; every score is the show's total again.
     fn settle_guest(&mut self, ranking: &Ranking, players: &mut [Player], now: ServerTime) {
         let Some(mut guest) = self.guest.take() else { return };
+        if guest.hill.is_some() {
+            return self.hill_game_over(guest, ranking, players, now);
+        }
         // the round is paid out from its points as they stand: its questions can no longer be corrected
         self.booked.extend(guest.game.take_booked());
         self.booked.push(crate::points_book::Booked::Close);

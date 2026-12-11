@@ -75,6 +75,15 @@ impl HotSeat {
         Some(HotSeatBet { player, range: range_name(bet.range?), stake: bet.stake?, won: bet.won(self.right())? })
     }
 
+    /// What a bettor reads while the seat answers and until the bets are shown: their own bet, which only
+    /// their phone knows; without one, where to look.
+    fn tip(&self, player: PlayerId) -> String {
+        match self.bets.get(&player).and_then(|b| Some((b.range?, b.stake?))) {
+            Some((range, stake)) => format!("Dein Tipp: {} · {stake} Punkte", range_name(range)),
+            None => "Schaut auf den Fernseher".into(),
+        }
+    }
+
     pub(crate) fn phone(&self, view: &ViewCtx, player: PlayerId) -> PhoneScreen {
         let Some(seat) = self.seat() else { return wait("Hot Seat", "Gleich geht's weiter") };
         let (sits, who) = (player == seat, name(view.players, seat));
@@ -103,9 +112,9 @@ impl HotSeat {
                 Some(a) => choice(self.category().into(), Some(a.question.text.clone()), keys(a.options.iter().cloned()), opens_at, closes_at),
                 None => wait("Hot Seat", "Keine Fragen mehr in dieser Kategorie."),
             },
-            Moment::Run { .. } => wait(format!("{who} sitzt"), "Schaut auf den Fernseher"),
+            Moment::Run { .. } => wait(format!("{who} sitzt"), self.tip(player)),
             Moment::Resolve { .. } if sits => wait("Zeit um!", format!("{} richtig · +{} Punkte", self.right(), self.earned())),
-            Moment::Resolve { .. } => wait("Zeit um!", "Schaut auf den Fernseher"),
+            Moment::Resolve { .. } => wait("Zeit um!", self.tip(player)),
             Moment::Payout { .. } => match self.bets.get(&player).and_then(|b| Some((b.won(self.right())?, b.stake?))) {
                 Some((true, stake)) => wait("Gewonnen!", format!("+{stake} Punkte")),
                 Some((false, stake)) => wait("Verloren", format!("−{stake} Punkte")),

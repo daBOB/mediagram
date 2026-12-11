@@ -66,6 +66,14 @@ impl KritzeleiGame {
         self
     }
 
+    /// `count` drawers by lot instead of once round the table, as a Gipfelsturm round plays it.
+    pub(crate) fn with_drawers(mut self, count: usize, players: &[Player], rng: &mut impl rand::Rng) -> Self {
+        use rand::seq::IndexedRandom;
+        let here: Vec<PlayerId> = players.iter().filter(|p| p.connected()).map(|p| p.id).collect();
+        self.turns = here.choose_multiple(rng, count).copied().collect();
+        self
+    }
+
     pub(crate) fn drawer(&self) -> PlayerId {
         self.turns.get(self.index).copied().unwrap_or_default()
     }

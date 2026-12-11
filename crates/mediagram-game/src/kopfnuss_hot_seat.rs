@@ -165,11 +165,14 @@ impl HotSeat {
         }
         offers
     }
-
 }
 
 #[path = "kopfnuss_hot_seat_run.rs"]
 mod run;
+#[path = "kopfnuss_hot_seat_show.rs"]
+mod show;
+#[path = "kopfnuss_hot_seat_views.rs"]
+mod views;
 
 #[cfg(test)]
 #[path = "kopfnuss_hot_seat_tests.rs"]

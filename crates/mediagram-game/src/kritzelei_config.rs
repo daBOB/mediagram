@@ -67,6 +67,10 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
         let mut rng = night.rng();
         // Kids mode stays one mixed list of simple words; normal mode plays one topic.
         let (topic, words) = if settings.kids_only { (None, kids_deck(&mut rng)) } else { let (t, w) = topic_deck(&mut rng); (Some(t), w) };
-        Box::new(KritzeleiGame::new(cfg, words, ctx.players, ctx.now).with_topic(topic))
+        let game = KritzeleiGame::new(cfg, words, ctx.players, ctx.now).with_topic(topic);
+        Box::new(match settings.length {
+            GameLength::Exactly(drawers) => game.with_drawers(drawers, ctx.players, &mut rng),
+            _ => game,
+        })
     },
 };

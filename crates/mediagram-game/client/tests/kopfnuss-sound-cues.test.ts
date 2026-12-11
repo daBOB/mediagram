@@ -89,3 +89,13 @@ test("a bumper brings its own sound: the game plays no cue over it", () => {
   const bumper = scene({ stage: "bumper", film: "questions", title: "Fragerunde", ends_at: 6200 }, 0);
   expect(soundsDue(newSoundState(), bumper, 0)).toEqual([]);
 });
+
+test("on the Gipfelsturm every round of questions sounds, though its questions count 1 and 2 each time", () => {
+  const s = newSoundState();
+  const hill = (quizStage: object) => ({ ...question(quizStage), drawn: "Qual der Wahl" }) as KopfnussScene;
+  expect(names(soundsDue(s, hill(open), 9950))).toEqual(["go"]);
+  expect(names(soundsDue(s, hill(reveal), 23_000))).toEqual(["reveal"]);
+  // a later round draws the questions again: its first question is "1" once more
+  expect(names(soundsDue(s, hill({ ...open, opens_at: 310_000, closes_at: 322_000 }), 309_950))).toEqual(["go"]);
+  expect(names(soundsDue(s, hill({ ...reveal, ends_at: 330_000 }), 323_000))).toEqual(["reveal"]);
+});

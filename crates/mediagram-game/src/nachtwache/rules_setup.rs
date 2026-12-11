@@ -40,7 +40,7 @@ impl RulesConfig {
     pub fn for_length(edition: Edition, length: GameLength) -> Self {
         let (total_secs, starting_keys) = match length {
             GameLength::Short => (DURATION_KURZ_SECS, 2),
-            GameLength::Normal => (DURATION_NORMAL_SECS, 1),
+            GameLength::Normal | GameLength::Exactly(_) => (DURATION_NORMAL_SECS, 1),
             GameLength::Long => (DURATION_LANG_SECS, 0),
         };
         Self { edition, total_secs, starting_keys, ..Self::default() }

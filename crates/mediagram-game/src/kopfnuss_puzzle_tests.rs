@@ -59,9 +59,12 @@ fn verbindung_shows_two_of_its_four_things_and_one_more_every_15_seconds() {
 }
 
 #[test]
-fn the_lot_of_quizzes_holds_all_three_kinds() {
+fn the_lot_holds_vokale_verbindung_and_twelve_games_of_the_show_and_no_folge() {
     use crate::kopfnuss_hill::QUIZZES;
-    assert_eq!(QUIZZES, [HillQuiz::Folge, HillQuiz::Vokale, HillQuiz::Verbindung]);
+    assert_eq!(QUIZZES.iter().filter(|q| q.is_puzzle()).collect::<Vec<_>>(), [&HillQuiz::Vokale, &HillQuiz::Verbindung]);
+    assert_eq!(QUIZZES.iter().filter(|q| !q.is_puzzle()).count(), 12);
+    let names: std::collections::BTreeSet<&str> = QUIZZES.iter().map(|q| q.name()).collect();
+    assert_eq!(names.len(), 14, "no kind twice");
 }
 
 fn round(puzzle: Puzzle, players: &[Player]) -> PuzzleRound {
