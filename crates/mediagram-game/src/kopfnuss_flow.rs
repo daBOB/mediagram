@@ -1,6 +1,6 @@
 //! How the show moves: from step to step, and within a question round from vote to question.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rand::rngs::StdRng;
 use rand::seq::IndexedRandom;
@@ -13,9 +13,10 @@ use crate::protocol::LobbySettings;
 
 use crate::kopfnuss::{KopfnussGame, Stage};
 use crate::kopfnuss_climb::Climb;
-use crate::kopfnuss_picks::{Sent, Sheet, resolve_category, resolve_tricks};
+use crate::kopfnuss_picks::{Sheet, resolve_category};
+use crate::kopfnuss_power::{Landed, Sent, land};
 use crate::kopfnuss_show::{SHOW, StepKind};
-use crate::protocol::{ServerTime, Trick};
+use crate::protocol::{PowerPlay, ServerTime};
 use crate::quiz::Quiz;
 use crate::quiz_config::QuizConfig;
 use crate::room_seats::Player;
@@ -44,7 +45,7 @@ impl KopfnussGame {
             votes: Vec::new(),
             chosen: 0,
             hits: Vec::new(),
-            tricks: BTreeMap::new(),
+            landed: Landed::default(),
             quiz: None,
             from: None,
             climb: None,
@@ -53,8 +54,9 @@ impl KopfnussGame {
             rows: Vec::new(),
             skip_reason: String::new(),
             board_present: false,
+            practiced: BTreeSet::new(),
         };
-        game.begin_step(players, now);
+        game.open_show(players, now);
         game
     }
 
@@ -116,9 +118,9 @@ impl KopfnussGame {
         self.sheets = players
             .iter()
             .map(|p| {
-                let offered = Trick::ALL.choose_multiple(&mut self.rng, self.cfg.trick_offer).copied().collect();
+                let play = *PowerPlay::ALL.choose(&mut self.rng).expect("five power plays");
                 let targets = targets.iter().copied().filter(|&t| t != p.id).collect();
-                (p.id, Sheet { offered, targets, vote: None, trick: None, target: None, step_at: now })
+                (p.id, Sheet { play, targets, vote: None, target: None, step_at: now })
             })
             .collect();
         self.stage = Stage::Pick { closes_at: now + self.cfg.pick_ms };
@@ -135,9 +137,9 @@ impl KopfnussGame {
         let sent = self
             .sheets
             .iter()
-            .filter_map(|(&from, s)| Some(Sent { at: s.step_at, from, trick: s.trick?, to: s.target? }))
+            .filter_map(|(&from, s)| Some(Sent { at: s.step_at, from, play: s.play, to: s.target? }))
             .collect();
-        (self.tricks, self.hits) = resolve_tricks(sent, self.cfg.max_tricks);
+        (self.landed, self.hits) = land(sent);
         self.stage = Stage::Resolve { ends_at: now + self.cfg.resolve_ms };
     }
 
@@ -163,7 +165,7 @@ impl KopfnussGame {
 
     /// After a question: the next vote of this step, or the next step.
     pub(crate) fn end_question(&mut self, players: &mut [Player], now: ServerTime) {
-        self.tricks.clear();
+        self.landed = Landed::default();
         self.hits.clear();
         self.quiz = None;
         self.from = None;

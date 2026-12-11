@@ -130,3 +130,16 @@ fn three_fields_put_the_right_answer_in_every_field_about_equally() {
     }
     assert!(fields.iter().all(|&n| (900..=1100).contains(&n)), "right answer per field: {fields:?}");
 }
+
+#[test]
+fn quiz_burn_ends_the_wait_without_an_answer() {
+    let mut players = vec![Player::for_test(0, "Ana", true), Player::for_test(1, "Ben", true)];
+    let mut quiz = Quiz::new(cfg(1), general_pack(), 0.0);
+    let opens = quiz.cfg.intro_ms;
+    tick(&mut quiz, &mut players, opens);
+    choose(&mut quiz, &mut players, opens + 1000.0, 0, 0, opens + 1000.0);
+    quiz.burn(1);
+    tick(&mut quiz, &mut players, opens + 1100.0);
+    assert!(matches!(quiz.stage, Stage::Reveal { .. }), "{:?}", quiz.stage);
+    assert_eq!(players[1].score, 0);
+}

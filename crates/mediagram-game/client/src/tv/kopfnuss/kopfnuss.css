@@ -26,12 +26,6 @@
   animation: kn-land 400ms ease-out both;
 }
 
-.kn-hits li.is-bounced {
-  color: var(--muted);
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
-}
-
 @keyframes kn-land {
   from { opacity: 0; transform: translateX(-1.5rem); }
   to { opacity: 1; transform: none; }
@@ -521,4 +515,34 @@
 
 .kn-row-total {
   text-align: right;
+}
+
+/* ------------------------------------------------------------ The practice round */
+
+.kn-practice-name {
+  margin: 0 0 0.4rem;
+  font-family: var(--display);
+  font-size: 3.4rem;
+  color: #d89c2f;
+}
+
+.kn-practice-how {
+  margin: 0 0 1.2rem;
+  font-size: 2rem;
+}
+
+.kn-practice-vote {
+  margin: 0 0 1.2rem;
+  font-size: 1.4rem;
+  opacity: 0.75;
+}
+
+.kn-practice-done {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }

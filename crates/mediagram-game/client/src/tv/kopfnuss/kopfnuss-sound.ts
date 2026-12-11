@@ -56,7 +56,6 @@ const VOICES: Partial<Record<SoundName, Note[]>> = {
   // a falling zap as a trick lands
   zap: [{ f: 1400, to: 220, t: 0, d: 0.24, type: "sawtooth", g: 0.12 }],
   // a spring for a trick that bounces off
-  boing: [{ f: 160, to: 440, t: 0, d: 0.12 }, { f: 440, to: 150, t: 0.12, d: 0.32 }],
   // the answer buttons light up
   go: [{ f: 988, t: 0, d: 0.12, type: "square", g: 0.1 }],
   // the last three seconds

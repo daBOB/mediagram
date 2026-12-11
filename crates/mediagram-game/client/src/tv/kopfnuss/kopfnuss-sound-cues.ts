@@ -4,7 +4,7 @@
 
 import type { KopfnussScene } from "../../protocol/KopfnussScene";
 
-export type SoundName = "round" | "pickDone" | "chosen" | "zap" | "boing" | "go" | "tick" | "reveal" | "step" | "summit";
+export type SoundName = "round" | "pickDone" | "chosen" | "zap" | "go" | "tick" | "reveal" | "step" | "summit";
 
 export interface Cue {
   key: string;
@@ -45,6 +45,8 @@ function cues(scene: KopfnussScene, since: number): Cue[] {
   switch (st.stage) {
     case "bumper":
       return []; // the film brings its own sound
+    case "practice":
+      return []; // the phones do the work; the TV only explains
     case "pick":
       return [
         { key: `round ${r}`, sound: "round", at: since },
@@ -53,7 +55,7 @@ function cues(scene: KopfnussScene, since: number): Cue[] {
     case "resolve":
       return [
         { key: `chosen ${r}`, sound: "chosen", at: since },
-        ...st.hits.map((h, i): Cue => ({ key: `hit ${r} ${i}`, sound: h.bounced ? "boing" : "zap", at: since + FIRST_HIT_MS + i * HIT_STEP_MS })),
+        ...st.hits.map((_, i): Cue => ({ key: `hit ${r} ${i}`, sound: "zap", at: since + FIRST_HIT_MS + i * HIT_STEP_MS })),
       ];
     case "question": {
       const q = st.quiz.stage;

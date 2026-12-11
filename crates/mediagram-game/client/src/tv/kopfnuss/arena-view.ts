@@ -27,7 +27,7 @@ export function arenaView(scene: KopfnussScene, players: PlayerInfo[]): ArenaVie
         : stage.stage === "bumper"
           ? // under the film the arena already stands where the round plays, so the film's last black cuts into it
             stage.film === "climb" ? "climb" : "pick"
-          : stage.stage === "guest" || stage.stage === "standings" || stage.stage === "skipped"
+          : stage.stage === "guest" || stage.stage === "standings" || stage.stage === "skipped" || stage.stage === "practice"
             ? "pick" // between the show's steps the arena waits in the door hall
             : stage.stage;
   const steps = new Map<number, number>(stage.stage === "climb" ? stage.climbers.map((c) => [c.player, c.step]) : []);

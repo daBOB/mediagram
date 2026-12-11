@@ -5,7 +5,7 @@
 //! trusts it only within `max_claim_lag_ms` before arrival, so a slow phone is
 //! not punished for network lag, and a cheating phone gains at most that much.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rand::SeedableRng;
 use rand::rngs::StdRng;
@@ -22,6 +22,8 @@ pub struct Quiz {
     pub(crate) stage: Stage,
     pub(crate) answers: BTreeMap<PlayerId, Answer>,
     pub(crate) results: Vec<QuizResult>,
+    /// Players who can no longer answer this question and count as done.
+    pub(crate) burnt: BTreeSet<PlayerId>,
 }
 
 impl Quiz {
@@ -44,6 +46,7 @@ impl Quiz {
             index: 0,
             stage: Stage::Final,
             answers: BTreeMap::new(),
+            burnt: BTreeSet::new(),
             results: Vec::new(),
         };
         quiz.start_round(now);
@@ -58,8 +61,14 @@ impl Quiz {
     fn start_round(&mut self, now: ServerTime) {
         self.answers.clear();
         self.results.clear();
+        self.burnt.clear();
         let opens_at = now + self.cfg.intro_ms;
         self.stage = Stage::Intro { opens_at, closes_at: opens_at + self.cfg.answer_ms };
+    }
+
+    /// `player` can no longer answer this question: the question need not wait for them.
+    pub(crate) fn burn(&mut self, player: PlayerId) {
+        self.burnt.insert(player);
     }
 
     pub(crate) fn round(&self) -> &Round {
@@ -135,7 +144,7 @@ impl Game for Quiz {
                     .players
                     .iter()
                     .filter(|p| p.connected())
-                    .all(|p| self.answers.contains_key(&p.id));
+                    .all(|p| self.answers.contains_key(&p.id) || self.burnt.contains(&p.id));
                 if now >= closes_at || everyone {
                     self.reveal(ctx, opens_at);
                 }

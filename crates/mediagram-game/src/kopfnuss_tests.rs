@@ -4,7 +4,7 @@ use std::sync::Arc;
 use super::*;
 use crate::factory::Night;
 use crate::general::{INSIDER, general_pack};
-use crate::protocol::{GameKind, KopfnussStage, LobbySettings};
+use crate::protocol::{GameKind, KopfnussStage, LobbySettings, PowerLoad, PowerPlay, SeatPlays};
 use crate::titles::TitlePool;
 
 pub(crate) fn night() -> Night {
@@ -17,7 +17,7 @@ pub(crate) fn settings() -> LobbySettings {
 
 /// The show from step `step`, with bumpers of `bumper_ms`.
 pub(crate) fn show_at(step: usize, players: &mut [Player], seed: u64, bumper_ms: f64) -> KopfnussGame {
-    let cfg = KopfnussConfig { seed: Some(seed), bumper_ms, ..KopfnussConfig::default() };
+    let cfg = KopfnussConfig { seed: Some(seed), bumper_ms, practice_ms: 0.0, ..KopfnussConfig::default() };
     let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0).split_insider(INSIDER.clone());
     KopfnussGame::new(cfg, supply, night(), settings(), players, 0.0).starting_at(step, players, 0.0)
 }
@@ -60,13 +60,24 @@ pub(crate) fn scene(g: &KopfnussGame, players: &[Player]) -> crate::protocol::Ko
     scene
 }
 
-/// Player `p` votes 0, sends trick 0 to the first player offered, a step
-/// every half second; returns the time of the last tap.
+/// Player `p` votes the first door and throws at the first player offered, half a second apart; returns
+/// the time of the last tap.
 fn pick_all(g: &mut KopfnussGame, players: &mut [Player], now: f64, p: PlayerId) -> f64 {
-    for i in 0..3 {
+    for i in 0..2 {
         tap(g, players, now + 500.0 * f64::from(i), p, 0).unwrap();
     }
-    now + 1000.0
+    now + 500.0
+}
+
+/// Ana (0) and Cem (2) throw `ana` and `cem` at Ben (1).
+fn both_at_ben(g: &mut KopfnussGame, players: &mut [Player], ana: PowerPlay, cem: PowerPlay) -> f64 {
+    g.sheets.get_mut(&0).unwrap().play = ana;
+    g.sheets.get_mut(&2).unwrap().play = cem;
+    for (p, ben) in [(0, 0), (2, 1)] {
+        tap(g, players, 100.0, p, 0).unwrap();
+        tap(g, players, 600.0 + f64::from(p), p, ben).unwrap();
+    }
+    run_until(g, players, 700.0, |g| matches!(g.stage, Stage::Resolve { .. }))
 }
 
 fn question_text(g: &KopfnussGame) -> String {
@@ -108,26 +119,24 @@ fn pick_screens_open_at_strictly_later_times() {
         PhoneScreen::Choice { opens_at, .. } => opens_at,
         other => panic!("{other:?}"),
     };
-    let mut last = opens(&g, &players);
-    for (i, now) in [50.0, 600.0].into_iter().enumerate() {
-        tap(&mut g, &mut players, now, 0, 0).unwrap();
-        let next = opens(&g, &players);
-        assert!(next > last, "step {i}: {next} after {last}");
-        last = next;
-    }
+    let first = opens(&g, &players);
+    tap(&mut g, &mut players, 50.0, 0, 0).unwrap();
+    let target_step = opens(&g, &players);
+    assert!(target_step > first, "{target_step} after {first}");
 }
 
 #[test]
-fn tricks_ride_on_the_hit_phone_for_its_question() {
+fn power_plays_ride_on_the_hit_phone_for_its_question() {
     let mut players = trio();
     let mut g = game(&mut players);
+    g.sheets.get_mut(&0).unwrap().play = PowerPlay::Glibber;
     let last = pick_all(&mut g, &mut players, 100.0, 0);
-    let (hit, trick) = (g.sheets[&0].target.unwrap(), g.sheets[&0].trick.unwrap());
+    let hit = g.sheets[&0].target.unwrap();
     let mut now = run_until(&mut g, &mut players, last, |g| g.stage == Stage::Question);
     let mut seen = HashSet::new();
     while g.stage == Stage::Question {
         if let PhoneScreen::Choice { tricks, opens_at, .. } = phone(&g, &players, hit) {
-            assert_eq!(tricks, vec![trick]);
+            assert_eq!(tricks, vec![PowerLoad { play: PowerPlay::Glibber, count: 1, burns_at: None }]);
             seen.insert(opens_at.to_bits());
             assert!(matches!(phone(&g, &players, 2), PhoneScreen::Choice { tricks, .. } if tricks.is_empty()));
         }
@@ -136,7 +145,44 @@ fn tricks_ride_on_the_hit_phone_for_its_question() {
     }
     assert_eq!(seen.len(), 1, "one question");
     assert!(matches!(g.stage, Stage::Pick { .. }));
-    assert!(g.tricks.is_empty(), "gone in the next vote");
+    assert!(g.landed.counts.is_empty(), "gone in the next vote");
+}
+
+#[test]
+fn each_vote_gives_one_play_by_lot() {
+    let mut seen = HashSet::new();
+    for seed in 0..200 {
+        let mut players = trio();
+        let g = show_at(0, &mut players, seed, 0.0);
+        seen.extend(g.sheets.values().map(|s| s.play));
+    }
+    assert_eq!(seen.len(), PowerPlay::ALL.len());
+}
+
+#[test]
+fn a_cancel_shows_only_on_the_hit_phone() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    both_at_ben(&mut g, &mut players, PowerPlay::Eiszeit, PowerPlay::Lauffeuer);
+    let text = |p| match phone(&g, &players, p) {
+        PhoneScreen::Wait { text, .. } => text.unwrap_or_default(),
+        other => panic!("{other:?}"),
+    };
+    assert!(text(1).contains("Eiszeit und Lauffeuer heben sich auf."), "{}", text(1));
+    assert!(!text(0).contains("heben sich auf"));
+    let KopfnussStage::Resolve { hits, .. } = scene(&g, &players).stage else { panic!() };
+    assert_eq!(hits.len(), 2, "the TV shows both throws");
+}
+
+#[test]
+fn the_tv_seats_show_what_was_thrown() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let now = both_at_ben(&mut g, &mut players, PowerPlay::Eiszeit, PowerPlay::Lauffeuer);
+    run_until(&mut g, &mut players, now, |g| g.stage == Stage::Question);
+    let KopfnussStage::Question { thrown, .. } = scene(&g, &players).stage else { panic!() };
+    assert_eq!(thrown, vec![SeatPlays { player: 1, plays: vec![PowerPlay::Eiszeit, PowerPlay::Lauffeuer] }]);
+    assert!(matches!(phone(&g, &players, 1), PhoneScreen::Choice { tricks, .. } if tricks.is_empty()), "cancelled");
 }
 
 #[test]
@@ -202,7 +248,7 @@ fn questions_count_one_to_ten_on_the_tv() {
 }
 
 #[test]
-fn a_disconnected_player_neither_blocks_nor_gets_tricked() {
+fn a_disconnected_player_neither_blocks_nor_is_thrown_at() {
     let mut players = trio();
     players[2] = Player::for_test(2, "Cem", false);
     let mut g = game(&mut players);
@@ -263,4 +309,78 @@ fn the_climb_winner_ends_with_the_most_points() {
     }
     let top = players.iter().max_by_key(|p| p.score).unwrap().id;
     assert_eq!((g.order[0], top), (2, 2), "Cem climbed to the top and leads the points");
+}
+
+/// The question after Ana and Cem threw `ana` and `cem` at Ben; returns the time its answers open.
+fn question_after(g: &mut KopfnussGame, players: &mut [Player], ana: PowerPlay, cem: PowerPlay) -> f64 {
+    let now = both_at_ben(g, players, ana, cem);
+    run_until(g, players, now, |g| g.stage == Stage::Question);
+    let PhoneScreen::Choice { opens_at, .. } = phone(g, players, 1) else { panic!("no question") };
+    opens_at
+}
+
+#[test]
+fn the_phone_gets_its_loads_with_the_burn_time() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Lauffeuer);
+    let PhoneScreen::Choice { tricks, .. } = phone(&g, &players, 1) else { panic!() };
+    assert_eq!(tricks, vec![PowerLoad { play: PowerPlay::Lauffeuer, count: 2, burns_at: Some(opens + 4000.0) }]);
+}
+
+#[test]
+fn a_burnt_player_cannot_answer() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Glibber);
+    assert_eq!(tap(&mut g, &mut players, opens + 7000.0, 1, 0), Err(ActionError::Ignored));
+}
+
+#[test]
+fn an_answer_inside_the_tolerance_after_the_burn_counts_and_a_later_one_not() {
+    let early = KopfnussConfig::default().quiz.early_tolerance_ms;
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Glibber);
+    tick(&mut g, &mut players, opens);
+    assert_eq!(tap(&mut g, &mut players, opens + 6000.0 + early / 2.0, 1, 0), Ok(()));
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Glibber);
+    tick(&mut g, &mut players, opens);
+    assert_eq!(tap(&mut g, &mut players, opens + 6000.0 + early * 2.0, 1, 0), Err(ActionError::Ignored));
+}
+
+#[test]
+fn a_burnt_player_counts_as_done() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Glibber);
+    tick(&mut g, &mut players, opens);
+    for p in [0, 2] {
+        tap(&mut g, &mut players, opens + 500.0, p, 0).unwrap();
+    }
+    tick(&mut g, &mut players, opens + 6200.0);
+    let quiz = g.quiz.as_ref().expect("the question is still on");
+    assert!(matches!(quiz.stage, crate::quiz_config::Stage::Reveal { .. }), "revealed before its 12 s clock");
+}
+
+#[test]
+fn a_slower_tempo_stretches_the_burn() {
+    let relaxed = KopfnussConfig::default().at(crate::protocol::GameSpeed::Relaxed);
+    assert!(relaxed.burn_ms > KopfnussConfig::default().burn_ms);
+}
+
+#[test]
+fn a_late_tap_inside_the_tolerance_counts_though_the_others_have_answered() {
+    let early = KopfnussConfig::default().quiz.early_tolerance_ms;
+    let mut players = trio();
+    let mut g = game(&mut players);
+    let opens = question_after(&mut g, &mut players, PowerPlay::Lauffeuer, PowerPlay::Glibber);
+    tick(&mut g, &mut players, opens);
+    for p in [0, 2] {
+        tap(&mut g, &mut players, opens + 500.0, p, 0).unwrap();
+    }
+    tick(&mut g, &mut players, opens + 6000.0 + early / 4.0);
+    assert_eq!(tap(&mut g, &mut players, opens + 6000.0 + early / 2.0, 1, 0), Ok(()), "the box waited out the tolerance");
 }

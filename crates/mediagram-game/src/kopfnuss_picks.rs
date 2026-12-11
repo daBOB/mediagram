@@ -1,19 +1,16 @@
-//! A Kopfnuss pick phase: each phone votes a category, picks a trick and a
-//! target, and the host settles both once the clock runs out.
-
-use std::collections::BTreeMap;
+//! A Kopfnuss vote: each phone votes a category and throws the power play it got by lot at someone,
+//! and the host settles the vote once the clock runs out.
 
 use rand::Rng;
 use rand::rngs::StdRng;
 use rand::seq::IndexedRandom;
 
-use crate::protocol::{PlayerId, ServerTime, Trick, TrickHit};
+use crate::protocol::{PlayerId, PowerPlay, ServerTime};
 
-/// Where a phone is in its three taps.
+/// Where a phone is in its two taps.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Step {
     Vote,
-    Trick,
     Target,
     Done,
 }
@@ -21,11 +18,11 @@ pub(crate) enum Step {
 /// One player's picks this round.
 #[derive(Debug, Clone)]
 pub(crate) struct Sheet {
-    pub offered: Vec<Trick>,
+    /// The power play this player got by lot.
+    pub play: PowerPlay,
     /// Who this player may target, frozen when the round starts.
     pub targets: Vec<PlayerId>,
     pub vote: Option<u8>,
-    pub trick: Option<Trick>,
     pub target: Option<PlayerId>,
     /// When the current step's buttons opened; the phone keys its screen by it.
     pub step_at: ServerTime,
@@ -33,12 +30,11 @@ pub(crate) struct Sheet {
 
 impl Sheet {
     pub(crate) fn step(&self) -> Step {
-        match (self.vote, self.trick, self.target) {
-            (None, ..) => Step::Vote,
-            // Nobody to send a trick to: voting is all there is.
+        match (self.vote, self.target) {
+            (None, _) => Step::Vote,
+            // Nobody to throw at: voting is all there is.
             _ if self.targets.is_empty() => Step::Done,
-            (_, None, _) => Step::Trick,
-            (_, _, None) => Step::Target,
+            (_, None) => Step::Target,
             _ => Step::Done,
         }
     }
@@ -53,22 +49,12 @@ impl Sheet {
         let i = usize::from(index);
         match self.step() {
             Step::Vote if i < offered_categories => self.vote = Some(index),
-            Step::Trick if i < self.offered.len() => self.trick = Some(self.offered[i]),
             Step::Target if i < self.targets.len() => self.target = Some(self.targets[i]),
             _ => return false,
         }
         self.step_at = now + gap;
         true
     }
-}
-
-/// A trick a player finished sending, at the time of their last tap.
-#[derive(Debug, Clone, Copy)]
-pub(crate) struct Sent {
-    pub at: ServerTime,
-    pub from: PlayerId,
-    pub trick: Trick,
-    pub to: PlayerId,
 }
 
 /// The majority's category. A tie goes to the last-placed player's vote when
@@ -92,25 +78,6 @@ pub(crate) fn resolve_category(votes: &[(PlayerId, u8)], last_place: &[PlayerId]
         (_, [pick]) => *pick,
         _ => *tied.choose(rng).expect("max > 0 means one is tied"),
     }
-}
-
-/// Lands tricks in pick order; one past `max` on a phone, or one it already
-/// carries, bounces off.
-pub(crate) fn resolve_tricks(mut sent: Vec<Sent>, max: usize) -> (BTreeMap<PlayerId, Vec<Trick>>, Vec<TrickHit>) {
-    sent.sort_by(|a, b| a.at.total_cmp(&b.at).then(a.from.cmp(&b.from)));
-    let mut loads: BTreeMap<PlayerId, Vec<Trick>> = BTreeMap::new();
-    let hits = sent
-        .into_iter()
-        .map(|s| {
-            let load = loads.entry(s.to).or_default();
-            let bounced = load.len() >= max || load.contains(&s.trick);
-            if !bounced {
-                load.push(s.trick);
-            }
-            TrickHit { from: s.from, to: s.to, trick: s.trick, bounced }
-        })
-        .collect();
-    (loads, hits)
 }
 
 #[cfg(test)]

@@ -1,48 +1,72 @@
-//! Wire types of Kopfnuss: the tricks players send each other and the TV scene.
+//! Wire types of Kopfnuss: the power plays players throw at each other and the TV scene.
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::protocol::{PlayerId, QuizScene, ServerTime, TvScene};
 
-/// A nuisance one player puts on another player's answer buttons. The phone
-/// draws it; the host only says which tricks a phone carries.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, TS)]
+/// What one player throws at another before a question: it gets in the way of the target's finger on
+/// their answer buttons. The phone draws it; the host says which a phone carries and how strongly.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, TS)]
 #[serde(rename_all = "snake_case")]
 #[ts(export)]
-pub enum Trick {
-    /// The answer buttons swap places every 1.5 s.
-    Wechselbad,
-    /// The answer texts appear letter by letter.
-    Schneckenpost,
-    /// The answer texts are mirrored.
-    Spiegel,
-    /// An answer has to be held for a second to count.
-    Kleber,
+pub enum PowerPlay {
+    /// One sheet of frost over the buttons; rubbing wipes it, and it stays wiped.
+    Eiszeit,
+    /// Green slime over the buttons; rubbing wipes it, but it flows back.
+    Glibber,
+    /// Ropes knotted around each button; a swipe cuts them.
+    Verschnuert,
+    /// One fire that grows until the buttons are burnt down and can no longer be tapped.
+    Lauffeuer,
+    /// The screen goes black and the buttons move; the finger is a flashlight.
+    Lichtkegel,
 }
 
-impl Trick {
-    pub const ALL: [Trick; 4] = [Self::Wechselbad, Self::Schneckenpost, Self::Spiegel, Self::Kleber];
+impl PowerPlay {
+    pub const ALL: [PowerPlay; 5] = [Self::Eiszeit, Self::Glibber, Self::Verschnuert, Self::Lauffeuer, Self::Lichtkegel];
 
     pub fn name(self) -> &'static str {
         match self {
-            Self::Wechselbad => "Wechselbad",
-            Self::Schneckenpost => "Schneckenpost",
-            Self::Spiegel => "Spiegel",
-            Self::Kleber => "Kleber",
+            Self::Eiszeit => "Eiszeit",
+            Self::Glibber => "Glibber",
+            Self::Verschnuert => "Verschnürt",
+            Self::Lauffeuer => "Lauffeuer",
+            Self::Lichtkegel => "Lichtkegel",
         }
     }
 
-    /// What the victim will suffer, for the pick button.
+    /// What the target will suffer, for the vote's prompt. Short: a phone line is narrow.
     pub fn hint(self) -> &'static str {
         match self {
-            Self::Wechselbad => "Knöpfe tauschen die Plätze",
-            Self::Schneckenpost => "Antworten tröpfeln herein",
-            // Short words: a phone button is narrow, and a long one breaks mid-word.
-            Self::Spiegel => "Schrift steht verkehrt herum",
-            Self::Kleber => "Antwort eine Sekunde halten",
+            Self::Eiszeit => "Frost über allen Knöpfen",
+            Self::Glibber => "Schleim, der zurückfließt",
+            Self::Verschnuert => "Seile um jeden Knopf",
+            Self::Lauffeuer => "Knöpfe brennen ab",
+            Self::Lichtkegel => "Bildschirm wird dunkel",
         }
     }
+
+    /// How to get through it, for the practice round.
+    pub fn how(self) -> &'static str {
+        match self {
+            Self::Eiszeit => "Reib das Eis weg, dann tippe doppelt auf deine Antwort.",
+            Self::Glibber => "Wisch den Glibber weg und tipp schnell doppelt – er fließt zurück!",
+            Self::Verschnuert => "Zerschneide die Seile mit einem Wisch, dann tippe doppelt.",
+            Self::Lauffeuer => "Tippe doppelt, bevor die Knöpfe abbrennen.",
+            Self::Lichtkegel => "Dein Finger ist die Taschenlampe: such deine Antwort und tippe doppelt.",
+        }
+    }
+}
+
+/// A power play on a phone during a question: how many of it landed (three or more count as three), and
+/// for Lauffeuer when the buttons are burnt down.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct PowerLoad {
+    pub play: PowerPlay,
+    pub count: u8,
+    pub burns_at: Option<ServerTime>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -59,22 +83,22 @@ pub struct KopfnussScene {
     pub stage: KopfnussStage,
 }
 
-/// One trick sent this round, in the order they land.
+/// One power play thrown at the vote, in the order they land. The TV shows it as thrown: a cancel shows
+/// only on the hit phone.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-pub struct TrickHit {
+pub struct PowerHit {
     pub from: PlayerId,
     pub to: PlayerId,
-    pub trick: Trick,
-    /// The target was full (three tricks) or already carried this one.
-    pub bounced: bool,
+    pub play: PowerPlay,
 }
 
+/// Every power play thrown at one seat this vote, for the names beside it on the TV.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
-pub struct TrickLoad {
+pub struct SeatPlays {
     pub player: PlayerId,
-    pub tricks: Vec<Trick>,
+    pub plays: Vec<PowerPlay>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -100,6 +124,16 @@ pub struct ShowRow {
 #[serde(tag = "stage", rename_all = "snake_case")]
 #[ts(export)]
 pub enum KopfnussStage {
+    /// The practice round before question 1: every phone tries `play` on an easy question for no points.
+    Practice {
+        play: PowerPlay,
+        /// How to get through it, in one line.
+        how: String,
+        index: u8,
+        of: u8,
+        done: Vec<PlayerId>,
+        ends_at: ServerTime,
+    },
     /// The film that names the part of the show coming next. `film` is its file name without the
     /// ending; `title` is what a TV that cannot play it shows instead.
     Bumper {
@@ -118,13 +152,14 @@ pub enum KopfnussStage {
         /// Votes per offered category, same order.
         votes: Vec<u8>,
         chosen: u8,
-        hits: Vec<TrickHit>,
+        hits: Vec<PowerHit>,
         ends_at: ServerTime,
     },
     Question {
         category: String,
         quiz: QuizScene,
-        tricks: Vec<TrickLoad>,
+        /// What was thrown at each seat for this question, as thrown.
+        thrown: Vec<SeatPlays>,
         /// The film or series an insider question is about.
         from: Option<String>,
     },

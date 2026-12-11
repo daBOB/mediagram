@@ -40,3 +40,7 @@ test("between the show's steps the arena stands in the door hall", () => {
     expect(arenaView(scene(stage), players).kind).toBe("pick");
   }
 });
+
+test("during the practice round the arena waits in the door hall", () => {
+  expect(arenaView(scene({ stage: "practice", play: "glibber", how: "", index: 1, of: 5, done: [], ends_at: 0 }), players).kind).toBe("pick");
+});

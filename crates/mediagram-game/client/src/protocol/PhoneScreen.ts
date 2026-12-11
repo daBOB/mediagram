@@ -12,11 +12,11 @@ import type { LobbySettings } from "./LobbySettings";
 import type { NachtwachePhone } from "./NachtwachePhone";
 import type { OutcomeKey } from "./OutcomeKey";
 import type { PadKind } from "./PadKind";
+import type { PowerLoad } from "./PowerLoad";
 import type { PriceKeypad } from "./PriceKeypad";
 import type { SheetLine } from "./SheetLine";
 import type { TapSetPhone } from "./TapSetPhone";
 import type { Tone } from "./Tone";
-import type { Trick } from "./Trick";
 
 export type PhoneScreen = { "kind": "lobby", players: number, min_players: number, can_start: boolean, is_leader: boolean, leader_name: string | null, settings: LobbySettings, 
 /**
@@ -32,9 +32,9 @@ avatars: Array<AvatarSlot>,
  */
 games: Array<GameEntry>, } | { "kind": "pad", pad: PadKind, calibrate: boolean, title: string, } | { "kind": "wait", title: string, text: string | null, } | { "kind": "choice", prompt: string | null, options: Array<ChoiceOption>, opens_at: number, closes_at: number | null, picked: number | null, 
 /**
- * Kopfnuss nuisances drawn over the buttons; empty in every other game.
+ * Kopfnuss power plays drawn over the buttons; empty in every other game.
  */
-tricks: Array<Trick>, 
+tricks: Array<PowerLoad>, 
 /**
  * Numbers on the buttons (1, 2, 3 …), matching numbered fields on the TV.
  */

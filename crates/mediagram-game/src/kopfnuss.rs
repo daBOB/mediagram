@@ -1,9 +1,9 @@
 //! Kopfnuss: the show. It walks the steps of `kopfnuss_show::SHOW`: question rounds where players vote
-//! the category and play tricks on each other's phones before every question, the other games as guest
+//! the category and throw power plays at each other's phones before every question, the other games as guest
 //! rounds, and Gipfelsturm at the end. The questions run in a contained buzzer `Quiz` (its timing, fair
-//! taps and scoring); Kopfnuss adds the votes and tricks.
+//! taps and scoring); Kopfnuss adds the votes and power plays.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rand::rngs::StdRng;
 
@@ -13,9 +13,10 @@ use crate::kopfnuss_climb::Climb;
 use crate::kopfnuss_config::KopfnussConfig;
 use crate::kopfnuss_guest::Guest;
 use crate::kopfnuss_picks::{Sheet, Step};
+use crate::kopfnuss_power::Landed;
 use crate::kopfnuss_supply::QuestionSupply;
 use crate::protocol::{
-    Action, BoardAct, BoardScreen, Buzz, DrawOp, LobbySettings, PhoneScreen, PlayerId, Ranking, ServerTime, ShowRow, Trick, TrickHit,
+    Action, BoardAct, BoardScreen, Buzz, DrawOp, LobbySettings, PhoneScreen, PlayerId, Ranking, PowerHit, ServerTime, ShowRow,
     TvScene,
 };
 use crate::quiz::Quiz;
@@ -40,9 +41,9 @@ pub struct KopfnussGame {
     pub(crate) sheets: BTreeMap<PlayerId, Sheet>,
     pub(crate) votes: Vec<u8>,
     pub(crate) chosen: u8,
-    pub(crate) hits: Vec<TrickHit>,
-    /// What each phone carries during this vote's question.
-    pub(crate) tricks: BTreeMap<PlayerId, Vec<Trick>>,
+    pub(crate) hits: Vec<PowerHit>,
+    /// What works on each phone during this vote's question, after cancels.
+    pub(crate) landed: Landed,
     pub(crate) quiz: Option<Quiz>,
     /// The film or series the current insider question is about.
     pub(crate) from: Option<String>,
@@ -56,6 +57,8 @@ pub struct KopfnussGame {
     pub(crate) skip_reason: String,
     /// Whether the drawing board is connected, as the room last said.
     pub(crate) board_present: bool,
+    /// Who has answered the current practice item.
+    pub(crate) practiced: BTreeSet<PlayerId>,
 }
 
 impl Game for KopfnussGame {
@@ -70,8 +73,13 @@ impl Game for KopfnussGame {
                 let sheet = self.sheets.get_mut(&player).ok_or(ActionError::Ignored)?;
                 sheet.tap(index, offered, ctx.now, gap, early).then_some(()).ok_or(ActionError::Ignored)
             }
+            // A player whose buttons burnt down has no answer left, past the same tolerance as an early tap.
+            Stage::Question if self.burns_at(player).is_some_and(|b| ctx.now > b + self.cfg.quiz.early_tolerance_ms) => {
+                Err(ActionError::Ignored)
+            }
             Stage::Question => self.quiz.as_mut().map_or(Err(ActionError::Ignored), |q| q.on_action(ctx, player, action)),
             Stage::Climb => self.climb.as_mut().map_or(Err(ActionError::Ignored), |c| c.on_choose(player, index, ctx.now)),
+            Stage::Practice { ends_at, .. } => self.practice_tap(player, ctx.now, ends_at),
             _ => Err(ActionError::Ignored),
         }
     }
@@ -92,7 +100,11 @@ impl Game for KopfnussGame {
             }
             Stage::Resolve { ends_at } if now >= ends_at => self.start_question(ctx.players, now),
             Stage::Question => {
+                // Burnt only once a late tap could no longer count either, so the question does not end under it.
+                let late = self.cfg.quiz.early_tolerance_ms;
+                let burnt: Vec<_> = ctx.players.iter().map(|p| p.id).filter(|&p| self.burns_at(p).is_some_and(|b| now > b + late)).collect();
                 let Some(quiz) = self.quiz.as_mut() else { return };
+                burnt.into_iter().for_each(|p| quiz.burn(p));
                 quiz.on_tick(ctx);
                 if quiz.ranking(ctx.players).is_some() {
                     self.end_question(ctx.players, now);
@@ -109,6 +121,7 @@ impl Game for KopfnussGame {
             }
             Stage::Guest => self.guest_tick(ctx),
             Stage::Standings { ends_at } | Stage::Skipped { ends_at } if now >= ends_at => self.next_step(ctx.players, now),
+            Stage::Practice { index, ends_at } => self.practice_tick(ctx.players, now, index, ends_at),
             Stage::Summit { ends_at } if now >= ends_at => self.stage = Stage::Final,
             _ => {}
         }

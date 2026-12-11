@@ -7,7 +7,7 @@ use ts_rs::TS;
 
 use crate::protocol::{
     AvatarSlot, BidRange, Buzz, CardDesk, ChoiceOption, ChoiceStatus, FluechtigPhone, GameEntry, HotelCard, LetztesWortPhone,
-    LobbySettings, NachtwachePhone, OutcomeKey, PadKind, PlayerInfo, PriceKeypad, ServerTime, SheetLine, TapSetPhone, Tone, Trick,
+    LobbySettings, NachtwachePhone, OutcomeKey, PadKind, PlayerInfo, PriceKeypad, ServerTime, SheetLine, TapSetPhone, Tone, PowerLoad,
 };
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -53,8 +53,8 @@ pub enum PhoneScreen {
         opens_at: ServerTime,
         closes_at: Option<ServerTime>,
         picked: Option<u8>,
-        /// Kopfnuss nuisances drawn over the buttons; empty in every other game.
-        tricks: Vec<Trick>,
+        /// Kopfnuss power plays drawn over the buttons; empty in every other game.
+        tricks: Vec<PowerLoad>,
         /// Numbers on the buttons (1, 2, 3 …), matching numbered fields on the TV.
         numbered: bool,
         /// A line under the clock; when the player is `out`, the buttons fade.

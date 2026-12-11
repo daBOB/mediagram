@@ -5,6 +5,18 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.218.0 (Spieltisch) — Kopfnuss power plays: Eiszeit, Glibber, Verschnürt, Lauffeuer, Lichtkegel
+
+### Added
+- Five power plays replace the four tricks. Each gets in the way of the target's finger on their answer buttons: *Eiszeit* frosts all four over, rubbing wipes the frost and it stays off; *Glibber* slimes them, rubbing clears it but it flows back; *Verschnürt* ties ropes around each button, a swipe cuts them; *Lauffeuer* is one fire that grows until the buttons are burnt down and can no longer be tapped; *Lichtkegel* turns the screen black and moves the buttons, the finger is a flashlight. On a phone carrying a power play an answer counts only on a double tap on a freed button.
+- Two on one phone play at once. Lauffeuer cancels Eiszeit and Verschnürt (only the hit phone learns of it); with Lichtkegel the fire lights every button. The same one again is stronger: Lauffeuer burns down after 6, 4 or 3 s; Verschnürt has 2, 3 or 4 ropes per button; Eiszeit needs 1, 1.5 or 2 times the rubbing; Glibber flows back after 1.5, 1 or 0.75 s; Lichtkegel's light shrinks to two thirds or half.
+- A practice round before question 1 lets every phone try all five on easy questions for no points, while the TV names each and says how to get through it. Once a night.
+- The looks are drawn with WebGL shaders of our own; a phone without WebGL gets flat covers that the same moves clear.
+
+### Changed
+- At each vote every player gets one power play by lot and throws it at someone; there is no choice of two any more. Nothing bounces off, and there is no limit per phone.
+- The TV shows who threw what at whom, as thrown; "prallt ab" is gone.
+
 ## 0.216.0 (Spieltisch) — Kopfnuss becomes the show, with Stammpublikum, Eulenspiegel and Im Bilde
 
 ### Added
