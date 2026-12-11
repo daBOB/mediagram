@@ -293,3 +293,17 @@ pictures from the main checkout. Rule: before I leave a host running, or name on
 host itself, on its own port, for the files that are not in git (here: every picture the puzzles name) and
 count the misses. A look through a helper server proves the helper, not the host. And a worktree gets the
 ignored files linked in when it is made, not when someone misses them.
+
+## 2026-12-11 — A show is checked against every definition before it is called done, and watched once from start to end
+
+The user watched the first bot-played show and found four of their own definitions missing on the TV: "why its
+not fullscreen ? We defined always 4 categories!", "We defined in Qual der Wahl a stage with the 4 soolutions on
+the ground and the character placed on the chosen anwser", "the power play effects on TV missing totally", and
+of four fixed bows in front of the doors: "what that supposed to mean ?". I had reported the stages and the
+controller as done; I had looked at single moments, never at a whole show, and never held the screens against
+what the user had defined for them. Rules: (1) before I call a screen of the show done, I list what the user
+defined for it (the game's memory, the designs) and check each point on the picture; a definition I cannot find
+in the build is named as missing, not left out. (2) I watch one whole show on the TV page before I hand it over.
+(3) Anything on a stage must mean something: a shape that shows nothing is a defect, also when an older build
+left it there. (4) While the user watches a host, I start no games on it: looks are taken from still scenes on
+a page of my own ("stop playing").
