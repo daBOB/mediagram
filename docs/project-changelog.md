@@ -5,6 +5,14 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.243.0 (Spieltisch) — the TV's home screen shows which build runs
+
+### Added
+- The home screen of the game night prints "Spieltisch" and its version small in the top right corner, so anyone at the TV can tell which build is installed. The packer writes the number of `client/package.json` into the page (`vite.config.ts`, `src/version.ts`).
+
+### Changed
+- Im Bilde's line on the home screen says "bunt gemischt" instead of "Bilder einer Kategorie", which it no longer plays.
+
 ## 0.242.0 (Spieltisch) — every mini game has sound effects
 
 ### Added

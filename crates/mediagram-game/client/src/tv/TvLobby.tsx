@@ -5,6 +5,7 @@ import type { TvScene } from "../protocol/TvScene";
 import type { TvView } from "../protocol/TvView";
 import { gameLine, seatsLine } from "../ui/lobby";
 import { StartCountdown } from "../ui/StartCountdown";
+import { versionLabel } from "../version";
 import { okStarts, shelfLine, stepIndex } from "../ui/shelf";
 import { BADGE_TEXT, GROUPS, shelfItems, upcomingLine, type ShelfGroup, type ShelfItem } from "../ui/shelf-games";
 import { ShelfBackdrop } from "./lobby/ShelfBackdrop";
@@ -111,6 +112,7 @@ export function TvLobby({ view, scene, conn }: { view: TvView; scene: Lobby; con
   return (
     <section className="tv-shelf">
       <ShelfBackdrop art={item.key} />
+      {versionLabel() && <p className="shelf-version">{versionLabel()}</p>}
       <header className="shelf-head">
         <p className="kicker kicker-tv">Spieleabend</p>
         <h1 className="shelf-title">{item.name}</h1>

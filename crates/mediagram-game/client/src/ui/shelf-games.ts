@@ -34,7 +34,7 @@ const PLAYABLE: Record<GameKind, { blurb: string; group: ShelfGroup }> = {
   gleich_und_gleich: { group: "mini", blurb: "Zwei Themen, acht Namen: Jeder sortiert auf dem eigenen Handy, was wohin gehört. Erst am Ende zeigt der Fernseher, wer richtig lag." },
   der_reihe_nach: { group: "mini", blurb: "Fünf Ereignisse oder die Teile eines Satzes: Tipp sie auf dem Handy in der richtigen Reihenfolge an. Der Fernseher löst auf." },
   eulenspiegel: { group: "mini", blurb: "Ein Wort oder ein Spruch, wörtlich gemalt. Wer es erkennt, drückt BUZZ! und sagt es laut – die Lösung kommt aufs eigene Handy, und ehrlich sagst du, ob es stimmte." },
-  im_bilde: { group: "mini", blurb: "Spielekarten, alte Logos, Drachen und mehr: Bilder einer Kategorie. Erkennen, buzzern, laut sagen – richtig gibt 1.000 Punkte." },
+  im_bilde: { group: "mini", blurb: "Spielekarten, alte Logos, Drachen und mehr, bunt gemischt. Erkennen, buzzern, laut sagen – richtig gibt 1.000 Punkte." },
   kopfnuss: { group: "full", blurb: "Die ganze Show: Qual der Wahl mit Streichen aufs Handy, die anderen Spiele als Gastrunden, Stammpublikum mit doppelten Punkten – und am Ende der Gipfelsturm um den Sieg." },
   dreifelder: { group: "mini", blurb: "Eine Frage, drei Felder. Wer falsch steht, fliegt raus – wer als Letzter übrig bleibt, gewinnt." },
   preisfrage: { group: "mini", blurb: "Seltsame Produkte aus dem Netz: Wer schätzt den Preis am genauesten? Je näher dran, desto mehr Punkte." },
