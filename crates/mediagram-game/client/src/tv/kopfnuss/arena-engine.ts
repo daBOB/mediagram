@@ -155,7 +155,8 @@ export function startKopfnussArena(
       if (asking) targetFov = overFields.aim(targetPos, targetQuat);
       cast.place(set, view, stage, camera, reduced.matches ? 0 : dt, now / 1000);
     }
-    if (host) placeHost(host, view.kind, asking, reduced.matches ? 0 : Math.sin(now * 0.0014) * 0.12);
+    const side = stage && view.kind === "guest" ? cast.beside(stage.userData.set ?? view.set, stage, view.players.length) : null;
+    if (host) placeHost(host, view.kind, asking, reduced.matches ? 0 : Math.sin(now * 0.0014) * 0.12, side);
     // his jaw moves while one of his lines plays, and rests otherwise
     if (jaw) jaw.rotation.x = reduced.matches || now >= hostSpeaking.until ? 0.08 : 0.08 + Math.abs(Math.sin(talked * 8)) * 0.48;
     talked += dt;

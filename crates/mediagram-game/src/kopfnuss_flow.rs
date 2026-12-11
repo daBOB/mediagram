@@ -85,7 +85,18 @@ impl KopfnussGame {
         }
     }
 
-    /// What follows the current step's bumper.
+    /// After the film: a guest round that can be played is announced first, everything else starts at once.
+    /// A round that falls out gets no announcement, and a show without films none either.
+    pub(crate) fn leave_bumper(&mut self, players: &mut [Player], now: ServerTime) {
+        match SHOW[self.step].kind {
+            StepKind::Guest { game, .. } if self.cfg.announce_ms > 0.0 && self.skip_reason(game, players).is_none() => {
+                self.stage = Stage::Announce { ends_at: now + self.cfg.announce_ms };
+            }
+            _ => self.enter_step(players, now),
+        }
+    }
+
+    /// What follows the current step's bumper and announcement.
     pub(crate) fn enter_step(&mut self, players: &mut [Player], now: ServerTime) {
         match SHOW[self.step].kind {
             StepKind::Questions { .. } => self.open_pick(players, now, true),

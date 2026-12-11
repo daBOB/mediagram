@@ -5,6 +5,12 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.233.0 (Spieltisch) — Kopfnuss: every guest round is announced, and the walnut stands with the players
+
+### Added
+- After a guest round's film the show holds for 6.5 seconds on the round's own stage: the TV shows the round's name and one line on how it is played (the shelf's first sentence about that game), and the host says his line for the round. Before, a round's first clock started about 3.5 seconds after its film and almost none of those lines found room. Ten rounds, so a show is about a minute longer. A round that falls out is not announced, the quiz rounds and the Gipfelsturm have no such beat, and a show without films has none either.
+- In a guest round the host stands in the row with the players, on the free place right of the last one, small as they are. He used to be off the stage there and talked unseen.
+
 ## 0.211.2 (media) — the code-standards check reads the checkout it runs in
 
 ### Fixed

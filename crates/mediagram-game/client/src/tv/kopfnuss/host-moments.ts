@@ -97,6 +97,9 @@ export function hostMoment(before: KopfnussScene | null, scene: KopfnussScene, p
       // the show's own question is followed by the next vote or by a round's film, not by another question
       return quiz.stage === "reveal" && !wasReveal ? revealMoment(quiz, 0, scene.round === 1) : null;
     }
+    case "announce":
+      // the beat after a guest round's film is his: he names what is coming
+      return entered ? { groups: [`Before ${scene.part}`], until: st.ends_at, key: `before ${scene.part}` } : null;
     case "guest":
       return guestMoment(was?.stage === "guest" ? was.scene : null, st.scene, scene.part, intro);
     case "standings": {

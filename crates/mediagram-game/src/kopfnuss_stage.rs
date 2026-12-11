@@ -8,6 +8,8 @@ pub(crate) enum Stage {
     Practice { index: u8, ends_at: ServerTime },
     /// The TV plays the film that names step `step`; the phones wait.
     Bumper { step: usize, ends_at: ServerTime },
+    /// After a guest round's film: the round's stage and its name, while the host says his word on it.
+    Announce { ends_at: ServerTime },
     Pick { closes_at: ServerTime },
     Resolve { ends_at: ServerTime },
     Question,

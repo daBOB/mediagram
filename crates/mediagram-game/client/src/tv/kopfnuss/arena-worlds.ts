@@ -6,8 +6,7 @@ import type { Object3D } from "three";
 import type { ArenaKind, ArenaSet } from "./arena-view";
 
 /** Where the host hovers, by what the stage is doing (three.js coordinates). During a guest round he is off the
- *  stage: its cards fill the upper part of the picture and the players the lower, and he would only peek out
- *  from behind a card. */
+ *  stage's back: its cards fill the upper part of the picture, so he stands beside the players (see `placeHost`). */
 export const HOST_POS: Record<ArenaKind, readonly [number, number, number] | null> = {
   pick: [5.6, 1.2, 1.0], // at the doors he stands in the row with the players, small as they are
   resolve: [-5.6, 1.2, 1.0],
@@ -21,14 +20,18 @@ export const HOST_POS: Record<ArenaKind, readonly [number, number, number] | nul
  *  is behind the question card: he floats right of the players instead, where he can be seen talking. */
 const HOST_BY_FIELDS: readonly [number, number, number] = [6.9, 1.0, 0.6];
 
+/** How far above a place on the floor he floats when he stands in a row with the players. */
+const HOST_OVER_FLOOR = 1.2;
+
 /** Puts the host where this moment of the show has him, `bob` above or below it; hides him where he has no place.
- *  `byFields` is the high view over the answers on the floor: there he is smaller and turns to the players. */
-export function placeHost(host: Object3D, kind: ArenaKind, byFields: boolean, bob: number) {
-  const at = byFields ? HOST_BY_FIELDS : HOST_POS[kind];
+ *  `byFields` is the high view over the answers on the floor: there he is smaller and turns to the players.
+ *  `side` is the free place beside the players in a guest round's world: there he stands in their row. */
+export function placeHost(host: Object3D, kind: ArenaKind, byFields: boolean, bob: number, side: { x: number; y: number; z: number } | null) {
+  const at = byFields ? HOST_BY_FIELDS : side ? ([side.x, side.y + HOST_OVER_FLOOR, side.z] as const) : HOST_POS[kind];
   host.visible = at !== null;
   if (at) host.position.set(at[0], at[1] + bob, at[2]);
-  host.rotation.y = byFields ? -0.5 : 0;
-  host.scale.setScalar(byFields ? 0.72 : kind === "pick" || kind === "resolve" ? 0.55 : 1);
+  host.rotation.y = byFields || side ? -0.5 : 0;
+  host.scale.setScalar(byFields ? 0.72 : side || kind === "pick" || kind === "resolve" ? 0.55 : 1);
 }
 /** The stage groups a world may carry are named for what the stage is doing: `Resolve_Stage`. */
 export const PRETTY: Record<ArenaKind, string> = {

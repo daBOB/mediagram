@@ -50,6 +50,7 @@ export function TvKopfnuss({ scene, players, conn, note }: Props) {
       return show(<KopfnussPractice stage={stage} players={players} />);
     case "standings":
     case "skipped":
+    case "announce":
       return show(<KopfnussStandings stage={stage} players={players} />);
     case "question": {
       const thrown = new Map(stage.thrown.map((t) => [t.player, t.plays]));

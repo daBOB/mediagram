@@ -10,7 +10,7 @@ import { standOf } from "./arena-answers";
 import { blobShadow, shadowTexture } from "./arena-fx";
 import { dropLook, liveLook, lookOf } from "./arena-looks";
 import { throwsLayer } from "./arena-throws";
-import { hillPlace, rowPlace, spotOf, type ArenaSet, type ArenaView } from "./arena-view";
+import { besidePlace, hillPlace, rowPlace, spotOf, type ArenaSet, type ArenaView } from "./arena-view";
 
 type CastMember = {
   holder: THREE.Group; performer: Performer | null; avatar: string | null; stage: THREE.Object3D | null;
@@ -109,6 +109,16 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
     }));
   };
 
+  /** The place right of the last of `count` players in a world's row, where the host stands in a guest round;
+   *  one step past the row's end when the row is full. Null in a world without a row. */
+  const beside = (set: ArenaSet, stage: THREE.Object3D, count: number): THREE.Vector3 | null => {
+    const row = rowOf(stage, set);
+    if (row.length < 2) return null;
+    const next = besidePlace(count, row.length);
+    const last = row[row.length - 1];
+    return next < row.length ? row[next].clone() : last.clone().add(last.clone().sub(row[row.length - 2]));
+  };
+
   /** Stands every member on their spot of `stage`, the world `set`, turned to the camera, and moves them on by `dt`. */
   const place = (set: ArenaSet, view: ArenaView, stage: THREE.Object3D, camera: THREE.Camera, dt: number, seconds: number) => {
     // climbers who share a step stand on neighbouring cubes of its row: one cube is 1.2 wide
@@ -180,5 +190,5 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
     ktx2.dispose();
   };
 
-  return { sync, place, dispose };
+  return { sync, place, beside, dispose };
 }

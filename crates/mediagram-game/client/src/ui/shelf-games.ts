@@ -51,6 +51,9 @@ const PLAYABLE: Record<GameKind, { blurb: string; group: ShelfGroup }> = {
 };
 
 /** The games in the works and the ones planned, in the order the shelf shows them within their half. */
+/** What a game is about, in the shelf's first sentence: enough to name a round before it starts. */
+export const gameInOneLine = (kind: GameKind) => PLAYABLE[kind].blurb.split(/(?<=[.!?])\s/)[0];
+
 export const UPCOMING: readonly ShelfItem[] = [
   { key: "neunmalklug", name: "Neunmalklug", min: 2, max: 8, group: "mini", badge: "soon", blurb: "Ein Quiz mit frechem Moderator: knifflige Fragen, fiese Fallen und jede Menge Sprüche über eure Antworten." },
   { key: "lebensweg", name: "Lebensweg", min: 2, max: 6, group: "full", badge: "wip", blurb: "Mit dem Auto den Lebensberg hinauf: Ausbildung, Beruf, Familie und Haus. Wer oben am meisten erreicht hat, gewinnt." },

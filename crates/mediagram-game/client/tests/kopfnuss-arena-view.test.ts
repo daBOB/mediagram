@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { arenaView, hillPlace, rowPlace, spotOf, worldOfPart } from "../src/tv/kopfnuss/arena-view";
+import { arenaView, besidePlace, hillPlace, rowPlace, spotOf, worldOfPart } from "../src/tv/kopfnuss/arena-view";
 import type { KopfnussScene } from "../src/protocol/KopfnussScene";
 import type { PlayerInfo } from "../src/protocol/PlayerInfo";
 
@@ -86,6 +86,19 @@ test("a step the arena has no world for waits in the door hall", () => {
   expect([practice.kind, practice.set, practice.camera]).toEqual(["pick", "Doors", "Camera_Pick"]);
   const unknown = arenaView(scene({ stage: "guest", scene: { kind: "quiz", scene: { round: 1, rounds: 5 } } }, "Ein neues Spiel"), players);
   expect([unknown.kind, unknown.set, unknown.camera]).toEqual(["pick", "Doors", "Camera_Pick"]);
+});
+
+test("a guest round is announced on its own stage, the way it will be played", () => {
+  const announced = arenaView(scene({ stage: "announce", title: "Spruchreif", game: "spruchreif", ends_at: 1 }, "Spruchreif"), players);
+  expect([announced.kind, announced.set, announced.camera]).toEqual(["guest", "Orchard", "Camera_Orchard"]);
+});
+
+test("the host's place in a guest round is the one right of the last player", () => {
+  expect(besidePlace(4, 8)).toBe(6); // four stand on places 2 to 5 of eight
+  expect(besidePlace(1, 8)).toBe(4);
+  expect(besidePlace(8, 8)).toBe(8); // a full row: one step past its end
+  expect(besidePlace(10, 8)).toBe(8);
+  expect(besidePlace(0, 8)).toBe(5); // nobody at the table yet
 });
 
 test("more players than a world has places share its row from end to end", () => {

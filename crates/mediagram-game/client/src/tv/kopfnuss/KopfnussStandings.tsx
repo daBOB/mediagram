@@ -1,11 +1,24 @@
 import type { KopfnussStage } from "../../protocol/KopfnussStage";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
+import { gameInOneLine } from "../../ui/shelf-games";
 import { Token } from "../../ui/Token";
 
-type Between = Extract<KopfnussStage, { stage: "standings" } | { stage: "skipped" }>;
+type Between = Extract<KopfnussStage, { stage: "standings" } | { stage: "skipped" } | { stage: "announce" }>;
 
-/** Between two steps of the show: what the last round paid and everyone's total, or why a step falls out. */
+/** Between two steps of the show: what the last round paid and everyone's total, why a step falls out, or the
+ *  name of the guest round about to start. */
 export function KopfnussStandings({ stage, players }: { stage: Between; players: PlayerInfo[] }) {
+  if (stage.stage === "announce") {
+    // at the top: the players and the host stand below it on the round's own stage, and he has the word
+    return (
+      <section className="kn-between is-top">
+        <article className="kn-between-card">
+          <h2>{stage.title}</h2>
+          <p className="kn-between-reason">{gameInOneLine(stage.game)}</p>
+        </article>
+      </section>
+    );
+  }
   if (stage.stage === "skipped") {
     return (
       <section className="kn-between">

@@ -4,7 +4,7 @@ use crate::game::{ViewCtx, name, unasked};
 use crate::kopfnuss::{KopfnussGame, Stage};
 use crate::kopfnuss_picks::Step;
 use crate::kopfnuss_power::thrown;
-use crate::kopfnuss_show::{QUESTIONS, SHOW, question_number};
+use crate::kopfnuss_show::{QUESTIONS, SHOW, StepKind, question_number};
 use crate::protocol::{
     AnswerColor, ChoiceOption, KopfnussScene, KopfnussStage, PhoneScreen, PlayerId, TvScene,
 };
@@ -21,6 +21,9 @@ impl KopfnussGame {
             Stage::Practice { index, ends_at } => self.practice_phone(player, index, ends_at),
             Stage::Bumper { step, .. } => {
                 PhoneScreen::Wait { title: SHOW[step].title.into(), text: Some("Schaut auf den Fernseher".into()) }
+            }
+            Stage::Announce { .. } => {
+                PhoneScreen::Wait { title: self.step_title(), text: Some("Schaut auf den Fernseher".into()) }
             }
             Stage::Pick { closes_at } => {
                 let Some(sheet) = self.sheets.get(&player) else {
@@ -135,6 +138,11 @@ impl KopfnussGame {
             Stage::Bumper { step, ends_at } => {
                 KopfnussStage::Bumper { film: SHOW[step].film.into(), title: SHOW[step].title.into(), ends_at }
             }
+            Stage::Announce { ends_at } => match SHOW[self.step].kind {
+                StepKind::Guest { game, .. } => KopfnussStage::Announce { title: self.step_title(), game, ends_at },
+                // only a guest round is announced; anything else here would be a fault, shown as its film's name
+                _ => KopfnussStage::Bumper { film: String::new(), title: self.step_title(), ends_at },
+            },
             Stage::Pick { closes_at } => KopfnussStage::Pick {
                 categories: self.categories.clone(),
                 done: view

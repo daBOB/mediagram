@@ -86,6 +86,11 @@ test("standings and guest rounds have their own words", () => {
   expect(hostMoment(guest, card("Spruchreif", [5000, 2000, 900]), players)).toMatchObject({ groups: ["Standings, the leader, more", "Standings, last place"], everyOther: true, until: 9000 });
   expect(groups(guest, card("Im Bilde", [5000, 2000]))).toEqual(["After Im Bilde"]);
   expect(groups(film, guest)).toEqual(["Before Spruchreif"]);
+  // with the beat after the film he has all of it, and the round's start after it is the same moment, not a second
+  const beat = show({ stage: "announce", title: "Spruchreif", game: "spruchreif", ends_at: 12_700 }, "Spruchreif");
+  expect(hostMoment(film, beat, players)).toMatchObject({ groups: ["Before Spruchreif"], until: 12_700, key: "before Spruchreif" });
+  expect(hostMoment(beat, guest, players)?.key).toBe("before Spruchreif");
+  expect(keepsQuiet(beat)).toBe(false);
   expect(groups(guest, guest)).toBeNull();
   // a guest's quiz questions get the same word after their answer
   expect(groups(guest, guestOf({ kind: "quiz", scene: { round: 1, rounds: 5, stage: answers([1, 0, 0, 0]) } }))).toEqual(["Only one right, more", "Only one right"]);

@@ -96,7 +96,8 @@ impl Game for KopfnussGame {
     fn on_tick(&mut self, ctx: &mut GameCtx) {
         let now = ctx.now;
         match self.stage {
-            Stage::Bumper { ends_at, .. } if now >= ends_at => self.enter_step(ctx.players, now),
+            Stage::Bumper { ends_at, .. } if now >= ends_at => self.leave_bumper(ctx.players, now),
+            Stage::Announce { ends_at } if now >= ends_at => self.enter_step(ctx.players, now),
             Stage::Pick { closes_at } => {
                 let all_done = ctx.players.iter().filter(|p| p.connected()).all(|p| self.sheets.get(&p.id).is_none_or(|s| s.step() == Step::Done));
                 if now >= closes_at || all_done {

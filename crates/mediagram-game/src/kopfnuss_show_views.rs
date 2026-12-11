@@ -7,7 +7,7 @@ use crate::kopfnuss_show::SHOW;
 use crate::protocol::{KopfnussStage, PhoneScreen, PlayerId};
 
 impl KopfnussGame {
-    fn step_title(&self) -> String {
+    pub(crate) fn step_title(&self) -> String {
         SHOW.get(self.step).map_or("", |s| s.title).into()
     }
 

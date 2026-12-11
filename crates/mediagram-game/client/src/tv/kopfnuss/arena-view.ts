@@ -90,6 +90,12 @@ export function rowPlace(index: number, count: number, places: number): number {
   return (index * (places - 1)) / (count - 1);
 }
 
+/** The place in a row of `places` right of the last of `count` players: where the host stands in a guest
+ *  round. One past the row's end (`places`) when the row is full. */
+export function besidePlace(count: number, places: number): number {
+  return Math.ceil(rowPlace(Math.max(0, count - 1), count, places)) + 1;
+}
+
 /** How many cubes to the side of the step's own place the `peer`-th climber on hill step `step` stands: the first
  *  on it, then right, left, right again. A step has 21 minus its number cubes, so high up they close ranks, and on
  *  the summit's single cube they stand as one rather than beside the hill. */

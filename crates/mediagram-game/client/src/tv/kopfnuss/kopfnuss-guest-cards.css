@@ -51,6 +51,12 @@
   box-shadow: 0 1.2vh 3vh rgb(3 3 13 / 0.45);
 }
 
+/* a round's announcement stands alone before a stage it has not covered yet: nothing of the set may shine
+   through its two lines */
+.kn-show.is-3d .kn-between.is-top .kn-between-card {
+  background: rgb(57 32 78 / 0.98);
+}
+
 /* eight rows and the title end above the players' heads */
 .kn-show.is-3d .kn-between-card h2 {
   margin-bottom: 1.6vh;
