@@ -31,6 +31,7 @@ impl Room {
         self.admin.chosen.filter(|&id| present(id)).or_else(|| self.leader())
     }
 
+    #[allow(clippy::result_large_err)] // the room answers with a ServerMsg, as handle_action does
     pub(crate) fn admin_action(&mut self, by: Option<PlayerId>, is_leader: bool, action: crate::protocol::Action, now: ServerTime) -> Result<(), ServerMsg> {
         use crate::protocol::Action;
         match action {
