@@ -27,6 +27,10 @@ android {
         applicationId = "com.mediagram.controller"
         versionName = projectVersion
         versionCode = versionCodeOf(projectVersion)
+        // Android 17 walls off the home network from apps targeting 37: it shows a "choose a device"
+        // picker or wants ACCESS_LOCAL_NETWORK. At 36 the network comes with INTERNET, no dialog, and
+        // the controller only ever talks to the TV in the house. Sideloaded, so no store minimum applies.
+        targetSdk = 36
     }
 
     signingConfigs {
