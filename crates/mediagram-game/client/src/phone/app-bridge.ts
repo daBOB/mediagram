@@ -46,6 +46,11 @@ export function inApp(): boolean {
   return bridge() !== null;
 }
 
+/** An Android phone in the browser: the box hands it the Spieltisch app at /spieltisch.apk. */
+export function offersAndroidApp(userAgent = globalThis.navigator?.userAgent ?? ""): boolean {
+  return !inApp() && /Android/i.test(userAgent);
+}
+
 export function boardCapable(): boolean {
   return bridge()?.board === true;
 }

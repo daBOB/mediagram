@@ -45,6 +45,9 @@ fi
 # the show would name its rounds on a plain card and nobody would notice before game night.
 scripts/stage-kopfnuss-bumpers.sh
 
+# The Android controller app rides along, so a phone that joined in the browser can install it from the box.
+scripts/stage-controller-apk.sh
+
 # Makes the game client the library embeds, then the library for every ABI.
 scripts/build-spieltisch-core.sh
 (cd android && ./gradlew -q :spieltisch:assembleRelease)

@@ -31,6 +31,7 @@ mod kopfnuss_stage;
 mod kopfnuss_supply;
 mod kopfnuss_views;
 pub mod game;
+mod controller_apk;
 mod game_log;
 pub mod general;
 mod grenzfall;

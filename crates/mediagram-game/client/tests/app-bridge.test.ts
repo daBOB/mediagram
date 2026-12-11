@@ -1,6 +1,6 @@
 // Run with `bun test` in crates/mediagram-game/client.
 import { afterEach, expect, test } from "bun:test";
-import { boardCapable, buzz, inApp, listenToBoard, memory } from "../src/phone/app-bridge";
+import { boardCapable, buzz, inApp, listenToBoard, memory, offersAndroidApp } from "../src/phone/app-bridge";
 
 type Bag = Record<string, string>;
 const g = globalThis as Record<string, unknown>;
@@ -133,4 +133,13 @@ test("new_buzz_kinds_reach_the_app", () => {
   g.mediagramApp = app;
   for (const kind of ["hit", "bump", "crash", "throw", "miss"] as const) buzz(kind);
   expect(app.calls.vibrate).toEqual(["hit", "bump", "crash", "throw", "miss"]);
+});
+
+test("only an Android phone in the browser is offered the app", () => {
+  const android = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36";
+  expect(offersAndroidApp(android)).toBe(true);
+  expect(offersAndroidApp("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15")).toBe(false);
+  g.mediagramApp = fakeBridge(); // already in the app
+  expect(offersAndroidApp(android)).toBe(false);
+  delete g.mediagramApp;
 });

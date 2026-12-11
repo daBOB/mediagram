@@ -4,7 +4,7 @@ use tokio::net::{TcpListener, TcpStream};
 use crate::general::general_pack;
 use crate::{GameFactory, Host, HostConfig, Quiz, QuizConfig};
 
-fn factory() -> GameFactory {
+pub(crate) fn factory() -> GameFactory {
     Box::new(|ctx, _| Box::new(Quiz::new(QuizConfig::default(), general_pack(), ctx.now)))
 }
 
@@ -32,7 +32,7 @@ async fn falls_back_when_preferred_port_is_taken() {
 }
 
 /// A raw GET on the host's port: the response head and body.
-async fn get(port: u16, path: &str) -> (String, String) {
+pub(crate) async fn get(port: u16, path: &str) -> (String, String) {
     let mut s = TcpStream::connect(("127.0.0.1", port)).await.unwrap();
     s.write_all(format!("GET {path} HTTP/1.1\r\nhost: x\r\nconnection: close\r\n\r\n").as_bytes()).await.unwrap();
     let mut raw = String::new();

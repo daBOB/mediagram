@@ -4,6 +4,7 @@ import android.app.Application
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import update.AppUpdater
 import update.PackageApkInstaller
 import update.UpdaterHost
@@ -22,6 +23,7 @@ class SpieltischApp : Application(), UpdaterHost {
     override fun onCreate() {
         super.onCreate()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        scope.launch { placeControllerApk() }
         night =
             NightSession(
                 NativeSpieltischCore,

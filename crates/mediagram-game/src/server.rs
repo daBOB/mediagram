@@ -48,6 +48,7 @@ pub(crate) fn router(state: AppState) -> Router {
         .route("/img/article/{asin}", get(article_photo))
         .route("/grand-allee-log", get(crate::game_log::serve_log))
         .route("/question-history", get(crate::question_history::serve_history))
+        .route("/spieltisch.apk", get(crate::controller_apk::serve))
         .fallback(static_handler)
         .with_state(state)
 }
@@ -193,8 +194,7 @@ async fn static_handler(uri: Uri) -> Response {
 
 #[cfg(test)]
 #[path = "server_tests.rs"]
-mod tests;
-
+pub(crate) mod tests;
 #[cfg(test)]
 #[path = "server_image_tests.rs"]
 mod image_tests;
