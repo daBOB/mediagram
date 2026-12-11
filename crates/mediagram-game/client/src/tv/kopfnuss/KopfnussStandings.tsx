@@ -44,7 +44,7 @@ export function KopfnussStandings({ stage, players }: { stage: Between; players:
                 <span className="kn-row-place">{row.place === null ? "+" : `${row.place}.`}</span>
                 <Token player={player} />
                 <span className="kn-row-name">{player.name}</span>
-                <span className="kn-row-gain">+{row.gained}</span>
+                <span className="kn-row-gain">{row.gained < 0 ? `−${-row.gained}` : `+${row.gained}`}</span>
                 <span className="kn-row-total">{row.total}</span>
               </li>
             );

@@ -17,6 +17,7 @@ pub(crate) enum StepKind {
     /// `count` questions, a vote before each; insider questions only, or none at all.
     Questions { count: u8, insider: bool },
     Guest { game: GameKind, pays: Pays },
+    HotSeat,
     Climb,
 }
 
@@ -36,7 +37,7 @@ const fn guest(title: &'static str, film: &'static str, game: GameKind, pays: Pa
 const QUAL_DER_WAHL: ShowStep =
     ShowStep { title: "Qual der Wahl", film: "questions", kind: StepKind::Questions { count: 3, insider: false } };
 
-pub(crate) const SHOW: [ShowStep; 14] = [
+pub(crate) const SHOW: [ShowStep; 15] = [
     QUAL_DER_WAHL,
     guest("Kritzelei", "kritzelei", GameKind::Kritzelei, Pays::Prize),
     guest("Gleich und Gleich", "gleich-und-gleich", GameKind::GleichUndGleich, Pays::Own),
@@ -47,6 +48,7 @@ pub(crate) const SHOW: [ShowStep; 14] = [
     guest("Poster-Raten", "poster-raten", GameKind::Poster, Pays::Prize),
     guest("Grenzfall", "grenzfall", GameKind::Grenzfall, Pays::Prize),
     guest("Letztes Wort", "letztes-wort", GameKind::LetztesWort, Pays::Prize),
+    ShowStep { title: "Hot Seat", film: "hot-seat", kind: StepKind::HotSeat },
     guest("Preisfrage", "preisfrage", GameKind::Preisfrage, Pays::Prize),
     guest("Eulenspiegel", "eulenspiegel", GameKind::Eulenspiegel, Pays::Own),
     guest("Im Bilde", "im-bilde", GameKind::ImBilde, Pays::Own),

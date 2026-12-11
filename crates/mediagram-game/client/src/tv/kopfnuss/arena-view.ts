@@ -11,7 +11,7 @@ export type ArenaPlayer = { id: number; avatar: string | null; color: string; st
 /** The worlds the show plays in, one baked set each. */
 export type ArenaSet =
   | "Doors" | "Quiz" | "Pyramid" | "Winner" | "Evening" | "Desk" | "Chamber" | "Orchard" | "Billboard" | "Border"
-  | "Council" | "Depot" | "Mirrors" | "Darkroom";
+  | "Council" | "Depot" | "Mirrors" | "Darkroom" | "HotSeat";
 export type ArenaView = {
   kind: ArenaKind;
   /** The world this moment plays in. Under a bumper film it is already the coming step's. */
@@ -22,6 +22,8 @@ export type ArenaView = {
   beat: number;
   /** The worlds to keep ready: those of the running step, under a bumper those of the step it announces. */
   hold: ArenaSet[];
+  /** Who sits on the Hot Seat: that figure stands on the seat's place instead of in the row. */
+  seat: number | null;
   players: ArenaPlayer[];
   winner: number | null;
   /** A question's answers for the studio floor; once it is resolved, the right one and what each player chose. */
@@ -41,6 +43,7 @@ const GUEST_WORLD: Record<string, ArenaSet> = {
   "Poster-Raten": "Billboard",
   Grenzfall: "Border",
   "Letztes Wort": "Council",
+  "Hot Seat": "HotSeat",
   Preisfrage: "Depot",
   Eulenspiegel: "Mirrors",
   "Im Bilde": "Darkroom",
@@ -132,6 +135,7 @@ export function arenaView(scene: KopfnussScene, players: PlayerInfo[]): ArenaVie
     beat: beatOf(scene),
     hold,
     winner: stage.stage === "fact" ? stage.winner : null,
+    seat: stage.stage === "hot_seat" ? stage.scene.seat : null,
     answers: asked
       ? { labels: asked.options, correct: revealed?.correct ?? null, choices: new Map(revealed?.results.map((r) => [r.player, r.choice])) }
       : null,

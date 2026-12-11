@@ -23,8 +23,8 @@ fn the_show_opens_with_the_bumper_of_qual_der_wahl() {
 #[test]
 fn gipfelsturm_starts_only_when_its_bumper_is_over() {
     let mut players = trio();
-    let mut g = show_at(13, &mut players, 9, 6200.0);
-    assert_eq!(g.stage, Stage::Bumper { step: 13, ends_at: 6200.0 });
+    let mut g = show_at(14, &mut players, 9, 6200.0);
+    assert_eq!(g.stage, Stage::Bumper { step: 14, ends_at: 6200.0 });
     let TvScene::Kopfnuss { scene } = g.tv_scene(&ViewCtx { now: 0.0, players: &players, leader: None }) else { panic!() };
     assert_eq!(scene.stage, KopfnussStage::Bumper { film: "climb".into(), title: "Gipfelsturm".into(), ends_at: 6200.0 });
     tick(&mut g, &mut players, 6200.0);

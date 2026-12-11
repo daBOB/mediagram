@@ -1,0 +1,183 @@
+/* The Hot Seat's card on the TV: plum like the show's other cards, at the top, so the seat's figure in the
+   spotlight and the others in their row stay in view below it. Sizes are in the screen's height. */
+
+.kn-hot {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff8f0;
+}
+
+.kn-hot .tv-quiz-head {
+  align-self: stretch;
+}
+
+.kn-hot-card {
+  width: min(76vw, 150vh);
+  margin-top: 1.5vh;
+  padding: 2.4vh 2.6vw;
+  border-radius: 2.4vh;
+  background: rgb(57 32 78 / 0.95);
+  box-shadow: 0 1.2vh 3vh rgb(3 3 13 / 0.45);
+}
+
+.kn-hot-who {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.2vh;
+  margin: 0 0 1.4vh;
+  font-size: 2.8vh;
+}
+
+.kn-hot-who .token {
+  width: 4.6vh;
+  height: 4.6vh;
+  margin: 0;
+}
+
+.kn-hot-who span {
+  margin-left: auto;
+  padding: 0.5vh 1.6vh;
+  border-radius: 99vh;
+  background: rgb(255 248 240 / 0.14);
+}
+
+.kn-hot-card h2 {
+  margin: 0 0 1.6vh;
+  font-family: var(--display);
+  font-size: 4.6vh;
+  line-height: 1.15;
+}
+
+.kn-hot-ranges,
+.kn-hot-options,
+.kn-hot-bettors,
+.kn-hot-answers,
+.kn-hot-bets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kn-hot-ranges,
+.kn-hot-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2vh;
+  font-size: 3vh;
+  text-align: center;
+}
+
+.kn-hot-options {
+  grid-template-columns: repeat(2, 1fr);
+  text-align: left;
+}
+
+.kn-hot-ranges li,
+.kn-hot-options li {
+  padding: 1.2vh 1.6vh;
+  border-radius: 1.4vh;
+  background: #fff8f0;
+  color: #2a1a3a;
+  font-weight: 700;
+}
+
+.kn-hot-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.6vh 0 0;
+  font-size: 2.8vh;
+}
+
+.kn-hot-note .qclock {
+  font-family: var(--display);
+  font-size: 4.4vh;
+  color: #ffd34e;
+}
+
+.kn-hot-bettors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1vh 2.4vh;
+  margin-top: 1.4vh;
+  font-size: 2.4vh;
+}
+
+.kn-hot-bettors li {
+  display: flex;
+  align-items: center;
+  gap: 0.8vh;
+  opacity: 0.5;
+}
+
+.kn-hot-bettors li.is-done {
+  opacity: 1;
+}
+
+.kn-hot-bettors li.is-done::after {
+  content: "✓";
+  color: #7be08a;
+  font-weight: 700;
+}
+
+.kn-hot-bettors .token,
+.kn-hot-bets .token {
+  width: 3.6vh;
+  height: 3.6vh;
+}
+
+/* up to a dozen answers have to fit above the players: two columns */
+.kn-hot-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8vh 2.4vw;
+  font-size: 2.5vh;
+}
+
+.kn-hot-answers li {
+  display: grid;
+  grid-template-columns: 2.6vh 1fr auto;
+  gap: 0.8vh;
+  align-items: baseline;
+}
+
+.kn-hot-answers li span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kn-hot-answers .is-right span:first-child,
+.kn-hot-bets .is-won b {
+  color: #7be08a;
+}
+
+.kn-hot-answers .is-wrong span:first-child,
+.kn-hot-bets .is-lost b {
+  color: #ff8a7a;
+}
+
+.kn-hot-answers b {
+  color: #ffd34e;
+}
+
+.kn-hot-bets {
+  display: grid;
+  gap: 1vh;
+  font-size: 3vh;
+}
+
+.kn-hot-bets li {
+  display: grid;
+  grid-template-columns: 3.6vh 1fr auto 9vh;
+  gap: 1.4vh;
+  align-items: center;
+}
+
+.kn-hot-bets b {
+  text-align: right;
+  font-family: var(--display);
+}

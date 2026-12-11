@@ -36,6 +36,34 @@ fn vokale() -> Puzzle {
     }
 }
 
+fn verbindung() -> Puzzle {
+    Puzzle {
+        id: "C".into(),
+        quiz: HillQuiz::Verbindung,
+        category: None,
+        shown: texts(&["Zweibrücken", "Dreieich", "Viersen", "Neunkirchen"]),
+        answers: texts(&["Orte, deren Name mit einer Zahl beginnt"]),
+        rule: None,
+    }
+}
+
+#[test]
+fn verbindung_shows_two_of_its_four_things_and_one_more_every_15_seconds() {
+    let players = trio();
+    let r = round(verbindung(), &players);
+    assert_eq!(r.shown(0.0).len(), 2);
+    assert_eq!(r.shown(14_999.0).len(), 2);
+    assert_eq!(r.shown(15_000.0).len(), 3);
+    assert_eq!(r.shown(30_000.0), texts(&["Zweibrücken", "Dreieich", "Viersen", "Neunkirchen"]).as_slice());
+    assert_eq!(r.shown(44_000.0).len(), 4);
+}
+
+#[test]
+fn the_lot_of_quizzes_holds_all_three_kinds() {
+    use crate::kopfnuss_hill::QUIZZES;
+    assert_eq!(QUIZZES, [HillQuiz::Folge, HillQuiz::Vokale, HillQuiz::Verbindung]);
+}
+
 fn round(puzzle: Puzzle, players: &[Player]) -> PuzzleRound {
     PuzzleRound::new(&HillConfig::default(), puzzle, players, 0.0)
 }

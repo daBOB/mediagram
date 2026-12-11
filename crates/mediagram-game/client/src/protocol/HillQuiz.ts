@@ -3,4 +3,4 @@
 /**
  * The quiz a Gipfelsturm round plays, drawn by lot.
  */
-export type HillQuiz = "folge" | "vokale";
+export type HillQuiz = "folge" | "vokale" | "verbindung";

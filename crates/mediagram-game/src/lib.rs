@@ -29,6 +29,9 @@ mod kopfnuss_show;
 mod kopfnuss_show_views;
 mod kopfnuss_guest;
 mod kopfnuss_hill;
+mod kopfnuss_hot_seat;
+mod kopfnuss_hot_seat_show;
+mod kopfnuss_hot_seat_views;
 pub mod kopfnuss_sim;
 pub mod material_files;
 mod kopfnuss_hill_config;
@@ -68,6 +71,7 @@ mod protocol_dreifelder;
 mod protocol_client;
 mod protocol_kopfnuss;
 mod protocol_hill;
+mod protocol_hot_seat;
 mod protocol_pad;
 mod protocol_phone;
 #[cfg(test)]

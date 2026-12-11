@@ -9,6 +9,7 @@ import { POWER_NAMES } from "../ui/power-plays";
 import { KopfnussFact, KopfnussHill } from "./kopfnuss/KopfnussHill";
 import { KopfnussArena } from "./kopfnuss/KopfnussArena";
 import { KopfnussBumper } from "./kopfnuss/KopfnussBumper";
+import { KopfnussHotSeat } from "./kopfnuss/KopfnussHotSeat";
 import { useHostVoice } from "./kopfnuss/host-voice";
 import { KopfnussStandings } from "./kopfnuss/KopfnussStandings";
 import { KopfnussPractice } from "./kopfnuss/KopfnussPractice";
@@ -71,6 +72,8 @@ export function TvKopfnuss({ scene, players, conn, note }: Props) {
     }
     case "hill":
       return show(<KopfnussHill stage={stage} players={players} conn={conn} />);
+    case "hot_seat":
+      return show(<KopfnussHotSeat stage={stage} players={players} conn={conn} />);
     case "fact":
       return show(<KopfnussFact stage={stage} players={players} />);
     case "final":

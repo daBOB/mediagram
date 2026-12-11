@@ -14,9 +14,10 @@ impl KopfnussGame {
     pub(crate) fn show_phone(&self, view: &ViewCtx, player: PlayerId) -> PhoneScreen {
         match self.stage {
             Stage::Guest => self.guest.as_ref().map_or_else(unasked, |g| g.game.phone_screen(view, player)),
+            Stage::HotSeat => self.hot_seat.as_ref().map_or_else(unasked, |h| h.phone(view, player)),
             Stage::Standings { .. } => {
                 let text = match self.rows.iter().find(|r| r.player == player) {
-                    Some(row) => format!("+{} · {} Punkte", row.gained, row.total),
+                    Some(row) => format!("{:+} · {} Punkte", row.gained, row.total),
                     None => format!("{} Punkte", view.players.iter().find(|p| p.id == player).map_or(0, |p| p.score)),
                 };
                 PhoneScreen::Wait { title: "Zwischenstand".into(), text: Some(text) }
@@ -31,6 +32,9 @@ impl KopfnussGame {
     pub(crate) fn show_stage(&self, view: &ViewCtx) -> KopfnussStage {
         match (self.stage, &self.guest) {
             (Stage::Guest, Some(guest)) => KopfnussStage::Guest { scene: Box::new(guest.game.tv_scene(view)) },
+            (Stage::HotSeat, _) if self.hot_seat.as_ref().and_then(|h| h.scene()).is_some() => {
+                KopfnussStage::HotSeat { scene: self.hot_seat.as_ref().and_then(|h| h.scene()).expect("checked in the guard") }
+            }
             (Stage::Standings { ends_at }, _) => KopfnussStage::Standings { title: self.step_title(), rows: self.rows.clone(), ends_at },
             (Stage::Skipped { ends_at }, _) => {
                 KopfnussStage::Skipped { title: self.step_title(), reason: self.skip_reason.clone(), ends_at }

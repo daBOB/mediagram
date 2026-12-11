@@ -19,6 +19,8 @@ pub(crate) enum Stage {
     Standings { ends_at: ServerTime },
     /// The step cannot be played tonight; the TV says why.
     Skipped { ends_at: ServerTime },
+    /// The Hot Seat: one player after another answers alone while the others bet on them.
+    HotSeat,
     /// Gipfelsturm: the hill, round by round.
     Hill,
     /// The winner on top, before the ceremony.

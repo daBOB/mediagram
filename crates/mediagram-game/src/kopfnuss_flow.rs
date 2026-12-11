@@ -11,7 +11,8 @@ use crate::kopfnuss_supply::QuestionSupply;
 use crate::protocol::LobbySettings;
 
 use crate::kopfnuss::{KopfnussGame, Stage};
-use crate::kopfnuss_hill::Hill;
+use crate::kopfnuss_hill::{Hill, Moment as HillMoment};
+use crate::kopfnuss_hill_rules::finish_order;
 use crate::kopfnuss_power::Landed;
 use crate::kopfnuss_show::{SHOW, StepKind};
 use crate::protocol::ServerTime;
@@ -47,6 +48,7 @@ impl KopfnussGame {
             quiz: None,
             from: None,
             hill: None,
+            hot_seat: None,
             order: Vec::new(),
             guest: None,
             rows: Vec::new(),
@@ -101,6 +103,7 @@ impl KopfnussGame {
         match SHOW[self.step].kind {
             StepKind::Questions { .. } => self.open_pick(players, now, true),
             StepKind::Guest { game, pays } => self.open_guest(game, pays, players, now),
+            StepKind::HotSeat => self.enter_hot_seat(players, now),
             StepKind::Climb => self.enter_hill(players, now),
         }
     }
@@ -164,5 +167,15 @@ impl KopfnussGame {
         let bag = self.bag.iter().map(|(&p, held)| (p, held.len() as u8)).collect();
         self.hill = Some(Hill::new(self.cfg.hill.clone(), players, bag, self.night.clone(), self.rng.random(), now));
         self.stage = Stage::Hill;
+    }
+
+    /// The hill's clock; with someone on top the show goes to the summit.
+    pub(crate) fn hill_tick(&mut self, players: &mut [Player], now: ServerTime) {
+        let Some(hill) = self.hill.as_mut() else { return };
+        hill.tick(players, now);
+        if hill.moment == HillMoment::Top {
+            self.order = finish_order(&hill.steps, hill.winner, players);
+            self.stage = Stage::Summit { ends_at: now + self.cfg.summit_ms };
+        }
     }
 }

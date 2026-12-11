@@ -508,7 +508,7 @@ fn on_the_hill_the_bag_shrinks_with_every_throw() {
     let mut players = trio();
     let mut g = show_at(0, &mut players, 9, 0.0);
     g.bag.insert(0, vec![PowerPlay::Eiszeit, PowerPlay::Lauffeuer]);
-    let mut g = g.starting_at(13, &mut players, 0.0);
+    let mut g = g.starting_at(14, &mut players, 0.0);
     assert_eq!(g.phone_bag(0).len(), 2);
     g.hill.as_mut().unwrap().bag.insert(0, 1);
     assert_eq!(g.phone_bag(0), vec![PowerPlay::Eiszeit], "one thrown up there, one left to show");
@@ -518,7 +518,7 @@ fn on_the_hill_the_bag_shrinks_with_every_throw() {
 fn the_hill_hides_points_on_the_phone() {
     let mut players = trio();
     assert!(!game(&mut players).hides_points(), "points show through the rounds");
-    assert!(show_at(13, &mut players, 9, 0.0).hides_points());
+    assert!(show_at(14, &mut players, 9, 0.0).hides_points());
 }
 
 fn hill_moment(g: &KopfnussGame) -> crate::kopfnuss_hill::Moment {
@@ -529,7 +529,7 @@ fn hill_moment(g: &KopfnussGame) -> crate::kopfnuss_hill::Moment {
 fn the_show_ends_on_the_hill() {
     let mut players = trio();
     players[2].score = 5_000;
-    let mut g = show_at(13, &mut players, 9, 0.0);
+    let mut g = show_at(14, &mut players, 9, 0.0);
     assert_eq!(g.stage, Stage::Hill);
     assert!(matches!(scene(&g, &players).stage, KopfnussStage::Hill { steps: 20, round: 1, .. }));
     g.hill.as_mut().unwrap().steps.insert(2, 19);
@@ -549,7 +549,7 @@ fn the_hill_gets_the_bag_as_a_count() {
     let mut players = trio();
     let mut g = show_at(0, &mut players, 9, 0.0);
     g.bag.insert(0, vec![PowerPlay::Eiszeit, PowerPlay::Lauffeuer]);
-    let g = g.starting_at(13, &mut players, 0.0);
+    let g = g.starting_at(14, &mut players, 0.0);
     assert_eq!(g.hill.as_ref().unwrap().bag.get(&0), Some(&2));
     assert_eq!(g.bag[&0].len(), 2, "the kinds stay with the show, for the phone to show");
 }
@@ -557,7 +557,7 @@ fn the_hill_gets_the_bag_as_a_count() {
 #[test]
 fn an_estimate_reaches_the_hill() {
     let mut players = trio();
-    let mut g = show_at(13, &mut players, 9, 0.0);
+    let mut g = show_at(14, &mut players, 9, 0.0);
     g.hill.as_mut().unwrap().moment = crate::kopfnuss_hill::Moment::Guess { a: 0, b: 1, opens_at: 0.0, closes_at: 20_000.0 };
     g.on_action(&mut GameCtx { now: 100.0, players: &mut players }, 0, &Action::Estimate { hundredths: 197_100 }).unwrap();
     assert_eq!(g.hill.as_ref().unwrap().guesses[&0].0, 197_100);
@@ -573,7 +573,7 @@ fn kopfnuss_passes_the_answer_of_what_runs() {
     run_until(&mut g, &mut players, 0.0, |g| g.stage == Stage::Question);
     let view = ViewCtx { now: 0.0, players: &players, leader: None };
     assert_eq!(g.sim_answer(&view, 0), Some(SimAnswer::Key(g.quiz.as_ref().unwrap().round().correct)));
-    let mut g = show_at(13, &mut players, 9, 0.0);
+    let mut g = show_at(14, &mut players, 9, 0.0);
     let hill = g.hill.as_mut().unwrap();
     hill.estimate = crate::kopfnuss_hill_material::ESTIMATES.first().cloned();
     hill.moment = crate::kopfnuss_hill::Moment::Guess { a: 0, b: 1, opens_at: 0.0, closes_at: 20_000.0 };

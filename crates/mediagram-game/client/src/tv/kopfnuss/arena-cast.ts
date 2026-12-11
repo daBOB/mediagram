@@ -135,6 +135,8 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
       const pos = alone
         ? stage.getObjectByName(spotOf(set, index, p.step))?.getWorldPosition(new THREE.Vector3())
         : row[Math.floor(at)]?.clone().lerp(row[Math.ceil(at)] ?? row[Math.floor(at)], at % 1);
+      // on the Hot Seat one figure leaves the row for the place in the spotlight
+      if (view.seat === id) pos?.copy(stage.getObjectByName("HotSeatPlace")?.getWorldPosition(new THREE.Vector3()) ?? pos);
       if (!pos) continue; // a world still without its places leaves the player where they stood
       pos.x += hillPlace((steps.get(p.step) ?? [id]).indexOf(id), p.step) * 1.2;
       // in the quiz studio a resolved question calls everyone onto the field of their answer

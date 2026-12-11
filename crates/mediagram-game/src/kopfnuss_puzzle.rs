@@ -70,12 +70,14 @@ impl PuzzleRound {
         ((self.elapsed(now) / self.cfg.hint_ms) as u8).min(STAGES - 1)
     }
 
-    /// What the TV shows: a Folge one more hint per stage, a Vokale all four at once.
+    /// What the TV shows: a Folge one more hint per stage, a Verbindung two of its four things and one more per
+    /// stage, a Vokale all four at once.
     pub(crate) fn shown(&self, now: ServerTime) -> &[String] {
+        let first = if self.puzzle.quiz == HillQuiz::Verbindung { 2 } else { 1 };
         let count = match (self.puzzle.quiz, self.stage) {
             (HillQuiz::Vokale, _) | (_, PuzzleStage::Solution { .. } | PuzzleStage::Done) => self.puzzle.shown.len(),
-            (HillQuiz::Folge, PuzzleStage::Floor { stage, .. }) => usize::from(stage) + 1,
-            (HillQuiz::Folge, PuzzleStage::Open { .. }) => usize::from(self.stage_at(now)) + 1,
+            (_, PuzzleStage::Floor { stage, .. }) => usize::from(stage) + first,
+            (_, PuzzleStage::Open { .. }) => usize::from(self.stage_at(now)) + first,
         };
         &self.puzzle.shown[..count.min(self.puzzle.shown.len())]
     }

@@ -49,7 +49,7 @@ export const MOOD: Record<ArenaSet, Mood> = {
   Winner: { sky: ["#1c0508"], fill: 1.1, rim: 20 },
   Evening: { sky: ["#0c0818"], fill: 1.3, rim: 16 },
   Chamber: { sky: ["#061a1f"], fill: 1.6, rim: 14 },
-  Desk: STUDIO, Orchard: STUDIO, Billboard: STUDIO, Border: STUDIO, Council: STUDIO, Depot: STUDIO, Mirrors: STUDIO, Darkroom: STUDIO,
+  Desk: STUDIO, Orchard: STUDIO, Billboard: STUDIO, Border: STUDIO, Council: STUDIO, Depot: STUDIO, Mirrors: STUDIO, Darkroom: STUDIO, HotSeat: STUDIO,
 };
 
 export const worldUrl = (set: ArenaSet) => `/kopfnuss/world-${set.toLowerCase()}.glb`;

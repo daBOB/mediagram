@@ -15,7 +15,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 # One per step of the show: ShowStep::film in crates/mediagram-game/src/kopfnuss_show.rs.
-FILMS=(questions kritzelei gleich-und-gleich der-reihe-nach stammpublikum spruchreif poster-raten grenzfall letztes-wort preisfrage eulenspiegel im-bilde climb)
+FILMS=(questions kritzelei gleich-und-gleich der-reihe-nach stammpublikum spruchreif poster-raten grenzfall letztes-wort hot-seat preisfrage eulenspiegel im-bilde climb)
 FROM="${1:-assets/game-night/kopfnuss-bumpers/films}"
 TO="${2:-android/spieltisch/src/main/assets/kopfnuss-bumpers}"
 

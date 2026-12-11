@@ -14,6 +14,8 @@ pub enum HillQuiz {
     Folge,
     /// A category and four of its members without their vowels; name all four.
     Vokale,
+    /// Four things that have something in common, two of them shown at first; name what connects them.
+    Verbindung,
 }
 
 /// What a player throws on the hill: it works on the target's climb, not on their phone.
@@ -40,6 +42,7 @@ impl HillQuiz {
         match self {
             HillQuiz::Folge => "Folge",
             HillQuiz::Vokale => "Vokale",
+            HillQuiz::Verbindung => "Verbindung",
         }
     }
 }

@@ -21,6 +21,7 @@ pub use crate::protocol_cards::{
 pub use crate::protocol_client::{Action, ClientMsg, Role};
 pub use crate::protocol_kritzelei::{KritzeleiScene, KritzeleiStage};
 pub use crate::protocol_hill::{EstimateKeypad, HillClimb, HillClock, HillGuess, HillMoment, HillPlay, HillQuiz, HillSolution, HillThrow};
+pub use crate::protocol_hot_seat::{HotSeatAnswer, HotSeatBet, HotSeatMoment, HotSeatScene};
 pub use crate::protocol_kopfnuss::{Climber, KopfnussScene, KopfnussStage, PowerHit, PowerLoad, PowerPlay, SeatPlays, ShowRow};
 pub use crate::protocol_fluechtig::{
     FluechtigBoard, FluechtigHunter, FluechtigIntro, FluechtigLink, FluechtigLogEntry, FluechtigScene, FluechtigSide, FluechtigSpot, FluechtigTicket,

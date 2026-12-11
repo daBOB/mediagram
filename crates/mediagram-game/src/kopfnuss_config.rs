@@ -8,6 +8,7 @@ use crate::general::INSIDER;
 use crate::host::ROOM_CAP;
 use crate::kopfnuss::KopfnussGame;
 use crate::kopfnuss_hill_config::HillConfig;
+use crate::kopfnuss_hot_seat::HotSeatConfig;
 use crate::kopfnuss_show::QUESTIONS;
 use crate::kopfnuss_supply::QuestionSupply;
 use crate::protocol::{GameSpeed, LobbySettings, ServerTime};
@@ -44,6 +45,7 @@ pub struct KopfnussConfig {
     pub board_wait_ms: ServerTime,
     /// Gipfelsturm's hill.
     pub hill: HillConfig,
+    pub hot_seat: HotSeatConfig,
     /// How long the winner stands on the summit before the ceremony.
     pub summit_ms: ServerTime,
     /// How long the TV has for a bumper film: the film's 5.8 s and a moment for the page to start it.
@@ -74,6 +76,7 @@ impl Default for KopfnussConfig {
             skipped_ms: 4000.0,
             board_wait_ms: 60_000.0,
             hill: HillConfig::default(),
+            hot_seat: HotSeatConfig::default(),
             summit_ms: 6_000.0,
             bumper_ms: 6200.0,
             announce_ms: 6500.0,
@@ -89,6 +92,7 @@ impl KopfnussConfig {
         self.burn_ms = speed.stretch(self.burn_ms);
         self.practice_ms = speed.stretch(self.practice_ms);
         self.hill = self.hill.at(speed);
+        self.hot_seat = self.hot_seat.at(speed);
         self.quiz = self.quiz.at(speed);
         self.insider_quiz = self.insider_quiz.at(speed);
         self

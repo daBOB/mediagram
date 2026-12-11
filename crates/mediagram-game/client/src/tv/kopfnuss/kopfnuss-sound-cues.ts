@@ -47,6 +47,8 @@ function cues(scene: KopfnussScene, since: number): Cue[] {
       return []; // the film brings its own sound
     case "announce":
       return []; // the host has the word
+    case "hot_seat":
+      return []; // the seat's run is silent: nobody may hear which answers were right
     case "practice":
       return []; // the phones do the work; the TV only explains
     case "pick":

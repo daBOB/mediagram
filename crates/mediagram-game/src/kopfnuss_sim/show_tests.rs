@@ -14,7 +14,7 @@ fn a_normal_table_reaches_the_ceremony() {
     for seed in 1..=3 {
         let record = play_show(&setup(seed, 4, Mix::Normal));
         finishes(&record);
-        assert_eq!(record.steps.len(), 14, "{:?}", record.steps.iter().map(|s| &s.title).collect::<Vec<_>>());
+        assert_eq!(record.steps.len(), 15, "{:?}", record.steps.iter().map(|s| &s.title).collect::<Vec<_>>());
         assert!(record.hill.is_some(), "Gipfelsturm was played");
     }
 }

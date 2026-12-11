@@ -17,7 +17,7 @@ ROUNDS = {
     "eulenspiegel": ("Eulenspiegel", "place_eulenspiegel"),
     "im-bilde": ("Im Bilde", "place_im_bilde"),
     "climb": ("Gipfelsturm", "place_climb"),
-    "hot-seat": ("Hot Seat", "place_hot_seat"),  # not in the show yet: its round is still to come
+    "hot-seat": ("Hot Seat", "place_hot_seat"),
 }
 MANIFEST = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                          "../../../../assets/game-night/kopfnuss-bumpers/sound/manifest.json"))

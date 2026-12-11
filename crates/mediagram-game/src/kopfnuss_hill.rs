@@ -5,7 +5,8 @@
 use std::collections::BTreeMap;
 
 use rand::rngs::StdRng;
-use rand::{Rng, SeedableRng};
+use rand::seq::IndexedRandom;
+use rand::SeedableRng;
 
 use crate::factory::Night;
 use crate::game::ActionError;
@@ -18,6 +19,8 @@ use crate::room_seats::Player;
 
 /// Puzzles a round plays.
 pub(crate) const PUZZLES_PER_ROUND: usize = 2;
+/// The quizzes a round is drawn from by lot.
+pub(crate) const QUIZZES: [HillQuiz; 3] = [HillQuiz::Folge, HillQuiz::Vokale, HillQuiz::Verbindung];
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) enum Moment {
@@ -106,7 +109,7 @@ impl Hill {
         for p in players.iter().filter(|p| p.connected()) {
             self.steps.entry(p.id).or_insert(1);
         }
-        self.quiz = if self.rng.random_bool(0.5) { HillQuiz::Folge } else { HillQuiz::Vokale };
+        self.quiz = *QUIZZES.choose(&mut self.rng).expect("the lot is not empty");
         self.puzzles = draw_puzzles(self.quiz, PUZZLES_PER_ROUND, &mut self.rng, &mut self.night.history());
         (self.puzzle, self.estimate, self.first, self.winner) = (None, None, None, None);
         self.throws.clear();

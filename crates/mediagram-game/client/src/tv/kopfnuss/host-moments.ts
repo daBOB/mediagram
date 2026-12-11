@@ -9,6 +9,7 @@ import type { PowerHit } from "../../protocol/PowerHit";
 import type { PowerPlay } from "../../protocol/PowerPlay";
 import type { QuizStage } from "../../protocol/QuizStage";
 import type { TvScene } from "../../protocol/TvScene";
+import { hotSeatBusy, hotSeatMoment } from "./host-moments-hot-seat";
 
 export type HostMoment = {
   /** Groups of lines that fit, best first: the first group with a line left is used. */
@@ -97,6 +98,8 @@ export function hostMoment(before: KopfnussScene | null, scene: KopfnussScene, p
       // the show's own question is followed by the next vote or by a round's film, not by another question
       return quiz.stage === "reveal" && !wasReveal ? revealMoment(quiz, 0, scene.round === 1) : null;
     }
+    case "hot_seat":
+      return hotSeatMoment(was?.stage === "hot_seat" ? was.scene : null, st.scene);
     case "announce":
       // the beat after a guest round's film is his: he names what is coming
       return entered ? { groups: [`Before ${scene.part}`], until: st.ends_at, key: `before ${scene.part}` } : null;
@@ -188,7 +191,7 @@ export function introLength(scene: KopfnussScene, now: number): number | null {
  *  they start. */
 export function keepsQuiet(scene: KopfnussScene): boolean {
   const st = scene.stage;
-  if (st.stage === "bumper") return true;
+  if (st.stage === "bumper" || (st.stage === "hot_seat" && hotSeatBusy(st.scene))) return true;
   if (st.stage === "hill") return st.moment.moment === "puzzle" || st.moment.moment === "guess";
   return quizStage(scene)?.stage === "open";
 }

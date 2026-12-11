@@ -91,7 +91,7 @@ fn letztes_wort_with_two_players_is_skipped() {
 fn poster_raten_and_preisfrage_without_material_are_skipped() {
     let mut players = trio();
     assert_eq!(show_at(7, &mut players, 9, 0.0).skip_reason, "Heute Abend gibt es keine Plakate.");
-    assert_eq!(show_at(10, &mut players, 9, 0.0).skip_reason, "Heute Abend gibt es keine Artikel.");
+    assert_eq!(show_at(11, &mut players, 9, 0.0).skip_reason, "Heute Abend gibt es keine Artikel.");
 }
 
 #[test]
@@ -169,7 +169,7 @@ fn the_whole_show_runs_every_step_in_order_to_the_ceremony() {
         }
     }
     assert_eq!(g.stage, Stage::Final, "stuck in {:?} at step {}", g.stage, g.step);
-    assert_eq!(steps, (0..14).collect::<Vec<_>>());
+    assert_eq!(steps, (0..15).collect::<Vec<_>>());
 }
 
 #[test]

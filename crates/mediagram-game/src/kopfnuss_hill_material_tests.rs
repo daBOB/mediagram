@@ -15,9 +15,9 @@ fn key(p: &Puzzle) -> String {
 }
 
 #[test]
-fn the_pack_holds_20_vokale_and_29_folge() {
+fn the_pack_holds_20_vokale_29_folge_and_30_verbindung() {
     let of = |quiz| PUZZLES.iter().filter(|p| p.quiz == quiz).count();
-    assert_eq!((of(HillQuiz::Vokale), of(HillQuiz::Folge)), (20, 29));
+    assert_eq!((of(HillQuiz::Vokale), of(HillQuiz::Folge), of(HillQuiz::Verbindung)), (20, 29, 30));
     for p in PUZZLES.iter() {
         match p.quiz {
             HillQuiz::Vokale => {
@@ -28,6 +28,7 @@ fn the_pack_holds_20_vokale_and_29_folge() {
                 assert_eq!((p.shown.len(), p.answers.len()), (3, 1), "{}", p.id);
                 assert!(p.rule.is_some(), "{}", p.id);
             }
+            HillQuiz::Verbindung => assert_eq!((p.shown.len(), p.answers.len()), (4, 1), "{}", p.id),
         }
     }
 }

@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::protocol::{GameKind, HillMoment, HillQuiz, PlayerId, QuizScene, ServerTime, TvScene};
+use crate::protocol::{GameKind, HotSeatScene, HillMoment, HillQuiz, PlayerId, QuizScene, ServerTime, TvScene};
 
 /// What one player throws at another before a question: it gets in the way of the target's finger on
 /// their answer buttons. The phone draws it; the host says which a phone carries and how strongly.
@@ -141,6 +141,8 @@ pub enum KopfnussStage {
         title: String,
         ends_at: ServerTime,
     },
+    /// The Hot Seat: one player answers alone, the others have bet on them.
+    HotSeat { scene: HotSeatScene },
     /// After a guest round's film, before the round: its stage, its name, and the host's word on it.
     Announce {
         title: String,

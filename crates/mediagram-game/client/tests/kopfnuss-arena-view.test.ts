@@ -93,6 +93,12 @@ test("a guest round is announced on its own stage, the way it will be played", (
   expect([announced.kind, announced.set, announced.camera]).toEqual(["guest", "Orchard", "Camera_Orchard"]);
 });
 
+test("the Hot Seat plays on its own stage, with the seat's figure taken out of the row", () => {
+  const hot = arenaView(scene({ stage: "hot_seat", scene: { seat: 3, index: 1, of: 2, category: "Sport", moment: { moment: "bets" } } }, "Hot Seat"), players);
+  expect([hot.kind, hot.set, hot.camera, hot.seat]).toEqual(["guest", "HotSeat", "Camera_HotSeat", 3]);
+  expect(arenaView(scene({ stage: "pick" }), players).seat).toBeNull();
+});
+
 test("the host's place in a guest round is the one right of the last player", () => {
   expect(besidePlace(4, 8)).toBe(6); // four stand on places 2 to 5 of eight
   expect(besidePlace(1, 8)).toBe(4);
@@ -117,7 +123,7 @@ test("a small group stands in the middle of the row, each on a place", () => {
 test("every step the show can name has a world: a renamed step must not fall back to the door hall unseen", () => {
   const show = readFileSync(new URL("../../src/kopfnuss_show.rs", import.meta.url), "utf8");
   const titles = [...show.matchAll(/(?:guest\(|title: )"([^"]+)"/g)].map((m) => m[1]);
-  expect(new Set(titles).size).toBe(13);
+  expect(new Set(titles).size).toBe(14);
   for (const title of titles) {
     const world = worldOfPart(title, "guest");
     expect([title, world === "Doors" ? title === "Qual der Wahl" : world !== null]).toEqual([title, true]);

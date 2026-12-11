@@ -5,6 +5,14 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.234.0 (Spieltisch) — Kopfnuss: the Hot Seat, and Verbindung on the Gipfelsturm
+
+### Added
+- The Hot Seat, a round of its own between Letztes Wort and Preisfrage. Every player sits once, the last place first and the leader last. The seat gets a category drawn by lot; the others bet on how many questions it will answer right (0 to 2, 3 to 4, 5 to 6, 7 or more) and stake 100, 250, 500 or everything they have; then the seat has 30 seconds for as many questions as it can answer. Only when the time is up does the TV show which answers were right, and after that who had bet what. A hit pays the stake on top, a miss loses it; the seat earns 200 points for each right answer, and a wrong answer costs a second and a half. No power plays in this round.
+- The round has its own stage: a red club chair on the riser, and the seat's figure in front of it in the spot. The figure stands; the sitting animations exist for one figure only so far. Its film is not rendered yet, so the round is named on a card.
+- The host has a word after a poor run (two right answers or fewer) and keeps quiet through the betting and the seat's half minute.
+- Gipfelsturm draws its quiz from three kinds now: Verbindung joins Folge and Vokale, with the 30 puzzles of the Sag's doch einfach pack. Two of the four things show at first and one more every 15 seconds; naming what connects them pays 3, 2 or 1 like the others.
+
 ## 0.233.0 (Spieltisch) — Kopfnuss: every guest round is announced, and the walnut stands with the players
 
 ### Added

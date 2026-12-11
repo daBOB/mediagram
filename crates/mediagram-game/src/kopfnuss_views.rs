@@ -91,7 +91,7 @@ impl KopfnussGame {
                 };
                 PhoneScreen::Wait { title, text: None }
             }
-            Stage::Guest | Stage::Standings { .. } | Stage::Skipped { .. } => self.show_phone(view, player),
+            Stage::Guest | Stage::HotSeat | Stage::Standings { .. } | Stage::Skipped { .. } => self.show_phone(view, player),
             Stage::Final => unasked(),
         }
     }
@@ -182,7 +182,7 @@ impl KopfnussGame {
             Stage::Summit { ends_at } => {
                 KopfnussStage::Fact { winner: self.order.first().copied(), ends_at }
             }
-            Stage::Guest | Stage::Standings { .. } | Stage::Skipped { .. } => self.show_stage(view),
+            Stage::Guest | Stage::HotSeat | Stage::Standings { .. } | Stage::Skipped { .. } => self.show_stage(view),
             Stage::Final => KopfnussStage::Final { order: self.order.clone() },
         };
         let scene = KopfnussScene {

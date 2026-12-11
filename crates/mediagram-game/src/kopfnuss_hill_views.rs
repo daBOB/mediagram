@@ -98,6 +98,7 @@ impl Hill {
                 let ask = match self.quiz {
                     HillQuiz::Folge => "Was kommt als Nächstes?",
                     HillQuiz::Vokale => "Alle vier nennen!",
+                    HillQuiz::Verbindung => "Was verbindet sie?",
                 };
                 choice(ask.into(), vec![ChoiceOption { label: "BUZZ!".into(), color: AnswerColor::Yellow }], since, None)
             }

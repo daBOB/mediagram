@@ -7,11 +7,12 @@ fn the_show_runs_in_the_order_he_set() {
         titles,
         [
             "Qual der Wahl", "Kritzelei", "Gleich und Gleich", "Qual der Wahl", "Der Reihe nach", "Stammpublikum", "Spruchreif",
-            "Poster-Raten", "Grenzfall", "Letztes Wort", "Preisfrage", "Eulenspiegel", "Im Bilde", "Gipfelsturm",
+            "Poster-Raten", "Grenzfall", "Letztes Wort", "Hot Seat", "Preisfrage", "Eulenspiegel", "Im Bilde", "Gipfelsturm",
         ]
     );
     assert_eq!(SHOW[5].kind, StepKind::Questions { count: 2, insider: true });
-    assert_eq!(SHOW[13].kind, StepKind::Climb);
+    assert_eq!(SHOW[10].kind, StepKind::HotSeat);
+    assert_eq!(SHOW[14].kind, StepKind::Climb);
 }
 
 #[test]
@@ -22,6 +23,6 @@ fn questions_are_numbered_one_to_ten_across_the_show() {
     assert_eq!(numbers(3, 3), [Some(5), Some(6), Some(7)]);
     assert_eq!(numbers(4, 1), [Some(8)]);
     assert_eq!(numbers(5, 2), [Some(9), Some(10)]);
-    assert_eq!([question_number(1, 0), question_number(6, 0), question_number(13, 0)], [None, None, None]);
+    assert_eq!([question_number(1, 0), question_number(6, 0), question_number(14, 0)], [None, None, None]);
     assert_eq!(QUESTIONS, 10);
 }

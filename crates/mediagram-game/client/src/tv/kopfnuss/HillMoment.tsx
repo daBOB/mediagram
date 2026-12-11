@@ -11,7 +11,7 @@ import "../buzz-round/buzz-round.css";
 type HillStage = Extract<KopfnussStage, { stage: "hill" }>;
 type PuzzleMoment = Extract<HillStage["moment"], { moment: "puzzle" }>;
 
-export const QUIZ_NAMES: Record<HillQuiz, string> = { folge: "Folge", vokale: "Vokale" };
+export const QUIZ_NAMES: Record<HillQuiz, string> = { folge: "Folge", vokale: "Vokale", verbindung: "Verbindung" };
 const PLAY_NAMES: Record<HillPlay, string> = { ausrutscher: "Ausrutscher", bremsklotz: "Bremsklotz" };
 const points = (n: number) => `${n} ${n === 1 ? "Punkt" : "Punkte"}`;
 
@@ -109,7 +109,7 @@ function PuzzlePanel({ moment: m, quiz, byId, now }: { moment: PuzzleMoment; qui
       {answering && <p className="br-floor">{byId.get(answering.player)?.name} antwortet …</p>}
       {solved && (
         <div className="br-solution">
-          {quiz === "vokale" && <p className="br-answer">{solved.answers.join(" · ")}</p>}
+          {quiz !== "folge" && <p className="br-answer">{solved.answers.join(" · ")}</p>}
           {solved.rule && <p className="br-also">{solved.rule}</p>}
           <p className="br-also">
             {solved.winner === null ? "Niemand wusste es." : `${byId.get(solved.winner)?.name}: ${points(solved.points)}`}

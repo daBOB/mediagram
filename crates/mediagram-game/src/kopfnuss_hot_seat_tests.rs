@@ -1,0 +1,201 @@
+use std::sync::Arc;
+
+use rand::SeedableRng;
+
+use super::*;
+use crate::game::ViewCtx;
+use crate::protocol::{HotSeatMoment, PhoneScreen};
+
+fn q(category: &str, n: usize) -> Question {
+    Question { category: category.into(), text: format!("{category} {n}?"), correct: "ja".into(), wrong: ["a".into(), "b".into(), "c".into()], image: None }
+}
+
+fn supply(per: usize) -> QuestionSupply {
+    let pack = ["Sport", "Musik", "Alltag"].iter().flat_map(|c| (0..per).map(move |n| q(c, n))).collect();
+    QuestionSupply::new(Arc::new(pack), vec![], Arc::default(), 0)
+}
+
+/// Ana leads with 2000, Ben has 600, Cem 150.
+fn table() -> Vec<Player> {
+    let mut players = vec![Player::for_test(0, "Ana", true), Player::for_test(1, "Ben", true), Player::for_test(2, "Cem", true)];
+    (players[0].score, players[1].score, players[2].score) = (2000, 600, 150);
+    players
+}
+
+struct Round {
+    hot: HotSeat,
+    players: Vec<Player>,
+    supply: QuestionSupply,
+    rng: StdRng,
+}
+
+fn round(per: usize) -> Round {
+    let players = table();
+    let cats = vec!["Sport".to_string(), "Musik".to_string(), "Alltag".to_string()];
+    Round { hot: HotSeat::new(HotSeatConfig::default(), &players, cats, 0.0), players, supply: supply(per), rng: StdRng::seed_from_u64(7) }
+}
+
+impl Round {
+    fn tap(&mut self, now: f64, player: PlayerId, index: u8) -> Result<(), ActionError> {
+        self.hot.tap(player, index, now, &mut self.supply, &mut self.rng)
+    }
+    fn tick(&mut self, now: f64) {
+        self.hot.tick(&mut self.players, now, &mut self.supply, &mut self.rng);
+    }
+    /// The seat answers its open question right or wrong at `now`.
+    fn answer(&mut self, now: f64, right: bool) {
+        let asked = self.hot.asked.last().unwrap();
+        let index = asked.options.iter().position(|o| (o == "ja") == right).unwrap() as u8;
+        let seat = self.hot.seat().unwrap();
+        self.tap(now, seat, index).unwrap();
+    }
+    fn phone(&self, player: PlayerId) -> PhoneScreen {
+        self.hot.phone(&ViewCtx { now: 0.0, players: &self.players, leader: None }, player)
+    }
+}
+
+#[test]
+fn the_last_place_sits_first_and_the_leader_last() {
+    let r = round(12);
+    assert_eq!(r.hot.order, vec![2, 1, 0]);
+    assert_eq!((r.hot.seat(), r.hot.category()), (Some(2), "Sport"));
+    assert_eq!(r.hot.moment, Moment::Bets { closes_at: 20_000.0 });
+    // the seat does not bet on itself
+    assert_eq!(r.hot.bets.keys().copied().collect::<Vec<_>>(), vec![0, 1]);
+}
+
+#[test]
+fn a_player_is_offered_the_stakes_they_can_pay_and_everything_they_have() {
+    let r = round(12);
+    assert_eq!(r.hot.offers(2000), vec![100, 250, 500, 2000]);
+    assert_eq!(r.hot.offers(250), vec![100, 250]);
+    assert_eq!(r.hot.offers(60), vec![60]);
+    assert!(r.hot.offers(0).is_empty());
+}
+
+#[test]
+fn a_bet_is_a_range_and_then_a_stake_and_a_double_tap_does_not_pick_the_stake() {
+    let mut r = round(12);
+    assert!(matches!(r.phone(0), PhoneScreen::Choice { ref options, .. } if options.len() == 4 && options[3].label == "7 oder mehr"));
+    r.tap(1000.0, 0, 1).unwrap();
+    // the same finger again, at once: the stakes have not opened yet
+    assert_eq!(r.tap(1100.0, 0, 1), Err(ActionError::Ignored));
+    assert!(matches!(r.phone(0), PhoneScreen::Choice { ref options, opens_at, .. } if options[3].label == "Alles: 2000" && opens_at == 2500.0));
+    r.tap(2600.0, 0, 2).unwrap();
+    assert_eq!(r.hot.bets[&0], Bet { range: Some(1), stake: Some(500), offers: vec![100, 250, 500, 2000], step_at: 2500.0 });
+    assert_eq!(r.tap(3000.0, 0, 0), Err(ActionError::Ignored));
+    // the seat itself has nothing to tap while the others bet
+    assert_eq!(r.tap(3000.0, 2, 0), Err(ActionError::Ignored));
+    assert!(matches!(r.phone(2), PhoneScreen::Wait { .. }));
+}
+
+#[test]
+fn the_run_starts_when_every_bet_is_placed_or_the_time_is_up() {
+    let mut r = round(12);
+    r.tick(19_999.0);
+    assert!(matches!(r.hot.moment, Moment::Bets { .. }));
+    r.tick(20_000.0);
+    assert_eq!(r.hot.moment, Moment::Run { opens_at: 21_500.0, closes_at: 51_500.0 });
+
+    let mut early = round(12);
+    for (player, at) in [(0, 1000.0), (1, 1200.0)] {
+        early.tap(at, player, 0).unwrap();
+        early.tap(at + 1600.0, player, 0).unwrap();
+    }
+    early.tick(3000.0);
+    assert_eq!(early.hot.moment, Moment::Run { opens_at: 4500.0, closes_at: 34_500.0 });
+}
+
+#[test]
+fn the_seat_answers_one_question_after_another_and_a_wrong_answer_costs_time() {
+    let mut r = round(12);
+    r.tick(20_000.0);
+    let seat = r.hot.seat().unwrap();
+    // before its first question opens, a tap is nothing
+    assert_eq!(r.tap(21_000.0, seat, 0), Err(ActionError::Ignored));
+    r.answer(22_000.0, true);
+    assert_eq!(r.hot.moment, Moment::Run { opens_at: 22_400.0, closes_at: 51_500.0 });
+    r.answer(23_000.0, false);
+    assert_eq!(r.hot.moment, Moment::Run { opens_at: 24_500.0, closes_at: 51_500.0 });
+    assert_eq!((r.hot.asked.len(), r.hot.right()), (3, 1));
+    // another player's tap is not the seat's
+    assert_eq!(r.tap(25_000.0, 0, 0), Err(ActionError::Ignored));
+    // the seat's phone shows the question; nobody is told yet what was right
+    assert!(matches!(r.phone(seat), PhoneScreen::Choice { question: Some(_), .. }));
+    let Some(HotSeatMoment::Run { answered, question: Some(_), .. }) = r.hot.scene().map(|s| s.moment) else { panic!() };
+    assert_eq!(answered, 2);
+}
+
+#[test]
+fn when_the_time_is_up_the_seat_is_paid_then_the_bets() {
+    let mut r = round(12);
+    // Ana bets 500 on 3 to 4, Ben everything (600) on 7 or more; Cem sits
+    for (player, range, stake) in [(0, 1, 2), (1, 3, 3)] {
+        r.tap(1000.0, player, range).unwrap();
+        r.tap(3000.0, player, stake).unwrap();
+    }
+    r.tick(3100.0);
+    for (i, right) in [true, true, false, true].into_iter().enumerate() {
+        r.answer(6000.0 + 3000.0 * i as f64, right);
+    }
+    r.tick(34_600.0);
+    assert!(matches!(r.hot.moment, Moment::Resolve { .. }));
+    // three right at 200 each
+    assert_eq!(r.players[2].score, 150 + 600);
+    let Some(HotSeatMoment::Resolve { answers, right, earned, .. }) = r.hot.scene().map(|s| s.moment) else { panic!() };
+    assert_eq!((answers.len(), right, earned), (4, 3, 600));
+    assert_eq!(answers.iter().map(|a| a.right).collect::<Vec<_>>(), vec![true, true, false, true]);
+    // the bets are still closed
+    assert_eq!((r.players[0].score, r.players[1].score), (2000, 600));
+    r.tick(42_600.0);
+    assert_eq!((r.players[0].score, r.players[1].score), (2500, 0));
+    let Some(HotSeatMoment::Payout { bets, .. }) = r.hot.scene().map(|s| s.moment) else { panic!() };
+    assert_eq!(bets.iter().map(|b| (b.player, b.range.as_str(), b.stake, b.won)).collect::<Vec<_>>(), vec![(0, "3 bis 4", 500, true), (1, "7 oder mehr", 600, false)]);
+    assert!(matches!(r.phone(1), PhoneScreen::Wait { ref title, .. } if title == "Verloren"));
+    // then the next seat, in the next category, with the points as they stand now
+    r.tick(49_600.0);
+    assert_eq!((r.hot.seat(), r.hot.category()), (Some(1), "Musik"));
+    assert_eq!(r.hot.bets.keys().copied().collect::<Vec<_>>(), vec![0, 2]);
+    assert_eq!(r.hot.gained, [(0, 500), (1, -600), (2, 600)].into_iter().collect());
+}
+
+#[test]
+fn a_bet_without_a_stake_when_the_time_is_up_is_no_bet() {
+    let mut r = round(12);
+    r.tap(1000.0, 0, 0).unwrap();
+    r.tick(20_000.0);
+    r.tick(51_500.0);
+    r.tick(59_500.0);
+    assert_eq!(r.players[0].score, 2000);
+    let Some(HotSeatMoment::Payout { bets, .. }) = r.hot.scene().map(|s| s.moment) else { panic!() };
+    assert!(bets.is_empty());
+}
+
+#[test]
+fn a_category_that_runs_out_ends_the_seat_early() {
+    let mut r = round(2);
+    r.tick(20_000.0);
+    r.answer(22_000.0, true);
+    r.answer(23_000.0, true);
+    assert_eq!(r.hot.asked.len(), 2);
+    r.tick(23_100.0);
+    assert!(matches!(r.hot.moment, Moment::Resolve { .. }));
+    assert_eq!(r.players[2].score, 150 + 400);
+}
+
+#[test]
+fn the_round_is_over_after_the_last_seat_and_a_seat_whose_player_left_is_passed_over() {
+    let mut r = round(12);
+    r.players[1] = Player::for_test(1, "Ben", false);
+    let mut now = 0.0;
+    let mut seats = vec![];
+    while r.hot.moment != Moment::Done && now < 400_000.0 {
+        if let Some(seat) = r.hot.seat().filter(|s| seats.last() != Some(s)) {
+            seats.push(seat);
+        }
+        now += 500.0;
+        r.tick(now);
+    }
+    assert_eq!(seats, vec![2, 0]);
+    assert_eq!(r.hot.scene(), None);
+}

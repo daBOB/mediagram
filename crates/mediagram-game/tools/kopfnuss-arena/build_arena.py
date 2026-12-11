@@ -47,6 +47,7 @@ import kn_set_evening
 import kn_set_mirrors
 import kn_set_orchard
 import kn_set_pyramid
+import kn_set_hotseat
 import kn_set_quiz
 import kn_set_winner
 import kn_studio
@@ -54,7 +55,7 @@ import kn_studio
 SETS = {"Doors": kn_set_doors, "Quiz": kn_set_quiz, "Pyramid": kn_set_pyramid, "Winner": kn_set_winner,
         "Evening": kn_set_evening, "Desk": kn_set_desk, "Chamber": kn_set_chamber, "Orchard": kn_set_orchard,
         "Billboard": kn_set_billboard, "Border": kn_set_border, "Council": kn_set_council, "Depot": kn_set_depot,
-        "Mirrors": kn_set_mirrors, "Darkroom": kn_set_darkroom}
+        "Mirrors": kn_set_mirrors, "Darkroom": kn_set_darkroom, "HotSeat": kn_set_hotseat}
 # stage -> (its set, camera position, camera target, lens). The HTML layout is tuned to these framings.
 STAGES = {
     "Pick": ("Doors", (.35, -18.5, 5.2), (0, 1.3, 2.9), 48),
@@ -74,6 +75,7 @@ STAGES = {
     "Depot": ("Depot", (0, -21, 6.5), (0, 1.5, 3.2), 40),
     "Mirrors": ("Mirrors", (0, -21, 6.5), (0, 1.5, 3.2), 40),
     "Darkroom": ("Darkroom", (0, -21, 6.5), (0, 1.5, 3.2), 40),
+    "HotSeat": ("HotSeat", (0, -21, 6.5), (0, 1.5, 3.2), 40),
 }
 
 

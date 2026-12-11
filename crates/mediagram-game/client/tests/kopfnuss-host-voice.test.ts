@@ -174,6 +174,19 @@ test("a labelled line is only said where its label fits, and a door's joke once 
   expect(pickLine(lines, football, { "27": "n" }, "n", null, () => 0)?.id).toBe("01");
 });
 
+test("on the Hot Seat he waits for the answers, and speaks only after a poor run", () => {
+  const hot = (moment: unknown, seat = 2) => show({ stage: "hot_seat", scene: { seat, index: 1, of: 3, category: "Sport", moment } }, "Hot Seat");
+  const run = hot({ moment: "run", opens_at: 1, closes_at: 30_000, question: null, answered: 3 });
+  const resolve = (right: number, seat = 2) => hot({ moment: "resolve", answers: [], right, earned: right * 200, ends_at: 40_000 }, seat);
+  expect(keepsQuiet(run)).toBe(true);
+  expect(keepsQuiet(hot({ moment: "bets", closes_at: 1, ranges: [], done: [] }))).toBe(true);
+  expect(keepsQuiet(resolve(1))).toBe(false);
+  expect(hostMoment(run, resolve(1), players)).toMatchObject({ groups: ["Hot Seat, after a poor half minute"], until: 40_000 });
+  expect(hostMoment(run, resolve(5), players)).toBeNull();
+  expect(hostMoment(resolve(1), resolve(1), players)).toBeNull();
+  expect(hostMoment(run, run, players)).toBeNull();
+});
+
 test("he knows when the room is being asked something on a clock", () => {
   expect(keepsQuiet(open)).toBe(true);
   // the vote for a door is no question: a line that ends a moment late is not cut off there

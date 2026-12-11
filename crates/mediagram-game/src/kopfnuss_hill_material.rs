@@ -22,9 +22,10 @@ pub(crate) struct Puzzle {
     pub quiz: HillQuiz,
     /// What a Vokale puzzle's four items are.
     pub category: Option<String>,
-    /// Folge: the three items in their order. Vokale: the four items without their vowels.
+    /// Folge: the three items in their order. Vokale: the four items without their vowels. Verbindung: the four
+    /// things that belong together.
     pub shown: Vec<String>,
-    /// Folge: the fourth item. Vokale: the four items, in the order of `shown`.
+    /// Folge: the fourth item. Vokale: the four items, in the order of `shown`. Verbindung: what connects them.
     pub answers: Vec<String>,
     /// Why a Folge runs as it does, for the solution.
     pub rule: Option<String>,
@@ -36,7 +37,7 @@ struct Item {
     answer: String,
 }
 
-/// A Folge or Vokale entry of the pack; each kind fills its own fields.
+/// A Folge, Vokale or Verbindung entry of the pack; each kind fills its own fields.
 #[derive(Deserialize)]
 struct Raw {
     id: String,
@@ -49,6 +50,8 @@ struct Raw {
     #[serde(default)]
     shown: Vec<String>,
     #[serde(default)]
+    clues: Vec<String>,
+    #[serde(default)]
     answer: Option<String>,
     #[serde(default)]
     rule: Option<String>,
@@ -57,12 +60,20 @@ struct Raw {
 pub(crate) static PUZZLES: LazyLock<Vec<Puzzle>> = LazyLock::new(|| {
     let all: Vec<serde_json::Value> =
         serde_json::from_str(include_str!("../questions/sags-doch-einfach.json")).expect("bundled puzzles parse");
-    // The pack's other kinds have fields of their own shape, so only these two are read.
+    // The pack's last kind (Mauer) has fields of its own shape and no game yet, so only these three are read.
     all.into_iter()
-        .filter(|v| matches!(v["type"].as_str(), Some("folge" | "vokale")))
+        .filter(|v| matches!(v["type"].as_str(), Some("folge" | "vokale" | "verbindung")))
         .map(|v| {
-            let raw: Raw = serde_json::from_value(v).expect("a Folge or Vokale puzzle parses");
+            let raw: Raw = serde_json::from_value(v).expect("a Folge, Vokale or Verbindung puzzle parses");
             match raw.kind.as_str() {
+                "verbindung" => Puzzle {
+                    id: raw.id,
+                    quiz: HillQuiz::Verbindung,
+                    category: None,
+                    shown: raw.clues,
+                    answers: raw.answer.into_iter().collect(),
+                    rule: None,
+                },
                 "folge" => Puzzle {
                     id: raw.id,
                     quiz: HillQuiz::Folge,
