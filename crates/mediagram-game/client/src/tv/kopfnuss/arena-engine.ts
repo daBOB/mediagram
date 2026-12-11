@@ -9,6 +9,7 @@ import { clock, confetti, pixelRatio, skyTexture } from "./arena-fx";
 import { loadWorld, playBeat, releaseWorld, type World } from "./arena-stage";
 import type { ArenaSet, ArenaView } from "./arena-view";
 import { HOST_POS, MOOD, PRETTY, WorldCache } from "./arena-worlds";
+import { hostSpeaking } from "./host-voice";
 
 /** Blender supplies the stage and fixed seats; React keeps all timing and game text authoritative. */
 export function startKopfnussArena(
@@ -159,7 +160,8 @@ export function startKopfnussArena(
       host.position.set(hp[0], hp[1], hp[2]);
       if (!reduced.matches) host.position.y += Math.sin(now * 0.0014) * 0.12;
     }
-    if (jaw) jaw.rotation.x = reduced.matches ? 0.08 : 0.08 + Math.abs(Math.sin(talked * 8)) * 0.48;
+    // his jaw moves while one of his lines plays, and rests otherwise
+    if (jaw) jaw.rotation.x = reduced.matches || now >= hostSpeaking.until ? 0.08 : 0.08 + Math.abs(Math.sin(talked * 8)) * 0.48;
     talked += dt;
     const k = reduced.matches ? 1 : 1 - Math.exp(-dt * 5);
     camera.position.lerp(targetPos, k);

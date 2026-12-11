@@ -61,6 +61,15 @@ class GamePageClientTest {
     }
 
     @Test
+    fun theHostsLinesAndTheirListAreTheAppsToAnswer() {
+        val line = assertNotNull(client.shouldInterceptRequest(WebView(context), request("http://127.0.0.1:8080/kopfnuss-host/no-such-line.ogg")))
+        assertEquals(404, line.statusCode)
+        val list = assertNotNull(client.shouldInterceptRequest(WebView(context), request("http://127.0.0.1:8080/kopfnuss-host/no-such-list.json")))
+        assertEquals(404, list.statusCode)
+        assertNull(client.shouldInterceptRequest(WebView(context), request("http://127.0.0.1:8080/kopfnuss-host/01.mp3")))
+    }
+
+    @Test
     fun everythingElseGoesToTheHost() {
         assertNull(client.shouldInterceptRequest(WebView(context), request("http://127.0.0.1:8080/qr.svg")))
         assertNull(client.shouldInterceptRequest(WebView(context), request("http://127.0.0.1:8080/game-art/poster-quiz.png")))

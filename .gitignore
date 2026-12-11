@@ -23,6 +23,8 @@ android/app/src/main/assets/game-avatars/
 android/spieltisch/src/main/assets/game-avatars/
 android/spieltisch/src/main/assets/kopfnuss-bumpers/
 crates/mediagram-game/client/public/kopfnuss-bumpers/
+android/spieltisch/src/main/assets/kopfnuss-host/
+crates/mediagram-game/client/public/kopfnuss-host/
 *.apk
 *.aab
 *.jks

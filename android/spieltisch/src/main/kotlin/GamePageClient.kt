@@ -21,14 +21,17 @@ private class AssetFolder(
  * core with the web client; generated and gitignored, `bun crates/mediagram-game/tools/make-ceremony-avatars.mjs
  * --out=android/spieltisch/src/main/assets/game-avatars`), the shelf's posters and backdrops, and the
  * bumper films Kopfnuss plays before a round (rendered and gitignored; `scripts/stage-kopfnuss-bumpers.sh`
- * copies them in). A file that isn't there is a plain 404: the page draws a game without art on the felt,
- * and names a round on a card instead of playing its film.
+ * copies them in), and the lines its host says with their list (recorded and gitignored;
+ * `scripts/stage-kopfnuss-host-lines.sh`). A file that isn't there is a plain 404: the page draws a game
+ * without art on the felt, names a round on a card instead of playing its film, and has a silent host.
  */
 private val FOLDERS =
     listOf(
         AssetFolder("/game-avatars/", "game-avatars", ".glb", "model/gltf-binary"),
         AssetFolder("/game-art/", "game-art", ".webp", "image/webp"),
         AssetFolder("/kopfnuss-bumpers/", "kopfnuss-bumpers", ".mp4", "video/mp4"),
+        AssetFolder("/kopfnuss-host/", "kopfnuss-host", ".ogg", "audio/ogg"),
+        AssetFolder("/kopfnuss-host/", "kopfnuss-host", ".json", "application/json"),
     )
 
 /** The host's address as the TV page reaches it. */

@@ -8,6 +8,7 @@ import { POWER_NAMES } from "../ui/power-plays";
 import { KopfnussFact, KopfnussHill } from "./kopfnuss/KopfnussHill";
 import { KopfnussArena } from "./kopfnuss/KopfnussArena";
 import { KopfnussBumper } from "./kopfnuss/KopfnussBumper";
+import { useHostVoice } from "./kopfnuss/host-voice";
 import { KopfnussStandings } from "./kopfnuss/KopfnussStandings";
 import { KopfnussPractice } from "./kopfnuss/KopfnussPractice";
 import type { ReactNode } from "react";
@@ -26,6 +27,7 @@ type Props = { scene: KopfnussScene; players: PlayerInfo[]; conn: Connection };
  *  A guest round's own screen is drawn by TvApp over the arena. */
 export function TvKopfnuss({ scene, players, conn }: Props) {
   useKopfnussSound(scene, conn, soundsDue);
+  useHostVoice(scene, players, conn);
   const { stage } = scene;
   const round = (
     <>
