@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Connection } from "../net";
 import type { LobbySettings } from "../protocol/LobbySettings";
 import type { PhoneScreen } from "../protocol/PhoneScreen";
@@ -53,13 +53,30 @@ export function PhoneLobby({ me, screen, conn, onBecomeBoard }: Props) {
   // A plain-HTTP page cannot keep the screen on (no Wake Lock outside HTTPS, and Chrome ignored a
   // hidden looping video), so the player turns the phone's screen timeout off themselves. The
   // controller apps keep the screen on, so they skip the hint.
+  // The 22 avatars get a view of their own: beside the game's settings in the landscape frame they crowded
+  // the lobby (the user: "heavily overcrowded"). The tip and the app link go with them, read once at joining.
+  const [picking, setPicking] = useState(false);
+  if (picking) {
+    return (
+      <section className="screen lobby lobby-avatars" style={style}>
+        <AvatarPicker avatars={screen.avatars} mine={me.avatar} conn={conn} />
+        {!inApp() && (
+          <p className="hint">Tipp: Schalte für den Spieleabend die automatische Bildschirmsperre deines Handys aus, sonst geht es mitten im Spiel aus.</p>
+        )}
+        <AndroidAppLink />
+        <button className="cta" onClick={() => setPicking(false)}>
+          Fertig
+        </button>
+      </section>
+    );
+  }
   const picker = (
     <>
-      <AvatarPicker avatars={screen.avatars} mine={me.avatar} conn={conn} />
-      {!inApp() && (
-        <p className="hint">Tipp: Schalte für den Spieleabend die automatische Bildschirmsperre deines Handys aus, sonst geht es mitten im Spiel aus.</p>
-      )}
-      <AndroidAppLink />
+      <div className="seg">
+        <button className="seg-btn" onClick={() => setPicking(true)}>
+          Avatar wählen
+        </button>
+      </div>
       {boardCapable() && settings.game === "kritzelei" && (
         <button className="cta" onClick={onBecomeBoard}>
           Als Zeichenbrett verwenden
