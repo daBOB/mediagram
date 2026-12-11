@@ -163,6 +163,11 @@ impl Game for LetztesWortGame {
         self.tv_view(view)
     }
 
+    /// Stars decide this game, not a count of points.
+    fn hides_points(&self) -> bool {
+        true
+    }
+
     fn ranking(&self, players: &[Player]) -> Option<Ranking> {
         (self.stage == Stage::Final).then(|| Ranking::by_score(players))
     }

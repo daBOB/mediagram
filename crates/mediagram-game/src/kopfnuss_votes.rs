@@ -21,8 +21,9 @@ impl KopfnussGame {
         }
     }
 
-    /// The doors of the next vote, and the vote sheets for whoever is here now.
-    pub(crate) fn open_pick(&mut self, players: &mut [Player], now: ServerTime) {
+    /// The doors of the next vote, and the vote sheets for whoever is here now. A round's `first` vote deals its
+    /// power plays, once it is clear that the round is played at all.
+    pub(crate) fn open_pick(&mut self, players: &mut [Player], now: ServerTime, first: bool) {
         self.categories = if self.insider() {
             self.supply.offer_insider(self.cfg.insider_offered, &mut self.rng)
         } else {
@@ -30,6 +31,9 @@ impl KopfnussGame {
         };
         if self.categories.is_empty() {
             return self.next_step(players, now);
+        }
+        if first {
+            self.deal_round(players);
         }
         let targets: Vec<_> = players.iter().filter(|p| p.connected()).map(|p| p.id).collect();
         self.sheets = players

@@ -88,10 +88,7 @@ impl KopfnussGame {
     /// What follows the current step's bumper.
     pub(crate) fn enter_step(&mut self, players: &mut [Player], now: ServerTime) {
         match SHOW[self.step].kind {
-            StepKind::Questions { .. } => {
-                self.deal_round(players);
-                self.open_pick(players, now);
-            }
+            StepKind::Questions { .. } => self.open_pick(players, now, true),
             StepKind::Guest { game, pays } => self.open_guest(game, pays, players, now),
             StepKind::Climb => self.enter_hill(players, now),
         }
@@ -142,7 +139,7 @@ impl KopfnussGame {
             _ => 0,
         };
         if self.asked < count {
-            self.open_pick(players, now);
+            self.open_pick(players, now, false);
         } else {
             self.next_step(players, now);
         }

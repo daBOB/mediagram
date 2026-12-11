@@ -81,6 +81,7 @@ impl Table {
 #[test]
 fn the_first_correct_answer_takes_the_stick() {
     let mut t = Table::new(&["Ada", "Bo", "Cy", "Dee"]);
+    assert!(t.game.hides_points(), "stars count here, not points: the phones' grip leaves them out");
     let [a, ..] = t.others()[..] else { panic!() };
     assert_eq!(t.buzz(a), Err(ActionError::Ignored), "the buzzers open after the intro");
     t.answer(a, 0);

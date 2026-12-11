@@ -50,6 +50,7 @@ pub(crate) fn next(g: &mut DreifelderGame, players: &mut [Player], now: f64) -> 
 fn the_fields_go_live_at_the_opening_with_a_little_early_slack() {
     let mut ps = players(3);
     let mut g = game(12, &ps);
+    assert!(g.hides_points(), "who is still in counts here, not points: the phones' grip leaves them out");
     let open = opens_at(&g);
     assert_eq!(open, 3000.0, "three seconds of intro");
     assert_eq!(g.round().options.len(), 3);

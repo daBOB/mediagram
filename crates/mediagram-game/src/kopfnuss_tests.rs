@@ -208,6 +208,18 @@ fn every_vote_of_qual_der_wahl_offers_four_categories() {
 }
 
 #[test]
+fn a_quiz_round_that_falls_out_deals_no_power_play() {
+    let mut players = trio();
+    let cfg = KopfnussConfig { seed: Some(9), bumper_ms: 0.0, practice_ms: 0.0, ..KopfnussConfig::default() };
+    // nobody's own films are known, so Stammpublikum has nothing to ask
+    let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0).split_insider(Arc::default());
+    let g = KopfnussGame::new(cfg, supply, night(), settings(), &mut players, 0.0).starting_at(5, &mut players, 0.0);
+    assert_ne!(g.step, 5, "Stammpublikum falls out");
+    // one each from the show's first round, which was played; none on top for the round that was not
+    assert!(g.bag.values().all(|held| held.len() == 1), "a round that is not played hands nothing out: {:?}", g.bag);
+}
+
+#[test]
 fn a_phone_that_is_away_at_the_deal_still_gets_its_power_play() {
     let mut players = trio();
     players[2] = Player::for_test(2, "Cem", false);

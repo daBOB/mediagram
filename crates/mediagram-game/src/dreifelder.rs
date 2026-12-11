@@ -143,6 +143,11 @@ impl Game for DreifelderGame {
         self.tv_view()
     }
 
+    /// Who is still in decides this game, not a count of points.
+    fn hides_points(&self) -> bool {
+        true
+    }
+
     fn seats(&self) -> Option<Vec<PlayerId>> {
         Some(self.tally.players())
     }

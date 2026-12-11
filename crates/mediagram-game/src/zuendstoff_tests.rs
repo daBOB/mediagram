@@ -75,6 +75,7 @@ impl Table {
 #[test]
 fn the_holder_throws_to_anyone_else_still_in_once_the_intro_is_over() {
     let mut t = Table::new(&["Ada", "Bo", "Cy"]);
+    assert!(t.game.hides_points(), "who is still in counts here, not points: the phones' grip leaves them out");
     let holder = t.holder();
     let targets = t.game.targets(&t.players, holder);
     let others: Vec<PlayerId> = t.players.iter().map(|p| p.id).filter(|&id| id != holder).collect();
