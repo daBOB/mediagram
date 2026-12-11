@@ -5,6 +5,12 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.242.0 (Spieltisch) — every mini game has sound effects
+
+### Added
+- The quiz, Grenzfall, Spruchreif, Poster-Raten, Eulenspiegel, Im Bilde, Gleich und Gleich, Der Reihe nach, Dreifelder, Kritzelei and Letztes Wort now sound on the TV, in the game-show voices Kopfnuss and Preisfrage already had, the same moment sounding the same in every game: a chime for something new, a beep as the phones open, a click for each player who is done, the last three seconds ticking, a bell for a solution, a ta-da for a winner, a falling zap for someone who is out, the buzzer for a buzz (`client/src/tv/minigame-sound-cues.ts`). They follow the TV's effects volume. Until now only Zündstoff, Preisfrage and Letztes Wort's buzzer were heard outside the show.
+- A game played as a round of the Kopfnuss show, or on the Gipfelsturm, brings these sounds along. The show's own questions sound as before.
+
 ## 0.241.0 (Spieltisch) — Letztes Wort: the round's host is announced, and sees how the round goes
 
 ### Added

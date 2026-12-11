@@ -4,6 +4,8 @@ import type { TapSetScene } from "../protocol/TapSetScene";
 import type { TapSetSolution } from "../protocol/TapSetSolution";
 import { Token } from "../ui/Token";
 import "./tap-set/tap-set.css";
+import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
+import { tapSetSoundsDue } from "./minigame-sound-cues";
 
 type Props = { scene: TapSetScene; players: PlayerInfo[]; conn: Connection };
 
@@ -13,6 +15,7 @@ type Props = { scene: TapSetScene; players: PlayerInfo[]; conn: Connection };
  * one by one, the fewest right first.
  */
 export function TvTapSet({ scene, players, conn }: Props) {
+  useKopfnussSound(scene, conn, tapSetSoundsDue);
   const now = useServerNow(conn);
   const { stage } = scene;
   if (stage.stage === "final") return null; // TvApp shows the awards ceremony

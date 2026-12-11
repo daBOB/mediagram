@@ -5,6 +5,8 @@ import type { PlayerInfo } from "../protocol/PlayerInfo";
 import type { PosterScene } from "../protocol/PosterScene";
 import { Token } from "../ui/Token";
 import { blockWidth, drawPixelated } from "./pixelate";
+import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
+import { posterSoundsDue } from "./minigame-sound-cues";
 
 const W = 480;
 const H = 720;
@@ -38,6 +40,7 @@ function Poster({ src, block }: { src: string; block: number }) {
 }
 
 export function TvPoster({ scene, players, conn }: { scene: PosterScene; players: PlayerInfo[]; conn: Connection }) {
+  useKopfnussSound(scene, conn, posterSoundsDue);
   const now = useServerNow(conn);
   const { stage } = scene;
   if (stage.stage === "final") return null; // TvApp shows the awards ceremony

@@ -5,11 +5,14 @@ import type { PlayerInfo } from "../protocol/PlayerInfo";
 import { Token } from "../ui/Token";
 import { InkCanvas } from "./kritzelei/InkCanvas";
 import "./kritzelei/kritzelei.css";
+import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
+import { kritzeleiSoundsDue } from "./minigame-sound-cues";
 
 type Props = { scene: KritzeleiScene; players: PlayerInfo[]; conn: Connection; ink: InkLog };
 
 /** Kritzelei on the TV: the paper with the live line in the middle, the drawer and the clock left, the scores right. */
 export function TvKritzelei({ scene, players, conn, ink }: Props) {
+  useKopfnussSound(scene, conn, kritzeleiSoundsDue);
   const now = useServerNow(conn);
   const { stage } = scene;
   if (stage.stage === "final") return null; // TvApp shows the awards ceremony

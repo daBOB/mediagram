@@ -1,6 +1,8 @@
 import { useRef, useState, type ReactNode } from "react";
 import { InkLog } from "../ink/ink-log";
 import { useConnection, type Connection } from "../net";
+import type { PlayerInfo } from "../protocol/PlayerInfo";
+import type { QuizScene } from "../protocol/QuizScene";
 import type { TvScene } from "../protocol/TvScene";
 import type { TvView } from "../protocol/TvView";
 import { TvDreifelder } from "./TvDreifelder";
@@ -21,11 +23,22 @@ import { TvPreisfrage } from "./TvPreisfrage";
 import { TvQuiz } from "./TvQuiz";
 import { TvRace } from "./TvRace";
 import { TvSpielwiese } from "./TvSpielwiese";
+import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
+import { quizSoundsDue } from "./minigame-sound-cues";
 import { PadState } from "./spielwiese/pad-state";
 
 type Kind = TvScene["kind"];
 type SceneOf<K extends Kind> = Extract<TvScene, { kind: K }>;
 type Draw<K extends Kind> = (scene: SceneOf<K>, view: TvView, conn: Connection, ink: InkLog, pad: PadState) => ReactNode;
+
+/**
+ * The quiz as a game of its own (and Grenzfall and Spruchreif), with its sounds. TvQuiz alone also draws
+ * the Kopfnuss show's own questions, which sound through the show.
+ */
+function QuizGame(props: { scene: QuizScene; players: PlayerInfo[]; conn: Connection }) {
+  useKopfnussSound(props.scene, props.conn, quizSoundsDue);
+  return <TvQuiz {...props} />;
+}
 
 /** A game that does not cheer its winner first gives way to the awards ceremony once the room ranks it; it stays mounted underneath. */
 const ending =
@@ -43,7 +56,7 @@ const ending =
  */
 const SCREENS: { [K in Kind]: Draw<K> } = {
   lobby: (scene, view, conn) => <TvLobby view={view} scene={scene} conn={conn} />,
-  quiz: ending(({ scene }, view, conn) => <TvQuiz scene={scene} players={view.players} conn={conn} />),
+  quiz: ending(({ scene }, view, conn) => <QuizGame scene={scene} players={view.players} conn={conn} />),
   poster: ending(({ scene }, view, conn) => <TvPoster scene={scene} players={view.players} conn={conn} />),
   // a new table of players is a new game: build the board afresh
   race: ({ scene }, view, conn) => (
@@ -64,7 +77,7 @@ const SCREENS: { [K in Kind]: Draw<K> } = {
   zuendstoff: ({ scene }, view, conn) => (
     <TvZuendstoff key={scene.seats.map((s) => s.player).join()} scene={scene} players={view.players} ranking={view.ranking} conn={conn} />
   ),
-  letztes_wort: ending(({ scene }, view) => <TvLetztesWort scene={scene} players={view.players} />),
+  letztes_wort: ending(({ scene }, view, conn) => <TvLetztesWort scene={scene} players={view.players} conn={conn} />),
   tap_set: ending(({ scene }, view, conn) => <TvTapSet scene={scene} players={view.players} conn={conn} />),
   buzz_round: ending(({ scene }, view, conn) => <TvBuzzRound scene={scene} players={view.players} conn={conn} />),
   dreifelder: ending(({ scene }, view, conn) => <TvDreifelder scene={scene} players={view.players} conn={conn} />),

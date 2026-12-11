@@ -5,6 +5,8 @@ import { ANSWER_COLORS, ANSWER_MARKS } from "../ui/answers";
 import { Token } from "../ui/Token";
 import { placePicks } from "./dreifelder/dreifelder-fields";
 import "./dreifelder/dreifelder.css";
+import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
+import { dreifelderSoundsDue } from "./minigame-sound-cues";
 
 type Props = { scene: DreifelderScene; players: PlayerInfo[]; conn: Connection };
 
@@ -14,6 +16,7 @@ type Props = { scene: DreifelderScene; players: PlayerInfo[]; conn: Connection }
  * out moves down to the row of players who are out.
  */
 export function TvDreifelder({ scene, players, conn }: Props) {
+  useKopfnussSound(scene, conn, dreifelderSoundsDue);
   const now = useServerNow(conn);
   const { stage } = scene;
   if (stage.stage === "final") return null; // TvApp shows the awards ceremony

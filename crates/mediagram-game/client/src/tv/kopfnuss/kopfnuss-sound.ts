@@ -1,7 +1,7 @@
 // Kopfnuss's sound on the TV: short game-show voices synthesised in Web Audio
 // (no files to license), plus the race board's wooden knock for each step up
-// the mountain and its goal jingle on the summit. Preisfrage plays the same
-// voices from its own cues. Sound is extra: whatever fails to load or play
+// the mountain and its goal jingle on the summit. Preisfrage and the mini games
+// play the same voices from their own cues. Sound is extra: whatever fails to load or play
 // leaves the game silent, never broken.
 
 import { useEffect, useRef } from "react";
@@ -60,6 +60,8 @@ const VOICES: Partial<Record<SoundName, Note[]>> = {
   go: [{ f: 988, t: 0, d: 0.12, type: "square", g: 0.1 }],
   // the last three seconds
   tick: [{ f: 1000, t: 0, d: 0.05, type: "triangle", g: 0.25 }],
+  // a player buzzed: the buzzer of the phones, two low square waves a little apart
+  buzz: [{ f: 146, t: 0, d: 0.45, type: "square", g: 0.14 }, { f: 151, t: 0, d: 0.45, type: "square", g: 0.14 }],
   // the answer is shown: a bell with an overtone
   reveal: [{ f: 1047, t: 0, d: 0.9, g: 0.3 }, { f: 1568, t: 0, d: 0.6, g: 0.1 }],
 };

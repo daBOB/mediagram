@@ -1,19 +1,23 @@
 import { useEffect } from "react";
+import type { Connection } from "../net";
 import type { LetztesWortScene } from "../protocol/LetztesWortScene";
 import type { PlayerInfo } from "../protocol/PlayerInfo";
 import { Baton } from "../ui/Baton";
 import { playBuzzer } from "../ui/buzzer-sound";
 import { Token } from "../ui/Token";
+import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
+import { letztesWortSoundsDue } from "./minigame-sound-cues";
 import { effectsGain, getSettings } from "./settings/tv-settings";
 import "./letztes-wort/letztes-wort.css";
 
-type Props = { scene: LetztesWortScene; players: PlayerInfo[] };
+type Props = { scene: LetztesWortScene; players: PlayerInfo[]; conn: Connection };
 
 /**
  * Letztes Wort on the TV: before each round who hosts it, then the question, who has the floor, the
  * stick and its holder, and the table with the host and who is out. Never an answer, never a clock.
  */
-export function TvLetztesWort({ scene, players }: Props) {
+export function TvLetztesWort({ scene, players, conn }: Props) {
+  useKopfnussSound(scene, conn, letztesWortSoundsDue);
   const { stage } = scene;
   // Each buzz sounds once, also for a TV that joins mid-round (it hears the current one).
   const buzzKey = stage.stage === "floor" ? `${scene.round}:${scene.host}:${stage.buzz}` : null;

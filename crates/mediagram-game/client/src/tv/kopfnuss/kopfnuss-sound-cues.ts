@@ -4,7 +4,7 @@
 
 import type { KopfnussScene } from "../../protocol/KopfnussScene";
 
-export type SoundName = "round" | "pickDone" | "chosen" | "zap" | "go" | "tick" | "reveal" | "step" | "summit";
+export type SoundName = "round" | "pickDone" | "chosen" | "zap" | "go" | "tick" | "reveal" | "buzz" | "step" | "summit";
 
 export interface Cue {
   key: string;

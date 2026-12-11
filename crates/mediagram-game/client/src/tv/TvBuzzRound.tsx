@@ -4,6 +4,8 @@ import type { PlayerInfo } from "../protocol/PlayerInfo";
 import { seatNote } from "../ui/buzz-round";
 import { Token } from "../ui/Token";
 import "./buzz-round/buzz-round.css";
+import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
+import { buzzRoundSoundsDue } from "./minigame-sound-cues";
 
 type Props = { scene: BuzzRoundScene; players: PlayerInfo[]; conn: Connection };
 
@@ -12,6 +14,7 @@ type Props = { scene: BuzzRoundScene; players: PlayerInfo[]; conn: Connection };
  * right. Who buzzed answers out loud; the answer stands on the TV only once the picture is solved.
  */
 export function TvBuzzRound({ scene, players, conn }: Props) {
+  useKopfnussSound(scene, conn, buzzRoundSoundsDue);
   const now = useServerNow(conn);
   const { stage } = scene;
   if (stage.stage === "final") return null; // TvApp shows the awards ceremony
