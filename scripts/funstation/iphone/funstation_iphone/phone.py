@@ -27,8 +27,9 @@ NO_DEVICE = "Kein iPhone gefunden"
 LOCKED = "iPhone ist gesperrt – entsperren"
 # Apple's 409 on a phone's very first install: that try registered it, the next one goes through
 JUST_REGISTERED = "Apple kennt das iPhone noch nicht – gleich noch einmal"
-# Apple's 403: a free Apple ID takes three iPhones (and three iPads) within 7 days, no more
-TEAM_FULL = "Apple erlaubt nur 3 iPhones pro Woche – im Browser mitspielen"
+# Apple's 403: the team's places are taken (three iPhones a week on a free Apple ID, a hundred a year
+# under the paid membership)
+TEAM_FULL = "Apple lässt gerade kein weiteres iPhone zu – im Browser mitspielen"
 NO_APP = "Keine App-Datei auf der Funstation"
 FAILED = "Installieren hat nicht geklappt – Kabel neu einstecken"
 
@@ -132,6 +133,10 @@ class Phone:
         # xtool's own words in the journal: the German summary alone hides what really failed
         log.warning("xtool install: %s", (r.stdout + r.stderr).strip()[-600:])
         return install_error(r.stdout + r.stderr)
+
+    def paid_team(self) -> bool:
+        """The Apple ID's team is in the paid developer programme: its installs last a year, not a week."""
+        return "Apple Developer Program (iOS)" in (_out(["xtool", "ds", "teams", "list"], 30) or "")
 
     def signed_in(self) -> bool:
         return "Logged in." in (_out(["xtool", "auth", "status"], 30) or "")

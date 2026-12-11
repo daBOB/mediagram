@@ -1,9 +1,8 @@
 """The status JSON Spieltisch receives: the guide's steps, the device list and the lobby line."""
 import json
 
-from .rules import Known, Plug, Seen
+from .rules import FREE_DAYS, Known, Plug, Seen
 
-SIGN_DAYS = 7
 DAY = 86400
 # The device list says "einstecken" this early; the lobby only from the last day on.
 PLUG_IN_DAYS = 2
@@ -11,23 +10,27 @@ PLUG_IN_DAYS = 2
 NAG_DAYS = 7
 
 
-def days_left(signed_at: int, now: int) -> int:
-    """Whole days, rounded up: 23 hours left is still a day, 0 or less is expired."""
-    return -((now - signed_at - SIGN_DAYS * DAY) // DAY)
+def days_left(signed_at: int, now: int, days: int = FREE_DAYS) -> int:
+    """Whole days of an install that lasts `days`, rounded up: 23 hours left is still a day, 0 or less is expired."""
+    return -((now - signed_at - days * DAY) // DAY)
+
+
+def left(k: Known, now: int) -> int:
+    return days_left(k.signed_at, now, k.days)
 
 
 def problem(signed_in: bool, known: dict[str, Known], now: int) -> str | None:
     """The one line the lobby shows, most urgent first, or None."""
-    in_use = [k for k in known.values() if days_left(k.signed_at, now) >= -NAG_DAYS]
+    in_use = [k for k in known.values() if left(k, now) >= -NAG_DAYS]
     if not in_use:
         return None  # nobody uses the iPhone controller here (any more): nothing to warn about
     if not signed_in:
         return "Apple-ID abgemeldet"
-    for k in sorted(known.values(), key=lambda k: days_left(k.signed_at, now)):
-        left = days_left(k.signed_at, now)
-        if -NAG_DAYS <= left <= 0:
+    for k in sorted(known.values(), key=lambda k: left(k, now)):
+        days = left(k, now)
+        if -NAG_DAYS <= days <= 0:
             return f"{k.name} ist abgelaufen – einstecken"
-        if left == 1:
+        if days == 1:
             return f"{k.name} läuft morgen ab – einstecken"
     for k in sorted(known.values(), key=lambda k: k.name):
         if k.failures >= 3:
@@ -53,9 +56,9 @@ def status_json(now: int, signed_in: bool, guide_state: dict | None, known: dict
     """`new_device`: a phone funstation has never installed on is on the cable; the TV lobby asks.
     `new_ipad`: one of those is an iPad, which the TV offers as Kritzelei's drawing board."""
     devices = [
-        {"name": k.name, "days_left": left, "plug_in": left <= PLUG_IN_DAYS}
+        {"name": k.name, "days_left": days, "plug_in": days <= PLUG_IN_DAYS}
         for k in sorted(known.values(), key=lambda k: k.name)
-        for left in [days_left(k.signed_at, now)]
+        for days in [left(k, now)]
     ]
     return json.dumps({
         "version": 1,

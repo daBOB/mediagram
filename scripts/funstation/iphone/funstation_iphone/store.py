@@ -19,7 +19,7 @@ class Store:
         except (OSError, ValueError, TypeError, AttributeError):
             return {}
         ok = all(isinstance(k.name, str) and type(k.signed_at) is int and type(k.failures) is int
-                 for k in known.values())
+                 and type(k.days) is int for k in known.values())
         return known if ok else {}
 
     def save(self, known: dict[str, Known]) -> None:

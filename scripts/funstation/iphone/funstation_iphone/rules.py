@@ -17,12 +17,19 @@ class Seen:
     paired: bool
 
 
+# How long an install lasts: a week on a free Apple ID, a year under the paid developer membership.
+FREE_DAYS = 7
+PAID_DAYS = 365
+
+
 @dataclass
 class Known:
     """A device funstation has installed on, as the store keeps it."""
     name: str
     signed_at: int
     failures: int = 0
+    # how long this install lasts, as the team was when it was made; lists written before knew a week only
+    days: int = FREE_DAYS
 
 
 @dataclass

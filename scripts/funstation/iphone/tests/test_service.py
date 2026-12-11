@@ -102,6 +102,19 @@ class ServiceTest(ServiceCase):
         self.assertEqual(self.phone.sent[-1]["guide"]["steps"], ["done", "done", "todo", "todo"])
         self.assertEqual(self.phone.sent[-1]["devices"], [{"name": "Annas iPhone", "days_left": 7, "plug_in": False}])
 
+    def test_an_install_under_the_paid_membership_is_recorded_for_a_year(self):
+        svc = self.service()
+        self.phone.paid = True
+        self.phone.devices = [Seen("A", True)]
+        self.phone.guide_open(self.clock)
+        self.tick(svc)
+        self.assertEqual(self.store.load()["A"].days, 365)
+        self.assertEqual(self.phone.sent[-1]["devices"], [{"name": "Annas iPhone", "days_left": 365, "plug_in": False}])
+
+    def test_a_device_list_written_before_the_membership_reads_as_seven_days(self):
+        self.store.path.write_text('{"A": {"name": "Annas iPhone", "signed_at": 5, "failures": 0}}', encoding="utf-8")
+        self.assertEqual(self.store.load(), {"A": Known(name="Annas iPhone", signed_at=5, failures=0, days=7)})
+
     def test_ipad_gets_the_drawing_board_app_and_iphone_the_controller(self):
         with tempfile.TemporaryDirectory() as d:
             ipa = Path(d) / "Spieltisch.ipa"
@@ -264,7 +277,7 @@ class ParseTest(unittest.TestCase):
         # seen on funstation: the fourth iPhone within a week on a free Apple ID
         self.assertEqual(install_error('status: "403", code: "FORBIDDEN_ERROR", detail: "Your development team has '
                                        'reached the maximum number of registered iPhone devices."'),
-                         "Apple erlaubt nur 3 iPhones pro Woche – im Browser mitspielen")
+                         "Apple lässt gerade kein weiteres iPhone zu – im Browser mitspielen")
         # seen on funstation: a missing tool is not a missing iPhone
         self.assertEqual(install_error('Error: Executable "zip" is not found or cannot be executed.'),
                          "Installieren hat nicht geklappt – Kabel neu einstecken")

@@ -5,6 +5,13 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## Funstation — iPhones under the paid Apple Developer membership
+
+### Changed
+- The household's Apple ID joined the paid Apple Developer Program on 2026-12-11; Apple added it to the team the signing tool already used, so the session, the certificate and the apps' identities stay. The limit of three iPhones a week is gone (a hundred a year), and an install lasts a year instead of a week.
+- Funstation's iPhone service records with each install how long it lasts, asking Apple at that moment whether the team is in the paid programme (`Known.days`, `Phone.paid_team`), and counts every device's days from that. A list written before reads as seven days, which is what those installs are. The TV no longer asks to plug a year-long install in after a week.
+- The message for a team whose places are taken no longer names three iPhones a week: "Apple lässt gerade kein weiteres iPhone zu – im Browser mitspielen".
+
 ## 0.243.0 (Spieltisch) — the TV's home screen shows which build runs
 
 ### Added

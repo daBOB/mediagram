@@ -1,9 +1,10 @@
 """One poll of the cable: pair, install or re-sign what is due, and tell Spieltisch."""
 import logging
+from dataclasses import replace
 from pathlib import Path
 
 from .phone import JUST_REGISTERED
-from .rules import CLOSED, Heartbeat, Known, Plug, Seen, due, read_heartbeat, to_pair
+from .rules import CLOSED, FREE_DAYS, PAID_DAYS, Heartbeat, Known, Plug, Seen, due, read_heartbeat, to_pair
 from .status import guide, status_json
 from .store import Store
 
@@ -60,8 +61,10 @@ class Service:
             error = self.phone.install(udid, ipa)
         now = int(self.clock.now())
         if error is None:
-            log.info("installed on %s", name)
-            self.known[udid] = Known(name=name, signed_at=now, failures=0)
+            # asked at the install, not remembered: the membership may have begun since the last look
+            days = PAID_DAYS if self.phone.paid_team() else FREE_DAYS
+            log.info("installed on %s for %d days", name, days)
+            self.known[udid] = Known(name=name, signed_at=now, failures=0, days=days)
             self.plug.signed.add(udid)
             self.error = None
             self.phone.reveal(udid)
@@ -73,7 +76,7 @@ class Service:
             self.signed_in, self.auth_at = self.phone.signed_in(), now
             if udid in self.known:
                 old = self.known[udid]
-                self.known[udid] = Known(name=old.name, signed_at=old.signed_at, failures=old.failures + 1)
+                self.known[udid] = replace(old, failures=old.failures + 1)
         self.store.save(self.known)
 
     def _ipad(self, udid: str) -> bool:

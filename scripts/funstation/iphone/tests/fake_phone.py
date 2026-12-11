@@ -23,6 +23,7 @@ class FakePhone:
         self.beat: bytes | None = None
         self.install_result: str | None = None
         self.signed = True
+        self.paid = False
         self.devmode_on: bool | None = None
         self.app_open = False
         self.calls: list[tuple] = []
@@ -55,6 +56,9 @@ class FakePhone:
         self.calls.append(("install", udid))
         self.installed.append((udid, ipa.name))
         return self.install_result
+
+    def paid_team(self):
+        return self.paid
 
     def signed_in(self):
         self.calls.append(("auth",))
