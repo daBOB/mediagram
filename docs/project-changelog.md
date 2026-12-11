@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.211.2 (media) — the code-standards check reads the checkout it runs in
+
+### Fixed
+- The pre-push check refused a push from `main` over a game source file it counted at 201 lines; the file had 195. The test's program had been built from another checkout into this one's cargo output, cargo still took it for fresh, and it kept that checkout's path. The code-standards tests now ask at run time which checkout they are in, so a program built elsewhere checks the files in front of it, and can no longer pass a tree it never read.
+
 ## 0.232.1 (Spieltisch) — Kopfnuss: four more cases the walnut's lines can wait for
 
 ### Fixed

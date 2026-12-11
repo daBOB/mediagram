@@ -8,6 +8,15 @@ use std::path::{Path, PathBuf};
 
 const LIMIT: usize = 200;
 
+/// This crate's directory in the checkout the test is run from. Read from the
+/// environment cargo gives a running test, not fixed when the test was
+/// compiled: a binary built from another checkout into this output directory
+/// stays "fresh" to cargo, and would pass or fail for that checkout's files.
+fn manifest_dir() -> PathBuf {
+    std::env::var_os("CARGO_MANIFEST_DIR")
+        .map_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")), PathBuf::from)
+}
+
 fn sources(dir: &Path, out: &mut Vec<PathBuf>) {
     for entry in std::fs::read_dir(dir).expect("a readable source directory") {
         let path = entry.expect("a directory entry").path();
@@ -24,9 +33,8 @@ fn sources(dir: &Path, out: &mut Vec<PathBuf>) {
 
 #[test]
 fn every_source_file_stays_under_the_line_limit() {
-    let crates = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .expect("the crates directory");
+    let manifest = manifest_dir();
+    let crates = manifest.parent().expect("the crates directory");
     let mut files = Vec::new();
     for member in std::fs::read_dir(crates).expect("the crates directory") {
         let src = member.expect("a crate").path().join("src");
@@ -64,7 +72,7 @@ fn every_source_file_stays_under_the_line_limit() {
 /// this crate therefore goes through `index::sqlite_init`, and this keeps it so.
 #[test]
 fn every_sqlite_open_in_the_uploader_configures_sqlite_first() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let root = manifest_dir();
     let mut files = Vec::new();
     for dir in ["src", "tests"] {
         let mut all = Vec::new();
@@ -108,7 +116,7 @@ fn collect_rs(dir: &Path, out: &mut Vec<PathBuf>) {
 /// toolchain that cannot compile the code.
 #[test]
 fn the_declared_rust_version_compiles_let_chains() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let root = manifest_dir().join("../..");
     let manifest: toml::Table = std::fs::read_to_string(root.join("Cargo.toml"))
         .expect("the workspace manifest")
         .parse()
