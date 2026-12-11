@@ -1,0 +1,22 @@
+   Compiling tokio v1.53.1
+   Compiling serde_json v1.0.151
+   Compiling goblin v0.8.2
+   Compiling hyper v1.11.1
+   Compiling tower v0.5.3
+   Compiling hyper-util v0.1.20
+   Compiling tokio-rustls v0.26.5
+   Compiling tower-http v0.6.11
+   Compiling grammers-session v0.10.0
+   Compiling hyper-rustls v0.27.10
+   Compiling async-compat v0.2.6
+   Compiling cargo_metadata v0.23.1
+   Compiling reqwest v0.13.5
+   Compiling uniffi_core v0.32.1
+   Compiling grammers-mtsender v0.10.0
+   Compiling mlib-spec v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mlib-spec)
+   Compiling uniffi_bindgen v0.32.1
+   Compiling grammers-client v0.10.0
+   Compiling mediagram-tmdb v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-tmdb)
+   Compiling uniffi v0.32.1
+   Compiling mediagram-core v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 21.26s

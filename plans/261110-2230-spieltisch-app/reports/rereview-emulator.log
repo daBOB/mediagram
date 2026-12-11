@@ -1,0 +1,105 @@
+--- install (debug builds, a temporary timing line in nightInputs; media app data kept)
+Success
+Success
+--- the description store on this emulator
+drwx------ 2 u0_a127 u0_a127 4096 2026-11-11 01:43 artwork
+run-as: exec failed for sqlite3: No such file or directory
+--- first ask under the new version (the old snapshot has no app version: built)
+-- first ask, both cold (Spieltisch pid before: none, after: 3019; media app pid after: 3050)
+NightInputs: DIAG profile 39 ms, marks 15 ms, catalogFacts 396 ms, described=0
+NightInputs: DIAG profile 3 ms, marks 2 ms, catalogFacts 282 ms, described=0
+GameNightExport: night built in 5263 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: warmed the media app in 5859 ms
+NightInputs: DIAG profile 3 ms, marks 2 ms, catalogFacts 252 ms, described=0
+GameNightExport: night from the snapshot in 259 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 5671 ms
+MediaLibraryBridge: night from the media app in 5671 ms: answered=true kids_locked=false titles=606095 chars
+--- round 1
+-- cold media app, with the warm-up (Spieltisch pid before: none, after: 3184; media app pid after: 3211)
+NightInputs: DIAG profile 9 ms, marks 4 ms, catalogFacts 317 ms, described=0
+GameNightExport: night from the snapshot in 784 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: warmed the media app in 1220 ms
+NightInputs: DIAG profile 3 ms, marks 1 ms, catalogFacts 275 ms, described=0
+GameNightExport: night from the snapshot in 282 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 1057 ms
+MediaLibraryBridge: night from the media app in 1058 ms: answered=true kids_locked=false titles=606095 chars
+-- cold media app, no warm-up (Spieltisch pid before: 3184, after: 3184; media app pid after: 3307)
+NightInputs: DIAG profile 5 ms, marks 2 ms, catalogFacts 227 ms, described=0
+GameNightExport: night from the snapshot in 617 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 1212 ms
+MediaLibraryBridge: night from the media app in 1212 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app (Spieltisch pid before: 3184, after: 3184; media app pid after: 3307)
+NightInputs: DIAG profile 2 ms, marks 1 ms, catalogFacts 266 ms, described=0
+GameNightExport: night from the snapshot in 273 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 405 ms
+MediaLibraryBridge: night from the media app in 405 ms: answered=true kids_locked=false titles=606095 chars
+--- round 2
+-- cold media app, with the warm-up (Spieltisch pid before: none, after: 3404; media app pid after: 3429)
+NightInputs: DIAG profile 6 ms, marks 2 ms, catalogFacts 307 ms, described=0
+GameNightExport: night from the snapshot in 982 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: warmed the media app in 1315 ms
+NightInputs: DIAG profile 8 ms, marks 5 ms, catalogFacts 348 ms, described=0
+GameNightExport: night from the snapshot in 368 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 1448 ms
+MediaLibraryBridge: night from the media app in 1448 ms: answered=true kids_locked=false titles=606095 chars
+-- cold media app, no warm-up (Spieltisch pid before: 3404, after: 3404; media app pid after: 3521)
+NightInputs: DIAG profile 5 ms, marks 2 ms, catalogFacts 224 ms, described=0
+GameNightExport: night from the snapshot in 609 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 1109 ms
+MediaLibraryBridge: night from the media app in 1109 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app (Spieltisch pid before: 3404, after: 3404; media app pid after: 3521)
+NightInputs: DIAG profile 2 ms, marks 1 ms, catalogFacts 260 ms, described=0
+GameNightExport: night from the snapshot in 267 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 396 ms
+MediaLibraryBridge: night from the media app in 396 ms: answered=true kids_locked=false titles=606095 chars
+--- done
+--- a synthetic description store of 2000 described titles (1.8 MB) placed in the media app, then removed
+/tmp/claude-1000/-home-andre-Workspace-spieltisch/d5e96435-4f57-4b8e-805c-43e3d21a5376/scratchpad/details.db: 1 file pushed, 0 skipped. 2734.7 MB/s (1802240 bytes in 0.001s)
+-rw-rw-rw- 1 u0_a127 u0_a127 1802240 2026-11-11 02:11 /data/data/com.mediagram.android/files/catalog/details.db
+-- cold media app with the warm-up, round 1
+NightInputs: DIAG profile 6 ms, marks 2 ms, catalogFacts 299 ms, described=982223292363280399
+NightInputs: DIAG profile 2 ms, marks 1 ms, catalogFacts 236 ms, described=982223292363280399
+GameNightExport: night built in 4077 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: warmed the media app in 4429 ms
+NightInputs: DIAG profile 2 ms, marks 1 ms, catalogFacts 250 ms, described=982223292363280399
+GameNightExport: night from the snapshot in 256 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 4506 ms
+MediaLibraryBridge: night from the media app in 4506 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app, round 1
+NightInputs: DIAG profile 10 ms, marks 1 ms, catalogFacts 368 ms, described=982223292363280399
+GameNightExport: night from the snapshot in 382 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 541 ms
+MediaLibraryBridge: night from the media app in 541 ms: answered=true kids_locked=false titles=606095 chars
+-- cold media app with the warm-up, round 2
+NightInputs: DIAG profile 6 ms, marks 3 ms, catalogFacts 345 ms, described=982223292363280399
+GameNightExport: night from the snapshot in 750 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: warmed the media app in 1108 ms
+NightInputs: DIAG profile 3 ms, marks 1 ms, catalogFacts 233 ms, described=982223292363280399
+GameNightExport: night from the snapshot in 240 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 1059 ms
+MediaLibraryBridge: night from the media app in 1060 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app, round 2
+NightInputs: DIAG profile 5 ms, marks 1 ms, catalogFacts 265 ms, described=982223292363280399
+GameNightExport: night from the snapshot in 274 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 423 ms
+MediaLibraryBridge: night from the media app in 424 ms: answered=true kids_locked=false titles=606095 chars
+artwork
+current
+v-1793983701
+--- the synthetic store removed

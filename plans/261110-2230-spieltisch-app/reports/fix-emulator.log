@@ -1,0 +1,38 @@
+Performing Streamed Install
+Success
+Status: ok
+TotalTime: 636
+pid 3053
+tcp        0      0 0.0.0.0:8080            0.0.0.0:*               LISTEN     
+--- uiMode change (night yes)
+Night mode: yes
+tcp        0      0 0.0.0.0:8080            0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:8080          127.0.0.1:43054         ESTABLISHED
+tcp        0      0 127.0.0.1:43066         127.0.0.1:8080          ESTABLISHED
+tcp        0      0 127.0.0.1:8080          127.0.0.1:43066         ESTABLISHED
+tcp        0      0 127.0.0.1:43054         127.0.0.1:8080          ESTABLISHED
+    topResumedActivity=ActivityRecord{4a009de u0 com.mediagram.spieltisch/.MainActivity t1168}
+Night mode: no
+--- Back in the lobby
+tcp        0      0 0.0.0.0:8080            0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:8080          127.0.0.1:43054         ESTABLISHED
+tcp        0      0 127.0.0.1:43066         127.0.0.1:8080          TIME_WAIT  
+tcp        0      0 127.0.0.1:43054         127.0.0.1:8080          ESTABLISHED
+--- Back on the shelf
+no listener
+      topResumedActivity=ActivityRecord{19e6c7e u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t1167}
+--- relaunch, then Home
+Status: ok
+tcp        0      0 0.0.0.0:8080            0.0.0.0:*               LISTEN     
+no listener
+--- relaunch right away after Home
+Status: ok
+tcp        0      0 0.0.0.0:8080            0.0.0.0:*               LISTEN     
+no listener
+--- NSD
+Adding service name: Spieltisch, type: _mediagram-game._tcp, hostAddresses: , port: 8080, network: null, txtRecord: url=http://10.0.2.15:8080/ with ID 3 and subtype null
+Removing service with ID 3
+Adding service name: Spieltisch, type: _mediagram-game._tcp, hostAddresses: , port: 8080, network: null, txtRecord: url=http://10.0.2.15:8080/ with ID 4 and subtype null
+Removing service with ID 4
+Adding service name: Spieltisch, type: _mediagram-game._tcp, hostAddresses: , port: 8080, network: null, txtRecord: url=http://10.0.2.15:8080/ with ID 5 and subtype null
+Removing service with ID 5

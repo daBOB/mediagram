@@ -1,0 +1,1 @@
+- [Connected tests uninstall household devices](connected-tests-uninstall-household-devices.md) — AGP wipes the target app after connected runs; baselineprofile generation included

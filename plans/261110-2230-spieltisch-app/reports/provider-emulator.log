@@ -1,0 +1,90 @@
+--- devices
+List of devices attached
+emulator-5554	device
+
+--- install media app (debug)
+Performing Streamed Install
+Success
+--- install Spieltisch (debug)
+Performing Streamed Install
+Success
+--- Spieltisch holds the permission
+      com.mediagram.android.permission.GAME_NIGHT: prot=signature
+      com.mediagram.android.permission.GAME_NIGHT
+      com.mediagram.android.permission.GAME_NIGHT: granted=true
+--- the provider is declared with it
+  com.mediagram.android/games.GameNightProvider:
+    Provider{84ca71a com.mediagram.android/games.GameNightProvider}
+  com.mediagram.android/androidx.startup.InitializationProvider:
+    Provider{ba9424b com.mediagram.android/androidx.startup.InitializationProvider}
+
+--
+    Provider{84ca71a com.mediagram.android/games.GameNightProvider}
+      applicationInfo=ApplicationInfo{a464428 com.mediagram.android}
+--- the shell holds no such permission: refused
+Error while accessing provider:com.mediagram.android.games
+java.lang.SecurityException: Permission Denial: opening provider games.GameNightProvider from (null) (pid=3144, uid=2000) requires com.mediagram.android.permission.GAME_NIGHT or com.mediagram.android.permission.GAME_NIGHT
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
+--- (a)+(c) /night: cold = media app process killed first, warm = left running
+cold (media app pid before: none, after: 3234): night from the media app in 3002 ms: answered=false kids_locked=true titles=2 chars
+warm (media app pid before: 3234, after: 3234): night from the media app in 2570 ms: answered=true kids_locked=false titles=606095 chars
+cold (media app pid before: none, after: 3445): night from the media app in 3003 ms: answered=false kids_locked=true titles=2 chars
+warm (media app pid before: 3445, after: 3445): night from the media app in 2783 ms: answered=true kids_locked=false titles=606095 chars
+cold (media app pid before: none, after: 3629): night from the media app in 3003 ms: answered=false kids_locked=true titles=2 chars
+warm (media app pid before: 3629, after: 3629): night from the media app in 2491 ms: answered=true kids_locked=false titles=606095 chars
+cold (media app pid before: none, after: 3805): night from the media app in 3003 ms: answered=false kids_locked=true titles=2 chars
+--- (discarded) timing the provider through `run-as com.mediagram.spieltisch content query`: refused,
+    the shell tool needs ACCESS_CONTENT_PROVIDERS_EXTERNALLY, so its ~890 ms measured only the refusal.
+--- (a)+(c) again, with the read's own time (a late read is ignored, but logged)
+cold (media app pid before: none, after: 4209): night from the media app in 3002 ms: answered=false kids_locked=true titles=2 chars | the media app's night read in 3735 ms
+warm (media app pid before: 4209, after: 4209): night from the media app in 2971 ms: answered=true kids_locked=false titles=606095 chars | the media app's night read in 2970 ms
+cold (media app pid before: none, after: 4461): night from the media app in 3001 ms: answered=false kids_locked=true titles=2 chars | the media app's night read in 3767 ms
+warm (media app pid before: 4461, after: 4461): night from the media app in 2522 ms: answered=true kids_locked=false titles=606095 chars | the media app's night read in 2522 ms
+cold (media app pid before: none, after: 4686): night from the media app in 3003 ms: answered=false kids_locked=true titles=2 chars | the media app's night read in 3885 ms
+warm (media app pid before: 4686, after: 4686): night from the media app in 2739 ms: answered=true kids_locked=false titles=606095 chars | the media app's night read in 2738 ms
+--- temporary diagnostic build (reverted afterwards): where a night's time goes
+-- cold
+DIAG core 114 ms
+DIAG profile 125 ms
+DIAG sets 1527 ms, 28038 sets
+DIAG config 1812 ms
+DIAG titles 3220 ms
+DIAG query 3587 ms, row 5 ms, json 172 ms, 1764 titles
+the media app's night read in 3765 ms
+-- warm
+DIAG core 0 ms
+DIAG profile 0 ms
+DIAG sets 882 ms, 28038 sets
+DIAG config 1142 ms
+DIAG titles 2425 ms
+DIAG query 2430 ms, row 4 ms, json 168 ms, 1764 titles
+the media app's night read in 2604 ms
+-- warm
+DIAG core 0 ms
+DIAG profile 0 ms
+DIAG sets 794 ms, 28038 sets
+DIAG config 985 ms
+DIAG titles 2165 ms
+DIAG query 2171 ms, row 5 ms, json 199 ms, 1764 titles
+the media app's night read in 2378 ms
+--- (b) the media app disabled: its provider is unreachable
+Package com.mediagram.android new state: disabled-user
+Package com.mediagram.android new state: enabled
+--- (b) cold media app (process killed): over the 3 s limit, so locked too
+--- (b) again, logged: the media app disabled: its provider is unreachable
+Package com.mediagram.android new state: disabled-user
+the media app's night read in 24 ms
+night from the media app in 73 ms: answered=false kids_locked=true titles=2 chars
+Package com.mediagram.android new state: enabled
+--- (b) again, logged: cold media app (process killed): over the 3 s limit, so locked too
+night from the media app in 3005 ms: answered=false kids_locked=true titles=2 chars
+--- the emulator's library: 28038 sets, 1764 game titles (grown-up profile), but no film has a poster file:
+    files/catalog/artwork holds 31 files, all of documentaries (title-*), which the games leave out.
+    So Poster-Raten's lobby says "Nicht genug Poster für dieses Spiel." and no image crossed the provider on this device.
+--- summary
+    (a) Spieltisch reads /night: warm media app 2491-2971 ms, answered, kids_locked=false, 606095 chars of titles.
+    (b) media app disabled: 73 ms, answered=false, locked, the shelf says the films aren't available.
+    (c) cold media app: its read takes 3735-3885 ms, past the 3 s limit, so every cold night is locked with no films.
+        Where the time goes (warm): catalog.sets() ~0.8 s for 28038 sets, gameNightConfig ~0.2 s,
+        Core.gameNightTitles ~1.2 s, binder ~5 ms, JSON check in Spieltisch ~0.2 s. Cold adds ~1 s (process, Hilt, core, JIT).
+    The shell (uid 2000) is refused by the manifest permission; Spieltisch holds it (granted=true).

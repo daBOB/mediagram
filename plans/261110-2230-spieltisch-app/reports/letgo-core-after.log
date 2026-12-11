@@ -1,0 +1,172 @@
+    Building arm64-v8a (aarch64-linux-android)
+   Compiling tokio v1.53.1
+   Compiling log v0.4.34
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling serde v1.0.229
+   Compiling errno v0.3.14
+   Compiling rustix v1.1.5
+   Compiling rustls v0.23.45
+   Compiling tracing-core v0.1.36
+   Compiling hyper v1.11.1
+   Compiling tracing v0.1.44
+   Compiling regex-automata v0.4.18
+   Compiling tower v0.5.3
+   Compiling hyper-util v0.1.20
+   Compiling jni v0.22.4
+   Compiling tokio-rustls v0.26.5
+   Compiling tempfile v3.27.0
+   Compiling rustls-platform-verifier v0.7.0
+   Compiling hyper-rustls v0.27.10
+   Compiling tower-http v0.6.11
+   Compiling grammers-mtproto v0.10.0
+   Compiling camino v1.2.6
+   Compiling regex v1.13.1
+   Compiling grammers-session v0.10.0
+   Compiling os_info v3.15.0
+   Compiling async-compat v0.2.6
+   Compiling cargo-platform v0.3.1
+   Compiling semver v1.0.28
+   Compiling reqwest v0.13.5
+   Compiling uniffi_pipeline v0.32.1
+   Compiling uniffi_core v0.32.1
+   Compiling grammers-mtsender v0.10.0
+   Compiling mlib-spec v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mlib-spec)
+   Compiling cargo_metadata v0.23.1
+   Compiling xattr v1.6.1
+   Compiling grammers-client v0.10.0
+   Compiling tar v0.4.46
+   Compiling uniffi v0.32.1
+   Compiling mediagram-tmdb v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-tmdb)
+   Compiling mediagram-core v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+    Finished `release` profile [optimized] target(s) in 51.03s
+     Copying libraries to /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/rust/src/main/jniLibs
+    Building armeabi-v7a (armv7-linux-androideabi)
+   Compiling tokio v1.53.1
+   Compiling log v0.4.34
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling serde v1.0.229
+   Compiling errno v0.3.14
+   Compiling rustls v0.23.45
+   Compiling rustix v1.1.5
+   Compiling tracing-core v0.1.36
+   Compiling hyper v1.11.1
+   Compiling tracing v0.1.44
+   Compiling tower v0.5.3
+   Compiling regex-automata v0.4.18
+   Compiling hyper-util v0.1.20
+   Compiling jni v0.22.4
+   Compiling tokio-rustls v0.26.5
+   Compiling tempfile v3.27.0
+   Compiling hyper-rustls v0.27.10
+   Compiling rustls-platform-verifier v0.7.0
+   Compiling tower-http v0.6.11
+   Compiling grammers-mtproto v0.10.0
+   Compiling regex v1.13.1
+   Compiling camino v1.2.6
+   Compiling grammers-session v0.10.0
+   Compiling os_info v3.15.0
+   Compiling async-compat v0.2.6
+   Compiling cargo-platform v0.3.1
+   Compiling semver v1.0.28
+   Compiling uniffi_pipeline v0.32.1
+   Compiling uniffi_core v0.32.1
+   Compiling reqwest v0.13.5
+   Compiling grammers-mtsender v0.10.0
+   Compiling mlib-spec v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mlib-spec)
+   Compiling cargo_metadata v0.23.1
+   Compiling xattr v1.6.1
+   Compiling grammers-client v0.10.0
+   Compiling tar v0.4.46
+   Compiling uniffi v0.32.1
+   Compiling mediagram-tmdb v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-tmdb)
+   Compiling mediagram-core v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+    Finished `release` profile [optimized] target(s) in 48.70s
+     Copying libraries to /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/rust/src/main/jniLibs
+    Building x86_64 (x86_64-linux-android)
+   Compiling tokio v1.53.1
+   Compiling log v0.4.34
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling serde v1.0.229
+   Compiling errno v0.3.14
+   Compiling rustls v0.23.45
+   Compiling rustix v1.1.5
+   Compiling tracing-core v0.1.36
+   Compiling hyper v1.11.1
+   Compiling tracing v0.1.44
+   Compiling hyper-util v0.1.20
+   Compiling tower v0.5.3
+   Compiling regex-automata v0.4.18
+   Compiling jni v0.22.4
+   Compiling tokio-rustls v0.26.5
+   Compiling rustls-platform-verifier v0.7.0
+   Compiling tempfile v3.27.0
+   Compiling hyper-rustls v0.27.10
+   Compiling tower-http v0.6.11
+   Compiling grammers-mtproto v0.10.0
+   Compiling regex v1.13.1
+   Compiling camino v1.2.6
+   Compiling grammers-session v0.10.0
+   Compiling os_info v3.15.0
+   Compiling async-compat v0.2.6
+   Compiling cargo-platform v0.3.1
+   Compiling semver v1.0.28
+   Compiling reqwest v0.13.5
+   Compiling grammers-mtsender v0.10.0
+   Compiling mlib-spec v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mlib-spec)
+   Compiling uniffi_pipeline v0.32.1
+   Compiling uniffi_core v0.32.1
+   Compiling cargo_metadata v0.23.1
+   Compiling xattr v1.6.1
+   Compiling grammers-client v0.10.0
+   Compiling tar v0.4.46
+   Compiling uniffi v0.32.1
+   Compiling mediagram-tmdb v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-tmdb)
+   Compiling mediagram-core v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+    Finished `release` profile [optimized] target(s) in 48.17s
+     Copying libraries to /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/rust/src/main/jniLibs
+    Building x86 (i686-linux-android)
+   Compiling tokio v1.53.1
+   Compiling log v0.4.34
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling serde v1.0.229
+   Compiling errno v0.3.14
+   Compiling rustls v0.23.45
+   Compiling rustix v1.1.5
+   Compiling tracing-core v0.1.36
+   Compiling hyper v1.11.1
+   Compiling tracing v0.1.44
+   Compiling hyper-util v0.1.20
+   Compiling tower v0.5.3
+   Compiling regex-automata v0.4.18
+   Compiling jni v0.22.4
+   Compiling tokio-rustls v0.26.5
+   Compiling tempfile v3.27.0
+   Compiling rustls-platform-verifier v0.7.0
+   Compiling hyper-rustls v0.27.10
+   Compiling tower-http v0.6.11
+   Compiling grammers-mtproto v0.10.0
+   Compiling regex v1.13.1
+   Compiling camino v1.2.6
+   Compiling grammers-session v0.10.0
+   Compiling os_info v3.15.0
+   Compiling async-compat v0.2.6
+   Compiling cargo-platform v0.3.1
+   Compiling semver v1.0.28
+   Compiling grammers-mtsender v0.10.0
+   Compiling mlib-spec v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mlib-spec)
+   Compiling uniffi_pipeline v0.32.1
+   Compiling reqwest v0.13.5
+   Compiling uniffi_core v0.32.1
+   Compiling cargo_metadata v0.23.1
+   Compiling xattr v1.6.1
+   Compiling grammers-client v0.10.0
+   Compiling tar v0.4.46
+   Compiling uniffi v0.32.1
+   Compiling mediagram-tmdb v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-tmdb)
+   Compiling mediagram-core v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+    Finished `release` profile [optimized] target(s) in 49.14s
+     Copying libraries to /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/rust/src/main/jniLibs

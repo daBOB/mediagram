@@ -1,0 +1,173 @@
+--- install (debug builds with a temporary timing line in nightInputs; media app data kept)
+Success
+Success
+--- no snapshot yet, both cold (the warm-up and the night ask together)
+rm: Needs 1 argument (see "rm --help")
+-- first ask (Spieltisch pid before: none, after: 3045; media app pid after: 3073)
+NightInputs: DIAG profile 23 ms, marks 5 ms, catalogFacts 401 ms
+NightInputs: DIAG profile 2 ms, marks 1 ms, catalogFacts 232 ms
+GameNightExport: night built in 4665 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: warmed the media app in 5201 ms
+NightInputs: DIAG profile 2 ms, marks 1 ms, catalogFacts 238 ms
+GameNightExport: night from the snapshot in 244 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 5010 ms
+MediaLibraryBridge: night from the media app in 5010 ms: answered=true kids_locked=false titles=606095 chars
+--- round 1
+-- cold media app, with the warm-up (Spieltisch started too) (Spieltisch pid before: none, after: 3187; media app pid after: 3212)
+NightInputs: DIAG profile 21 ms, marks 12 ms, catalogFacts 277 ms
+GameNightExport: night from the snapshot in 961 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: warmed the media app in 1574 ms
+NightInputs: DIAG profile 3 ms, marks 2 ms, catalogFacts 245 ms
+GameNightExport: night from the snapshot in 252 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 928 ms
+MediaLibraryBridge: night from the media app in 929 ms: answered=true kids_locked=false titles=606095 chars
+-- cold media app, no warm-up (Spieltisch's process kept) (Spieltisch pid before: 3187, after: 3187; media app pid after: 3305)
+NightInputs: DIAG profile 5 ms, marks 2 ms, catalogFacts 228 ms
+GameNightExport: night from the snapshot in 597 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 1083 ms
+MediaLibraryBridge: night from the media app in 1084 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app (Spieltisch pid before: 3187, after: 3187; media app pid after: 3305)
+NightInputs: DIAG profile 5 ms, marks 3 ms, catalogFacts 319 ms
+GameNightExport: night from the snapshot in 330 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 598 ms
+MediaLibraryBridge: night from the media app in 598 ms: answered=true kids_locked=false titles=606095 chars
+--- round 2
+-- cold media app, with the warm-up (Spieltisch started too) (Spieltisch pid before: none, after: 3404; media app pid after: 3429)
+NightInputs: DIAG profile 6 ms, marks 2 ms, catalogFacts 284 ms
+GameNightExport: night from the snapshot in 661 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: warmed the media app in 1005 ms
+NightInputs: DIAG profile 2 ms, marks 1 ms, catalogFacts 229 ms
+GameNightExport: night from the snapshot in 235 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 987 ms
+MediaLibraryBridge: night from the media app in 988 ms: answered=true kids_locked=false titles=606095 chars
+-- cold media app, no warm-up (Spieltisch's process kept) (Spieltisch pid before: 3404, after: 3404; media app pid after: 3520)
+NightInputs: DIAG profile 5 ms, marks 2 ms, catalogFacts 229 ms
+GameNightExport: night from the snapshot in 579 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 1104 ms
+MediaLibraryBridge: night from the media app in 1104 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app (Spieltisch pid before: 3404, after: 3404; media app pid after: 3520)
+NightInputs: DIAG profile 4 ms, marks 1 ms, catalogFacts 274 ms
+GameNightExport: night from the snapshot in 282 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 426 ms
+MediaLibraryBridge: night from the media app in 427 ms: answered=true kids_locked=false titles=606095 chars
+--- round 3
+-- cold media app, with the warm-up (Spieltisch started too) (Spieltisch pid before: none, after: 3619; media app pid after: 3644)
+NightInputs: DIAG profile 10 ms, marks 7 ms, catalogFacts 332 ms
+GameNightExport: night from the snapshot in 797 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: warmed the media app in 1196 ms
+NightInputs: DIAG profile 6 ms, marks 4 ms, catalogFacts 373 ms
+GameNightExport: night from the snapshot in 387 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 1344 ms
+MediaLibraryBridge: night from the media app in 1345 ms: answered=true kids_locked=false titles=606095 chars
+-- cold media app, no warm-up (Spieltisch's process kept) (Spieltisch pid before: 3619, after: 3619; media app pid after: 3736)
+NightInputs: DIAG profile 7 ms, marks 3 ms, catalogFacts 388 ms
+GameNightExport: night from the snapshot in 984 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 1871 ms
+MediaLibraryBridge: night from the media app in 1872 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app (Spieltisch pid before: 3619, after: 3619; media app pid after: 3736)
+NightInputs: DIAG profile 5 ms, marks 4 ms, catalogFacts 293 ms
+GameNightExport: night from the snapshot in 305 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 545 ms
+MediaLibraryBridge: night from the media app in 545 ms: answered=true kids_locked=false titles=606095 chars
+--- the catalog marker moves: one more artwork file (the poster count) in the media app's catalog
+cp: Needs 1 argument (see "cp --help")
+-- warm media app, first ask after the change (Spieltisch pid before: 3619, after: 3619; media app pid after: 3736)
+NightInputs: DIAG profile 3 ms, marks 1 ms, catalogFacts 273 ms
+GameNightExport: night from the snapshot in 281 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 405 ms
+MediaLibraryBridge: night from the media app in 405 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app, the ask after that (Spieltisch pid before: 3619, after: 3619; media app pid after: 3736)
+NightInputs: DIAG profile 4 ms, marks 2 ms, catalogFacts 282 ms
+GameNightExport: night from the snapshot in 291 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 402 ms
+MediaLibraryBridge: night from the media app in 403 ms: answered=true kids_locked=false titles=606095 chars
+cp: Needs 1 argument (see "cp --help")
+-- cold media app with the warm-up, first ask after another change (Spieltisch pid before: none, after: 3908; media app pid after: 3934)
+NightInputs: DIAG profile 7 ms, marks 2 ms, catalogFacts 282 ms
+GameNightExport: night from the snapshot in 696 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: warmed the media app in 1090 ms
+NightInputs: DIAG profile 3 ms, marks 1 ms, catalogFacts 275 ms
+GameNightExport: night from the snapshot in 283 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 1034 ms
+MediaLibraryBridge: night from the media app in 1034 ms: answered=true kids_locked=false titles=606095 chars
+--- first image checks through the provider (the host's textless lookup for pool titles 0..2, from the box itself)
+rm: Needs 1 argument (see "rm --help")
+--- done (the two test artworks removed)
+--- the catalog marker moves: a copy of title-china-die-neue-weltmacht-bg.jpg as one more artwork file (the poster count)
+32
+-- warm media app, first ask after the change (Spieltisch pid before: 4119, after: 4119; media app pid after: 3934)
+NightInputs: DIAG profile 5 ms, marks 1 ms, catalogFacts 285 ms
+NightInputs: DIAG profile 2 ms, marks 1 ms, catalogFacts 234 ms
+GameNightExport: night built in 4211 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 4349 ms
+MediaLibraryBridge: night from the media app in 4350 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app, the ask after that (Spieltisch pid before: 4119, after: 4119; media app pid after: 3934)
+NightInputs: DIAG profile 11 ms, marks 2 ms, catalogFacts 350 ms
+GameNightExport: night from the snapshot in 366 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 524 ms
+MediaLibraryBridge: night from the media app in 525 ms: answered=true kids_locked=false titles=606095 chars
+33
+-- cold media app with the warm-up, first ask after another change (Spieltisch pid before: none, after: 4297; media app pid after: 4323)
+NightInputs: DIAG profile 7 ms, marks 2 ms, catalogFacts 304 ms
+NightInputs: DIAG profile 2 ms, marks 1 ms, catalogFacts 236 ms
+GameNightExport: night built in 4156 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: warmed the media app in 4531 ms
+NightInputs: DIAG profile 2 ms, marks 1 ms, catalogFacts 235 ms
+GameNightExport: night from the snapshot in 241 ms
+GameNightExport: answered the night: kids_locked=false, 606095 chars
+MediaLibraryBridge: the media app's night read in 4492 ms
+MediaLibraryBridge: night from the media app in 4493 ms: answered=true kids_locked=false titles=606095 chars
+--- first image checks through the provider (the host's textless lookup, from the box itself)
+tcp        0      0 0.0.0.0:8080            0.0.0.0:*               LISTEN     
+tcp6       0      0 [::]:8008               [::]:*                  LISTEN     
+tcp6       0      0 [::]:8009               [::]:*                  LISTEN     
+tcp6       0      0 ::ffff:127.0.0.1:8008   ::ffff:127.0.0.1:42076  ESTABLISHED
+tcp6       0      0 ::ffff:127.0.0.1:8008   ::ffff:127.0.0.1:42092  ESTABLISHED
+tcp6       0      0 ::ffff:127.0.0.1:42092  ::ffff:127.0.0.1:8008   ESTABLISHED
+tcp6       0      0 ::ffff:127.0.0.1:42076  ::ffff:127.0.0.1:8008   ESTABLISHED
+host port: 8080
+31
+--- done (the two test artworks removed)
+--- first image checks, again: nc's input held open so the answer arrives (the earlier attempt closed before it)
+HTTP/1.1 404 Not Found
+MediaImageCache: no TEXTLESS for 01M6DWX3TAHDA8NTCBE5A13YRN from the media app after 134 ms: java.io.FileNotFoundException: content://com.mediagram.android.games/textless/01M6DWX3TAHDA8NTCBE5A13YRN
+HTTP/1.1 404 Not Found
+MediaImageCache: no TEXTLESS for 01M6DVKVAJD96ZQXQNEYA4HB62 from the media app after 16 ms: java.io.FileNotFoundException: content://com.mediagram.android.games/textless/01M6DVKVAJD96ZQXQNEYA4HB62
+HTTP/1.1 404 Not Found
+MediaImageCache: no TEXTLESS for 01M6DVAW05XCA7740P7RNZ4H80 from the media app after 10 ms: java.io.FileNotFoundException: content://com.mediagram.android.games/textless/01M6DVAW05XCA7740P7RNZ4H80
+HTTP/1.1 404 Not Found
+MediaImageCache: no TEXTLESS for 01M6DV4FCPCQTCKH7H1XZRCFW2 from the media app after 18 ms: java.io.FileNotFoundException: content://com.mediagram.android.games/textless/01M6DV4FCPCQTCKH7H1XZRCFW2
+--- the same title again in this night: its textless miss is remembered
+HTTP/1.1 404 Not Found
+textless fetches logged: 1
+--- the native library rebuilt with the per-night textless misses; one night, title 0 asked three times, title 1 once
+HTTP/1.1 404 Not Found
+HTTP/1.1 404 Not Found
+HTTP/1.1 404 Not Found
+HTTP/1.1 404 Not Found
+no TEXTLESS for 01M6DWX3TAHDA8NTCBE5A13YRN from the media app after 5 ms: java.io.FileNotFoundException: content://com.mediagram.android.games/textless/01M6DWX3TAHDA8NTCBE5A13YRN
+no TEXTLESS for 01M6DVKVAJD96ZQXQNEYA4HB62 from the media app after 5 ms: java.io.FileNotFoundException: content://com.mediagram.android.games/textless/01M6DVKVAJD96ZQXQNEYA4HB62
+--- a new night asks again
+HTTP/1.1 404 Not Found
+no TEXTLESS for 01M6DWX3TAHDA8NTCBE5A13YRN from the media app after 5 ms: java.io.FileNotFoundException: content://com.mediagram.android.games/textless/01M6DWX3TAHDA8NTCBE5A13YRN

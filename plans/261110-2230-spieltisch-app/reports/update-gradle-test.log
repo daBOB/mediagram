@@ -1,0 +1,457 @@
+Reusing configuration cache.
+> Task :feature:setup:preBuild UP-TO-DATE
+> Task :core:update:preBuild UP-TO-DATE
+> Task :feature:player:preBuild UP-TO-DATE
+> Task :feature:games:preBuild UP-TO-DATE
+> Task :core:update:preDebugBuild UP-TO-DATE
+> Task :core:update:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:update:generateDebugResources UP-TO-DATE
+> Task :feature:catalog:preBuild UP-TO-DATE
+> Task :feature:catalog:preDebugBuild UP-TO-DATE
+> Task :core:rust:preBuild UP-TO-DATE
+> Task :core:rust:preDebugBuild UP-TO-DATE
+> Task :core:update:javaPreCompileDebug UP-TO-DATE
+> Task :core:update:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :core:update:processDebugNavigationResources UP-TO-DATE
+> Task :feature:catalog:processDebugNavigationResources UP-TO-DATE
+> Task :feature:games:preDebugBuild UP-TO-DATE
+> Task :core:rust:processDebugNavigationResources UP-TO-DATE
+> Task :ui-common:preBuild UP-TO-DATE
+> Task :core:update:packageDebugResources UP-TO-DATE
+> Task :core:ffmpeg:preBuild UP-TO-DATE
+> Task :feature:player:preDebugBuild UP-TO-DATE
+> Task :feature:setup:preDebugBuild UP-TO-DATE
+> Task :core:ffmpeg:preDebugBuild UP-TO-DATE
+> Task :core:playback:preBuild UP-TO-DATE
+> Task :feature:player:processDebugNavigationResources UP-TO-DATE
+> Task :core:playback:preDebugBuild UP-TO-DATE
+> Task :core:ffmpeg:processDebugNavigationResources UP-TO-DATE
+> Task :core:update:parseDebugLocalResources UP-TO-DATE
+> Task :core:playback:processDebugNavigationResources UP-TO-DATE
+> Task :feature:stats:preBuild UP-TO-DATE
+> Task :feature:system:preBuild UP-TO-DATE
+> Task :feature:stats:preDebugBuild UP-TO-DATE
+> Task :feature:system:preDebugBuild UP-TO-DATE
+> Task :core:update:generateDebugRFile UP-TO-DATE
+> Task :feature:stats:processDebugNavigationResources UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :core:update:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :core:rust:generateDebugResources UP-TO-DATE
+> Task :core:rust:javaPreCompileDebug UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :feature:setup:processDebugNavigationResources UP-TO-DATE
+> Task :core:ffmpeg:generateDebugResources UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :core:ffmpeg:javaPreCompileDebug UP-TO-DATE
+> Task :core:model:processResources NO-SOURCE
+> Task :core:playback:generateDebugResources UP-TO-DATE
+> Task :core:rust:packageDebugResources UP-TO-DATE
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :feature:catalog:generateDebugResources UP-TO-DATE
+> Task :feature:catalog:javaPreCompileDebug UP-TO-DATE
+> Task :core:ffmpeg:packageDebugResources UP-TO-DATE
+> Task :feature:catalog:packageDebugResources UP-TO-DATE
+> Task :feature:player:generateDebugResources UP-TO-DATE
+> Task :feature:player:javaPreCompileDebug UP-TO-DATE
+> Task :core:designsystem:preBuild UP-TO-DATE
+> Task :core:ffmpeg:parseDebugLocalResources UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :core:designsystem:preDebugBuild UP-TO-DATE
+> Task :core:data:preDebugBuild UP-TO-DATE
+> Task :feature:setup:generateDebugResources UP-TO-DATE
+> Task :core:playback:javaPreCompileDebug UP-TO-DATE
+> Task :feature:catalog:parseDebugLocalResources UP-TO-DATE
+> Task :ui-common:preDebugBuild UP-TO-DATE
+> Task :core:data:processDebugNavigationResources UP-TO-DATE
+> Task :feature:player:packageDebugResources UP-TO-DATE
+> Task :core:designsystem:processDebugNavigationResources UP-TO-DATE
+> Task :core:data:generateDebugResources UP-TO-DATE
+> Task :core:data:javaPreCompileDebug UP-TO-DATE
+> Task :core:designsystem:generateDebugResources UP-TO-DATE
+> Task :core:model:compileKotlin UP-TO-DATE
+> Task :feature:games:processDebugNavigationResources UP-TO-DATE
+> Task :core:data:packageDebugResources UP-TO-DATE
+> Task :core:ffmpeg:generateDebugRFile UP-TO-DATE
+> Task :feature:player:parseDebugLocalResources UP-TO-DATE
+> Task :core:designsystem:packageDebugResources UP-TO-DATE
+> Task :core:data:parseDebugLocalResources UP-TO-DATE
+> Task :feature:player:generateDebugRFile UP-TO-DATE
+> Task :core:designsystem:parseDebugLocalResources UP-TO-DATE
+> Task :ui-tv:preBuild UP-TO-DATE
+> Task :ui-tv:preDebugBuild UP-TO-DATE
+> Task :core:model:compileJava NO-SOURCE
+> Task :core:model:classes UP-TO-DATE
+> Task :ui-mobile:preBuild UP-TO-DATE
+> Task :ui-mobile:preDebugBuild UP-TO-DATE
+> Task :core:ffmpeg:compileDebugKotlin NO-SOURCE
+> Task :ui-tv:processDebugNavigationResources UP-TO-DATE
+> Task :ui-common:generateDebugResources UP-TO-DATE
+> Task :core:rust:parseDebugLocalResources UP-TO-DATE
+> Task :ui-mobile:processDebugNavigationResources UP-TO-DATE
+> Task :core:model:jar UP-TO-DATE
+> Task :feature:setup:javaPreCompileDebug UP-TO-DATE
+> Task :core:designsystem:javaPreCompileDebug UP-TO-DATE
+> Task :feature:system:processDebugNavigationResources UP-TO-DATE
+> Task :ui-common:processDebugNavigationResources UP-TO-DATE
+> Task :core:data:generateDebugRFile UP-TO-DATE
+> Task :core:designsystem:generateDebugRFile UP-TO-DATE
+> Task :feature:catalog:generateDebugRFile UP-TO-DATE
+> Task :feature:setup:packageDebugResources UP-TO-DATE
+> Task :core:playback:packageDebugResources UP-TO-DATE
+> Task :core:playback:parseDebugLocalResources UP-TO-DATE
+> Task :feature:stats:javaPreCompileDebug UP-TO-DATE
+> Task :feature:setup:parseDebugLocalResources UP-TO-DATE
+> Task :core:rust:generateDebugRFile UP-TO-DATE
+> Task :ui-mobile:generateDebugResources UP-TO-DATE
+> Task :feature:stats:generateDebugResources UP-TO-DATE
+> Task :ui-common:javaPreCompileDebug UP-TO-DATE
+> Task :feature:system:generateDebugResources UP-TO-DATE
+> Task :core:ffmpeg:compileDebugJavaWithJavac UP-TO-DATE
+> Task :ui-mobile:javaPreCompileDebug UP-TO-DATE
+> Task :feature:games:generateDebugResources UP-TO-DATE
+> Task :core:playback:generateDebugRFile UP-TO-DATE
+> Task :ui-tv:generateDebugResources UP-TO-DATE
+> Task :feature:setup:generateDebugRFile UP-TO-DATE
+> Task :core:ffmpeg:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:system:javaPreCompileDebug UP-TO-DATE
+> Task :core:ffmpeg:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-tv:javaPreCompileDebug UP-TO-DATE
+> Task :feature:games:javaPreCompileDebug UP-TO-DATE
+> Task :feature:stats:packageDebugResources UP-TO-DATE
+> Task :ui-mobile:packageDebugResources UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :ui-common:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:system:packageDebugResources UP-TO-DATE
+> Task :ui-common:packageDebugResources UP-TO-DATE
+> Task :ui-tv:packageDebugResources UP-TO-DATE
+> Task :core:designsystem:compileDebugKotlin UP-TO-DATE
+> Task :ui-mobile:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:system:parseDebugLocalResources UP-TO-DATE
+> Task :feature:stats:parseDebugLocalResources UP-TO-DATE
+> Task :ui-tv:writeDebugAarMetadata UP-TO-DATE
+> Task :ui-tv:parseDebugLocalResources UP-TO-DATE
+> Task :feature:games:packageDebugResources UP-TO-DATE
+> Task :ui-common:parseDebugLocalResources UP-TO-DATE
+> Task :ui-mobile:parseDebugLocalResources UP-TO-DATE
+> Task :feature:system:generateDebugRFile UP-TO-DATE
+> Task :core:data:writeDebugAarMetadata UP-TO-DATE
+> Task :core:playback:writeDebugAarMetadata UP-TO-DATE
+> Task :core:ffmpeg:writeDebugAarMetadata UP-TO-DATE
+> Task :core:designsystem:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:update:writeDebugAarMetadata UP-TO-DATE
+> Task :core:designsystem:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:designsystem:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:games:parseDebugLocalResources UP-TO-DATE
+> Task :ui-tv:generateDebugRFile UP-TO-DATE
+> Task :feature:games:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:setup:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:games:generateDebugRFile UP-TO-DATE
+> Task :feature:system:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:catalog:writeDebugAarMetadata UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :ui-common:extractDeepLinksDebug UP-TO-DATE
+> Task :ui-mobile:processDebugManifest UP-TO-DATE
+> Task :ui-mobile:extractDeepLinksDebug UP-TO-DATE
+> Task :ui-tv:extractDeepLinksDebug UP-TO-DATE
+> Task :core:data:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:stats:writeDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ui-tv:processDebugManifest UP-TO-DATE
+> Task :core:data:processDebugManifest UP-TO-DATE
+> Task :feature:player:writeDebugAarMetadata UP-TO-DATE
+> Task :core:ffmpeg:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :core:playback:extractDeepLinksDebug UP-TO-DATE
+> Task :core:rust:compileDebugKotlin UP-TO-DATE
+> Task :core:designsystem:extractDeepLinksDebug UP-TO-DATE
+> Task :core:rust:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:designsystem:writeDebugAarMetadata UP-TO-DATE
+> Task :core:rust:writeDebugAarMetadata UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :core:rust:extractDeepLinksDebug UP-TO-DATE
+> Task :core:rust:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-common:processDebugManifest UP-TO-DATE
+> Task :core:rust:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :ui-mobile:generateDebugRFile UP-TO-DATE
+> Task :ui-common:generateDebugRFile UP-TO-DATE
+> Task :core:update:extractDeepLinksDebug UP-TO-DATE
+> Task :core:ffmpeg:processDebugManifest UP-TO-DATE
+> Task :feature:catalog:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:stats:generateDebugRFile UP-TO-DATE
+> Task :core:data:kspDebugKotlin UP-TO-DATE
+> Task :feature:games:extractDeepLinksDebug UP-TO-DATE
+> Task :core:designsystem:processDebugManifest UP-TO-DATE
+> Task :core:playback:processDebugManifest UP-TO-DATE
+> Task :feature:player:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:setup:extractDeepLinksDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :core:rust:processDebugManifest UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :feature:stats:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:system:extractDeepLinksDebug UP-TO-DATE
+> Task :ui-common:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ui-mobile:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ui-tv:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:catalog:processDebugManifest UP-TO-DATE
+> Task :core:data:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:update:processDebugManifest UP-TO-DATE
+> Task :feature:player:processDebugManifest UP-TO-DATE
+> Task :feature:games:processDebugManifest UP-TO-DATE
+> Task :core:designsystem:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:playback:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:ffmpeg:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ui-common:compileDebugLibraryResources UP-TO-DATE
+> Task :ui-mobile:compileDebugLibraryResources UP-TO-DATE
+> Task :core:data:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:setup:processDebugManifest UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :core:rust:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:update:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:games:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:system:processDebugManifest UP-TO-DATE
+> Task :core:ffmpeg:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:player:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:playback:compileDebugLibraryResources UP-TO-DATE
+> Task :ui-tv:compileDebugLibraryResources UP-TO-DATE
+> Task :core:designsystem:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:stats:processDebugManifest UP-TO-DATE
+> Task :feature:catalog:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:setup:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:stats:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:system:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:data:compileDebugKotlin UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:rust:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:system:compileDebugLibraryResources UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :core:testing:preBuild UP-TO-DATE
+> Task :core:testing:preDebugBuild UP-TO-DATE
+> Task :feature:setup:compileDebugLibraryResources UP-TO-DATE
+> Task :core:testing:javaPreCompileDebug UP-TO-DATE
+> Task :core:testing:generateDebugResources UP-TO-DATE
+> Task :feature:stats:compileDebugLibraryResources UP-TO-DATE
+> Task :spieltisch:preBuild UP-TO-DATE
+> Task :spieltisch:preDebugBuild UP-TO-DATE
+> Task :core:testing:processDebugNavigationResources UP-TO-DATE
+> Task :core:data:compileDebugJavaWithJavac UP-TO-DATE
+> Task :spieltisch:preDebugUnitTestBuild UP-TO-DATE
+> Task :spieltisch:generateDebugAssets UP-TO-DATE
+> Task :core:ffmpeg:processDebugJavaRes NO-SOURCE
+> Task :feature:player:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:games:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:catalog:compileDebugLibraryResources UP-TO-DATE
+> Task :core:update:compileDebugLibraryResources UP-TO-DATE
+> Task :core:designsystem:generateDebugAssets UP-TO-DATE
+> Task :spieltisch:generateDebugResValues UP-TO-DATE
+> Task :core:data:processDebugJavaRes UP-TO-DATE
+> Task :spieltisch:javaPreCompileDebug UP-TO-DATE
+> Task :core:designsystem:processDebugJavaRes UP-TO-DATE
+> Task :core:update:generateDebugAssets UP-TO-DATE
+> Task :feature:games:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:rust:processDebugJavaRes UP-TO-DATE
+> Task :feature:system:preDebugUnitTestBuild UP-TO-DATE
+> Task :spieltisch:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :spieltisch:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :spieltisch:mapDebugSourceSetPaths UP-TO-DATE
+> Task :spieltisch:extractDeepLinksDebug UP-TO-DATE
+> Task :core:update:mergeDebugAssets UP-TO-DATE
+> Task :feature:games:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :spieltisch:generateDebugResources UP-TO-DATE
+> Task :feature:system:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :core:designsystem:mergeDebugAssets UP-TO-DATE
+> Task :core:testing:packageDebugResources UP-TO-DATE
+> Task :spieltisch:packageDebugResources UP-TO-DATE
+> Task :core:testing:parseDebugLocalResources UP-TO-DATE
+> Task :spieltisch:checkDebugAarMetadata UP-TO-DATE
+> Task :core:data:transformDebugClassesWithAsm UP-TO-DATE
+> Task :spieltisch:processDebugNavigationResources UP-TO-DATE
+> Task :core:data:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:testing:generateDebugRFile UP-TO-DATE
+> Task :spieltisch:compileDebugNavigationResources UP-TO-DATE
+> Task :core:data:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :spieltisch:parseDebugLocalResources UP-TO-DATE
+> Task :spieltisch:mergeDebugAssets UP-TO-DATE
+> Task :spieltisch:generateDebugRFile UP-TO-DATE
+> Task :spieltisch:processDebugMainManifest UP-TO-DATE
+> Task :spieltisch:processDebugManifest UP-TO-DATE
+> Task :spieltisch:processDebugManifestForPackage UP-TO-DATE
+> Task :spieltisch:mergeDebugUnitTestManifest UP-TO-DATE
+> Task :spieltisch:processDebugUnitTestManifest UP-TO-DATE
+> Task :feature:games:kspDebugKotlin UP-TO-DATE
+> Task :feature:games:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :spieltisch:mergeDebugResources UP-TO-DATE
+> Task :feature:system:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :feature:setup:kspDebugKotlin UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :feature:stats:kspDebugKotlin UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :feature:games:compileDebugKotlin UP-TO-DATE
+> Task :core:playback:compileDebugKotlin UP-TO-DATE
+> Task :feature:games:compileDebugJavaWithJavac UP-TO-DATE
+> Task :core:playback:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:playback:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:playback:processDebugJavaRes UP-TO-DATE
+> Task :feature:games:processDebugJavaRes UP-TO-DATE
+> Task :core:playback:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:games:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:games:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:stats:compileDebugKotlin UP-TO-DATE
+> Task :feature:games:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:setup:compileDebugKotlin UP-TO-DATE
+> Task :feature:stats:processDebugJavaRes UP-TO-DATE
+> Task :feature:catalog:kspDebugKotlin UP-TO-DATE
+> Task :feature:setup:processDebugJavaRes UP-TO-DATE
+> Task :core:testing:compileDebugKotlin UP-TO-DATE
+> Task :core:testing:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:stats:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:setup:compileDebugJavaWithJavac UP-TO-DATE
+> Task :core:testing:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:testing:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core:testing:processDebugJavaRes UP-TO-DATE
+> Task :feature:setup:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:setup:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:stats:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:setup:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:stats:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:stats:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:games:kspDebugUnitTestKotlin UP-TO-DATE
+> Task :feature:catalog:compileDebugKotlin UP-TO-DATE
+> Task :feature:catalog:processDebugJavaRes UP-TO-DATE
+> Task :feature:player:kspDebugKotlin UP-TO-DATE
+> Task :spieltisch:processDebugResources UP-TO-DATE
+> Task :spieltisch:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :spieltisch:generateDebugUnitTestConfig UP-TO-DATE
+> Task :feature:catalog:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:games:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :feature:games:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :feature:games:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :feature:games:hiltCollectClassesDebugUnitTest UP-TO-DATE
+> Task :feature:catalog:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:catalog:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:catalog:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :feature:player:compileDebugKotlin UP-TO-DATE
+> Task :feature:player:processDebugJavaRes UP-TO-DATE
+> Task :feature:player:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:player:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:player:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:player:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:games:hiltAggregateDepsDebugUnitTest UP-TO-DATE
+> Task :feature:games:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :feature:games:transformDebugUnitTestClassesWithAsm UP-TO-DATE
+> Task :ui-common:compileDebugKotlin UP-TO-DATE
+> Task :ui-common:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui-common:processDebugJavaRes UP-TO-DATE
+> Task :ui-common:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-common:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:games:testDebugUnitTest UP-TO-DATE
+
+> Task :core:update:compileDebugKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.foundation.ExperimentalFoundationApi' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.foundation.ExperimentalFoundationApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :core:update:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:update:processDebugJavaRes UP-TO-DATE
+> Task :core:update:bundleLibRuntimeToJarDebug
+> Task :core:update:bundleLibCompileToJarDebug
+> Task :feature:system:kspDebugKotlin UP-TO-DATE
+
+> Task :spieltisch:compileDebugKotlin
+w: Stability configuration file not found at /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/compose_compiler_config.conf
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :feature:system:compileDebugKotlin
+> Task :feature:system:processDebugJavaRes UP-TO-DATE
+> Task :spieltisch:compileDebugJavaWithJavac NO-SOURCE
+> Task :spieltisch:processDebugJavaRes UP-TO-DATE
+> Task :spieltisch:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :spieltisch:bundleDebugClassesToRuntimeJar UP-TO-DATE
+
+> Task :core:update:compileDebugUnitTestKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.foundation.ExperimentalFoundationApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :core:update:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :core:update:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :feature:system:compileDebugJavaWithJavac
+> Task :core:update:testDebugUnitTest
+
+> Task :spieltisch:compileDebugUnitTestKotlin
+w: Stability configuration file not found at /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/compose_compiler_config.conf
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :feature:system:transformDebugClassesWithAsm
+> Task :feature:system:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:system:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:system:kspDebugUnitTestKotlin UP-TO-DATE
+> Task :ui-tv:compileDebugKotlin UP-TO-DATE
+> Task :ui-tv:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui-tv:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-tv:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :ui-tv:processDebugJavaRes UP-TO-DATE
+> Task :ui-mobile:compileDebugKotlin UP-TO-DATE
+> Task :ui-mobile:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui-mobile:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-mobile:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :ui-mobile:processDebugJavaRes UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+
+> Task :app:compileDebugKotlin
+w: Stability configuration file not found at /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/compose_compiler_config.conf
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:hiltCollectClassesDebug
+> Task :app:hiltAggregateDepsDebug UP-TO-DATE
+> Task :spieltisch:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :spieltisch:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :feature:system:compileDebugUnitTestKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :feature:system:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :feature:system:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :feature:system:hiltCollectClassesDebugUnitTest
+> Task :feature:system:hiltAggregateDepsDebugUnitTest
+> Task :feature:system:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :feature:system:transformDebugUnitTestClassesWithAsm
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :app:hiltJavaCompileDebug
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin UP-TO-DATE
+> Task :spieltisch:testDebugUnitTest
+
+> Task :app:compileDebugUnitTestKotlin
+w: Stability configuration file not found at /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/compose_compiler_config.conf
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :feature:system:testDebugUnitTest
+> Task :app:transformDebugClassesWithAsm
+> Task :app:hiltCollectClassesDebugUnitTest
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:hiltAggregateDepsDebugUnitTest UP-TO-DATE
+> Task :app:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :app:transformDebugUnitTestClassesWithAsm
+> Task :app:testDebugUnitTest
+
+BUILD SUCCESSFUL in 33s
+343 actionable tasks: 22 executed, 321 up-to-date
+Configuration cache entry reused.
