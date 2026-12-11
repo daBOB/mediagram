@@ -1,0 +1,570 @@
+Calculating task graph as no cached configuration is available for tasks: :app:assembleDebug :spieltisch:assembleDebug
+> Task :build-logic:convention:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:convention:compileKotlin UP-TO-DATE
+> Task :build-logic:convention:compileJava NO-SOURCE
+> Task :build-logic:convention:pluginDescriptors UP-TO-DATE
+> Task :build-logic:convention:processResources UP-TO-DATE
+> Task :build-logic:convention:classes UP-TO-DATE
+> Task :build-logic:convention:jar UP-TO-DATE
+
+> Configure project :app
+WARNING: BuildType(benchmark): resValue 'bool/self_update' value is being replaced.
+Add android.sync.suppressAgpWarnings=RES_VALUE_REPLACED to the gradle.properties file to suppress this warning.
+
+> Configure project :ui-common
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :ui-mobile
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :core:designsystem
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :core:playback
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :core:testing
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :core:update
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:catalog
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:games
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:player
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:setup
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:stats
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:system
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Task :core:playback:preBuild UP-TO-DATE
+> Task :ui-tv:preBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui-common:preBuild UP-TO-DATE
+> Task :core:update:preBuild UP-TO-DATE
+> Task :core:update:preDebugBuild UP-TO-DATE
+> Task :core:model:processResources NO-SOURCE
+> Task :feature:games:preBuild UP-TO-DATE
+> Task :feature:setup:preBuild UP-TO-DATE
+> Task :feature:games:preDebugBuild UP-TO-DATE
+> Task :feature:setup:preDebugBuild UP-TO-DATE
+> Task :feature:catalog:preBuild UP-TO-DATE
+> Task :feature:catalog:preDebugBuild UP-TO-DATE
+> Task :ui-tv:preDebugBuild UP-TO-DATE
+> Task :feature:player:preBuild UP-TO-DATE
+> Task :core:rust:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :feature:catalog:processDebugNavigationResources UP-TO-DATE
+> Task :core:playback:preDebugBuild UP-TO-DATE
+> Task :core:update:processDebugNavigationResources UP-TO-DATE
+> Task :core:designsystem:preBuild UP-TO-DATE
+> Task :ui-mobile:preBuild UP-TO-DATE
+> Task :feature:stats:preBuild UP-TO-DATE
+> Task :core:designsystem:preDebugBuild UP-TO-DATE
+> Task :ui-mobile:preDebugBuild UP-TO-DATE
+> Task :feature:stats:preDebugBuild UP-TO-DATE
+> Task :feature:system:preBuild UP-TO-DATE
+> Task :feature:system:preDebugBuild UP-TO-DATE
+> Task :core:designsystem:processDebugNavigationResources UP-TO-DATE
+> Task :ui-mobile:processDebugNavigationResources UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :feature:setup:processDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :core:data:preDebugBuild UP-TO-DATE
+> Task :feature:system:processDebugNavigationResources UP-TO-DATE
+> Task :core:rust:preDebugBuild UP-TO-DATE
+> Task :ui-common:preDebugBuild UP-TO-DATE
+> Task :feature:player:preDebugBuild UP-TO-DATE
+> Task :core:data:generateDebugResources UP-TO-DATE
+> Task :feature:games:processDebugNavigationResources UP-TO-DATE
+> Task :core:designsystem:javaPreCompileDebug UP-TO-DATE
+> Task :core:ffmpeg:preBuild UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :core:rust:generateDebugResources UP-TO-DATE
+> Task :feature:stats:processDebugNavigationResources UP-TO-DATE
+> Task :feature:player:processDebugNavigationResources UP-TO-DATE
+> Task :core:ffmpeg:preDebugBuild UP-TO-DATE
+> Task :core:data:javaPreCompileDebug UP-TO-DATE
+> Task :core:playback:generateDebugResources UP-TO-DATE
+> Task :core:ffmpeg:javaPreCompileDebug UP-TO-DATE
+> Task :core:rust:processDebugNavigationResources UP-TO-DATE
+> Task :core:playback:processDebugNavigationResources UP-TO-DATE
+> Task :ui-tv:processDebugNavigationResources UP-TO-DATE
+> Task :core:model:compileKotlin UP-TO-DATE
+> Task :core:playback:javaPreCompileDebug UP-TO-DATE
+> Task :feature:catalog:generateDebugResources UP-TO-DATE
+> Task :core:data:processDebugNavigationResources UP-TO-DATE
+> Task :core:playback:packageDebugResources UP-TO-DATE
+> Task :core:ffmpeg:generateDebugResources UP-TO-DATE
+> Task :ui-common:processDebugNavigationResources UP-TO-DATE
+> Task :core:data:packageDebugResources UP-TO-DATE
+> Task :core:model:compileJava NO-SOURCE
+> Task :core:ffmpeg:processDebugNavigationResources UP-TO-DATE
+> Task :core:rust:javaPreCompileDebug UP-TO-DATE
+> Task :core:rust:packageDebugResources UP-TO-DATE
+> Task :feature:setup:generateDebugResources UP-TO-DATE
+> Task :core:model:classes UP-TO-DATE
+> Task :feature:catalog:javaPreCompileDebug UP-TO-DATE
+> Task :core:designsystem:generateDebugResources UP-TO-DATE
+> Task :feature:player:generateDebugResources UP-TO-DATE
+> Task :core:model:jar UP-TO-DATE
+> Task :feature:setup:javaPreCompileDebug UP-TO-DATE
+> Task :feature:stats:generateDebugResources UP-TO-DATE
+> Task :core:rust:parseDebugLocalResources UP-TO-DATE
+> Task :feature:catalog:packageDebugResources UP-TO-DATE
+> Task :ui-common:generateDebugResources UP-TO-DATE
+> Task :app:generateDebugResources FROM-CACHE
+> Task :core:designsystem:packageDebugResources UP-TO-DATE
+> Task :feature:player:javaPreCompileDebug UP-TO-DATE
+> Task :core:designsystem:parseDebugLocalResources UP-TO-DATE
+> Task :ui-mobile:generateDebugResources UP-TO-DATE
+> Task :feature:system:generateDebugResources UP-TO-DATE
+> Task :core:playback:parseDebugLocalResources UP-TO-DATE
+> Task :feature:player:packageDebugResources UP-TO-DATE
+> Task :core:ffmpeg:packageDebugResources UP-TO-DATE
+> Task :core:data:parseDebugLocalResources UP-TO-DATE
+> Task :core:playback:generateDebugRFile UP-TO-DATE
+> Task :feature:player:parseDebugLocalResources UP-TO-DATE
+> Task :feature:catalog:parseDebugLocalResources UP-TO-DATE
+> Task :core:rust:generateDebugRFile UP-TO-DATE
+> Task :ui-common:javaPreCompileDebug UP-TO-DATE
+> Task :core:ffmpeg:parseDebugLocalResources UP-TO-DATE
+> Task :feature:stats:javaPreCompileDebug UP-TO-DATE
+> Task :core:designsystem:generateDebugRFile UP-TO-DATE
+> Task :ui-common:packageDebugResources UP-TO-DATE
+> Task :feature:stats:packageDebugResources UP-TO-DATE
+> Task :core:data:generateDebugRFile UP-TO-DATE
+> Task :feature:system:packageDebugResources UP-TO-DATE
+> Task :ui-mobile:packageDebugResources UP-TO-DATE
+> Task :feature:setup:packageDebugResources UP-TO-DATE
+> Task :feature:player:generateDebugRFile UP-TO-DATE
+> Task :feature:setup:parseDebugLocalResources UP-TO-DATE
+> Task :core:update:generateDebugResources UP-TO-DATE
+> Task :ui-mobile:javaPreCompileDebug UP-TO-DATE
+> Task :feature:stats:parseDebugLocalResources UP-TO-DATE
+> Task :ui-common:parseDebugLocalResources UP-TO-DATE
+> Task :ui-mobile:parseDebugLocalResources UP-TO-DATE
+> Task :core:update:javaPreCompileDebug UP-TO-DATE
+> Task :feature:system:parseDebugLocalResources UP-TO-DATE
+> Task :ui-tv:generateDebugResources UP-TO-DATE
+> Task :feature:system:javaPreCompileDebug UP-TO-DATE
+> Task :feature:games:generateDebugResources UP-TO-DATE
+> Task :feature:setup:generateDebugRFile UP-TO-DATE
+> Task :core:ffmpeg:generateDebugRFile UP-TO-DATE
+> Task :feature:stats:generateDebugRFile UP-TO-DATE
+> Task :core:update:packageDebugResources UP-TO-DATE
+> Task :ui-mobile:generateDebugRFile UP-TO-DATE
+> Task :ui-tv:javaPreCompileDebug UP-TO-DATE
+> Task :feature:catalog:generateDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :feature:games:packageDebugResources UP-TO-DATE
+> Task :feature:system:generateDebugRFile UP-TO-DATE
+> Task :ui-tv:packageDebugResources UP-TO-DATE
+> Task :ui-tv:parseDebugLocalResources UP-TO-DATE
+> Task :ui-tv:generateDebugRFile UP-TO-DATE
+> Task :ui-common:generateDebugAssets UP-TO-DATE
+> Task :feature:games:javaPreCompileDebug UP-TO-DATE
+> Task :ui-mobile:generateDebugAssets UP-TO-DATE
+> Task :ui-tv:generateDebugAssets UP-TO-DATE
+> Task :core:data:generateDebugAssets UP-TO-DATE
+> Task :core:designsystem:generateDebugAssets UP-TO-DATE
+> Task :core:ffmpeg:generateDebugAssets UP-TO-DATE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :core:data:mergeDebugAssets UP-TO-DATE
+> Task :core:playback:generateDebugAssets UP-TO-DATE
+> Task :core:rust:generateDebugAssets UP-TO-DATE
+> Task :core:rust:mergeDebugAssets UP-TO-DATE
+> Task :core:update:generateDebugAssets UP-TO-DATE
+> Task :ui-common:mergeDebugAssets UP-TO-DATE
+> Task :core:designsystem:mergeDebugAssets UP-TO-DATE
+> Task :core:playback:mergeDebugAssets UP-TO-DATE
+> Task :core:update:parseDebugLocalResources UP-TO-DATE
+> Task :core:rust:compileDebugKotlin UP-TO-DATE
+> Task :ui-mobile:mergeDebugAssets UP-TO-DATE
+> Task :core:ffmpeg:mergeDebugAssets UP-TO-DATE
+> Task :feature:catalog:generateDebugAssets UP-TO-DATE
+> Task :feature:games:generateDebugAssets UP-TO-DATE
+> Task :feature:player:generateDebugAssets UP-TO-DATE
+> Task :feature:player:mergeDebugAssets UP-TO-DATE
+> Task :feature:setup:generateDebugAssets UP-TO-DATE
+> Task :feature:catalog:mergeDebugAssets UP-TO-DATE
+> Task :feature:games:parseDebugLocalResources UP-TO-DATE
+> Task :feature:stats:generateDebugAssets UP-TO-DATE
+> Task :core:update:mergeDebugAssets UP-TO-DATE
+> Task :feature:system:generateDebugAssets UP-TO-DATE
+> Task :core:rust:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:setup:mergeDebugAssets UP-TO-DATE
+> Task :feature:system:mergeDebugAssets UP-TO-DATE
+> Task :app:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processDebugNavigationResources FROM-CACHE
+> Task :feature:games:mergeDebugAssets UP-TO-DATE
+> Task :ui-tv:mergeDebugAssets UP-TO-DATE
+> Task :core:rust:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:stats:mergeDebugAssets UP-TO-DATE
+> Task :core:rust:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-common:generateDebugRFile UP-TO-DATE
+> Task :feature:games:generateDebugRFile UP-TO-DATE
+> Task :core:designsystem:compileDebugKotlin UP-TO-DATE
+> Task :core:update:generateDebugRFile UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :ui-mobile:writeDebugAarMetadata UP-TO-DATE
+> Task :core:designsystem:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui-tv:writeDebugAarMetadata UP-TO-DATE
+> Task :core:designsystem:writeDebugAarMetadata UP-TO-DATE
+> Task :core:ffmpeg:writeDebugAarMetadata UP-TO-DATE
+> Task :core:data:kspDebugKotlin UP-TO-DATE
+> Task :ui-common:writeDebugAarMetadata UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:l8DexDesugarLibDebug UP-TO-DATE
+> Task :core:rust:writeDebugAarMetadata UP-TO-DATE
+> Task :core:designsystem:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:designsystem:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core:designsystem:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :core:data:writeDebugAarMetadata UP-TO-DATE
+> Task :core:update:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:catalog:writeDebugAarMetadata UP-TO-DATE
+> Task :core:ffmpeg:compileDebugKotlin NO-SOURCE
+> Task :feature:games:writeDebugAarMetadata UP-TO-DATE
+> Task :core:update:compileDebugKotlin UP-TO-DATE
+> Task :core:update:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:update:processDebugJavaRes UP-TO-DATE
+> Task :core:update:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:update:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core:ffmpeg:processDebugJavaRes NO-SOURCE
+> Task :feature:player:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:stats:writeDebugAarMetadata UP-TO-DATE
+> Task :core:playback:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:system:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :feature:setup:writeDebugAarMetadata UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :ui-common:extractDeepLinksDebug UP-TO-DATE
+> Task :core:ffmpeg:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :core:rust:processDebugJavaRes UP-TO-DATE
+> Task :ui-mobile:extractDeepLinksDebug UP-TO-DATE
+> Task :core:designsystem:processDebugJavaRes UP-TO-DATE
+> Task :core:ffmpeg:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core:data:compileDebugKotlin UP-TO-DATE
+> Task :ui-common:processDebugManifest UP-TO-DATE
+> Task :ui-mobile:processDebugManifest UP-TO-DATE
+> Task :core:ffmpeg:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-tv:extractDeepLinksDebug UP-TO-DATE
+> Task :core:ffmpeg:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :core:data:extractDeepLinksDebug UP-TO-DATE
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :core:data:processDebugManifest UP-TO-DATE
+> Task :ui-tv:processDebugManifest UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths
+> Task :core:ffmpeg:extractDeepLinksDebug UP-TO-DATE
+> Task :core:data:processDebugJavaRes UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :core:designsystem:extractDeepLinksDebug UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :core:designsystem:processDebugManifest UP-TO-DATE
+> Task :core:playback:extractDeepLinksDebug UP-TO-DATE
+> Task :core:data:compileDebugJavaWithJavac UP-TO-DATE
+> Task :core:playback:processDebugManifest UP-TO-DATE
+> Task :core:rust:extractDeepLinksDebug UP-TO-DATE
+> Task :core:update:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:catalog:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:player:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:games:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:setup:extractDeepLinksDebug UP-TO-DATE
+> Task :core:rust:processDebugManifest UP-TO-DATE
+> Task :core:update:processDebugManifest UP-TO-DATE
+> Task :core:ffmpeg:processDebugManifest UP-TO-DATE
+> Task :feature:system:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:setup:processDebugManifest UP-TO-DATE
+> Task :feature:games:processDebugManifest UP-TO-DATE
+> Task :feature:catalog:processDebugManifest UP-TO-DATE
+> Task :ui-mobile:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:system:processDebugManifest UP-TO-DATE
+> Task :core:ffmpeg:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ui-tv:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ui-mobile:compileDebugLibraryResources UP-TO-DATE
+> Task :core:data:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:designsystem:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ui-common:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:ffmpeg:compileDebugLibraryResources UP-TO-DATE
+> Task :core:playback:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ui-tv:compileDebugLibraryResources UP-TO-DATE
+> Task :core:rust:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:data:compileDebugLibraryResources UP-TO-DATE
+> Task :core:designsystem:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:player:processDebugManifest UP-TO-DATE
+> Task :core:playback:compileDebugLibraryResources UP-TO-DATE
+> Task :core:update:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:catalog:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:rust:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:stats:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:stats:processDebugManifest UP-TO-DATE
+> Task :ui-common:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:setup:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:games:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:stats:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:data:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:system:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:catalog:compileDebugLibraryResources UP-TO-DATE
+> Task :core:update:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:setup:compileDebugLibraryResources UP-TO-DATE
+> Task :core:update:bundleLibRuntimeToDirDebug
+> Task :feature:games:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:stats:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:system:compileDebugLibraryResources UP-TO-DATE
+> Task :core:data:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core:data:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-mobile:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:data:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :ui-common:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :ui-tv:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:player:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:data:mergeDebugJniLibFolders UP-TO-DATE
+> Task :ui-tv:mergeDebugNativeLibs NO-SOURCE
+> Task :core:designsystem:mergeDebugJniLibFolders UP-TO-DATE
+> Task :ui-common:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:player:compileDebugLibraryResources UP-TO-DATE
+> Task :ui-mobile:mergeDebugNativeLibs NO-SOURCE
+> Task :core:designsystem:mergeDebugNativeLibs NO-SOURCE
+> Task :core:data:mergeDebugNativeLibs NO-SOURCE
+> Task :ui-tv:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :core:ffmpeg:verifyFfmpeg
+> Task :ui-common:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :ui-mobile:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :core:data:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :core:rust:verifyNativeCore
+> Task :core:designsystem:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :feature:stats:kspDebugKotlin UP-TO-DATE
+> Task :core:playback:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:games:kspDebugKotlin UP-TO-DATE
+> Task :core:ffmpeg:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:setup:kspDebugKotlin UP-TO-DATE
+> Task :feature:catalog:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:update:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:playback:mergeDebugNativeLibs NO-SOURCE
+> Task :core:playback:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :feature:catalog:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:catalog:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :feature:games:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:player:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:games:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:games:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :feature:player:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:setup:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:player:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :feature:setup:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:stats:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:setup:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :feature:system:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:stats:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:stats:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :core:update:mergeDebugNativeLibs NO-SOURCE
+> Task :core:update:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :feature:stats:compileDebugKotlin UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :spieltisch:preBuild UP-TO-DATE
+> Task :spieltisch:preDebugBuild UP-TO-DATE
+> Task :feature:system:mergeDebugNativeLibs NO-SOURCE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :feature:system:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :spieltisch:generateDebugResValues UP-TO-DATE
+> Task :core:ffmpeg:mergeDebugNativeLibs UP-TO-DATE
+> Task :feature:stats:processDebugJavaRes UP-TO-DATE
+> Task :feature:stats:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:games:compileDebugKotlin UP-TO-DATE
+> Task :core:playback:compileDebugKotlin UP-TO-DATE
+> Task :spieltisch:generateDebugResources UP-TO-DATE
+> Task :core:ffmpeg:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :core:playback:compileDebugJavaWithJavac NO-SOURCE
+> Task :spieltisch:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :spieltisch:javaPreCompileDebug UP-TO-DATE
+> Task :core:playback:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:playback:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:setup:compileDebugKotlin UP-TO-DATE
+> Task :spieltisch:packageDebugResources UP-TO-DATE
+> Task :core:playback:processDebugJavaRes UP-TO-DATE
+> Task :feature:games:processDebugJavaRes UP-TO-DATE
+> Task :core:playback:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :feature:games:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:setup:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:stats:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:catalog:kspDebugKotlin UP-TO-DATE
+> Task :feature:system:kspDebugKotlin UP-TO-DATE
+> Task :feature:stats:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:setup:processDebugJavaRes UP-TO-DATE
+> Task :feature:stats:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :feature:stats:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :spieltisch:generateDebugAssets UP-TO-DATE
+> Task :feature:setup:transformDebugClassesWithAsm UP-TO-DATE
+> Task :spieltisch:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :feature:player:kspDebugKotlin UP-TO-DATE
+> Task :spieltisch:processDebugNavigationResources UP-TO-DATE
+> Task :app:packageDebugResources
+> Task :feature:setup:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:catalog:compileDebugKotlin UP-TO-DATE
+> Task :feature:setup:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:games:transformDebugClassesWithAsm UP-TO-DATE
+> Task :spieltisch:parseDebugLocalResources UP-TO-DATE
+> Task :feature:setup:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :feature:games:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:catalog:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:games:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:system:compileDebugKotlin UP-TO-DATE
+> Task :spieltisch:generateDebugRFile UP-TO-DATE
+> Task :spieltisch:l8DexDesugarLibDebug UP-TO-DATE
+> Task :feature:catalog:processDebugJavaRes UP-TO-DATE
+> Task :feature:system:processDebugJavaRes UP-TO-DATE
+> Task :spieltisch:desugarDebugFileDependencies UP-TO-DATE
+> Task :feature:system:compileDebugJavaWithJavac UP-TO-DATE
+> Task :spieltisch:mergeDebugAssets UP-TO-DATE
+> Task :feature:catalog:transformDebugClassesWithAsm UP-TO-DATE
+> Task :spieltisch:checkDebugAarMetadata UP-TO-DATE
+> Task :feature:player:compileDebugKotlin UP-TO-DATE
+> Task :feature:catalog:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:catalog:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :feature:catalog:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :spieltisch:compressDebugAssets UP-TO-DATE
+> Task :spieltisch:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:player:processDebugJavaRes UP-TO-DATE
+> Task :spieltisch:compileDebugNavigationResources UP-TO-DATE
+> Task :spieltisch:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:player:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:system:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:system:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:system:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :feature:system:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:player:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:player:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :spieltisch:checkDebugDuplicateClasses UP-TO-DATE
+> Task :feature:player:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :spieltisch:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :spieltisch:compileDebugKotlin UP-TO-DATE
+> Task :spieltisch:verifyNativeCore
+> Task :spieltisch:processDebugJavaRes UP-TO-DATE
+> Task :spieltisch:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:player:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :spieltisch:mergeDebugResources UP-TO-DATE
+> Task :spieltisch:validateSigningDebug UP-TO-DATE
+> Task :spieltisch:writeDebugAppMetadata UP-TO-DATE
+> Task :spieltisch:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :spieltisch:mergeExtDexDebug UP-TO-DATE
+> Task :spieltisch:processDebugMainManifest UP-TO-DATE
+> Task :spieltisch:processDebugManifest UP-TO-DATE
+> Task :spieltisch:processDebugManifestForPackage UP-TO-DATE
+> Task :ui-common:compileDebugKotlin UP-TO-DATE
+> Task :ui-common:processDebugJavaRes UP-TO-DATE
+> Task :ui-common:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui-common:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-common:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :ui-mobile:compileDebugKotlin UP-TO-DATE
+> Task :ui-mobile:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui-mobile:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-mobile:processDebugJavaRes UP-TO-DATE
+> Task :ui-tv:compileDebugKotlin UP-TO-DATE
+> Task :ui-tv:compileDebugJavaWithJavac NO-SOURCE
+> Task :ui-tv:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-tv:processDebugJavaRes UP-TO-DATE
+> Task :ui-tv:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :app:parseDebugLocalResources
+> Task :spieltisch:processDebugResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :feature:games:bundleLibRuntimeToDirDebug
+> Task :ui-common:bundleLibRuntimeToDirDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :ui-tv:bundleLibRuntimeToDirDebug
+> Task :core:rust:bundleLibRuntimeToDirDebug
+> Task :spieltisch:mergeDebugJniLibFolders
+> Task :core:rust:mergeDebugJniLibFolders
+> Task :spieltisch:mergeDebugJavaResource
+> Task :ui-mobile:bundleLibRuntimeToJarDebug
+> Task :ui-mobile:bundleLibRuntimeToDirDebug
+> Task :spieltisch:mergeDebugNativeLibs
+> Task :core:rust:mergeDebugNativeLibs
+> Task :core:rust:copyDebugJniLibsProjectOnly
+> Task :spieltisch:stripDebugDebugSymbols
+> Task :app:mergeDebugNativeLibs
+> Task :spieltisch:mergeLibDexDebug
+> Task :app:stripDebugDebugSymbols
+> Task :app:mergeDebugResources
+> Task :spieltisch:dexBuilderDebug
+> Task :spieltisch:mergeProjectDexDebug
+> Task :app:processDebugResources
+> Task :spieltisch:packageDebug
+> Task :spieltisch:assembleDebug
+> Task :spieltisch:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:kspDebugKotlin
+
+> Task :app:compileDebugKotlin
+w: Stability configuration file not found at /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/compose_compiler_config.conf
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeLibDexDebug
+> Task :app:compileDebugJavaWithJavac
+> Task :app:hiltCollectClassesDebug
+> Task :app:hiltAggregateDepsDebug FROM-CACHE
+> Task :app:hiltJavaCompileDebug
+> Task :app:transformDebugClassesWithAsm
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:assembleDebug
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+
+BUILD SUCCESSFUL in 10s
+397 actionable tasks: 41 executed, 4 from cache, 352 up-to-date
+Configuration cache entry stored.

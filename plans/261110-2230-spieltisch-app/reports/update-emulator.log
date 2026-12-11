@@ -1,0 +1,31 @@
+--- emulator Google_TV_1080p (x86)
+--- install media app (debug), Spieltisch (debug built with self_update=true for this run only)
+Success
+Success
+--- Spieltisch holds the update permissions and the provider permission (manifest merged from core:update)
+      android.permission.REQUEST_INSTALL_PACKAGES
+      android.permission.REQUEST_INSTALL_PACKAGES: granted=false
+      android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION
+      android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION: granted=true
+      com.mediagram.android.permission.GAME_NIGHT: granted=true
+--- cold start, media app has no library chosen (nothing pinned under #spieltisch-app)
+Starting: Intent { cmp=com.mediagram.spieltisch/.MainActivity }
+--------- beginning of main
+11-11 04:45:59.903  3339  3360 I MediaLibraryBridge: warmed the media app in 453 ms
+11-11 04:45:59.956  3339  3361 I MediaLibraryBridge: the media app's night read in 19 ms
+11-11 04:45:59.966  3339  3339 I MediaLibraryBridge: night from the media app in 28 ms: answered=true kids_locked=true titles=2 chars
+11-11 04:45:59.979  3339  3360 I MediaReleaseSource: release from the media app in 42 ms: none pinned
+--- Home, then foreground again (one look an hour once a look was made)
+Starting: Intent { cmp=com.mediagram.spieltisch/.MainActivity }
+--------- beginning of main
+11-11 04:46:29.484  3339  3400 I MediaLibraryBridge: the media app's night read in 5 ms
+11-11 04:46:29.495  3339  3339 I MediaLibraryBridge: night from the media app in 17 ms: answered=true kids_locked=true titles=2 chars
+--- media app absent: uninstall it, relaunch Spieltisch
+Success
+Starting: Intent { cmp=com.mediagram.spieltisch/.MainActivity }
+--------- beginning of main
+11-11 04:46:44.719  3522  3570 I MediaLibraryBridge: warmed the media app in 4 ms
+11-11 04:46:45.223  3522  3571 I MediaLibraryBridge: the media app's night read in 0 ms
+11-11 04:46:45.224  3522  3570 I MediaReleaseSource: release from the media app in 3 ms: unavailable
+11-11 04:46:45.244  3522  3522 I MediaLibraryBridge: night from the media app in 21 ms: answered=false kids_locked=true titles=2 chars
+Spieltisch still running

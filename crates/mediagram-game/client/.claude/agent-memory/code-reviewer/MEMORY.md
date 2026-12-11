@@ -1,0 +1,1 @@
+- [Review environment workarounds](review-environment-workarounds.md) — hook blocks "target": clippy with --tests; headless Chrome --dump-dom to measure CSS

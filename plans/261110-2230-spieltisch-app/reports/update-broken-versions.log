@@ -1,0 +1,120 @@
+== BROKEN: update: a source that cannot be asked keeps the hourly throttle
+   file core/update/src/main/kotlin/AppUpdater.kt
+   exit 1; failing tests: 2 [('17', '2')]
+   AppUpdaterTest > aSourceThatSaysWhyItCannotBeAskedShowsItAndIsAskedAgain
+   AppUpdaterTest > aSourceThatCannotBeAskedYetIsAskedAgainAtTheNextForeground
+== BROKEN: update: an unavailable source counted as up to date
+   file core/update/src/main/kotlin/AppUpdater.kt
+   exit 1; failing tests: 2 [('17', '2')]
+   AppUpdaterTest > aSourceThatSaysWhyItCannotBeAskedShowsItAndIsAskedAgain
+   AppUpdaterTest > aSourceThatCannotBeAskedYetIsAskedAgainAtTheNextForeground
+== BROKEN: media source asks for Spieltisch's releases
+   file app/src/main/kotlin/com/mediagram/android/di/CoreReleaseSource.kt
+   exit 1; failing tests: 1 [('4', '1')]
+   CoreReleaseSourceTest > theNewestMediaAppReleaseIsFoundAndDownloadedByTheCore
+== BROKEN: provider answers the media app's own release
+   file feature/games/src/main/kotlin/SpieltischReleaseExport.kt
+   exit 1; failing tests: 1 [('7', '1')]
+   GameNightReleaseTest > aPinnedSpieltischReleaseIsOneRow
+== BROKEN: provider keeps older downloads
+   file feature/games/src/main/kotlin/SpieltischReleaseExport.kt
+   exit 1; failing tests: 1 [('7', '1')]
+   GameNightReleaseTest > aDownloadAlreadyHereIsServedWithoutFetchingAgainAndOlderOnesGo
+== BROKEN: provider downloads again every time
+   file feature/games/src/main/kotlin/SpieltischReleaseExport.kt
+   exit 1; failing tests: 1 [('7', '1')]
+   GameNightReleaseTest > aDownloadAlreadyHereIsServedWithoutFetchingAgainAndOlderOnesGo
+== BROKEN: provider ignores the caller cancelling
+   file feature/games/src/main/kotlin/GameNightProvider.kt
+   exit 1; failing tests: 1 [('7', '1')]
+   GameNightReleaseTest > aCallerThatCancelsEndsTheWaitForTheDownload
+== BROKEN: provider lets a core failure escape the release row
+   file feature/games/src/main/kotlin/GameNightProvider.kt
+   exit 1; failing tests: 1 [('7', '1')]
+   GameNightReleaseTest > noLibraryNoReleaseNoCoreOrACoreThatFailsIsAnEmptyAnswer
+== BROKEN: spieltisch accepts any hash
+   file spieltisch/src/main/kotlin/MediaReleaseSource.kt
+   exit 1; failing tests: 2 [('11', '2')]
+   MediaReleaseSourceTest > aCopyThatIsNotTheAnnouncedSizeOrHashIsDeletedAndNeverBecomesTheApk
+   SpieltischUpdaterTest > aDownloadThatIsNotTheAnnouncedHashIsDeletedAndNeverInstalled
+== BROKEN: spieltisch accepts any size
+   file spieltisch/src/main/kotlin/MediaReleaseSource.kt
+   exit 1; failing tests: 1 [('5', '1')]
+   MediaReleaseSourceTest > aCopyThatIsNotTheAnnouncedSizeOrHashIsDeletedAndNeverBecomesTheApk
+== BROKEN: spieltisch leaves a failed copy behind
+   file spieltisch/src/main/kotlin/MediaReleaseSource.kt
+   exit 1; failing tests: 1 [('5', '1')]
+   MediaReleaseSourceTest > aCopyThatIsNotTheAnnouncedSizeOrHashIsDeletedAndNeverBecomesTheApk
+== BROKEN: spieltisch checks and installs during a night
+   file spieltisch/src/main/kotlin/NightPlayback.kt
+   exit 1; failing tests: 1 [('6', '1')]
+   SpieltischUpdaterTest > nothingIsCheckedWhileANightRunsAndNothingInstallsUntilItEnds
+== BROKEN: spieltisch host stays 'running' after its stop
+   file spieltisch/src/main/kotlin/GameNightViewModel.kt
+   exit 1; failing tests: 1 [('13', '1')]
+   GameNightViewModelTest > theHostCountsAsRunningFromItsStartUntilItsStopHasFinished
+== BROKEN: spieltisch host never counts as running
+   file spieltisch/src/main/kotlin/GameNightViewModel.kt
+   exit 1; failing tests: 1 [('13', '1')]
+   GameNightViewModelTest > theHostCountsAsRunningFromItsStartUntilItsStopHasFinished
+== all mutations restored
+== BROKEN (night rule changed): a night counts as playing, so a download is dropped while one runs
+   SpieltischUpdaterTest > aDownloadRunsWhileANightRuns FAILED
+   SpieltischUpdaterTest > goingToTheBackgroundStopsTheNightBeforeTheInstallProceeds FAILED
+   SpieltischUpdaterTest > aNewerReleaseIsDownloadedAndInstalledWhenTheAppLeaves FAILED
+   SpieltischUpdaterTest > noReleasePinnedLeavesTheAppUpToDate FAILED
+   SpieltischUpdaterTest > aDownloadThatIsNotTheAnnouncedHashIsDeletedAndNeverInstalled FAILED
+   SpieltischUpdaterTest > noMediaAppFailsTheCheckWithoutCrashingAndTheNextForegroundAsksAgain FAILED
+   SpieltischUpdaterTest > nothingNewerLeavesTheAppUpToDate FAILED
+   7 tests completed, 7 failed
+   > Task :spieltisch:testDebugUnitTest FAILED
+   BUILD FAILED in 1m 14s
+== BROKEN (night rule changed): the install does not wait for a stop under way
+   SpieltischUpdaterTest > goingToTheBackgroundStopsTheNightBeforeTheInstallProceeds FAILED
+   7 tests completed, 1 failed
+   > Task :spieltisch:testDebugUnitTest FAILED
+   BUILD FAILED in 10s
+== NightPlayback restored
+
+#### review fixes
+== BROKEN: media source lets a settings/core failure escape (starts the hourly throttle)
+   file app/src/main/kotlin/com/mediagram/android/di/CoreReleaseSource.kt
+   exit 1; failing tests: 1 [('6', '1')]
+   CoreReleaseSourceTest > aLibraryOrCoreThatCannotBeReadIsUnavailableWithItsReasonSoTheNextForegroundAsksAgain
+== BROKEN: install goes ahead although the app is back in front
+   file core/update/src/main/kotlin/AppUpdater.kt
+   exit 1; failing tests: 1 [('6', '1')]
+   AppUpdaterInstallTest > anInstallIsSkippedWhenTheAppIsBackInFrontAndGoesAheadAtTheNextBackground
+== BROKEN: install goes ahead although the app is back in front (Spieltisch terms)
+   file core/update/src/main/kotlin/AppUpdater.kt
+   exit 1; failing tests: 1 [('8', '1')]
+   SpieltischUpdaterTest > comingBackWhileTheStopIsUnderWayLeavesTheInstallForTheNextBackground
+== BROKEN: APK copy holds a stable provider reference
+   file spieltisch/src/main/kotlin/MediaReleaseSource.kt
+   exit 1; failing tests: 1 [('3', '1')]
+   MediaProviderAccessTest > theReleaseAndItsApkAreReadThroughAnUnstableClient
+== BROKEN: release row read holds a stable provider reference
+   file spieltisch/src/main/kotlin/MediaReleaseSource.kt
+   exit 1; failing tests: 1 [('3', '1')]
+   MediaProviderAccessTest > theReleaseAndItsApkAreReadThroughAnUnstableClient
+== BROKEN: night read holds a stable provider reference
+   file spieltisch/src/main/kotlin/MediaLibraryBridge.kt
+   exit 1; failing tests: 1 [('3', '1')]
+   MediaProviderAccessTest > theNightIsReadThroughAnUnstableClient
+== BROKEN: image copy holds a stable provider reference
+   file spieltisch/src/main/kotlin/MediaImageCache.kt
+   exit 1; failing tests: 1 [('3', '1')]
+   MediaProviderAccessTest > anImageIsCopiedThroughAnUnstableClient
+== BROKEN: provider answers a failed lookup as nothing pinned
+   file feature/games/src/main/kotlin/GameNightProvider.kt
+   exit 1; failing tests: 1 [('8', '1')]
+   GameNightReleaseTest > aLookupThatFailsIsNoCursorSoItIsNeverTakenForNothingPinned
+== BROKEN: Spieltisch reads no cursor as nothing pinned
+   file spieltisch/src/main/kotlin/MediaReleaseSource.kt
+   exit 1; failing tests: 1 [('5', '1')]
+   MediaReleaseSourceTest > noMediaAppOrOneThatDoesNotAnswerIsUnavailableNotAnError
+== BROKEN: status changes are not logged
+   file spieltisch/src/main/kotlin/UpdateStatusLog.kt
+   exit 1; failing tests: 1 []
+   UpdateStatusLogTest > eachStatusIsOneLogLine
+== all review-fix mutations restored

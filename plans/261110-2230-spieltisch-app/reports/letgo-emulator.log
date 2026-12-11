@@ -1,0 +1,22 @@
+--- media app debug + Spieltisch debug installed; media app is at Telegram setup (no library on this emulator), so the Games row is unreachable by hand
+--- Spieltisch's leanback launcher resolves:
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+com.mediagram.spieltisch/.MainActivity
+--- merged manifest of the installed media app declares the query:
+    queriesPackages=[com.mediagram.spieltisch]
+    queriesIntents=[Intent { act=android.settings.CAST_SETTINGS }]
+    dataDir=/data/user/0/com.mediagram.android
+--
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+    com.mediagram.android:
+--
+Starting: Intent { cmp=com.mediagram.spieltisch/.MainActivity }
+11-11 05:37:04.231  3902  3923 I MediaLibraryBridge: warmed the media app in 13 ms
+11-11 05:37:04.780  3902  3925 I MediaLibraryBridge: the media app's night read in 8 ms
+11-11 05:37:04.801  3902  3902 I MediaLibraryBridge: night from the media app in 29 ms: answered=true kids_locked=true titles=2 chars
+--- after uninstall of Spieltisch, no leanback launcher resolves:
+Success
+No activity found

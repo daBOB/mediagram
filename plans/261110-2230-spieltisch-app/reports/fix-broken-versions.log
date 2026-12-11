@@ -1,0 +1,6 @@
+A race: no withdraw after cancel: FAILS as it should
+B relaunch: start ignores the session's stop: FAILS as it should
+C1 back in a game: answer ignored: FAILS as it should
+C2 back in a game: host never asked: FAILS as it should
+D page claims Back: claim ignored: FAILS as it should
+E navigation: nothing refused: FAILS as it should

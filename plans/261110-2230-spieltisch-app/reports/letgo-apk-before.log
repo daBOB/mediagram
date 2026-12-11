@@ -1,0 +1,963 @@
+Calculating task graph as no cached configuration is available for tasks: :app:assembleRelease
+> Task :build-logic:convention:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:convention:compileKotlin UP-TO-DATE
+> Task :build-logic:convention:compileJava NO-SOURCE
+> Task :build-logic:convention:pluginDescriptors UP-TO-DATE
+> Task :build-logic:convention:processResources UP-TO-DATE
+> Task :build-logic:convention:classes UP-TO-DATE
+> Task :build-logic:convention:jar UP-TO-DATE
+
+> Configure project :app
+WARNING: BuildType(benchmark): resValue 'bool/self_update' value is being replaced.
+Add android.sync.suppressAgpWarnings=RES_VALUE_REPLACED to the gradle.properties file to suppress this warning.
+
+> Configure project :ui-common
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :ui-mobile
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :core:designsystem
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :core:playback
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :core:testing
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :core:update
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:catalog
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:games
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:player
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:setup
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:stats
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature:system
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+WARNING: androidTestImplementation dependencies are ignored because androidTest is disabled.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Task :ui-mobile:preBuild UP-TO-DATE
+> Task :core:update:preBuild UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :core:playback:preBuild UP-TO-DATE
+> Task :core:update:preReleaseBuild UP-TO-DATE
+> Task :core:playback:preReleaseBuild UP-TO-DATE
+> Task :ui-common:preBuild UP-TO-DATE
+> Task :ui-mobile:preReleaseBuild UP-TO-DATE
+> Task :core:ffmpeg:preBuild UP-TO-DATE
+> Task :core:ffmpeg:preReleaseBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :ui-tv:preBuild UP-TO-DATE
+> Task :core:data:preReleaseBuild UP-TO-DATE
+> Task :core:model:processResources NO-SOURCE
+> Task :feature:player:preBuild UP-TO-DATE
+> Task :feature:player:preReleaseBuild UP-TO-DATE
+> Task :core:update:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui-common:preReleaseBuild UP-TO-DATE
+> Task :feature:catalog:preBuild UP-TO-DATE
+> Task :ui-tv:preReleaseBuild UP-TO-DATE
+> Task :feature:catalog:preReleaseBuild UP-TO-DATE
+> Task :core:ffmpeg:verifyFfmpeg
+> Task :core:update:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:games:preBuild UP-TO-DATE
+> Task :feature:setup:preBuild UP-TO-DATE
+> Task :core:rust:preBuild UP-TO-DATE
+> Task :core:rust:preReleaseBuild UP-TO-DATE
+> Task :feature:games:preReleaseBuild UP-TO-DATE
+> Task :feature:setup:preReleaseBuild UP-TO-DATE
+> Task :core:update:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :core:designsystem:preBuild UP-TO-DATE
+> Task :core:designsystem:preReleaseBuild UP-TO-DATE
+> Task :core:rust:verifyNativeCore
+> Task :core:designsystem:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :core:model:compileKotlin UP-TO-DATE
+> Task :core:designsystem:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:stats:preBuild UP-TO-DATE
+> Task :core:designsystem:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:stats:preReleaseBuild UP-TO-DATE
+> Task :feature:system:preBuild UP-TO-DATE
+> Task :feature:system:preReleaseBuild UP-TO-DATE
+> Task :core:model:compileJava NO-SOURCE
+> Task :core:model:classes UP-TO-DATE
+> Task :core:model:jar UP-TO-DATE
+> Task :core:data:mergeReleaseJniLibFolders
+> Task :feature:player:mergeReleaseJniLibFolders
+> Task :ui-mobile:prepareReleaseArtProfile
+> Task :ui-common:prepareReleaseArtProfile
+> Task :app:mergeReleaseJniLibFolders
+> Task :ui-tv:mergeReleaseJniLibFolders
+> Task :ui-mobile:mergeReleaseJniLibFolders
+> Task :feature:games:mergeReleaseJniLibFolders
+> Task :feature:setup:mergeReleaseJniLibFolders
+> Task :ui-common:mergeReleaseJniLibFolders
+> Task :feature:stats:mergeReleaseJniLibFolders
+> Task :feature:system:mergeReleaseJniLibFolders
+> Task :core:playback:mergeReleaseJniLibFolders
+> Task :feature:catalog:mergeReleaseJniLibFolders
+> Task :core:designsystem:prepareReleaseArtProfile UP-TO-DATE
+> Task :feature:player:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:data:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:system:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:stats:mergeReleaseNativeLibs NO-SOURCE
+> Task :ui-common:mergeReleaseNativeLibs NO-SOURCE
+> Task :ui-tv:prepareReleaseArtProfile
+> Task :core:playback:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:games:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:catalog:mergeReleaseNativeLibs NO-SOURCE
+> Task :ui-mobile:mergeReleaseNativeLibs NO-SOURCE
+> Task :ui-tv:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:setup:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:data:prepareReleaseArtProfile
+> Task :feature:stats:copyReleaseJniLibsProjectOnly
+> Task :feature:player:copyReleaseJniLibsProjectOnly
+> Task :core:data:copyReleaseJniLibsProjectOnly
+> Task :ui-common:copyReleaseJniLibsProjectOnly
+> Task :ui-mobile:copyReleaseJniLibsProjectOnly
+> Task :core:ffmpeg:prepareReleaseArtProfile
+> Task :core:playback:prepareReleaseArtProfile
+> Task :feature:system:copyReleaseJniLibsProjectOnly
+> Task :core:update:prepareReleaseArtProfile UP-TO-DATE
+> Task :core:playback:copyReleaseJniLibsProjectOnly
+> Task :feature:setup:copyReleaseJniLibsProjectOnly
+> Task :feature:catalog:copyReleaseJniLibsProjectOnly
+> Task :core:rust:prepareReleaseArtProfile
+> Task :ui-tv:copyReleaseJniLibsProjectOnly
+> Task :feature:games:copyReleaseJniLibsProjectOnly
+> Task :core:rust:processReleaseNavigationResources FROM-CACHE
+> Task :core:designsystem:generateReleaseResources UP-TO-DATE
+> Task :core:ffmpeg:mergeReleaseJniLibFolders
+> Task :core:designsystem:packageReleaseResources UP-TO-DATE
+> Task :core:designsystem:processReleaseNavigationResources UP-TO-DATE
+> Task :feature:player:prepareReleaseArtProfile
+> Task :ui-common:processReleaseNavigationResources FROM-CACHE
+> Task :core:designsystem:javaPreCompileRelease UP-TO-DATE
+> Task :core:designsystem:parseReleaseLocalResources UP-TO-DATE
+> Task :ui-common:generateReleaseResources FROM-CACHE
+> Task :core:rust:generateReleaseResources FROM-CACHE
+> Task :feature:catalog:prepareReleaseArtProfile
+> Task :core:data:javaPreCompileRelease FROM-CACHE
+> Task :core:data:processReleaseNavigationResources FROM-CACHE
+> Task :core:data:generateReleaseResources FROM-CACHE
+> Task :feature:system:prepareReleaseArtProfile
+> Task :feature:games:prepareReleaseArtProfile
+> Task :core:rust:javaPreCompileRelease FROM-CACHE
+> Task :core:designsystem:generateReleaseRFile UP-TO-DATE
+> Task :feature:stats:prepareReleaseArtProfile
+> Task :feature:setup:prepareReleaseArtProfile
+> Task :core:ffmpeg:javaPreCompileRelease FROM-CACHE
+> Task :feature:catalog:processReleaseNavigationResources FROM-CACHE
+> Task :core:playback:processReleaseNavigationResources FROM-CACHE
+> Task :feature:catalog:javaPreCompileRelease FROM-CACHE
+> Task :feature:catalog:generateReleaseResources FROM-CACHE
+> Task :core:playback:javaPreCompileRelease FROM-CACHE
+> Task :core:designsystem:compileReleaseKotlin UP-TO-DATE
+> Task :core:designsystem:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:designsystem:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :core:designsystem:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :core:ffmpeg:processReleaseNavigationResources FROM-CACHE
+> Task :core:ffmpeg:generateReleaseResources FROM-CACHE
+> Task :core:playback:generateReleaseResources FROM-CACHE
+> Task :feature:player:generateReleaseResources FROM-CACHE
+> Task :feature:player:processReleaseNavigationResources FROM-CACHE
+> Task :feature:setup:generateReleaseResources FROM-CACHE
+> Task :feature:player:javaPreCompileRelease FROM-CACHE
+> Task :feature:setup:javaPreCompileRelease FROM-CACHE
+> Task :core:rust:packageReleaseResources FROM-CACHE
+> Task :feature:setup:processReleaseNavigationResources FROM-CACHE
+> Task :feature:stats:generateReleaseResources FROM-CACHE
+> Task :feature:stats:processReleaseNavigationResources FROM-CACHE
+> Task :core:data:packageReleaseResources FROM-CACHE
+> Task :core:rust:parseReleaseLocalResources FROM-CACHE
+> Task :ui-common:javaPreCompileRelease FROM-CACHE
+> Task :ui-mobile:generateReleaseResources FROM-CACHE
+> Task :feature:player:packageReleaseResources FROM-CACHE
+> Task :core:playback:packageReleaseResources FROM-CACHE
+> Task :ui-mobile:processReleaseNavigationResources FROM-CACHE
+> Task :feature:stats:javaPreCompileRelease FROM-CACHE
+> Task :feature:system:generateReleaseResources FROM-CACHE
+> Task :core:data:parseReleaseLocalResources FROM-CACHE
+> Task :core:update:generateReleaseResources UP-TO-DATE
+> Task :ui-common:packageReleaseResources FROM-CACHE
+> Task :core:ffmpeg:packageReleaseResources FROM-CACHE
+> Task :core:update:packageReleaseResources UP-TO-DATE
+> Task :core:update:processReleaseNavigationResources UP-TO-DATE
+> Task :core:update:parseReleaseLocalResources UP-TO-DATE
+> Task :feature:catalog:packageReleaseResources FROM-CACHE
+> Task :feature:system:processReleaseNavigationResources FROM-CACHE
+> Task :core:update:javaPreCompileRelease UP-TO-DATE
+> Task :core:update:generateReleaseRFile UP-TO-DATE
+> Task :core:update:compileReleaseKotlin UP-TO-DATE
+> Task :feature:stats:packageReleaseResources FROM-CACHE
+> Task :feature:setup:packageReleaseResources FROM-CACHE
+> Task :feature:player:parseReleaseLocalResources FROM-CACHE
+> Task :core:update:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:rust:generateReleaseRFile FROM-CACHE
+> Task :core:update:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :core:update:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :core:playback:parseReleaseLocalResources FROM-CACHE
+> Task :ui-common:parseReleaseLocalResources FROM-CACHE
+> Task :core:ffmpeg:parseReleaseLocalResources FROM-CACHE
+> Task :feature:setup:parseReleaseLocalResources FROM-CACHE
+> Task :feature:system:javaPreCompileRelease FROM-CACHE
+> Task :core:ffmpeg:mergeReleaseNativeLibs
+> Task :feature:catalog:parseReleaseLocalResources FROM-CACHE
+> Task :feature:stats:parseReleaseLocalResources FROM-CACHE
+> Task :ui-mobile:javaPreCompileRelease FROM-CACHE
+> Task :feature:system:packageReleaseResources FROM-CACHE
+> Task :feature:system:parseReleaseLocalResources FROM-CACHE
+> Task :feature:catalog:generateReleaseRFile FROM-CACHE
+> Task :core:playback:generateReleaseRFile FROM-CACHE
+> Task :ui-common:generateReleaseRFile FROM-CACHE
+> Task :core:data:generateReleaseRFile FROM-CACHE
+> Task :feature:stats:generateReleaseRFile FROM-CACHE
+> Task :ui-tv:generateReleaseResources FROM-CACHE
+> Task :ui-tv:processReleaseNavigationResources FROM-CACHE
+> Task :feature:player:generateReleaseRFile FROM-CACHE
+> Task :core:update:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :core:designsystem:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :core:designsystem:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :core:update:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :core:ffmpeg:generateReleaseRFile FROM-CACHE
+> Task :ui-tv:javaPreCompileRelease FROM-CACHE
+> Task :feature:games:processReleaseNavigationResources FROM-CACHE
+> Task :feature:games:javaPreCompileRelease FROM-CACHE
+> Task :feature:setup:generateReleaseRFile FROM-CACHE
+> Task :feature:games:generateReleaseResources FROM-CACHE
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :ui-common:writeReleaseAarMetadata
+> Task :feature:system:generateReleaseRFile FROM-CACHE
+> Task :core:designsystem:writeReleaseAarMetadata UP-TO-DATE
+> Task :core:ffmpeg:copyReleaseJniLibsProjectOnly
+> Task :core:ffmpeg:compileReleaseKotlin NO-SOURCE
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :core:data:writeReleaseAarMetadata
+> Task :app:processReleaseNavigationResources FROM-CACHE
+> Task :core:update:writeReleaseAarMetadata UP-TO-DATE
+> Task :ui-tv:writeReleaseAarMetadata
+> Task :core:rust:writeReleaseAarMetadata
+> Task :core:playback:writeReleaseAarMetadata
+> Task :core:ffmpeg:writeReleaseAarMetadata
+> Task :feature:games:packageReleaseResources FROM-CACHE
+> Task :feature:setup:writeReleaseAarMetadata
+> Task :feature:games:parseReleaseLocalResources FROM-CACHE
+> Task :ui-mobile:writeReleaseAarMetadata
+> Task :app:packageReleaseResources FROM-CACHE
+> Task :app:mapReleaseSourceSetPaths
+> Task :feature:player:writeReleaseAarMetadata
+> Task :feature:stats:writeReleaseAarMetadata
+> Task :feature:system:writeReleaseAarMetadata
+> Task :feature:games:writeReleaseAarMetadata
+> Task :feature:catalog:writeReleaseAarMetadata
+> Task :app:compileReleaseNavigationResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :feature:games:generateReleaseRFile FROM-CACHE
+> Task :ui-tv:packageReleaseResources FROM-CACHE
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :ui-tv:parseReleaseLocalResources FROM-CACHE
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :ui-mobile:extractDeepLinksRelease FROM-CACHE
+> Task :ui-tv:extractDeepLinksRelease FROM-CACHE
+> Task :ui-common:extractDeepLinksRelease FROM-CACHE
+> Task :core:designsystem:processReleaseManifest UP-TO-DATE
+> Task :core:designsystem:extractDeepLinksRelease UP-TO-DATE
+> Task :core:data:extractDeepLinksRelease FROM-CACHE
+> Task :core:ffmpeg:extractDeepLinksRelease FROM-CACHE
+> Task :ui-tv:generateReleaseRFile FROM-CACHE
+> Task :app:generateReleaseRFile FROM-CACHE
+> Task :ui-mobile:processReleaseManifest FROM-CACHE
+> Task :core:update:extractDeepLinksRelease UP-TO-DATE
+> Task :core:playback:extractDeepLinksRelease FROM-CACHE
+> Task :core:update:processReleaseManifest UP-TO-DATE
+> Task :core:ffmpeg:processReleaseManifest FROM-CACHE
+> Task :ui-tv:processReleaseManifest FROM-CACHE
+> Task :core:rust:extractDeepLinksRelease FROM-CACHE
+> Task :feature:catalog:extractDeepLinksRelease FROM-CACHE
+> Task :feature:games:extractDeepLinksRelease FROM-CACHE
+> Task :feature:player:extractDeepLinksRelease FROM-CACHE
+> Task :core:data:processReleaseManifest FROM-CACHE
+> Task :core:rust:processReleaseManifest FROM-CACHE
+> Task :core:playback:processReleaseManifest FROM-CACHE
+> Task :feature:setup:extractDeepLinksRelease FROM-CACHE
+> Task :feature:games:processReleaseManifest FROM-CACHE
+> Task :feature:catalog:processReleaseManifest FROM-CACHE
+> Task :feature:player:processReleaseManifest FROM-CACHE
+> Task :app:mergeReleaseArtProfile
+> Task :feature:system:extractDeepLinksRelease FROM-CACHE
+> Task :feature:stats:extractDeepLinksRelease FROM-CACHE
+> Task :core:designsystem:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :core:designsystem:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:setup:processReleaseManifest FROM-CACHE
+> Task :feature:system:processReleaseManifest FROM-CACHE
+> Task :ui-tv:mapReleaseSourceSetPaths
+> Task :ui-common:mapReleaseSourceSetPaths
+> Task :ui-mobile:mapReleaseSourceSetPaths
+> Task :core:data:mapReleaseSourceSetPaths
+> Task :core:update:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :core:update:compileReleaseLibraryResources UP-TO-DATE
+> Task :core:playback:mapReleaseSourceSetPaths
+> Task :core:ffmpeg:mapReleaseSourceSetPaths
+> Task :core:data:compileReleaseLibraryResources FROM-CACHE
+> Task :ui-common:compileReleaseLibraryResources FROM-CACHE
+> Task :core:playback:compileReleaseLibraryResources FROM-CACHE
+> Task :core:ffmpeg:compileReleaseLibraryResources FROM-CACHE
+> Task :core:rust:mapReleaseSourceSetPaths
+> Task :feature:catalog:mapReleaseSourceSetPaths
+> Task :feature:games:mapReleaseSourceSetPaths
+> Task :feature:player:mapReleaseSourceSetPaths
+> Task :feature:setup:mapReleaseSourceSetPaths
+> Task :app:checkReleaseAarMetadata
+> Task :feature:catalog:compileReleaseLibraryResources FROM-CACHE
+> Task :feature:games:compileReleaseLibraryResources FROM-CACHE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :core:designsystem:processReleaseJavaRes UP-TO-DATE
+> Task :core:rust:compileReleaseLibraryResources FROM-CACHE
+> Task :feature:stats:mapReleaseSourceSetPaths
+> Task :feature:setup:compileReleaseLibraryResources FROM-CACHE
+> Task :feature:player:compileReleaseLibraryResources FROM-CACHE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :ui-common:generateReleaseAssets UP-TO-DATE
+> Task :ui-mobile:generateReleaseAssets UP-TO-DATE
+> Task :feature:system:mapReleaseSourceSetPaths
+> Task :core:update:processReleaseJavaRes UP-TO-DATE
+> Task :ui-tv:generateReleaseAssets UP-TO-DATE
+> Task :app:checkReleaseDuplicateClasses
+> Task :core:data:generateReleaseAssets UP-TO-DATE
+> Task :ui-tv:compileReleaseLibraryResources FROM-CACHE
+> Task :core:designsystem:generateReleaseAssets UP-TO-DATE
+> Task :feature:stats:compileReleaseLibraryResources FROM-CACHE
+> Task :core:ffmpeg:generateReleaseAssets UP-TO-DATE
+> Task :core:designsystem:mergeReleaseAssets UP-TO-DATE
+> Task :core:playback:generateReleaseAssets UP-TO-DATE
+> Task :feature:system:compileReleaseLibraryResources FROM-CACHE
+> Task :core:rust:generateReleaseAssets UP-TO-DATE
+> Task :ui-mobile:mergeReleaseAssets
+> Task :core:update:generateReleaseAssets UP-TO-DATE
+> Task :ui-common:mergeReleaseAssets
+> Task :feature:catalog:generateReleaseAssets UP-TO-DATE
+> Task :core:update:mergeReleaseAssets UP-TO-DATE
+> Task :feature:games:generateReleaseAssets UP-TO-DATE
+> Task :ui-tv:mergeReleaseAssets
+> Task :feature:player:generateReleaseAssets UP-TO-DATE
+> Task :core:data:mergeReleaseAssets
+> Task :feature:setup:generateReleaseAssets UP-TO-DATE
+> Task :core:ffmpeg:mergeReleaseAssets
+> Task :feature:stats:generateReleaseAssets UP-TO-DATE
+> Task :core:playback:mergeReleaseAssets
+> Task :feature:system:generateReleaseAssets UP-TO-DATE
+> Task :core:rust:mergeReleaseAssets
+> Task :feature:player:mergeReleaseAssets
+> Task :ui-common:extractProguardFiles UP-TO-DATE
+> Task :core:data:extractProguardFiles UP-TO-DATE
+> Task :feature:catalog:mergeReleaseAssets
+> Task :core:rust:extractProguardFiles UP-TO-DATE
+> Task :core:model:generateJvmMainLintModel UP-TO-DATE
+> Task :core:data:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:setup:mergeReleaseAssets
+> Task :feature:games:mergeReleaseAssets
+> Task :core:designsystem:extractProguardFiles UP-TO-DATE
+> Task :core:designsystem:prepareLintJarForPublish UP-TO-DATE
+> Task :core:ffmpeg:extractProguardFiles UP-TO-DATE
+> Task :core:ffmpeg:prepareLintJarForPublish UP-TO-DATE
+> Task :core:playback:extractProguardFiles UP-TO-DATE
+> Task :core:playback:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:catalog:extractProguardFiles UP-TO-DATE
+> Task :core:designsystem:createFullJarRelease UP-TO-DATE
+> Task :feature:catalog:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:player:extractProguardFiles UP-TO-DATE
+> Task :feature:setup:extractProguardFiles UP-TO-DATE
+> Task :feature:player:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:setup:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:stats:extractProguardFiles UP-TO-DATE
+> Task :feature:stats:prepareLintJarForPublish UP-TO-DATE
+> Task :ui-common:prepareLintJarForPublish UP-TO-DATE
+> Task :ui-mobile:extractProguardFiles UP-TO-DATE
+> Task :core:rust:prepareLintJarForPublish UP-TO-DATE
+> Task :core:update:prepareLintJarForPublish UP-TO-DATE
+> Task :core:update:extractProguardFiles UP-TO-DATE
+> Task :feature:system:extractProguardFiles UP-TO-DATE
+> Task :feature:system:prepareLintJarForPublish UP-TO-DATE
+> Task :ui-mobile:prepareLintJarForPublish UP-TO-DATE
+> Task :ui-tv:extractProguardFiles UP-TO-DATE
+> Task :feature:games:extractProguardFiles UP-TO-DATE
+> Task :feature:games:prepareLintJarForPublish UP-TO-DATE
+> Task :ui-tv:prepareLintJarForPublish UP-TO-DATE
+> Task :core:update:createFullJarRelease UP-TO-DATE
+> Task :core:update:generateReleaseLintModel UP-TO-DATE
+> Task :feature:stats:mergeReleaseAssets
+> Task :ui-mobile:extractDeepLinksForAarRelease FROM-CACHE
+> Task :ui-tv:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:system:mergeReleaseAssets
+> Task :ui-common:extractDeepLinksForAarRelease FROM-CACHE
+> Task :core:designsystem:generateReleaseLintModel UP-TO-DATE
+> Task :ui-tv:checkReleaseAarMetadata
+> Task :app:mergeReleaseStartupProfile
+> Task :feature:games:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:player:extractDeepLinksForAarRelease FROM-CACHE
+> Task :ui-common:checkReleaseAarMetadata
+> Task :feature:catalog:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:system:extractDeepLinksForAarRelease FROM-CACHE
+> Task :ui-mobile:checkReleaseAarMetadata
+> Task :core:playback:extractDeepLinksForAarRelease FROM-CACHE
+> Task :app:mergeReleaseAssets
+> Task :feature:games:checkReleaseAarMetadata
+> Task :feature:setup:extractDeepLinksForAarRelease FROM-CACHE
+> Task :app:compressReleaseAssets
+> Task :feature:stats:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:stats:checkReleaseAarMetadata
+> Task :core:data:extractDeepLinksForAarRelease FROM-CACHE
+> Task :core:update:checkReleaseAarMetadata UP-TO-DATE
+> Task :core:update:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :feature:system:checkReleaseAarMetadata
+> Task :feature:player:checkReleaseAarMetadata
+> Task :core:playback:checkReleaseAarMetadata
+> Task :core:update:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :core:designsystem:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :feature:catalog:checkReleaseAarMetadata
+> Task :core:update:mergeReleaseJavaResource UP-TO-DATE
+> Task :core:designsystem:mergeReleaseJavaResource UP-TO-DATE
+> Task :core:update:extractReleaseAnnotations UP-TO-DATE
+> Task :feature:setup:checkReleaseAarMetadata
+> Task :core:designsystem:checkReleaseAarMetadata UP-TO-DATE
+> Task :core:designsystem:extractReleaseAnnotations UP-TO-DATE
+> Task :core:designsystem:syncReleaseLibJars UP-TO-DATE
+> Task :core:update:syncReleaseLibJars UP-TO-DATE
+> Task :core:designsystem:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :core:data:checkReleaseAarMetadata
+> Task :core:rust:extractDeepLinksForAarRelease FROM-CACHE
+> Task :core:designsystem:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :core:update:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :core:rust:checkReleaseAarMetadata
+> Task :core:designsystem:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :core:model:writeJvmLintModelMetadata UP-TO-DATE
+> Task :core:ffmpeg:extractDeepLinksForAarRelease FROM-CACHE
+> Task :core:data:writeReleaseLintModelMetadata
+> Task :core:playback:writeReleaseLintModelMetadata
+> Task :core:ffmpeg:writeReleaseLintModelMetadata
+> Task :core:ffmpeg:checkReleaseAarMetadata
+> Task :core:ffmpeg:extractReleaseAnnotations FROM-CACHE
+> Task :core:rust:writeReleaseLintModelMetadata
+> Task :core:update:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :feature:catalog:writeReleaseLintModelMetadata
+> Task :core:rust:extractReleaseAnnotations FROM-CACHE
+> Task :feature:stats:writeReleaseLintModelMetadata
+> Task :feature:player:writeReleaseLintModelMetadata
+> Task :feature:setup:writeReleaseLintModelMetadata
+> Task :ui-common:writeReleaseLintModelMetadata
+> Task :feature:system:writeReleaseLintModelMetadata
+> Task :ui-mobile:writeReleaseLintModelMetadata
+> Task :ui-tv:writeReleaseLintModelMetadata
+> Task :core:update:generateReleaseLintVitalModel UP-TO-DATE
+> Task :core:designsystem:generateReleaseLintVitalModel UP-TO-DATE
+> Task :core:ffmpeg:processReleaseJavaRes NO-SOURCE
+> Task :ui-mobile:packageReleaseResources FROM-CACHE
+> Task :core:ffmpeg:compileReleaseJavaWithJavac FROM-CACHE
+> Task :feature:stats:processReleaseManifest FROM-CACHE
+> Task :app:validateSigningRelease
+> Task :ui-common:processReleaseManifest FROM-CACHE
+> Task :feature:games:writeReleaseLintModelMetadata
+> Task :core:ffmpeg:mergeReleaseGeneratedProguardFiles
+> Task :core:ffmpeg:mergeReleaseJavaResource
+> Task :core:model:generateLintVitalJvmMainLintModel
+> Task :ui-mobile:parseReleaseLocalResources FROM-CACHE
+> Task :ui-mobile:compileReleaseLibraryResources FROM-CACHE
+> Task :core:ffmpeg:bundleLibCompileToJarRelease
+> Task :core:ffmpeg:bundleLibRuntimeToJarRelease
+> Task :app:expandReleaseL8ArtProfileWildcards FROM-CACHE
+> Task :ui-mobile:generateReleaseRFile FROM-CACHE
+> Task :core:ffmpeg:mergeReleaseConsumerProguardFiles
+> Task :core:ffmpeg:exportReleaseConsumerProguardFiles
+> Task :core:ffmpeg:syncReleaseLibJars FROM-CACHE
+> Task :core:ffmpeg:generateReleaseLintModel
+> Task :core:ffmpeg:createFullJarRelease
+> Task :core:ffmpeg:generateReleaseLintVitalModel
+> Task :app:writeReleaseAppMetadata
+> Task :core:ffmpeg:bundleReleaseLocalLintAar
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeReleaseResources FROM-CACHE
+> Task :app:processReleaseMainManifest
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :core:rust:mergeReleaseJniLibFolders
+> Task :app:collectReleaseDependencies
+> Task :core:rust:mergeReleaseNativeLibs
+> Task :core:rust:copyReleaseJniLibsProjectOnly
+> Task :app:sdkReleaseDependencyData
+> Task :app:processReleaseResources
+> Task :app:mergeReleaseNativeLibs
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libjnidispatch.so. Run with --info option to learn more.
+
+> Task :core:ffmpeg:lintVitalAnalyzeRelease
+> Task :core:update:lintVitalAnalyzeRelease
+
+> Task :core:rust:compileReleaseKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.foundation.ExperimentalFoundationApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :core:rust:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:rust:mergeReleaseGeneratedProguardFiles
+> Task :core:rust:processReleaseJavaRes
+> Task :core:rust:mergeReleaseConsumerProguardFiles
+> Task :core:rust:exportReleaseConsumerProguardFiles
+> Task :core:rust:generateReleaseLintModel
+> Task :core:rust:generateReleaseLintVitalModel
+> Task :core:rust:mergeReleaseJavaResource
+> Task :core:rust:bundleLibCompileToJarRelease
+> Task :core:rust:bundleLibRuntimeToJarRelease
+> Task :core:data:kspReleaseKotlin FROM-CACHE
+> Task :core:data:extractReleaseAnnotations FROM-CACHE
+> Task :core:rust:createFullJarRelease
+> Task :core:rust:syncReleaseLibJars
+> Task :core:rust:bundleReleaseLocalLintAar
+> Task :core:designsystem:lintVitalAnalyzeRelease
+> Task :core:model:lintVitalAnalyzeJvmMain
+> Task :app:extractReleaseNativeSymbolTables
+
+> Task :core:data:compileReleaseKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.foundation.ExperimentalFoundationApi' is unresolved. Make sure it's present in the module dependencies.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/data/src/main/kotlin/settings/EncryptedPreferences.kt:5:8 'class EncryptedSharedPreferences : Any, SharedPreferences' is deprecated. Deprecated in Java.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/data/src/main/kotlin/settings/EncryptedPreferences.kt:6:8 'class MasterKey : Any' is deprecated. Deprecated in Java.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/data/src/main/kotlin/settings/EncryptedPreferences.kt:26:5 'class EncryptedSharedPreferences : Any, SharedPreferences' is deprecated. Deprecated in Java.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/data/src/main/kotlin/settings/EncryptedPreferences.kt:29:9 'class MasterKey : Any' is deprecated. Deprecated in Java.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/data/src/main/kotlin/settings/EncryptedPreferences.kt:29:19 'constructor(p0: Context): MasterKey.Builder' is deprecated. Deprecated in Java.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/data/src/main/kotlin/settings/EncryptedPreferences.kt:29:49 'class MasterKey : Any' is deprecated. Deprecated in Java.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/data/src/main/kotlin/settings/EncryptedPreferences.kt:29:59 'enum class KeyScheme : Enum<MasterKey.KeyScheme!>' is deprecated. Deprecated in Java.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/data/src/main/kotlin/settings/EncryptedPreferences.kt:30:9 'class EncryptedSharedPreferences : Any, SharedPreferences' is deprecated. Deprecated in Java.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/data/src/main/kotlin/settings/EncryptedPreferences.kt:30:36 'enum class PrefKeyEncryptionScheme : Enum<EncryptedSharedPreferences.PrefKeyEncryptionScheme!>' is deprecated. Deprecated in Java.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/data/src/main/kotlin/settings/EncryptedPreferences.kt:31:9 'class EncryptedSharedPreferences : Any, SharedPreferences' is deprecated. Deprecated in Java.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/data/src/main/kotlin/settings/EncryptedPreferences.kt:31:36 'enum class PrefValueEncryptionScheme : Enum<EncryptedSharedPreferences.PrefValueEncryptionScheme!>' is deprecated. Deprecated in Java.
+
+> Task :core:data:processReleaseJavaRes
+> Task :core:data:compileReleaseJavaWithJavac FROM-CACHE
+> Task :core:data:mergeReleaseJavaResource
+> Task :core:data:generateReleaseLintModel
+> Task :core:data:generateReleaseLintVitalModel
+> Task :core:data:transformReleaseClassesWithAsm FROM-CACHE
+> Task :core:data:mergeReleaseGeneratedProguardFiles
+> Task :core:data:mergeReleaseConsumerProguardFiles
+> Task :core:data:exportReleaseConsumerProguardFiles
+> Task :core:data:bundleLibRuntimeToJarRelease
+> Task :core:data:bundleLibCompileToJarRelease
+> Task :feature:games:kspReleaseKotlin FROM-CACHE
+> Task :core:playback:extractReleaseAnnotations FROM-CACHE
+> Task :feature:stats:kspReleaseKotlin FROM-CACHE
+> Task :feature:setup:kspReleaseKotlin FROM-CACHE
+> Task :feature:games:extractReleaseAnnotations FROM-CACHE
+> Task :feature:stats:extractReleaseAnnotations FROM-CACHE
+> Task :feature:setup:extractReleaseAnnotations FROM-CACHE
+> Task :core:data:createFullJarRelease
+> Task :core:data:syncReleaseLibJars
+> Task :core:data:bundleReleaseLocalLintAar
+
+> Task :feature:stats:compileReleaseKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.foundation.ExperimentalFoundationApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :feature:stats:compileReleaseJavaWithJavac FROM-CACHE
+> Task :feature:stats:processReleaseJavaRes
+> Task :feature:stats:transformReleaseClassesWithAsm FROM-CACHE
+> Task :feature:stats:mergeReleaseJavaResource
+> Task :feature:stats:mergeReleaseGeneratedProguardFiles
+> Task :feature:stats:generateReleaseLintModel
+> Task :feature:stats:bundleLibRuntimeToJarRelease
+> Task :feature:stats:generateReleaseLintVitalModel
+> Task :feature:stats:syncReleaseLibJars FROM-CACHE
+> Task :feature:stats:bundleLibCompileToJarRelease
+> Task :feature:stats:exportReleaseConsumerProguardFiles
+> Task :feature:stats:mergeReleaseConsumerProguardFiles
+> Task :feature:stats:bundleReleaseLocalLintAar
+> Task :feature:stats:createFullJarRelease
+
+> Task :feature:games:compileReleaseKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.foundation.ExperimentalFoundationApi' is unresolved. Make sure it's present in the module dependencies.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/feature/games/src/main/kotlin/GameNightViewModel.kt:47:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+
+> Task :feature:setup:compileReleaseKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.foundation.ExperimentalFoundationApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :feature:games:processReleaseJavaRes
+> Task :feature:games:compileReleaseJavaWithJavac FROM-CACHE
+> Task :feature:setup:processReleaseJavaRes
+> Task :feature:setup:compileReleaseJavaWithJavac FROM-CACHE
+> Task :feature:games:mergeReleaseJavaResource
+> Task :feature:games:generateReleaseLintModel
+> Task :feature:setup:mergeReleaseJavaResource
+> Task :feature:games:generateReleaseLintVitalModel
+> Task :feature:games:transformReleaseClassesWithAsm FROM-CACHE
+> Task :feature:setup:generateReleaseLintVitalModel
+> Task :feature:setup:generateReleaseLintModel
+> Task :feature:games:mergeReleaseGeneratedProguardFiles
+> Task :feature:games:bundleLibRuntimeToJarRelease
+> Task :feature:games:mergeReleaseConsumerProguardFiles
+> Task :feature:games:exportReleaseConsumerProguardFiles
+> Task :feature:games:bundleLibCompileToJarRelease
+> Task :feature:games:createFullJarRelease
+> Task :feature:games:syncReleaseLibJars
+> Task :feature:games:bundleReleaseLocalLintAar
+> Task :feature:setup:transformReleaseClassesWithAsm
+> Task :feature:setup:mergeReleaseGeneratedProguardFiles
+> Task :feature:setup:mergeReleaseConsumerProguardFiles
+> Task :feature:setup:bundleLibCompileToJarRelease
+> Task :feature:setup:exportReleaseConsumerProguardFiles
+> Task :feature:setup:syncReleaseLibJars FROM-CACHE
+> Task :feature:setup:bundleLibRuntimeToJarRelease
+> Task :feature:setup:bundleReleaseLocalLintAar
+> Task :feature:setup:createFullJarRelease
+> Task :feature:stats:lintVitalAnalyzeRelease
+> Task :feature:setup:lintVitalAnalyzeRelease
+
+> Task :core:playback:compileReleaseKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/playback/src/main/kotlin/LanServerLocator.kt:142:20 'fun resolveService(p0: NsdServiceInfo!, p1: NsdManager.ResolveListener!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/playback/src/main/kotlin/LanServerLocator.kt:162:42 'var host: InetAddress!' is deprecated. Deprecated in Java.
+
+> Task :core:playback:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:playback:processReleaseJavaRes
+> Task :core:playback:mergeReleaseGeneratedProguardFiles
+> Task :core:playback:mergeReleaseConsumerProguardFiles
+> Task :core:playback:exportReleaseConsumerProguardFiles
+> Task :core:playback:mergeReleaseJavaResource
+> Task :core:playback:bundleLibCompileToJarRelease
+> Task :core:playback:bundleLibRuntimeToJarRelease
+> Task :core:playback:generateReleaseLintModel
+> Task :core:playback:generateReleaseLintVitalModel
+> Task :core:playback:syncReleaseLibJars FROM-CACHE
+> Task :core:playback:bundleReleaseLocalLintAar
+> Task :feature:catalog:kspReleaseKotlin FROM-CACHE
+> Task :feature:system:kspReleaseKotlin FROM-CACHE
+> Task :feature:games:lintVitalAnalyzeRelease
+> Task :feature:player:kspReleaseKotlin FROM-CACHE
+> Task :feature:catalog:extractReleaseAnnotations FROM-CACHE
+> Task :feature:player:extractReleaseAnnotations FROM-CACHE
+> Task :feature:system:extractReleaseAnnotations FROM-CACHE
+> Task :core:playback:createFullJarRelease
+> Task :core:rust:lintVitalAnalyzeRelease
+
+> Task :feature:system:compileReleaseKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/feature/system/src/main/kotlin/CacheBudgetViewModel.kt:44:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/feature/system/src/main/kotlin/LanCacheViewModel.kt:45:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/feature/system/src/main/kotlin/SystemViewModel.kt:56:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+
+> Task :feature:system:compileReleaseJavaWithJavac FROM-CACHE
+> Task :feature:system:processReleaseJavaRes
+> Task :feature:system:mergeReleaseJavaResource
+> Task :feature:system:transformReleaseClassesWithAsm FROM-CACHE
+> Task :feature:system:generateReleaseLintModel
+> Task :feature:system:mergeReleaseGeneratedProguardFiles
+> Task :feature:system:syncReleaseLibJars FROM-CACHE
+> Task :feature:system:mergeReleaseConsumerProguardFiles
+> Task :feature:system:bundleLibRuntimeToJarRelease
+> Task :feature:system:bundleLibCompileToJarRelease
+> Task :feature:system:exportReleaseConsumerProguardFiles
+> Task :feature:system:bundleReleaseLocalLintAar
+> Task :feature:system:generateReleaseLintVitalModel
+> Task :feature:system:createFullJarRelease
+> Task :app:mergeReleaseNativeDebugMetadata
+> Task :core:data:lintVitalAnalyzeRelease
+> Task :feature:system:lintVitalAnalyzeRelease
+
+> Task :feature:catalog:compileReleaseKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :feature:catalog:processReleaseJavaRes
+> Task :feature:catalog:compileReleaseJavaWithJavac FROM-CACHE
+> Task :feature:catalog:mergeReleaseJavaResource
+> Task :feature:catalog:generateReleaseLintVitalModel
+> Task :feature:catalog:generateReleaseLintModel
+> Task :feature:catalog:transformReleaseClassesWithAsm FROM-CACHE
+> Task :feature:catalog:mergeReleaseGeneratedProguardFiles
+> Task :feature:catalog:mergeReleaseConsumerProguardFiles
+> Task :feature:catalog:exportReleaseConsumerProguardFiles
+> Task :feature:catalog:syncReleaseLibJars FROM-CACHE
+> Task :feature:catalog:bundleLibCompileToJarRelease
+> Task :feature:catalog:bundleLibRuntimeToJarRelease
+> Task :feature:catalog:bundleReleaseLocalLintAar
+
+> Task :feature:player:compileReleaseKotlin
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/feature/player/src/main/kotlin/AndroidPlaybackServiceController.kt:20:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/feature/player/src/main/kotlin/CastSenderViewModel.kt:135:36 'fun <T> CoroutineScope.async(context: NonCancellable, start: CoroutineStart = ..., block: suspend CoroutineScope.() -> T): Deferred<T>' is deprecated. Passing a NonCancellable to `async` breaks structured concurrency, leading to hard-to-diagnose errors. This pattern should be avoided. This overload will be deprecated with an error in the future.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/feature/player/src/main/kotlin/PlayerViewModel.kt:56:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/feature/player/src/main/kotlin/together/TogetherJoining.kt:56:23 'fun <T> CoroutineScope.async(context: NonCancellable, start: CoroutineStart = ..., block: suspend CoroutineScope.() -> T): Deferred<T>' is deprecated. Passing a NonCancellable to `async` breaks structured concurrency, leading to hard-to-diagnose errors. This pattern should be avoided. This overload will be deprecated with an error in the future.
+
+> Task :feature:player:processReleaseJavaRes
+> Task :feature:player:compileReleaseJavaWithJavac FROM-CACHE
+> Task :feature:player:mergeReleaseJavaResource
+> Task :feature:player:generateReleaseLintModel
+> Task :feature:player:generateReleaseLintVitalModel
+> Task :feature:player:transformReleaseClassesWithAsm FROM-CACHE
+> Task :feature:player:mergeReleaseGeneratedProguardFiles
+> Task :feature:player:mergeReleaseConsumerProguardFiles
+> Task :feature:player:exportReleaseConsumerProguardFiles
+> Task :feature:player:syncReleaseLibJars FROM-CACHE
+> Task :feature:player:bundleLibRuntimeToJarRelease
+> Task :feature:player:bundleReleaseLocalLintAar
+> Task :feature:player:bundleLibCompileToJarRelease
+> Task :feature:catalog:createFullJarRelease
+> Task :ui-common:extractReleaseAnnotations
+> Task :feature:player:createFullJarRelease
+> Task :core:playback:lintVitalAnalyzeRelease
+
+> Task :ui-common:compileReleaseKotlin
+w: Stability configuration file not found at /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/compose_compiler_config.conf
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :ui-common:compileReleaseJavaWithJavac NO-SOURCE
+> Task :ui-common:mergeReleaseGeneratedProguardFiles
+> Task :ui-common:processReleaseJavaRes
+> Task :ui-common:mergeReleaseConsumerProguardFiles
+> Task :ui-common:exportReleaseConsumerProguardFiles
+> Task :ui-common:bundleLibCompileToJarRelease
+> Task :ui-common:bundleLibRuntimeToJarRelease
+> Task :ui-common:generateReleaseLintVitalModel
+> Task :ui-common:generateReleaseLintModel
+> Task :ui-common:mergeReleaseJavaResource
+> Task :ui-common:syncReleaseLibJars FROM-CACHE
+> Task :ui-mobile:extractReleaseAnnotations
+> Task :ui-tv:extractReleaseAnnotations
+> Task :ui-common:bundleReleaseLocalLintAar
+> Task :ui-common:createFullJarRelease
+> Task :feature:catalog:lintVitalAnalyzeRelease
+> Task :feature:player:lintVitalAnalyzeRelease
+> Task :ui-common:lintVitalAnalyzeRelease
+
+> Task :ui-mobile:compileReleaseKotlin
+w: Stability configuration file not found at /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/compose_compiler_config.conf
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/LibraryBrowseBranches.kt:212:68 Condition is always 'false'.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/LibraryBrowseBranches.kt:233:33 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/LibraryBrowseBranches.kt:233:77 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/LibraryFlowBranches.kt:77:36 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/LibraryFlowBranches.kt:77:80 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/CatalogShelves.kt:70:36 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/CatalogShelves.kt:70:80 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/DepartmentHero.kt:12:8 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/DepartmentHero.kt:91:22 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/DepartmentHero.kt:91:66 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/DepartmentHero.kt:92:33 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/DepartmentHero.kt:92:54 'val EXPANDED: WindowWidthSizeClass' is deprecated. WindowWidthSizeClass not be developed further.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/GenreScreen.kt:94:36 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/GenreScreen.kt:94:80 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/SearchScreen.kt:151:64 No cast needed.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/ShelfWall.kt:19:8 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/ShelfWall.kt:171:47 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/ShelfWall.kt:172:5 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/ShelfWall.kt:172:26 'val EXPANDED: WindowWidthSizeClass' is deprecated. WindowWidthSizeClass not be developed further.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/ShelfWall.kt:173:5 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/ShelfWall.kt:173:26 'val MEDIUM: WindowWidthSizeClass' is deprecated. WindowWidthSizeClass not be developed further.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/StatsScreen.kt:15:8 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/StatsScreen.kt:32:16 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/StatsScreen.kt:32:60 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/StatsScreen.kt:32:84 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/StatsScreen.kt:32:105 'val EXPANDED: WindowWidthSizeClass' is deprecated. WindowWidthSizeClass not be developed further.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/TitleSpread.kt:27:8 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/TitleSpread.kt:93:9 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/TitleSpread.kt:93:53 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/TitleSpread.kt:93:77 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/TitleSpread.kt:93:98 'val EXPANDED: WindowWidthSizeClass' is deprecated. WindowWidthSizeClass not be developed further.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/catalog/TitleTabs.kt:64:5 'fun ScrollableTabRow(selectedTabIndex: Int, modifier: Modifier = ..., containerColor: Color = ..., contentColor: Color = ..., edgePadding: Dp = ..., indicator: ComposableFunction1<List<TabPosition>, Unit> = ..., divider: ComposableFunction0<Unit> = ..., tabs: ComposableFunction0<Unit>): Unit' is deprecated. Replaced with PrimaryScrollableTabRow and SecondaryScrollableTabRow tab variants.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/AppChrome.kt:32:8 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/AppChrome.kt:97:20 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/AppChrome.kt:97:64 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/AppChrome.kt:97:88 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/AppChrome.kt:97:109 'val EXPANDED: WindowWidthSizeClass' is deprecated. WindowWidthSizeClass not be developed further.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/LibraryHome.kt:37:8 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/LibraryHome.kt:89:20 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/LibraryHome.kt:89:64 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/LibraryHome.kt:89:88 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/LibraryHome.kt:89:109 'val EXPANDED: WindowWidthSizeClass' is deprecated. WindowWidthSizeClass not be developed further.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/RailWidth.kt:8:8 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/RailWidth.kt:22:20 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/RailWidth.kt:22:64 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/RailWidth.kt:22:88 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/chrome/RailWidth.kt:22:109 'val EXPANDED: WindowWidthSizeClass' is deprecated. WindowWidthSizeClass not be developed further.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/player/SeekRipple.kt:39:48 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SeekFlash'.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/settings/SettingsPage.kt:18:8 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/settings/SettingsPage.kt:57:20 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/settings/SettingsPage.kt:57:64 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/settings/SettingsPage.kt:57:88 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/settings/SettingsPage.kt:57:109 'val EXPANDED: WindowWidthSizeClass' is deprecated. WindowWidthSizeClass not be developed further.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/settings/SettingsPanes.kt:18:8 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/settings/SettingsPanes.kt:50:20 'fun currentWindowAdaptiveInfo(supportLargeAndXLargeWidth: Boolean = ...): WindowAdaptiveInfo' is deprecated. Please use V2 version of this function to support L and XL width size classes.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/settings/SettingsPanes.kt:50:64 'val windowWidthSizeClass: WindowWidthSizeClass' is deprecated. Use either isWidthAtLeastBreakpoint or isAtLeastBreakpoint to check matching bounds.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/settings/SettingsPanes.kt:50:88 'class WindowWidthSizeClass : Any' is deprecated. WindowWidthSizeClass will not be developed further, use WindowSizeClass instead.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-mobile/src/main/kotlin/ui/settings/SettingsPanes.kt:50:109 'val EXPANDED: WindowWidthSizeClass' is deprecated. WindowWidthSizeClass not be developed further.
+
+> Task :ui-mobile:compileReleaseJavaWithJavac NO-SOURCE
+> Task :ui-mobile:mergeReleaseGeneratedProguardFiles
+> Task :ui-mobile:mergeReleaseConsumerProguardFiles
+> Task :ui-mobile:exportReleaseConsumerProguardFiles
+> Task :ui-mobile:processReleaseJavaRes
+> Task :ui-mobile:mergeReleaseJavaResource
+> Task :ui-mobile:generateReleaseLintModel
+> Task :ui-mobile:generateReleaseLintVitalModel
+> Task :ui-mobile:bundleLibRuntimeToJarRelease
+> Task :ui-mobile:bundleLibCompileToJarRelease
+> Task :ui-mobile:syncReleaseLibJars FROM-CACHE
+> Task :ui-mobile:bundleReleaseLocalLintAar
+> Task :ui-mobile:createFullJarRelease
+
+> Task :ui-tv:compileReleaseKotlin
+w: Stability configuration file not found at /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/compose_compiler_config.conf
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-tv/src/main/kotlin/ui/tv/catalog/TvGlidesOnEntry.kt:62:14 'fun Modifier.onFocusedBoundsChanged(onPositioned: (LayoutCoordinates?) -> Unit): Modifier' is deprecated. onFocusedBoundsChanged doesn't reliably observe focus bounds changes through layout coordinate changes and focus changes. In a future release, the existing best-effort implementation will be removed, resulting in this becoming a no-op Modifier where onPositioned will never be called. Use FocusTargetModifierNode.getFocusedRect() instead to query this information on demand as needed.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-tv/src/main/kotlin/ui/tv/games/TvGamesShelf.kt:55:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/ui-tv/src/main/kotlin/ui/tv/games/TvGamesShelf.kt:56:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+
+> Task :ui-tv:compileReleaseJavaWithJavac NO-SOURCE
+> Task :ui-tv:mergeReleaseGeneratedProguardFiles
+> Task :ui-tv:mergeReleaseConsumerProguardFiles
+> Task :ui-tv:exportReleaseConsumerProguardFiles
+> Task :ui-tv:processReleaseJavaRes
+> Task :ui-tv:mergeReleaseJavaResource
+> Task :ui-tv:generateReleaseLintModel
+> Task :ui-tv:generateReleaseLintVitalModel
+> Task :ui-tv:bundleLibRuntimeToJarRelease
+> Task :ui-tv:bundleLibCompileToJarRelease
+> Task :ui-tv:createFullJarRelease
+> Task :ui-tv:syncReleaseLibJars
+> Task :ui-tv:bundleReleaseLocalLintAar
+> Task :app:kspReleaseKotlin
+> Task :ui-mobile:lintVitalAnalyzeRelease
+
+> Task :app:compileReleaseKotlin
+w: Stability configuration file not found at /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/compose_compiler_config.conf
+w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
+w: Opt-in requirement marker 'androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi' is unresolved. Make sure it's present in the module dependencies.
+
+> Task :app:processReleaseJavaRes
+> Task :app:mergeReleaseJavaResource
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:hiltCollectClassesRelease
+> Task :app:hiltAggregateDepsRelease FROM-CACHE
+> Task :app:generateReleaseLintVitalReportModel
+> Task :ui-tv:lintVitalAnalyzeRelease
+> Task :app:lintVitalAnalyzeRelease
+
+> Task :app:lintVitalReportRelease
+Lint found no errors or warnings
+
+38 errors/warnings were listed in the baseline file (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/app/lint-baseline.xml) but not found in the project; perhaps they have been fixed?
+
+Note: The baseline was created using a different target/variant than it was checked against.
+Creation variant: lint
+Current variant: lintVitalRelease
+
+> Task :app:lintVitalRelease
+> Task :app:hiltJavaCompileRelease
+> Task :app:transformReleaseClassesWithAsm
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:produceReleaseComposeMapping
+> Task :app:reportReleaseComposeMappingErrors
+> Task :app:minifyReleaseWithR8
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:optimizeReleaseResources
+> Task :app:mergeReleaseComposeMapping
+> Task :app:l8DexDesugarLibRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:assembleRelease
+> Task :app:createReleaseApkListingFileRedirect
+
+BUILD SUCCESSFUL in 51s
+618 actionable tasks: 333 executed, 182 from cache, 103 up-to-date
+Configuration cache entry stored.

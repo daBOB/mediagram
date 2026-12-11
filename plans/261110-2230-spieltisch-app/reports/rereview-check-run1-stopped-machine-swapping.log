@@ -1,0 +1,14 @@
+
+[1m==> clippy (warnings are errors)[0m
+   Compiling mediagram-game v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-game)
+    Checking mediagram-core v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+    Checking spieltisch-core v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/spieltisch-core)
+    Checking mediagram v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.91s
+
+[1m==> cargo test[0m
+   Compiling mediagram-game v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-game)
+   Compiling mediagram-core v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+   Compiling spieltisch-core v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/spieltisch-core)
+   Compiling mediagram v0.175.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram)
+exit 143

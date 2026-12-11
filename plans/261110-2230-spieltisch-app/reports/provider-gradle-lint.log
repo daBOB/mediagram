@@ -1,0 +1,9 @@
+Wrote HTML report to file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/feature/games/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/feature/games/build/reports/lint-results-debug.sarif
+Wrote HTML report to file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/spieltisch/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/spieltisch/build/reports/lint-results-debug.sarif
+Wrote HTML report to file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/app/build/reports/lint-results-debug.sarif
+Lint found 52 warnings, 3 hints (and 1 error, 27 warnings and 3 hints filtered by baseline lint-baseline.xml)
+
+7 errors/warnings were listed in the baseline file (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/app/lint-baseline.xml) but not found in the project; perhaps they have been fixed?

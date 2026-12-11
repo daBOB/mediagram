@@ -1,0 +1,232 @@
+=== mediagram-game, broken: the embedder is never asked
+    server::tests::a_still_is_asked_for_as_a_still
+    server::tests::an_unreadable_poster_is_served_from_the_embedders_copy
+test result: FAILED. 13 passed; 2 failed; 0 ignored; 0 measured; 406 filtered out; finished in 0.46s
+=== mediagram-game, broken: asks even when the own file reads
+    server::tests::a_readable_poster_never_asks_the_embedder
+    server::tests::a_still_is_asked_for_as_a_still
+    server::tests::an_unreadable_poster_is_served_from_the_embedders_copy
+test result: FAILED. 12 passed; 3 failed; 0 ignored; 0 measured; 406 filtered out; finished in 0.38s
+=== mediagram-game, broken: asks for a poster whatever the kind
+    server::tests::a_still_is_asked_for_as_a_still
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 406 filtered out; finished in 0.30s
+=== mediagram-game, broken: typed without looking at the bytes
+    server::tests::a_copy_that_is_no_image_is_not_served
+    server::tests::an_unreadable_poster_is_served_from_the_embedders_copy
+test result: FAILED. 13 passed; 2 failed; 0 ignored; 0 measured; 406 filtered out; finished in 0.95s
+=== mediagram-game, broken: asks for an image the title has not got
+    server::tests::a_title_without_the_image_has_nothing_to_ask_for
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 406 filtered out; finished in 0.29s
+=== mediagram-game, broken: an unreadable file with no hook is served empty
+    server::tests::no_copy_and_no_hook_are_both_not_found
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 406 filtered out; finished in 0.28s
+=== spieltisch-core, broken: a poster is fetched as a still
+    night::tests::a_locked_night_holds_only_the_kid_safe_titles
+    night::tests::images_the_box_cannot_open_are_fetched_from_the_media_app
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+=== spieltisch-core, broken: no textless lookup
+    night::tests::a_textless_poster_comes_through_the_same_fetch
+    night::tests::images_the_box_cannot_open_are_fetched_from_the_media_app
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+=== spieltisch-core, broken: the kids lock is not passed on
+    night::tests::a_locked_night_holds_only_the_kid_safe_titles
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+=== spieltisch-core, broken: the titles' JSON is ignored
+    night::tests::a_locked_night_holds_only_the_kid_safe_titles
+    night::tests::a_textless_poster_comes_through_the_same_fetch
+    night::tests::images_the_box_cannot_open_are_fetched_from_the_media_app
+    night::tests::the_media_apps_titles_are_read_in_its_shape
+test result: FAILED. 6 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+=== media app provider, broken: no permission check in code
+9 tests completed, 1 failed
+    GameNightProviderTest.aCallerWithoutThePermissionIsRefused
+=== media app provider, broken: the kids lock is not passed on
+9 tests completed, 2 failed
+    GameNightProviderTest.aTitleOutsideTheProfilesNightIsNotFoundThoughItsFileIsThere
+    GameNightProviderTest.aKidsProfilesNightIsLockedToItsKidSafeTitles
+=== media app provider, broken: no profile reads as a grown-up
+9 tests completed, 1 failed
+    GameNightProviderTest.noProfileMeansLockedAndNoTitles
+=== media app provider, broken: textless serves any key
+9 tests completed, 1 failed
+    GameNightProviderTest.aTitleOutsideTheProfilesNightIsNotFoundThoughItsFileIsThere
+=== media app provider, broken: a failure reads as unlocked
+9 tests completed, 1 failed
+    GameNightProviderTest.noCoreYetOrACoreThatFailsMeansLockedAndNoTitles
+=== media app provider, broken: write modes accepted
+9 tests completed, 1 failed
+    GameNightProviderTest.nothingIsWritable
+=== media app provider, broken: images looked up among all titles, not the profile's
+9 tests completed, 1 failed
+    GameNightProviderTest.aTitleOutsideTheProfilesNightIsNotFoundThoughItsFileIsThere
+=== Spieltisch, broken: the view model keeps its own lock
+11 tests completed, 1 failed
+    GameNightViewModelTest.theMediaAppsAnswerIsWhatTheNightStartsWith
+=== Spieltisch, broken: the view model drops the titles
+11 tests completed, 1 failed
+    GameNightViewModelTest.theMediaAppsAnswerIsWhatTheNightStartsWith
+=== Spieltisch, broken: the shelf is never told
+11 tests completed, 1 failed
+    GameNightViewModelTest.noAnswerStartsLockedWithNoFilmsAndSaysSo
+=== Spieltisch, broken: every fetch copies again
+4 tests completed, 1 failed
+    MediaImageCacheTest.eachImageIsCopiedOnceAndServedFromTheCopy
+=== Spieltisch, broken: the key is used as a file name raw
+4 tests completed, 1 failed
+    MediaImageCacheTest.aKeyWithASlashStaysInTheCache
+=== Spieltisch, broken: waits out the binder call
+6 tests completed, 1 failed
+    MediaLibraryBridgeTest.aMediaAppThatDoesNotAnswerInTimeIsLockedWithNoFilms
+=== Spieltisch, broken: any titles string is an answer
+6 tests completed, 1 failed
+    MediaLibraryBridgeTest.anAnswerThatIsNotANightIsLockedWithNoFilms
+=== Spieltisch, broken: any non-integer reads as 0, unlocked
+6 tests completed, 1 failed
+    MediaLibraryBridgeTest.onlyAnExplicitZeroUnlocks
+=== Spieltisch, broken: no answer is unlocked
+32 tests completed, 4 failed
+    MediaLibraryBridgeTest.aMediaAppThatDoesNotAnswerInTimeIsLockedWithNoFilms
+    MediaLibraryBridgeTest.noMediaAppIsLockedWithNoFilms
+    MediaLibraryBridgeTest.anAnswerThatIsNotANightIsLockedWithNoFilms
+    GameNightViewModelTest.noAnswerStartsLockedWithNoFilmsAndSaysSo
+=== media app night snapshot, broken: the profile id is not compared
+16 tests completed, 1 failed
+    GameNightSnapshotTest.aSnapshotForAnotherProfileIsRebuiltForTheActiveOne
+=== media app night snapshot, broken: the kids flag is not compared
+16 tests completed, 1 failed
+    GameNightSnapshotTest.aGrownUpsSnapshotNeverUnlocksAProfileThatBecameAKid
+=== media app night snapshot, broken: a snapshot that cannot be read is served anyway, kids_locked defaulting to unlocked
+16 tests completed, 1 failed
+    GameNightSnapshotTest.aSnapshotThatCannotBeReadIsRebuilt
+=== media app night snapshot, broken: images rebuild the night
+16 tests completed, 2 failed
+    GameNightSnapshotTest.aGrownUpsSnapshotNeverUnlocksAProfileThatBecameAKid
+    GameNightSnapshotTest.theNightAndItsImagesComeFromTheSnapshotWithoutARebuild
+=== media app night snapshot, broken: the provider never keeps what it built
+16 tests completed, 2 failed
+    GameNightSnapshotTest.aSnapshotForAnotherProfileIsRebuiltForTheActiveOne
+    GameNightSnapshotTest.theNightAndItsImagesComeFromTheSnapshotWithoutARebuild
+=== media app night snapshot, broken: what the provider built is served even when it does not fit
+16 tests completed, 1 failed
+    GameNightSnapshotTest.aGrownUpsSnapshotNeverUnlocksAProfileThatBecameAKid
+=== media app night snapshot, broken: the observer does not wait for or follow the catalog
+16 tests completed, 2 failed
+    GameNightSnapshotTest.theSnapshotIsRewrittenWhenTheCatalogChanges
+    GameNightSnapshotTest.theSnapshotIsRewrittenWhenTheProfileChanges
+=== media app night snapshot, broken: a catalog read is not counted as a change
+16 tests completed, 2 failed
+    GameNightSnapshotTest.theSnapshotIsRewrittenWhenTheCatalogChanges
+    GameNightSnapshotTest.theSnapshotIsRewrittenWhenTheProfileChanges
+=== media app night snapshot, broken: the observer follows only the profile it started with
+16 tests completed, 1 failed
+    GameNightSnapshotTest.theSnapshotIsRewrittenWhenTheProfileChanges
+=== Spieltisch warm-up, broken: the session never wakes the media app
+10 tests completed, 1 failed
+    NightSessionTest.aSessionWakesTheMediaAppOnceAndEveryNightStillAsksForItself
+=== Spieltisch warm-up, broken: the first night's answer is kept for the next
+10 tests completed, 1 failed
+    NightSessionTest.aSessionWakesTheMediaAppOnceAndEveryNightStillAsksForItself
+=== Spieltisch warm-up, broken: the warm-up asks on the caller's thread
+10 tests completed, 1 failed
+    MediaLibraryBridgeTest.aWarmUpAsksOnceOffTheCallersThreadAndKeepsNothing
+=== Spieltisch warm-up, broken: the warm-up asks nothing
+10 tests completed, 1 failed
+    MediaLibraryBridgeTest.aWarmUpAsksOnceOffTheCallersThreadAndKeepsNothing
+### the fingerprint design, which replaces the observer above
+=== media app, broken: the fingerprint leaves out the profile id
+38 tests completed, 1 failed
+    GameNightSnapshotTest.aSnapshotForAnotherProfileIsRebuiltForTheActiveOne
+=== media app, broken: the fingerprint leaves out the kids flag
+38 tests completed, 1 failed
+    GameNightSnapshotTest.aGrownUpsSnapshotNeverUnlocksAProfileThatBecameAKid
+=== media app, broken: the fingerprint leaves out the kids limit
+38 tests completed, 1 failed
+    GameNightSnapshotTest.aLowerKidsLimitIsNeverServedTheOldNight
+=== media app, broken: the fingerprint leaves out the hidden sections
+38 tests completed, 1 failed
+    GameNightSnapshotTest.aHiddenSectionIsNeverServedTheOldNight
+=== media app, broken: the fingerprint leaves out the kids marks
+38 tests completed, 1 failed
+    GameNightSnapshotTest.aRemovedKidsMarkIsNeverServedTheOldNight
+=== media app, broken: the fingerprint leaves out the catalog
+38 tests completed, 1 failed
+    GameNightSnapshotTest.aStricterRatingInANewCatalogIsNeverServedTheOldNight
+=== media app, broken: a held or stored night is served whatever it was built from
+38 tests completed, 7 failed
+    GameNightBuildTest.imagesAreCheckedAgainstTheServedNightWithoutABuild
+    GameNightSnapshotTest.aGrownUpsSnapshotNeverUnlocksAProfileThatBecameAKid
+    GameNightSnapshotTest.aSnapshotForAnotherProfileIsRebuiltForTheActiveOne
+    GameNightSnapshotTest.aHiddenSectionIsNeverServedTheOldNight
+    GameNightSnapshotTest.aLowerKidsLimitIsNeverServedTheOldNight
+    GameNightSnapshotTest.aRemovedKidsMarkIsNeverServedTheOldNight
+    GameNightSnapshotTest.aStricterRatingInANewCatalogIsNeverServedTheOldNight
+=== media app, broken: a build is kept though its inputs moved
+38 tests completed, 1 failed
+    GameNightBuildTest.aNightWhoseInputsMoveWhileItIsBuiltIsNotKept
+=== media app, broken: images check the night as it is now, not the one served
+38 tests completed, 1 failed
+    GameNightBuildTest.imagesAreCheckedAgainstTheServedNightWithoutABuild
+=== spieltisch-core, broken: a textless miss is asked about again
+    night::tests::a_title_without_a_textless_poster_is_asked_about_once_a_night
+error: test failed, to rerun pass `-p spieltisch-core --lib`
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+=== mediagram-game, broken: WEBP without its RIFF header
+    server::tests::a_copy_is_webp_only_with_its_riff_header
+error: test failed, to rerun pass `-p mediagram-game --lib`
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 406 filtered out; finished in 0.73s
+=== Spieltisch, broken: the cache names a copy by its encoded key
+36 tests completed, 1 failed
+    MediaImageCacheTest.aLongKeyStillGetsACopy
+=== Spieltisch, broken: Spieltisch renames a column on its side only
+36 tests completed, 3 failed
+    MediaAppContractTest.bothAppsNameTheSameProviderPermissionAndColumns
+    MediaLibraryBridgeTest.aKidsProfilesAnswerIsLocked
+    MediaLibraryBridgeTest.aGrownUpsAnswerIsAnUnlockedNightWithItsTitles
+=== media app, broken: progress counts as an input
+38 tests completed, 1 failed
+    GameNightBuildTest.progressAndOtherWatchStateNeverRebuild
+=== media app, broken: no single-flight
+38 tests completed, 1 failed
+    GameNightBuildTest.asksThatComeTogetherBuildOnce
+=== media app, broken: an unreadable snapshot is not caught
+38 tests completed, 16 failed
+    GameNightBuildTest.aNightWhoseInputsMoveWhileItIsBuiltIsNotKept
+    GameNightBuildTest.asksThatComeTogetherBuildOnce
+    GameNightBuildTest.imagesAreCheckedAgainstTheServedNightWithoutABuild
+    GameNightBuildTest.progressAndOtherWatchStateNeverRebuild
+    GameNightSnapshotTest.aGrownUpsSnapshotNeverUnlocksAProfileThatBecameAKid
+    GameNightSnapshotTest.aSnapshotThatCannotBeReadIsRebuilt
+    GameNightSnapshotTest.aSnapshotForAnotherProfileIsRebuiltForTheActiveOne
+    GameNightSnapshotTest.aHiddenSectionIsNeverServedTheOldNight
+    GameNightSnapshotTest.aLowerKidsLimitIsNeverServedTheOldNight
+    GameNightSnapshotTest.aRemovedKidsMarkIsNeverServedTheOldNight
+    GameNightSnapshotTest.theNightAndItsImagesComeFromTheSnapshotWithoutARebuild
+    GameNightSnapshotTest.aStricterRatingInANewCatalogIsNeverServedTheOldNight
+    GameNightProviderTest.aTitlesFilesAreServedByKey
+    GameNightProviderTest.aGrownUpsNightIsUnlockedWithEveryTitleItSees
+    GameNightProviderTest.aTitleOutsideTheProfilesNightIsNotFoundThoughItsFileIsThere
+    GameNightProviderTest.aKidsProfilesNightIsLockedToItsKidSafeTitles
+### the re-review's fixes
+=== media app, broken: the app version is neither in the header nor in the fingerprint
+43 tests completed, 1 failed
+    GameNightSnapshotTest.aSnapshotFromAnotherVersionOfThisAppIsNotServed
+=== media app, broken: the catalog marker leaves out the fetched descriptions
+43 tests completed, 1 failed
+    GameNightSnapshotTest.aFetchedDescriptionThatMovesATitleIntoAHiddenSectionIsNeverServedTheOldNight
+=== media app, broken: a catalog whose version cannot be read counts as none
+43 tests completed, 1 failed
+    GameNightBuildTest.aCatalogWhoseVersionCannotBeReadAnswersLocked
+=== media app, broken: the build looks the core up again
+43 tests completed, 1 failed
+    GameNightBuildTest.aSignOutDuringTheAskNeitherHoldsItNorWaitsForTheNextSignIn
+=== media app, broken: the locked work has no time limit
+43 tests completed, 1 failed
+    GameNightBuildTest.anAskThatNeverFinishesLetsTheNextOneInAfterTheLimit
+=== mediagram-core, broken: the digest counts rows
+    api::enrich::details::tests::every_description_written_moves_the_digest
+error: test failed, to rerun pass `-p mediagram-core --lib`
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 860 filtered out; finished in 0.00s
+=== spieltisch-core, broken: a slow textless miss is forgotten
+    night::tests::a_textless_miss_slower_than_the_wait_is_still_remembered
+error: test failed, to rerun pass `-p spieltisch-core --lib`
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 1.01s

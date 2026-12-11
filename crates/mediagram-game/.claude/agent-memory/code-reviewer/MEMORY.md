@@ -1,0 +1,1 @@
+- [Timed choice freeze hazard](project-timed-choice-freeze-hazard.md) — timed Choice + host Ignored/lost tap = phone frozen until closes_at; also double-tap onto next screen

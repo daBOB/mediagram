@@ -1,0 +1,62 @@
+--- install (debug builds, media app data kept)
+Success
+Success
+--- no snapshot yet, both cold (the warm-up and the night both find none)
+-- first ask (Spieltisch pid before: none, after: 3063; media app pid after: 3093)
+GameNightExport: night built in 3666 ms
+GameNightExport: night built in 3812 ms
+MediaLibraryBridge: warmed the media app in 4530 ms
+MediaLibraryBridge: the media app's night read in 3869 ms
+MediaLibraryBridge: night from the media app in 3870 ms: answered=true kids_locked=false titles=606095 chars
+-rw------- 1 u0_a127 u0_a127 613103 2026-11-11 01:06 night.snapshot
+--- round 1
+-- cold media app, with the warm-up (Spieltisch started too) (Spieltisch pid before: none, after: 3205; media app pid after: 3230)
+GameNightExport: night from the snapshot in 258 ms
+GameNightExport: night from the snapshot in 430 ms
+MediaLibraryBridge: warmed the media app in 773 ms
+MediaLibraryBridge: the media app's night read in 466 ms
+MediaLibraryBridge: night from the media app in 466 ms: answered=true kids_locked=false titles=606095 chars
+-- cold media app, no warm-up (Spieltisch's process kept) (Spieltisch pid before: 3205, after: 3205; media app pid after: 3313)
+GameNightExport: night from the snapshot in 344 ms
+MediaLibraryBridge: the media app's night read in 809 ms
+MediaLibraryBridge: night from the media app in 810 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app (Spieltisch pid before: 3205, after: 3205; media app pid after: 3313)
+GameNightExport: night from the snapshot in 4 ms
+MediaLibraryBridge: the media app's night read in 163 ms
+MediaLibraryBridge: night from the media app in 164 ms: answered=true kids_locked=false titles=606095 chars
+--- round 2
+-- cold media app, with the warm-up (Spieltisch started too) (Spieltisch pid before: none, after: 3409; media app pid after: 3435)
+GameNightExport: night from the snapshot in 435 ms
+MediaLibraryBridge: warmed the media app in 794 ms
+GameNightExport: night from the snapshot in 306 ms
+MediaLibraryBridge: the media app's night read in 523 ms
+MediaLibraryBridge: night from the media app in 524 ms: answered=true kids_locked=false titles=606095 chars
+-- cold media app, no warm-up (Spieltisch's process kept) (Spieltisch pid before: 3409, after: 3409; media app pid after: 3523)
+GameNightExport: night from the snapshot in 345 ms
+MediaLibraryBridge: the media app's night read in 850 ms
+MediaLibraryBridge: night from the media app in 850 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app (Spieltisch pid before: 3409, after: 3409; media app pid after: 3523)
+GameNightExport: night from the snapshot in 2 ms
+MediaLibraryBridge: the media app's night read in 137 ms
+MediaLibraryBridge: night from the media app in 153 ms: answered=true kids_locked=false titles=606095 chars
+--- round 3
+-- cold media app, with the warm-up (Spieltisch started too) (Spieltisch pid before: none, after: 3626; media app pid after: 3651)
+GameNightExport: night from the snapshot in 398 ms
+GameNightExport: night from the snapshot in 300 ms
+MediaLibraryBridge: warmed the media app in 736 ms
+MediaLibraryBridge: the media app's night read in 528 ms
+MediaLibraryBridge: night from the media app in 528 ms: answered=true kids_locked=false titles=606095 chars
+-- cold media app, no warm-up (Spieltisch's process kept) (Spieltisch pid before: 3626, after: 3626; media app pid after: 3742)
+GameNightExport: night from the snapshot in 353 ms
+MediaLibraryBridge: the media app's night read in 837 ms
+MediaLibraryBridge: night from the media app in 837 ms: answered=true kids_locked=false titles=606095 chars
+-- warm media app (Spieltisch pid before: 3626, after: 3626; media app pid after: 3742)
+GameNightExport: night from the snapshot in 2 ms
+MediaLibraryBridge: the media app's night read in 137 ms
+MediaLibraryBridge: night from the media app in 150 ms: answered=true kids_locked=false titles=606095 chars
+--- first image fetches through the provider (the host's textless lookup for pool titles 0..2, from the box itself)
+GameNightExport: night from the snapshot in 3 ms
+MediaImageCache: no TEXTLESS for 01M6DWX3TAHDA8NTCBE5A13YRN from the media app after 28 ms: java.io.FileNotFoundException: content://com.mediagram.android.games/textless/01M6DWX3TAHDA8NTCBE5A13YRN
+GameNightExport: night from the snapshot in 3 ms
+MediaImageCache: no TEXTLESS for 01M6DVKVAJD96ZQXQNEYA4HB62 from the media app after 7 ms: java.io.FileNotFoundException: content://com.mediagram.android.games/textless/01M6DVKVAJD96ZQXQNEYA4HB62
+--- done

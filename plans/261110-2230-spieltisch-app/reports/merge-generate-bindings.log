@@ -1,0 +1,29 @@
+    Building arm64-v8a (aarch64-linux-android)
+   Compiling mlib-spec v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mlib-spec)
+   Compiling mediagram-tmdb v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-tmdb)
+   Compiling mediagram-core v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+    Finished `release` profile [optimized] target(s) in 25.56s
+     Copying libraries to /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/rust/src/main/jniLibs
+    Building armeabi-v7a (armv7-linux-androideabi)
+   Compiling mlib-spec v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mlib-spec)
+   Compiling mediagram-tmdb v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-tmdb)
+   Compiling mediagram-core v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+    Finished `release` profile [optimized] target(s) in 23.92s
+     Copying libraries to /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/rust/src/main/jniLibs
+    Building x86_64 (x86_64-linux-android)
+   Compiling mlib-spec v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mlib-spec)
+   Compiling mediagram-tmdb v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-tmdb)
+   Compiling mediagram-core v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+    Finished `release` profile [optimized] target(s) in 23.63s
+     Copying libraries to /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/rust/src/main/jniLibs
+    Building x86 (i686-linux-android)
+   Compiling mlib-spec v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mlib-spec)
+   Compiling mediagram-tmdb v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-tmdb)
+   Compiling mediagram-core v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+    Finished `release` profile [optimized] target(s) in 25.15s
+     Copying libraries to /home/andre/Workspace/spieltisch/mediagram-spieltisch-app/android/core/rust/src/main/jniLibs
+   Compiling mlib-spec v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mlib-spec)
+   Compiling mediagram-tmdb v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-tmdb)
+   Compiling mediagram-core v0.176.0 (/home/andre/Workspace/spieltisch/mediagram-spieltisch-app/crates/mediagram-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.59s
+     Running `target/debug/uniffi-bindgen generate --library android/core/rust/src/main/jniLibs/arm64-v8a/libmediagram_core.so --language kotlin --no-format --out-dir android/core/rust/src/main/kotlin`
