@@ -8,14 +8,14 @@ import { CardsDesk } from "./CardsDesk";
 import { ChoiceScreen } from "./ChoiceScreen";
 import { OutcomeScreen } from "./OutcomeScreen";
 import { PhoneFluechtig } from "./PhoneFluechtig";
-import { PhoneLobby } from "./PhoneLobby";
+import { AndroidAppLink, PhoneLobby } from "./PhoneLobby";
 import { PhoneLetztesWort } from "./PhoneLetztesWort";
 import { PhoneTapSet } from "./PhoneTapSet";
 import { PhoneNachtwache } from "./PhoneNachtwache";
 import { PhonePriceKeypad } from "./PhonePriceKeypad";
 import { PhoneSheet } from "./PhoneSheet";
 import { PadScreen } from "./pad/PadScreen";
-import { buzz, memory as store, offersAndroidApp } from "./app-bridge";
+import { buzz, memory as store } from "./app-bridge";
 import { motionSupport } from "./pad/motion";
 import { rememberAvatar, rememberedAvatar } from "./avatar-memory";
 import { buzzForView } from "./buzz-moments";
@@ -151,11 +151,7 @@ function JoinScreen(props: {
       <button className="cta" type="submit" disabled={props.disabled}>
         {props.disabled ? "Suche den Fernseher …" : "Mitspielen"}
       </button>
-      {offersAndroidApp() && (
-        <a className="app-install" href="/spieltisch.apk" download="Spieltisch.apk">
-          Spieltisch-App installieren
-        </a>
-      )}
+      <AndroidAppLink />
     </form>
   );
 }
