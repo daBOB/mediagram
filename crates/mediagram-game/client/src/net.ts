@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ClientMsg } from "./protocol/ClientMsg";
 import type { ServerMsg } from "./protocol/ServerMsg";
+import { reloadIfStale } from "./stale-page";
 
 export type Status = "connecting" | "open" | "closed";
 
@@ -23,6 +24,7 @@ export class Connection {
   private retryMs = 500;
   private timers: number[] = [];
   private closedByUs = false;
+  private reopened = false;
 
   constructor(
     private hello: () => ClientMsg | null,
@@ -46,6 +48,9 @@ export class Connection {
     this.onStatus("connecting");
 
     ws.onopen = () => {
+      // a socket that comes back may meet an updated box: its page then reloads itself
+      if (this.reopened) void reloadIfStale();
+      this.reopened = true;
       this.retryMs = 500;
       this.samples = []; // the old estimate may predate a sleep
       this.onStatus("open");
