@@ -5,6 +5,15 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## Funstation — iPhones and Apple's limit of three
+
+### Fixed
+- A free Apple ID takes three iPhones (and, counted apart, three iPads) within 7 days. From the third on, no iPhone could be installed on or re-signed, not even one already on Apple's list: xtool asks Apple to register the phone on every install, and a full team answers 403 before it looks whether the phone is registered. Funstation now runs our own make of xtool 1.24.0 (`scripts/funstation/make-patched-xtool.sh`, `scripts/funstation/iphone/xtool-full-team.patch`) that looks the phone up on a 403 and carries on when it is listed; `setup-funstation.sh` accepts its sum beside upstream's.
+- The TV guide named the wrong cause ("Installieren hat nicht geklappt – Kabel neu einstecken") for a fourth iPhone. It now reads "Apple erlaubt nur 3 iPhones pro Woche – im Browser mitspielen".
+
+### Added
+- `xtool ds devices set-status <id> ENABLED|DISABLED` in that make: Apple offers a free Apple ID no page to manage its devices.
+
 ## 0.237.0 (Spieltisch) — Kopfnuss: a free stake on the Hot Seat
 
 ### Changed

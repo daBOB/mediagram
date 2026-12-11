@@ -615,7 +615,12 @@ step "the iPhone controller service: installs and re-signs Spieltisch on househo
 sudo pacman -S --needed --noconfirm usbmuxd libimobiledevice zip
 XTOOL_VERSION=1.24.0
 XTOOL_SHA256=dbfd9d7216f077c84c171b688c4173c37c23ca76bf7fd185d1a9ae8a53dab59f
-if ! echo "$XTOOL_SHA256  $HOME/.local/bin/xtool" | sha256sum -c --quiet 2>/dev/null; then
+# Our own make of that release (scripts/funstation/make-patched-xtool.sh), copied over by hand: it
+# still signs for a registered iPhone while the Apple ID's three places are taken. Never replaced here;
+# a new make has a new sum.
+XTOOL_PATCHED_SHA256=9dd5702f35e7d29cd0369283c696cc92e5844fbad5b2cebb9ab1e024191c6585
+if ! echo "$XTOOL_SHA256  $HOME/.local/bin/xtool" | sha256sum -c --quiet 2>/dev/null \
+  && ! echo "$XTOOL_PATCHED_SHA256  $HOME/.local/bin/xtool" | sha256sum -c --quiet 2>/dev/null; then
   mkdir -p ~/.local/bin
   tmp=$(mktemp)
   curl -fsSL -o "$tmp" "https://github.com/xtool-org/xtool/releases/download/$XTOOL_VERSION/xtool-x86_64.AppImage"

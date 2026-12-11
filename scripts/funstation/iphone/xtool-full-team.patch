@@ -1,0 +1,63 @@
+diff --git a/Sources/XKit/DeveloperServices/Devices/DeveloperServicesAddDeviceOperation.swift b/Sources/XKit/DeveloperServices/Devices/DeveloperServicesAddDeviceOperation.swift
+index 1e2de2a..c22b83a 100644
+--- a/Sources/XKit/DeveloperServices/Devices/DeveloperServicesAddDeviceOperation.swift
++++ b/Sources/XKit/DeveloperServices/Devices/DeveloperServicesAddDeviceOperation.swift
+@@ -28,6 +28,19 @@ public struct DeveloperServicesAddDeviceOperation: DeveloperServicesOperation {
+             return
+         }
+ 
++        // a full team gets 403 FORBIDDEN before Apple looks whether this device is
++        // already registered: carry on when it is on the team's list, so a
++        // registered device can still be re-signed while the team is full.
++        if (try? response.forbidden) != nil {
++            let registered = try await context.developerAPIClient.devicesGetCollection().ok.body.json.data
++            if registered.contains(where: {
++                $0.attributes?.udid?.caseInsensitiveCompare(targetDevice.udid) == .orderedSame
++                    && $0.attributes?.status?.rawValue == "ENABLED"
++            }) {
++                return
++            }
++        }
++
+         // otherwise, we should get a 201 CREATED to indicate that the device
+         // was added. any other case is unexpected, and this will throw.
+         _ = try response.created
+diff --git a/Sources/XToolSupport/DSCommands/DSDevicesCommand.swift b/Sources/XToolSupport/DSCommands/DSDevicesCommand.swift
+index 87b7cc5..cb2e83a 100644
+--- a/Sources/XToolSupport/DSCommands/DSDevicesCommand.swift
++++ b/Sources/XToolSupport/DSCommands/DSDevicesCommand.swift
+@@ -9,6 +9,7 @@ struct DSDevicesCommand: AsyncParsableCommand {
+         abstract: "Interact with devices",
+         subcommands: [
+             DSDevicesListCommand.self,
++            DSDevicesSetStatusCommand.self,
+         ],
+         defaultSubcommand: DSDevicesListCommand.self
+     )
+@@ -67,3 +68,26 @@ struct DSDevicesListCommand: AsyncParsableCommand {
+         }
+     }
+ }
++
++struct DSDevicesSetStatusCommand: AsyncParsableCommand {
++    static let configuration = CommandConfiguration(
++        commandName: "set-status",
++        abstract: "Enable or disable a registered device"
++    )
++
++    @Argument(help: "The device's id, as `xtool ds devices list` prints it") var id: String
++    @Argument(help: "ENABLED or DISABLED") var status: String
++
++    func run() async throws {
++        typealias Status = Components.Schemas.DeviceUpdateRequest.DataPayload.AttributesPayload.StatusPayload
++        guard let wanted = Status(rawValue: status.uppercased()) else {
++            throw ValidationError("status must be ENABLED or DISABLED")
++        }
++        let client = DeveloperAPIClient(auth: try AuthToken.saved().authData())
++        let device = try await client.devicesUpdateInstance(
++            path: .init(id: id),
++            body: .json(.init(data: .init(_type: .devices, id: id, attributes: .init(status: wanted))))
++        ).ok.body.json.data
++        print("\(device.id): \(device.attributes?.status?.rawValue ?? "?")")
++    }
++}

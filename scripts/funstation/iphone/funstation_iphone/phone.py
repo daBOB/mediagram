@@ -27,6 +27,8 @@ NO_DEVICE = "Kein iPhone gefunden"
 LOCKED = "iPhone ist gesperrt – entsperren"
 # Apple's 409 on a phone's very first install: that try registered it, the next one goes through
 JUST_REGISTERED = "Apple kennt das iPhone noch nicht – gleich noch einmal"
+# Apple's 403: a free Apple ID takes three iPhones (and three iPads) within 7 days, no more
+TEAM_FULL = "Apple erlaubt nur 3 iPhones pro Woche – im Browser mitspielen"
 NO_APP = "Keine App-Datei auf der Funstation"
 FAILED = "Installieren hat nicht geklappt – Kabel neu einstecken"
 
@@ -59,6 +61,8 @@ def install_error(output: str) -> str:
     low = output.lower()
     if "no current ios devices" in low:
         return JUST_REGISTERED
+    if "maximum number of registered" in low:
+        return TEAM_FULL
     if any(w in low for w in ("password protected", "passcode", "device is locked")):
         return LOCKED
     # "device", not just "not found": a missing tool ("zip is not found") is no missing iPhone

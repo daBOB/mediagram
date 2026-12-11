@@ -261,6 +261,10 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(install_error("Error: Device not found"), "Kein iPhone gefunden")
         self.assertEqual(install_error('detail: "There are no current IOS devices on this team matching the provided '
                                        'device IDs."'), JUST_REGISTERED)
+        # seen on funstation: the fourth iPhone within a week on a free Apple ID
+        self.assertEqual(install_error('status: "403", code: "FORBIDDEN_ERROR", detail: "Your development team has '
+                                       'reached the maximum number of registered iPhone devices."'),
+                         "Apple erlaubt nur 3 iPhones pro Woche – im Browser mitspielen")
         # seen on funstation: a missing tool is not a missing iPhone
         self.assertEqual(install_error('Error: Executable "zip" is not found or cannot be executed.'),
                          "Installieren hat nicht geklappt – Kabel neu einstecken")
