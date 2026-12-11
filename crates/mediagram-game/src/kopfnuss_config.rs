@@ -56,7 +56,7 @@ impl Default for KopfnussConfig {
     fn default() -> Self {
         let quiz = QuizConfig { intro_ms: 3000.0, reveal_ms: 4000.0, ..QuizConfig::default() };
         Self {
-            offered: 3,
+            offered: 4,
             insider_offered: 4,
             pick_ms: 12_000.0,
             resolve_ms: 4000.0,

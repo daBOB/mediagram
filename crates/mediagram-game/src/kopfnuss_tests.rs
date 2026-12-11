@@ -197,6 +197,17 @@ fn a_guest_round_deals_nothing() {
 }
 
 #[test]
+fn every_vote_of_qual_der_wahl_offers_four_categories() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    assert_eq!(g.categories.len(), 4, "one for each of the hall's four doors: {:?}", g.categories);
+    let PhoneScreen::Choice { options, .. } = phone(&g, &players, 0) else { panic!() };
+    assert_eq!(options.len(), 4);
+    run_until(&mut g, &mut players, 0.0, |g| g.asked == 1 && matches!(g.stage, Stage::Pick { .. }));
+    assert_eq!(g.categories.len(), 4, "the second vote too");
+}
+
+#[test]
 fn a_phone_that_is_away_at_the_deal_still_gets_its_power_play() {
     let mut players = trio();
     players[2] = Player::for_test(2, "Cem", false);
