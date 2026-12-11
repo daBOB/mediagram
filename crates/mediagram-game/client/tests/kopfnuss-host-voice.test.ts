@@ -1,7 +1,7 @@
 // Run with `bun test kopfnuss-host-voice` in crates/mediagram-game/client.
 import { expect, test } from "bun:test";
 import { pickLine, remember, type HostLine, type Said } from "../src/tv/kopfnuss/host-lines";
-import { keepsQuiet, hostMoment, introLength } from "../src/tv/kopfnuss/host-moments";
+import { fixMoment, keepsQuiet, hostMoment, introLength } from "../src/tv/kopfnuss/host-moments";
 import type { KopfnussScene } from "../src/protocol/KopfnussScene";
 import type { PlayerInfo } from "../src/protocol/PlayerInfo";
 
@@ -167,4 +167,12 @@ test("he knows when the room is being asked something on a clock", () => {
   expect(keepsQuiet(show({ stage: "standings", title: "x", rows: [], ends_at: 1 }))).toBe(false);
   // in a round's film he keeps his mouth shut
   expect(keepsQuiet(show({ stage: "bumper", film: "x", title: "x", ends_at: 1 }))).toBe(true);
+});
+
+test("a correction by the Schiedsrichter gets its own word, once for each correction", () => {
+  expect(fixMoment(null)).toBeNull();
+  const first = fixMoment({ text: "Korrektur: +500 für Ana · Frage 3", until: 9000 });
+  expect(first?.groups).toEqual(["The game admin moves points"]);
+  expect(first?.key).toBe(fixMoment({ text: "same note, sent again", until: 9000 })?.key);
+  expect(first?.key).not.toBe(fixMoment({ text: "the next one", until: 15_000 })?.key);
 });

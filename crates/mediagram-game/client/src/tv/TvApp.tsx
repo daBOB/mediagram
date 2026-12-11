@@ -55,7 +55,7 @@ const SCREENS: { [K in Kind]: Draw<K> } = {
   // The arena stays mounted through the show; a guest round's own screen plays on top of it.
   kopfnuss: ending(({ scene }, view, conn, ink, pad) => (
     <>
-      <TvKopfnuss scene={scene} players={view.players} conn={conn} />
+      <TvKopfnuss scene={scene} players={view.players} conn={conn} note={view.note} />
       {scene.stage.stage === "guest" && (
         <div className="kn-guest">{(SCREENS[scene.stage.scene.kind] as Draw<Kind>)(scene.stage.scene, view, conn, ink, pad)}</div>
       )}

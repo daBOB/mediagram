@@ -2,6 +2,7 @@
 // changes into it, never while an answer clock runs. Each moment names the groups of his recorded lines that
 // fit it, by the names the lines' list gives them.
 
+import type { FixNote } from "../../protocol/FixNote";
 import type { KopfnussScene } from "../../protocol/KopfnussScene";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
 import type { PowerHit } from "../../protocol/PowerHit";
@@ -148,6 +149,10 @@ function guestMoment(was: TvScene | null, now: TvScene, part: string, intro: num
   }
   return null;
 }
+
+/** The Schiedsrichter has just moved points: a word on it, once for each correction the TV shows. */
+export const fixMoment = (note: FixNote | null): HostMoment | null =>
+  note ? { groups: ["The game admin moves points"], key: `fix ${note.until}` } : null;
 
 /** The quiz stage showing, in one of the show's own quiz rounds or a guest's. */
 function quizStage(scene: KopfnussScene): QuizStage | null {

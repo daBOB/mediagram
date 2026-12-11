@@ -4,11 +4,12 @@
 
 import { useEffect, useRef } from "react";
 import type { Connection } from "../../net";
+import type { FixNote } from "../../protocol/FixNote";
 import type { KopfnussScene } from "../../protocol/KopfnussScene";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
 import { effectsGain, getSettings } from "../settings/tv-settings";
 import { pickLine, remember, type HostLine, type Said } from "./host-lines";
-import { hostMoment, introLength, keepsQuiet, type HostMoment } from "./host-moments";
+import { fixMoment, hostMoment, introLength, keepsQuiet, type HostMoment } from "./host-moments";
 
 const STORE = "kopfnuss.host.said";
 /** A line ends this long before the show moves on, so its last word is not cut. */
@@ -35,8 +36,8 @@ function hush(audio: HTMLAudioElement) {
   }, 40);
 }
 
-/** Plays the host's lines for as long as Kopfnuss is on the TV. */
-export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: Connection) {
+/** Plays the host's lines for as long as Kopfnuss is on the TV. `note` is the Schiedsrichter's correction showing. */
+export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: Connection, note: FixNote | null) {
   const lines = useRef<HostLine[] | null>(null);
   const before = useRef<KopfnussScene | null>(null);
   const handled = useRef(new Set<string>());
@@ -75,6 +76,20 @@ export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: 
       });
   };
 
+  /** Takes up a moment once: says its line now, or as soon as his lines' list is there. */
+  const offer = (moment: HostMoment | null) => {
+    if (!moment || handled.current.has(moment.key)) return;
+    handled.current.add(moment.key);
+    if (moment.everyOther) {
+      const kind = moment.key.split(" ")[0];
+      const turn = (turns.current.get(kind) ?? 0) + 1;
+      turns.current.set(kind, turn);
+      if (turn % 2 === 0) return;
+    }
+    if (lines.current) say(moment);
+    else waiting.current = moment;
+  };
+
   useEffect(() => {
     let alive = true;
     fetch("/kopfnuss-host/manifest.json")
@@ -107,16 +122,11 @@ export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: 
       playing.current = null;
       hostSpeaking.until = 0;
     }
-    const moment = hostMoment(was, scene, players, intro.current);
-    if (!moment || handled.current.has(moment.key)) return;
-    handled.current.add(moment.key);
-    if (moment.everyOther) {
-      const kind = moment.key.split(" ")[0];
-      const turn = (turns.current.get(kind) ?? 0) + 1;
-      turns.current.set(kind, turn);
-      if (turn % 2 === 0) return;
-    }
-    if (lines.current) say(moment);
-    else waiting.current = moment;
+    offer(hostMoment(was, scene, players, intro.current));
   }, [scene, players, conn]);
+
+  // a correction while the room answers on a clock goes by without a word
+  useEffect(() => {
+    if (!keepsQuiet(scene)) offer(fixMoment(note));
+  }, [note?.until]);
 }
