@@ -5,6 +5,23 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.220.0 (Spieltisch) — Kopfnuss simulation
+
+### Added
+- `kopfnuss-sim` plays whole Kopfnuss shows with bots through the real room, lobby to ceremony, on its own clock: `cargo run --release -p mediagram-game --bin kopfnuss-sim -- [--shows 200] [--players 2,4,6,8] [--mix normal|messy|chaos|all] [--titles <file>] [--articles <dir> | --sample] [--tempo normal|relaxed|speedrun] [--replay <seed> --players <n> --mix <mix>]`. Nine bot kinds (Sharp, Average, Weak, Sleepy, Leaver, Latecomer, Fumbler, Chaos, Silent) read their own phone like a person, right at their own rate, and use power plays like people. The report gives per player count and mix how many shows finished, the evening's and each step's minutes, the points by part of the show, Gipfelsturm's rounds, guessings, critical hits and where the winner started, and every stuck show, crash and broken rule with its seed; `--replay` prints one show's every tap.
+- A night can carry one seed that reaches every random draw of a show, so a simulated show plays again exactly; real nights have none.
+- Every show game can tell the simulation its right answer; the room and the phones never ask for it.
+- A seeded run of shows in each mix is part of the test suite.
+
+### Changed
+- Letztes Wort: the host has 20 seconds to judge a buzzed answer; after that the round goes to the next player present and starts afresh, as when the host's phone drops. A host who stayed but never judged held the show forever.
+
+### First results (4,500 shows, made-up films and articles)
+- Every show reached its ceremony at 2–8 players in every mix and tempo: nothing stuck, crashed or broke a rule.
+- With bots that answer within seconds, an evening takes about 25 minutes at 2 players, 32 at 4 and 42 at 8; Gipfelsturm about 7, 10 and 14 rounds.
+- Guest rounds bring 65–77 % of the points, questions 13–21 %, Stammpublikum 9–14 %.
+- About half of Gipfelsturm's rounds end level at the top at 4 players (three in four at 8) and go to the guessing; critical hits almost never happen; the player leading when Gipfelsturm starts wins about 9 times in 10 at 2 players, 7 in 10 at 4 and 5 in 10 at 8.
+
 ## 0.219.0 (Spieltisch) — Kopfnuss: the new Gipfelsturm
 
 ### Added

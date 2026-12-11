@@ -327,3 +327,34 @@ fn away_players_do_not_hold_a_round_open() {
     t.answer(b, FALSCH);
     assert!(matches!(t.game.stage, Stage::RoundEnd { winner: Some(w), .. } if w == a));
 }
+
+#[test]
+fn a_host_who_never_judges_hands_the_round_on_after_20_seconds() {
+    let mut t = Table::new(&["Ana", "Ben", "Cem"]);
+    let host = t.game.host();
+    let buzzer = t.others()[0];
+    t.open();
+    t.buzz(buzzer).unwrap();
+    let (since, prompt) = (t.now, t.game.prompt.q.clone());
+    t.at(since + 19_999.0);
+    assert_eq!((t.game.host(), matches!(t.game.stage, Stage::Floor { .. })), (host, true), "the host still has time");
+    t.at(since + 20_000.0);
+    assert_ne!(t.game.host(), host, "the next player present takes the round over");
+    assert!(matches!(t.game.stage, Stage::Open { .. }), "{:?}", t.game.stage);
+    assert_ne!(t.game.prompt.q, prompt, "afresh, with a new prompt");
+    assert!(!t.game.out.contains(&buzzer));
+}
+
+#[test]
+fn a_verdict_in_time_keeps_the_host() {
+    let mut t = Table::new(&["Ana", "Ben", "Cem"]);
+    let host = t.game.host();
+    let buzzer = t.others()[0];
+    t.open();
+    t.buzz(buzzer).unwrap();
+    let since = t.now;
+    t.at(since + 5_000.0);
+    t.judge(FALSCH).unwrap();
+    t.at(since + 25_000.0);
+    assert_eq!(t.game.host(), host, "a verdict stops the host's clock");
+}

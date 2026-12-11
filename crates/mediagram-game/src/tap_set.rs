@@ -11,7 +11,7 @@ use crate::game::{ActionError, Game, GameCtx, ViewCtx};
 use crate::protocol::{Action, PhoneScreen, PlayerId, Ranking, ServerTime, TvScene};
 use crate::room_seats::Player;
 pub use crate::tap_set_config::TapSetConfig;
-use crate::tap_set_rules::{Sheet, Task, accepts, deal, points, right};
+use crate::tap_set_rules::{Sheet, Task, accepts, deal, next_right, points, right};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) enum Stage {
@@ -163,6 +163,11 @@ impl TapSetGame {
 }
 
 impl Game for TapSetGame {
+    fn sim_answer(&self, _view: &ViewCtx, player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
+        let (Stage::Play { .. }, Some(task)) = (self.stage, self.tasks.get(self.index)) else { return None };
+        next_right(&task.body, self.sheets.get(&player)?).map(|(step, pick)| crate::sim_answer::SimAnswer::Tap { step, pick })
+    }
+
     fn on_action(&mut self, _ctx: &mut GameCtx, player: PlayerId, action: &Action) -> Result<(), ActionError> {
         let Action::SetTap { step, pick } = *action else { return Err(ActionError::Ignored) };
         self.tap(player, step, pick)

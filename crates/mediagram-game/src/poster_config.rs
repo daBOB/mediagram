@@ -70,7 +70,7 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
     let eligible = night.pool.eligible(settings.kids_only);
-    let cfg = PosterConfig::default().at(settings.speed).sized(settings.length);
+    let cfg = PosterConfig { seed: night.game_seed(), ..PosterConfig::default().at(settings.speed).sized(settings.length) };
     let game = PosterGame::new(cfg, &night.pool, &eligible, &mut night.history(), ctx.now);
     if let Some(lookup) = &night.textless {
         // Fetched ahead, so a round's poster is cached before it is shown.

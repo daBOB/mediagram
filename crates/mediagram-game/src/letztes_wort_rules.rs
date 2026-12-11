@@ -1,6 +1,7 @@
 //! Letztes Wort's turn rules: a buzz takes the floor, the host's verdict moves the stick or puts
 //! the player out, and the round ends on the hidden clock or when nobody else could take the stick.
 
+use crate::ask::Ask;
 use crate::game::{ActionError, GameCtx};
 use crate::letztes_wort::{LetztesWortGame, Stage};
 use crate::protocol::{PlayerId, ServerTime};
@@ -14,6 +15,8 @@ impl LetztesWortGame {
         }
         self.buzzes += 1;
         self.stage = Stage::Floor { player, since: now };
+        // The host's verdict runs on a clock: a host who stays but never judges must not hold the show.
+        self.ask = Ask::open(self.host(), now, Some(self.cfg.judge_ms));
         Ok(())
     }
 
@@ -48,6 +51,7 @@ impl LetztesWortGame {
             self.end_round(ctx.players, now);
         } else {
             self.stage = Stage::Open { opens_at: now + self.cfg.verdict_gap_ms };
+            self.ask = Ask::open(self.host(), now, None);
         }
         Ok(())
     }

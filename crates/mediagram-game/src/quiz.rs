@@ -108,6 +108,10 @@ impl Quiz {
 }
 
 impl Game for Quiz {
+    fn sim_answer(&self, _view: &ViewCtx, _player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
+        matches!(self.stage, Stage::Intro { .. } | Stage::Open { .. }).then(|| crate::sim_answer::SimAnswer::Key(self.round().correct))
+    }
+
     fn on_action(
         &mut self,
         ctx: &mut GameCtx,

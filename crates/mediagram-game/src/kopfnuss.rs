@@ -169,6 +169,22 @@ impl Game for KopfnussGame {
         self.guest.as_ref().and_then(|g| g.game.drawing())
     }
 
+    fn sim_answer(&self, view: &ViewCtx, player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
+        use crate::sim_answer::SimAnswer;
+        match self.stage {
+            // Every practice item's first answer is the right one, and any answer passes.
+            Stage::Practice { .. } => Some(SimAnswer::Key(0)),
+            Stage::Question => self.quiz.as_ref()?.sim_answer(view, player),
+            Stage::Guest => self.guest.as_ref()?.game.sim_answer(view, player),
+            Stage::Hill => {
+                let hill = self.hill.as_ref()?;
+                let crate::kopfnuss_hill::Moment::Guess { a, b, .. } = hill.moment else { return None };
+                [a, b].contains(&player).then(|| SimAnswer::Hundredths(hill.estimate.as_ref().map_or(0, |e| e.hundredths)))
+            }
+            _ => None,
+        }
+    }
+
     fn phone_buzz(&self, view: &ViewCtx, player: PlayerId) -> Option<Buzz> {
         self.guest.as_ref().and_then(|g| g.game.phone_buzz(view, player))
     }

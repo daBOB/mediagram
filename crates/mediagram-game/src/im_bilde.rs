@@ -4,9 +4,8 @@
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
-use rand::rngs::StdRng;
 use rand::seq::{IndexedRandom, SliceRandom};
-use rand::{Rng, SeedableRng};
+use rand::Rng;
 use serde::Deserialize;
 
 use crate::buzz_round::{BuzzRoundConfig, BuzzRoundGame, Picture};
@@ -58,7 +57,7 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
     let cfg = BuzzRoundConfig::default().at(settings.speed).sized(settings.length);
-    let shown = pictures(cfg.pictures, &mut StdRng::from_os_rng(), &mut night.history());
+    let shown = pictures(cfg.pictures, &mut night.rng(), &mut night.history());
     Box::new(BuzzRoundGame::new(cfg, NAME, shown, ctx.players, ctx.now))
 }
 

@@ -4,9 +4,8 @@
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
-use rand::rngs::StdRng;
 use rand::seq::SliceRandom;
-use rand::{Rng, SeedableRng};
+use rand::Rng;
 use serde::Deserialize;
 
 use crate::catalogue::{CatalogueEntry, Kids, Need, Seats};
@@ -24,10 +23,10 @@ pub(crate) const ENTRY: CatalogueEntry = CatalogueEntry {
 };
 
 fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
-    let cfg = LetztesWortConfig::default().at(settings.speed).sized(settings.length);
+    let cfg = LetztesWortConfig { seed: night.game_seed(), ..LetztesWortConfig::default().at(settings.speed).sized(settings.length) };
     // Two spares for rounds restarted when a host walks away; drawn prompts count as asked.
     let wanted = cfg.laps * ctx.players.len() + 2;
-    let prompts = letztes_wort_prompts(wanted, &mut StdRng::from_os_rng(), &mut night.history());
+    let prompts = letztes_wort_prompts(wanted, &mut night.rng(), &mut night.history());
     Box::new(LetztesWortGame::new(cfg, prompts, ctx.players, ctx.now))
 }
 
@@ -42,6 +41,9 @@ pub struct LetztesWortConfig {
     pub intro_ms: ServerTime,
     /// After a verdict the buzzers reopen this much later, so a double tap answers nothing unseen.
     pub verdict_gap_ms: ServerTime,
+    /// The host has this long to judge a buzzed answer; then the round passes to the next player present,
+    /// as when the host's phone drops. Not stretched by the tempo: it is no clock of the game.
+    pub judge_ms: ServerTime,
     /// How long a round's result stays up before the next question.
     pub round_end_ms: ServerTime,
     /// Buzzes arriving this early are accepted, to absorb clock-sync error.
@@ -57,6 +59,7 @@ impl Default for LetztesWortConfig {
             time_max_ms: 35_000.0,
             intro_ms: 3000.0,
             verdict_gap_ms: 400.0,
+            judge_ms: 20_000.0,
             round_end_ms: 5000.0,
             early_tolerance_ms: 150.0,
             seed: None,

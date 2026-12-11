@@ -1,7 +1,5 @@
 //! Preisfrage's numbers, in one place, and its catalogue entry.
 
-use rand::SeedableRng;
-use rand::rngs::StdRng;
 
 use crate::catalogue::{CatalogueEntry, Kids, Need, Seats};
 use crate::factory::Night;
@@ -61,7 +59,7 @@ fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<
     let cfg = PreisfrageConfig::default().at(settings.speed).sized(settings.length);
     // A poisoned lock still holds a usable set; losing it only risks a repeat.
     let mut shown = night.shown.lock().unwrap_or_else(|e| e.into_inner());
-    let drawn = draw(&night.articles, cfg.rounds, &mut shown, &mut StdRng::from_os_rng());
+    let drawn = draw(&night.articles, cfg.rounds, &mut shown, &mut night.rng());
     drop(shown);
     Box::new(PreisfrageGame::new(cfg, drawn, checked_label(&night.articles.fetched), ctx.players, ctx.now))
 }
