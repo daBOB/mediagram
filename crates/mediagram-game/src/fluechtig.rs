@@ -149,7 +149,7 @@ impl Game for FluechtigGame {
     fn ranking(&self, players: &[Player]) -> Option<Ranking> {
         self.chase.winner()?;
         let seats = self.seats()?;
-        Some(Ranking::by_score(players.iter().filter(|p| seats.contains(&p.id))))
+        Some(Ranking { side: true, ..Ranking::by_score(players.iter().filter(|p| seats.contains(&p.id))) })
     }
 }
 

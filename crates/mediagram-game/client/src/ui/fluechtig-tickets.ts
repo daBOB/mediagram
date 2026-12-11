@@ -7,7 +7,7 @@ export type TicketKey = keyof FluechtigTickets;
 /** The plan's line colours: the TV draws its links in them, the phones their tickets. */
 export const TICKET_COLOR: Record<TicketKey, string> = {
   taxi: "#8b95a1",
-  bus: "#0f766e",
+  bus: "#c62828",
   ubahn: "#6d28d9",
   schatten: "#1f2937",
   doppel: "#b95f17",

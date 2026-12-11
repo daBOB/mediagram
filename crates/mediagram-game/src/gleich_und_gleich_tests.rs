@@ -9,12 +9,24 @@ const NAME_MAX_CHARS: usize = 28;
 const WORD_MAX_CHARS: usize = 13;
 
 #[test]
-fn every_set_has_eight_names_three_to_five_a_topic() {
+fn every_topic_has_at_least_ten_names() {
     assert!(!SETS.is_empty());
     for set in SETS.iter() {
-        let (left, right) = (set.names[0].len(), set.names[1].len());
-        assert_eq!(left + right, 8, "{}: {left} + {right} names", set.key());
-        assert!((3..=5).contains(&left), "{}: {left} names under the left topic", set.key());
+        for (topic, names) in set.topics.iter().zip(&set.names) {
+            assert!(names.len() >= 10, "{}: only {} names under {topic}", set.key(), names.len());
+        }
+    }
+}
+
+#[test]
+fn a_round_draws_eight_names_three_to_five_a_topic() {
+    for set in SETS.iter() {
+        for _ in 0..20 {
+            let Body::Topics { names, .. } = set.task().body else { panic!() };
+            let left = names.iter().filter(|(_, topic)| *topic == 0).count();
+            assert_eq!(names.len(), 8, "{}", set.key());
+            assert!((3..=5).contains(&left), "{}: {left} names under the left topic", set.key());
+        }
     }
 }
 
@@ -67,7 +79,7 @@ fn at_least_sixteen_sets_are_marked_for_kids() {
 
 #[test]
 fn a_set_becomes_a_task_with_every_name_under_its_topic() {
-    let line = r#"{"topics": ["DC", "Marvel"], "names": [["Batman", "Superman", "Wonder Woman"], ["Iron Man", "Thor", "Hulk", "Spider-Man", "Black Widow"]], "kids": false}"#;
+    let line = r#"{"topics": ["DC", "Marvel"], "names": [["Batman", "Superman", "Wonder Woman", "Flash", "Aquaman"], ["Iron Man", "Thor", "Hulk", "Spider-Man", "Black Widow", "Loki"]], "kids": false}"#;
     let set: TopicSet = serde_json::from_str(line).unwrap();
     assert_eq!((set.key(), set.kids()), ("gug:DC|Marvel".to_string(), false));
     let task = set.task();
@@ -75,5 +87,5 @@ fn a_set_becomes_a_task_with_every_name_under_its_topic() {
     let Body::Topics { topics, names } = task.body else { panic!() };
     assert_eq!(topics, ["DC", "Marvel"]);
     assert_eq!(names.len(), 8);
-    assert!(names.contains(&("Batman".into(), 0)) && names.contains(&("Thor".into(), 1)));
+    assert!(names.iter().all(|(name, topic)| set.names[usize::from(*topic)].contains(name)));
 }

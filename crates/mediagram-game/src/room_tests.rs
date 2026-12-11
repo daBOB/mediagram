@@ -257,10 +257,10 @@ fn the_room_ends_a_game_with_its_ranking_and_keeps_late_joiners_waiting() {
     r.disconnect(2, 5.0);
     action(&mut r, 1, Action::Choose { index: 0, at: 0.0 });
     assert_eq!(tv_ranking(&r), Some(vec![(1, 1), (0, 2)]), "the TV gets the game's ranking");
-    assert_eq!(phone(&r, 1), PhoneScreen::Final { rank: 2, of: 2, score: 0, can_restart: true });
+    assert_eq!(phone(&r, 1), PhoneScreen::Final { rank: 2, of: 2, score: 0, can_restart: true, side: false });
     assert_eq!(phone(&r, 3), wait, "a late joiner is not placed");
     hello(&mut r, 4, "Ben", Some(&ben));
-    assert_eq!(phone(&r, 4), PhoneScreen::Final { rank: 1, of: 2, score: 7, can_restart: false }, "absent at the end, placed all the same");
+    assert_eq!(phone(&r, 4), PhoneScreen::Final { rank: 1, of: 2, score: 7, can_restart: false, side: false }, "absent at the end, placed all the same");
 }
 
 #[test]
@@ -269,10 +269,10 @@ fn a_game_the_whole_room_plays_counts_who_was_there_at_the_end() {
     hello(&mut r, 3, "Cem", None);
     assert_eq!(phone(&r, 3), PhoneScreen::Wait { title: "idle".into(), text: None }, "a late joiner plays along");
     action(&mut r, 1, Action::Choose { index: 0, at: 0.0 });
-    assert_eq!(phone(&r, 3), PhoneScreen::Final { rank: 2, of: 3, score: 0, can_restart: false }, "Ana and Cem tie");
+    assert_eq!(phone(&r, 3), PhoneScreen::Final { rank: 2, of: 3, score: 0, can_restart: false, side: false }, "Ana and Cem tie");
     hello(&mut r, 4, "Dan", None);
     let wait = PhoneScreen::Wait { title: "Heimlauf läuft".into(), text: Some("Du spielst in der nächsten Runde mit.".into()) };
     assert_eq!(phone(&r, 4), wait, "joined after the end");
-    assert_eq!(phone(&r, 1), PhoneScreen::Final { rank: 2, of: 3, score: 0, can_restart: true }, "the newcomer is not counted");
+    assert_eq!(phone(&r, 1), PhoneScreen::Final { rank: 2, of: 3, score: 0, can_restart: true, side: false }, "the newcomer is not counted");
     assert_eq!(tv_ranking(&r), Some(vec![(1, 1), (0, 2), (2, 2)]));
 }

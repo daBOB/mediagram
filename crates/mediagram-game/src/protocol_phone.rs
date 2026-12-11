@@ -112,5 +112,7 @@ pub enum PhoneScreen {
         of: u8,
         score: i32,
         can_restart: bool,
+        /// A side won together: rank 1 won, any other lost, and there are no points to show.
+        side: bool,
     },
 }

@@ -4,4 +4,9 @@ import type { Placed } from "./Placed";
 /**
  * How a finished game placed its players, best first.
  */
-export type Ranking = { places: Array<Placed>, };
+export type Ranking = { places: Array<Placed>, 
+/**
+ * A side won together (Flüchtig): its players share place 1, everyone else lost, and
+ * points carry nothing, so the TV stages only the winners and the phones say won or lost.
+ */
+side: boolean, };

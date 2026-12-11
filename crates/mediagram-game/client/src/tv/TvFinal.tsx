@@ -10,6 +10,7 @@ import "./ceremony/ceremony.css";
  * The awards ceremony every game ends on: title above, the top three on a
  * podium as a WebGL band (three.js loads with this screen only; no HTML over
  * the canvas), everyone's points below, in the order and places the room's `ranking` gives.
+ * A side that won together (`ranking.side`) stands alone, all on one level, named without points.
  */
 export const TvFinal = memo(function TvFinal({
   ranking,
@@ -31,9 +32,11 @@ export const TvFinal = memo(function TvFinal({
     const p = byId.get(player);
     return p ? [{ ...p, place }] : [];
   });
+  const { side } = ranking;
+  const shown = side ? ranked.filter((p) => p.place === 1) : ranked;
   const band = useRef<HTMLDivElement>(null);
   // frozen at mount: a late joiner or a rename must not rebuild the 3D scene (the strip still updates)
-  const [top] = useState(() => ranked.slice(0, 3).map((p) => ({ name: p.name, color: p.color, avatar: p.avatar, place: p.place })));
+  const [top] = useState(() => (side ? shown : ranked.slice(0, 3)).map((p) => ({ name: p.name, color: p.color, avatar: p.avatar, place: p.place })));
 
   useEffect(() => {
     if (top.length === 0) return;
@@ -59,12 +62,12 @@ export const TvFinal = memo(function TvFinal({
       </header>
       <div className="ceremony-band" ref={band} />
       <ol className="ceremony-points">
-        {ranked.map((p) => (
+        {shown.map((p) => (
           <li key={p.id} className={`ceremony-row${p.place > 3 ? " ceremony-rest" : ""}`}>
-            <span className="ceremony-place">{p.place}.</span>
+            {!side && <span className="ceremony-place">{p.place}.</span>}
             <Token player={p} />
             <span className="ceremony-name">{p.name}</span>
-            <span className="ceremony-score">{p.score}</span>
+            {!side && <span className="ceremony-score">{p.score}</span>}
           </li>
         ))}
       </ol>

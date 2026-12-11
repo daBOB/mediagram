@@ -189,12 +189,18 @@ function Screen({ view, conn, onBecomeBoard }: { view: PhoneView; conn: Connecti
     case "final":
       return (
         <section className="screen final">
-          <p className="rank" aria-label={`Platz ${screen.rank} von ${screen.of}`}>
-            {screen.rank}.
-          </p>
-          <p className="screen-text">
-            Platz {screen.rank} von {screen.of} mit {screen.score} Punkten
-          </p>
+          {screen.side ? (
+            <h1 className="screen-title">{screen.rank === 1 ? "Gewonnen!" : "Verloren"}</h1>
+          ) : (
+            <>
+              <p className="rank" aria-label={`Platz ${screen.rank} von ${screen.of}`}>
+                {screen.rank}.
+              </p>
+              <p className="screen-text">
+                Platz {screen.rank} von {screen.of} mit {screen.score} Punkten
+              </p>
+            </>
+          )}
           {screen.can_restart ? (
             <button className="cta" onClick={() => act({ t: "action", action: { t: "back_to_lobby" } })}>
               Zurück zur Lobby

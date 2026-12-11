@@ -209,7 +209,11 @@ fn a_whole_game_keeps_the_fugitive_hidden_until_the_end() {
             Side::Fugitive => assert_eq!(winners, vec![g.fugitive]),
             Side::Hunters => assert!(!winners.is_empty() && !winners.contains(&g.fugitive)),
         }
-        assert_eq!(g.ranking(&p).and_then(|r| r.place_of(winners[0])), Some(1));
+        let ranking = g.ranking(&p).expect("ranked at the end");
+        assert!(ranking.side, "a side wins together, so the TV stages it and the phones say won or lost");
+        for placed in &ranking.places {
+            assert_eq!(placed.place == 1, winners.contains(&placed.player), "seed {seed}: only the winners hold place 1");
+        }
     }
 }
 

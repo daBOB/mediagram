@@ -359,7 +359,8 @@
   ],
   "answer": "London 1908",
   "rule": "Austragungsorte der ersten Olympischen Sommerspiele der Neuzeit",
-  "source": "https://de.wikipedia.org/wiki/Olympische_Sommerspiele"
+  "source": "https://de.wikipedia.org/wiki/Olympische_Sommerspiele",
+  "checked": "2026-12-09"
  },
  {
   "id": "S29",
@@ -397,7 +398,8 @@
   ],
   "answer": "Plasma",
   "rule": "Die vier klassischen Aggregatzustände",
-  "source": "https://de.wikipedia.org/wiki/Aggregatzustand"
+  "source": "https://de.wikipedia.org/wiki/Aggregatzustand",
+  "checked": "2026-12-09"
  },
  {
   "id": "S32",
@@ -409,7 +411,8 @@
   ],
   "answer": "Fluorit",
   "rule": "Minerale der Mohs-Härteskala (1 bis 4)",
-  "source": "https://de.wikipedia.org/wiki/Mohssche_H%C3%A4rteskala"
+  "source": "https://de.wikipedia.org/wiki/Mohssche_H%C3%A4rteskala",
+  "checked": "2026-12-09"
  },
  {
   "id": "S33",
@@ -934,7 +937,8 @@
   ],
   "answer": "London 1908",
   "rule": "Austragungsorte der Olympischen Sommerspiele in zeitlicher Folge",
-  "source": "https://de.wikipedia.org/wiki/Olympische_Sommerspiele"
+  "source": "https://de.wikipedia.org/wiki/Olympische_Sommerspiele",
+  "checked": "2026-12-09"
  },
  {
   "id": "S65",
@@ -946,7 +950,8 @@
   ],
   "answer": "Brandt",
   "rule": "Bundeskanzler der Bundesrepublik in zeitlicher Folge",
-  "source": "https://de.wikipedia.org/wiki/Liste_der_deutschen_Bundeskanzler"
+  "source": "https://de.wikipedia.org/wiki/Liste_der_deutschen_Bundeskanzler",
+  "checked": "2026-12-09"
  },
  {
   "id": "S66",
@@ -958,7 +963,8 @@
   ],
   "answer": "Fluorit",
   "rule": "Mineralien der Mohs-Härteskala, von weich nach hart",
-  "source": "https://de.wikipedia.org/wiki/Mohssche_Härteskala"
+  "source": "https://de.wikipedia.org/wiki/Mohssche_Härteskala",
+  "checked": "2026-12-09"
  },
  {
   "id": "S67",

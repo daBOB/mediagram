@@ -11,8 +11,9 @@ export const PLACES = [
   { h: 0.65, color: "#d9dde3" },
   { h: 0.35, color: "#d69a5c" },
 ] as const;
-/** Where the `i`-th of `n` contenders stands: the first in the middle, then left, right; two sit side by side. */
-export const slotX = (i: number, n: number) => (n === 2 ? (i ? 1.3 : -1.3) : [0, -2.55, 2.55][i]);
+/** Where the `i`-th of `n` contenders stands: of three, the first in the middle, then left, right; any other
+ * count (two, or a winning side of up to five) stands in one row, left to right. */
+export const slotX = (i: number, n: number) => (n === 3 ? [0, -2.55, 2.55][i] : (i - (n - 1) / 2) * 2.6);
 const BLOCK_W = 2.3;
 const CONFETTI = 260;
 const PALETTE = ["#f6c731", "#e5487f", "#2c8fd6", "#13c48f", "#f7f3ea"];

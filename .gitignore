@@ -61,6 +61,8 @@ web/graft/
 /assets/**/*.png
 /assets/**/_backup-*/
 /assets/game-night/kopfnuss-bumpers/
+/assets/game-night/kopfnuss-host/
+/assets/game-night/kopfnuss-sounds/
 
 # Eulenspiegel's pictures come from a third-party site and stay out of this public repo until the user decides.
 /crates/mediagram-game/client/public/fragen/es-*.webp

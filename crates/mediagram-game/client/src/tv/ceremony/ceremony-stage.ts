@@ -48,11 +48,10 @@ export interface CeremonyHandle {
 }
 
 /**
- * `top`: the winner first, at most three. `gone()` says the screen has left
- * while this was loading: nothing is built then. `jingle: false` keeps it silent.
+ * `contenders`: the winner first, at most three, or a side that won together (up to five, all place 1).
+ * `gone()` says the screen has left while this was loading: nothing is built then. `jingle: false` keeps it silent.
  */
-export async function startCeremony(container: HTMLElement, top: Contender[], gone: () => boolean, jingle = true): Promise<CeremonyHandle> {
-  const contenders = top.slice(0, 3);
+export async function startCeremony(container: HTMLElement, contenders: Contender[], gone: () => boolean, jingle = true): Promise<CeremonyHandle> {
   // fonts for the block numbers, pictures for the stand-ins: all before anything is built
   const [figures] = await Promise.all([
     Promise.all(contenders.map((c) => (c.avatar ? loadFigure(`/avatars/${c.avatar}-figure.webp`) : null))),

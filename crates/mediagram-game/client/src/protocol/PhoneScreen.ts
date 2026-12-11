@@ -58,4 +58,8 @@ keys: Array<OutcomeKey>,
 /**
  * The running score under the result; off where a game scores only at the end.
  */
-show_score: boolean, } | { "kind": "cards", desk: CardDesk, } | { "kind": "fluechtig", phone: FluechtigPhone, } | { "kind": "price", keypad: PriceKeypad, } | { "kind": "letztes_wort", phone: LetztesWortPhone, } | { "kind": "tap_set", phone: TapSetPhone, } | { "kind": "nachtwache", phone: NachtwachePhone, } | { "kind": "final", rank: number, of: number, score: number, can_restart: boolean, };
+show_score: boolean, } | { "kind": "cards", desk: CardDesk, } | { "kind": "fluechtig", phone: FluechtigPhone, } | { "kind": "price", keypad: PriceKeypad, } | { "kind": "letztes_wort", phone: LetztesWortPhone, } | { "kind": "tap_set", phone: TapSetPhone, } | { "kind": "nachtwache", phone: NachtwachePhone, } | { "kind": "final", rank: number, of: number, score: number, can_restart: boolean, 
+/**
+ * A side won together: rank 1 won, any other lost, and there are no points to show.
+ */
+side: boolean, };

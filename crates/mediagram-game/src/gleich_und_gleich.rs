@@ -1,8 +1,11 @@
 //! Gleich und Gleich: two topics on the TV, eight names on the phones. Every player
 //! puts each name under one of the topics; the sets are in `questions/gleich-und-gleich.json`.
+//! A set holds at least ten names per topic, and each round draws eight of them.
 
 use std::sync::LazyLock;
 
+use rand::Rng;
+use rand::seq::IndexedRandom;
 use serde::Deserialize;
 
 use crate::catalogue::{CatalogueEntry, Kids, Need, Seats};
@@ -31,7 +34,7 @@ fn start(night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<
 pub(crate) struct TopicSet {
     /// The left and the right topic.
     pub topics: [String; 2],
-    /// Each topic's names, three to five, eight together.
+    /// Each topic's pool of names, at least ten; a round draws three to five from each, eight together.
     pub names: [Vec<String>; 2],
     /// Children can solve it; kids mode draws only such sets.
     #[serde(default)]
@@ -51,8 +54,15 @@ impl PackSet for TopicSet {
     }
 
     fn task(&self) -> Task {
-        let under = |topic: u8| self.names[usize::from(topic)].iter().map(move |name| (name.clone(), topic));
-        Task { title: NAME, line: "Wohin gehört das?", body: Body::Topics { topics: self.topics.clone(), names: under(0).chain(under(1)).collect() } }
+        let mut rng = rand::rng();
+        // The left topic gets three, four or five of the eight, the right one the rest.
+        let left = rng.random_range(3..=5);
+        let mut draw = |topic: u8, count: usize| {
+            self.names[usize::from(topic)].choose_multiple(&mut rng, count).map(move |name| (name.clone(), topic)).collect::<Vec<_>>()
+        };
+        let mut names = draw(0, left);
+        names.extend(draw(1, 8 - left));
+        Task { title: NAME, line: "Wohin gehört das?", body: Body::Topics { topics: self.topics.clone(), names } }
     }
 }
 

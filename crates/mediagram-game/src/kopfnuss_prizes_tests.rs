@@ -4,7 +4,7 @@ use super::*;
 use crate::protocol::Placed;
 
 fn ranking(places: &[(PlayerId, u8)]) -> Ranking {
-    Ranking { places: places.iter().map(|&(player, place)| Placed { player, place }).collect() }
+    Ranking { places: places.iter().map(|&(player, place)| Placed { player, place }).collect(), side: false }
 }
 
 #[test]

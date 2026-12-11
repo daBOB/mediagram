@@ -26,6 +26,9 @@ pub struct TvView {
 #[ts(export)]
 pub struct Ranking {
     pub places: Vec<Placed>,
+    /// A side won together (Flüchtig): its players share place 1, everyone else lost, and
+    /// points carry nothing, so the TV stages only the winners and the phones say won or lost.
+    pub side: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]

@@ -115,7 +115,7 @@ impl KopfnussGame {
         let Some(guest) = self.guest.take() else { return };
         let gained: BTreeMap<PlayerId, i32> = players.iter().map(|p| (p.id, p.score)).collect();
         // Who joined during the round plays from the next step on: the round pays those it started with.
-        let seated = Ranking { places: ranking.places.iter().filter(|p| guest.before.contains_key(&p.player)).copied().collect() };
+        let seated = Ranking { places: ranking.places.iter().filter(|p| guest.before.contains_key(&p.player)).copied().collect(), side: false };
         self.rows = settle(&seated, guest.pays, &gained, &guest.before);
         for p in players.iter_mut() {
             let kept = guest.before.get(&p.id).copied().unwrap_or(0);
