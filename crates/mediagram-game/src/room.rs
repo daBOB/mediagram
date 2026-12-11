@@ -36,6 +36,7 @@ pub struct Room {
     pub(crate) board: Option<crate::room_board::BoardSeat>,
     /// The game's ranking as it stood when the first player joined after its end.
     pub(crate) ended: Option<crate::protocol::Ranking>,
+    pub(crate) admin: crate::room_admin::AdminState,
 }
 
 impl Room {
@@ -50,6 +51,7 @@ impl Room {
             next_player_id: 0,
             board: None,
             ended: None,
+            admin: Default::default(),
         }
     }
 
@@ -80,6 +82,7 @@ impl Room {
         if let Some(game) = self.game.as_mut() {
             let mut ctx = GameCtx { now, players: &mut self.players };
             game.on_tick(&mut ctx);
+            self.admin.book.take(game.take_booked());
         } else {
             self.players.retain(|p| p.connected() || p.left_at.is_some_and(|t| now - t < LOBBY_GRACE_MS));
         }
@@ -143,6 +146,7 @@ impl Room {
                 self.back_to_lobby();
                 Ok(())
             }
+            a @ (Action::SetAdmin { .. } | Action::FixPoints { .. }) => self.admin_action(player, is_leader, a, now),
             Action::Board { act } if c.role == Some(Role::Board) => self.board_act(&act, now),
             Action::Board { .. } => Err(not_allowed()),
             Action::MinigameResult { .. } => {
@@ -177,7 +181,7 @@ pub(crate) fn encode(msg: &ServerMsg) -> String {
 pub(crate) mod tests;
 #[cfg(test)]
 #[path = "room_sketch.rs"]
-mod sketch;
+pub(crate) mod sketch;
 #[cfg(test)]
 #[path = "room_board_tests.rs"]
 mod board_tests;

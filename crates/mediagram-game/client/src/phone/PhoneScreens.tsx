@@ -20,7 +20,7 @@ export function Screen({ view, conn, onBecomeBoard }: { view: PhoneView; conn: C
 
   switch (screen.kind) {
     case "lobby":
-      return <PhoneLobby me={me} screen={screen} conn={conn} onBecomeBoard={onBecomeBoard} />;
+      return <PhoneLobby me={me} screen={screen} conn={conn} onBecomeBoard={onBecomeBoard} adminChoice={view.admin_choice} />;
     case "wait":
       return <Centered title={screen.title} text={screen.text} />;
     case "choice":

@@ -49,6 +49,7 @@ pub struct LetztesWortGame {
     pub(crate) buzzes: u16,
     prompts: Vec<&'static Prompt>,
     rng: StdRng,
+    pub(crate) booked: Vec<crate::points_book::Booked>,
 }
 
 impl LetztesWortGame {
@@ -73,6 +74,7 @@ impl LetztesWortGame {
             time_up_at: now,
             buzzes: 0,
             prompts,
+            booked: Vec::new(),
             rng,
         };
         game.start_round(game.host(), now);
@@ -118,6 +120,10 @@ impl LetztesWortGame {
 }
 
 impl Game for LetztesWortGame {
+    fn take_booked(&mut self) -> Vec<crate::points_book::Booked> {
+        std::mem::take(&mut self.booked)
+    }
+
     fn on_action(&mut self, ctx: &mut GameCtx, player: PlayerId, action: &Action) -> Result<(), ActionError> {
         let Action::Choose { index, .. } = *action else { return Err(ActionError::Ignored) };
         if player == self.host() { self.judge(ctx, index) } else { self.buzz(player, ctx.now) }

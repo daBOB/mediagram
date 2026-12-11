@@ -80,6 +80,17 @@ pub enum Action {
     },
     StartGame,
     BackToLobby,
+    /// Leader only, lobby only: who may correct points in the next game.
+    SetAdmin {
+        player: PlayerId,
+    },
+    /// The admin only: one correction of a finished question (see `AdminEntry`). `from` alone takes
+    /// that player's points away, `from` and `to` moves them, `to` alone grants a right answer's points.
+    FixPoints {
+        entry: u32,
+        from: Option<PlayerId>,
+        to: Option<PlayerId>,
+    },
     /// Take a free avatar. Lobby only; refused if unknown or taken.
     PickAvatar {
         id: String,

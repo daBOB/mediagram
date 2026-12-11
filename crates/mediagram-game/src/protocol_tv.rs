@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::protocol::{
-    CardsScene, DreifelderScene, FluechtigScene, GameEntry, GrandAlleeScene, KopfnussScene, KritzeleiScene,
+    CardsScene, DreifelderScene, FixNote, FluechtigScene, GameEntry, GrandAlleeScene, KopfnussScene, KritzeleiScene,
     LetztesWortScene, LobbySettings, NachtwacheScene, PlayerId, PlayerInfo, PosterScene, PreisfrageScene,
     BuzzRoundScene, QuizScene, RaceScene, SpielwieseScene, TapSetScene, ZuendstoffScene,
 };
@@ -19,6 +19,8 @@ pub struct TvView {
     /// How the game placed its players once it is over; the awards ceremony shows it.
     // boxed: the TV view is already the largest message
     pub ranking: Option<Box<Ranking>>,
+    /// The admin's last correction, shown until its `until`.
+    pub note: Option<FixNote>,
 }
 
 /// How a finished game placed its players, best first.

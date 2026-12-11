@@ -53,6 +53,7 @@ impl KopfnussGame {
             skip_reason: String::new(),
             board_present: false,
             practiced: BTreeSet::new(),
+            booked: Vec::new(),
             bag: BTreeMap::new(),
         };
         game.open_show(players, now);
@@ -130,7 +131,10 @@ impl KopfnussGame {
     pub(crate) fn end_question(&mut self, players: &mut [Player], now: ServerTime) {
         self.landed = Landed::default();
         self.hits.clear();
-        self.quiz = None;
+        // the question's entry goes with the show, not with the dropped quiz
+        if let Some(mut quiz) = self.quiz.take() {
+            self.booked.extend(crate::game::Game::take_booked(&mut quiz));
+        }
         self.from = None;
         self.asked += 1;
         let count = match SHOW[self.step].kind {
@@ -147,6 +151,8 @@ impl KopfnussGame {
     /// Gipfelsturm starts from the points as they stand now, so the hill is made only now. Every power play
     /// still held is one throw up there, whatever its kind; the kinds stay here for the phones to show.
     fn enter_hill(&mut self, players: &[Player], now: ServerTime) {
+        // the head start is read from the points now: earlier questions can no longer be corrected
+        self.booked.push(crate::points_book::Booked::Close);
         let bag = self.bag.iter().map(|(&p, held)| (p, held.len() as u8)).collect();
         self.hill = Some(Hill::new(self.cfg.hill.clone(), players, bag, self.night.clone(), self.rng.random(), now));
         self.stage = Stage::Hill;

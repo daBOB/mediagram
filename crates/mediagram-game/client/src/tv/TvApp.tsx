@@ -106,6 +106,12 @@ export function TvApp() {
         (SCREENS[view.scene.kind] as Draw<Kind>)(view.scene, view, conn, ink, pad)
       )}
       {status !== "open" && view && <p className="banner">Verbindung unterbrochen, verbinde neu …</p>}
+      {/* the Schiedsrichter's last correction, for everyone to see; the room sends it for a few seconds */}
+      {view?.note && (
+        <p className="tv-fix-note" role="status">
+          {view.note.text}
+        </p>
+      )}
     </main>
   );
 }

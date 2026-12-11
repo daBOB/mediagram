@@ -4,6 +4,7 @@ import type { PhoneScreen } from "../protocol/PhoneScreen";
 import type { PhoneView } from "../protocol/PhoneView";
 import type { ServerMsg } from "../protocol/ServerMsg";
 import { BoardPage } from "./BoardPage";
+import { AdminKey } from "./AdminPanel";
 import { PhoneFrame } from "./PhoneFrame";
 import { Centered, Screen } from "./PhoneScreens";
 import { AndroidAppLink } from "./PhoneLobby";
@@ -117,7 +118,7 @@ export function PhoneApp() {
       {mode.asBoard ? (
         <BoardPage screen={mode.screen} conn={conn} forward={mode.forward} onLeave={mode.leave} />
       ) : framed ? (
-        <PhoneFrame me={seated?.me ?? null} total={seated?.points} bag={seated?.bag ?? []} tricks={seated?.screen.kind === "choice" ? seated.screen.tricks : []} hidePoints={seated?.hide_points ?? false}>
+        <PhoneFrame me={seated?.me ?? null} total={seated?.points} bag={seated?.bag ?? []} tricks={seated?.screen.kind === "choice" ? seated.screen.tricks : []} hidePoints={seated?.hide_points ?? false} admin={seated?.admin ? <AdminKey sheet={seated.admin} conn={conn} /> : null}>
           {body}
         </PhoneFrame>
       ) : (

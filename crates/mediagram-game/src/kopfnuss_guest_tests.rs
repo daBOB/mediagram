@@ -31,6 +31,18 @@ fn a_guest_round_plays_on_the_phones_and_pays_by_place() {
 }
 
 #[test]
+fn a_paid_out_guest_round_closes_its_questions_for_the_admin() {
+    let mut players = trio();
+    let mut g = show_at(6, &mut players, 9, 0.0);
+    run_until(&mut g, &mut players, 0.0, standings);
+    let booked = g.take_booked();
+    use crate::points_book::Booked;
+    assert!(booked.iter().any(|b| matches!(b, Booked::Question(_))), "the guest quiz's questions reach the room");
+    let close = booked.iter().position(|b| *b == Booked::Close).expect("paying out closes them");
+    assert!(booked[close + 1..].iter().all(|b| *b != Booked::Close));
+}
+
+#[test]
 fn the_grip_keeps_showing_the_show_total_through_a_guest_round() {
     let mut players = trio();
     players[0].score = 2400;

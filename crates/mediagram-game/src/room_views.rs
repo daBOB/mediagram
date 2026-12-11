@@ -46,6 +46,7 @@ impl Room {
                         },
                     },
                     ranking: self.ranking().map(Box::new),
+                    note: self.fix_note(now),
                 },
             }),
             Role::Board => Some(ServerMsg::Board {
@@ -88,6 +89,8 @@ impl Room {
                         bag: game.map_or_else(Vec::new, |g| g.phone_bag(p.id)),
                         hide_points: game.is_some_and(|g| g.hides_points()),
                         points: game.and_then(|g| g.grip_points(p.id)),
+                        admin: self.admin_sheet(p.id),
+                        admin_choice: self.admin_choice(p.id),
                     },
                 })
             }

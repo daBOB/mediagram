@@ -32,6 +32,7 @@ pub struct PreisfrageGame {
     /// The current article's result, from its reveal on.
     pub(crate) rows: Vec<PriceRow>,
     pub(crate) totals: BTreeMap<PlayerId, u32>,
+    pub(crate) booked: Vec<crate::points_book::Booked>,
 }
 
 impl PreisfrageGame {
@@ -48,6 +49,7 @@ impl PreisfrageGame {
             guesses: BTreeMap::new(),
             rows: Vec::new(),
             totals: players.iter().map(|p| (p.id, 0)).collect(),
+            booked: Vec::new(),
         };
         // Never empty from the factory, which the lobby stops without articles.
         if !game.articles.is_empty() {
@@ -58,6 +60,15 @@ impl PreisfrageGame {
 
     pub(crate) fn article(&self) -> Option<&Article> {
         self.articles.get(self.index)
+    }
+
+    /// The standings follow the room's scores, which the admin's corrections change too.
+    fn sync_totals(&mut self, players: &[Player]) {
+        for p in players {
+            if let Some(t) = self.totals.get_mut(&p.id) {
+                *t = u32::try_from(p.score.max(0)).unwrap_or(0);
+            }
+        }
     }
 
     pub(crate) fn standings(&self) -> Vec<PriceStanding> {
@@ -76,14 +87,16 @@ impl PreisfrageGame {
         let price = self.article().map_or(0, |a| a.cents);
         let guesses: Vec<(PlayerId, Option<u32>)> = self.playing.iter().map(|&p| (p, self.guesses.get(&p).copied())).collect();
         self.rows = round_rows(price, &guesses, self.cfg.exact_bonus);
+        // each round's points are added, so a correction by the admin stays in the score
         for row in &self.rows {
-            *self.totals.entry(row.player).or_default() += row.points;
-        }
-        for p in players.iter_mut() {
-            if let Some(&total) = self.totals.get(&p.id) {
-                p.score = i32::try_from(total).unwrap_or(i32::MAX);
+            if let Some(p) = players.iter_mut().find(|p| p.id == row.player) {
+                p.score += i32::try_from(row.points).unwrap_or(i32::MAX);
             }
         }
+        self.sync_totals(players);
+        let awards = self.rows.iter().map(|r| (r.player, i32::try_from(r.points).unwrap_or(i32::MAX))).collect();
+        let label = self.article().map_or_else(|| format!("Artikel {}", self.index + 1), |a| a.name.clone());
+        self.booked.push(crate::points_book::Booked::Question(crate::points_book::Question { label, awards, ..Default::default() }));
         self.stage = Stage::Reveal { ends_at: now + self.cfg.reveal_ms };
     }
 }
@@ -106,7 +119,12 @@ impl Game for PreisfrageGame {
         Ok(())
     }
 
+    fn take_booked(&mut self) -> Vec<crate::points_book::Booked> {
+        std::mem::take(&mut self.booked)
+    }
+
     fn on_tick(&mut self, ctx: &mut GameCtx) {
+        self.sync_totals(ctx.players);
         let now = ctx.now;
         match self.stage {
             Stage::Guessing { opens_at, closes_at } => {

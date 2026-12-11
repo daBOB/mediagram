@@ -6,7 +6,7 @@ use crate::sim_answer::SimAnswer;
 
 fn view(screen: PhoneScreen) -> PhoneView {
     let me = PlayerInfo { id: 1, name: "Ana".into(), color: "#fff".into(), avatar: None, score: 0, connected: true, leader: false };
-    PhoneView { me, screen, buzz: None, bag: vec![], hide_points: false, points: None }
+    PhoneView { me, screen, buzz: None, bag: vec![], hide_points: false, points: None, admin: None, admin_choice: None }
 }
 
 fn choice(prompt: &str, labels: &[&str], opens_at: f64) -> PhoneScreen {

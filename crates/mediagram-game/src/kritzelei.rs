@@ -39,6 +39,7 @@ pub struct KritzeleiGame {
     /// The last Line was refused, so no `More` may continue the stroke before it.
     pub(crate) line_refused: bool,
     pub(crate) board_present: bool,
+    pub(crate) booked: Vec<crate::points_book::Booked>,
 }
 
 impl KritzeleiGame {
@@ -54,6 +55,7 @@ impl KritzeleiGame {
             ops: Vec::new(),
             held: 0,
             line_refused: false,
+            booked: Vec::new(),
             board_present: true,
             cfg,
         }
@@ -75,6 +77,10 @@ impl KritzeleiGame {
 }
 
 impl Game for KritzeleiGame {
+    fn take_booked(&mut self) -> Vec<crate::points_book::Booked> {
+        std::mem::take(&mut self.booked)
+    }
+
     /// Phones only watch; everything is done on the board.
     fn on_action(&mut self, _ctx: &mut GameCtx, _player: PlayerId, _action: &Action) -> Result<(), ActionError> {
         Err(ActionError::Ignored)

@@ -1106,3 +1106,19 @@ html[data-surface="tv"] {
 .tv-sw { position: relative; width: 100%; height: 100%; background: #111; }
 .tv-sw-readout { position: absolute; top: 24px; left: 32px; margin: 0; font: 64px/1.1 ui-monospace, monospace; color: #ffe14a; }
 .tv-sw-stage { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 96px/1 sans-serif; color: #fff; }
+
+/* The TV's note of a points correction, above whatever the game shows. */
+.tv-fix-note {
+  position: fixed;
+  top: 3vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  margin: 0;
+  padding: 1.4vh 2.4vw;
+  border-radius: 1.6vh;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 800 2.8vh/1.2 var(--display);
+  box-shadow: 0 1vh 3vh rgba(0, 0, 0, 0.35);
+}

@@ -87,7 +87,7 @@ pub(super) fn board_hello(r: &mut Room, conn: ConnId, token: Option<&str>) -> Se
     decode(&r.handle(conn, &serde_json::to_string(&msg).unwrap(), 0.0)[0].1)
 }
 
-pub(super) fn tv_hello(r: &mut Room, conn: ConnId) {
+pub(crate) fn tv_hello(r: &mut Room, conn: ConnId) {
     r.connect(conn, true);
     let msg = ClientMsg::Hello { role: Role::Tv, name: None, token: None, avatar: None, pad: None };
     r.handle(conn, &serde_json::to_string(&msg).unwrap(), 0.0);

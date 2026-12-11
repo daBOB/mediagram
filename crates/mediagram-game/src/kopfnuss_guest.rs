@@ -112,7 +112,10 @@ impl KopfnussGame {
 
     /// The round's points become prizes or stay as they are; every score is the show's total again.
     fn settle_guest(&mut self, ranking: &Ranking, players: &mut [Player], now: ServerTime) {
-        let Some(guest) = self.guest.take() else { return };
+        let Some(mut guest) = self.guest.take() else { return };
+        // the round is paid out from its points as they stand: its questions can no longer be corrected
+        self.booked.extend(guest.game.take_booked());
+        self.booked.push(crate::points_book::Booked::Close);
         let gained: BTreeMap<PlayerId, i32> = players.iter().map(|p| (p.id, p.score)).collect();
         // Who joined during the round plays from the next step on: the round pays those it started with.
         let seated = Ranking { places: ranking.places.iter().filter(|p| guest.before.contains_key(&p.player)).copied().collect(), side: false, hide_points: false };

@@ -39,6 +39,24 @@ fn fast_correct_answer_scores_near_max() {
 }
 
 #[test]
+fn a_revealed_question_is_booked_with_what_a_wrong_tap_would_have_earned() {
+    let mut players = vec![Player::for_test(0, "Ana", true), Player::for_test(1, "Ben", true)];
+    let mut quiz = Quiz::new(cfg(1), general_pack(), 0.0);
+    let correct = quiz.round().correct;
+    tick(&mut quiz, &mut players, 3500.0);
+    choose(&mut quiz, &mut players, 3600.0, 0, correct, 3550.0);
+    choose(&mut quiz, &mut players, 9500.0, 1, (correct + 1) % 4, 9400.0);
+    tick(&mut quiz, &mut players, 9550.0);
+    let booked = quiz.take_booked();
+    let [crate::points_book::Booked::Question(q)] = booked.as_slice() else { panic!("one question booked") };
+    assert_eq!((q.label.as_str(), q.awards.as_slice()), (format!("Frage 1: {}", quiz.round().text).as_str(), [(0, 998), (1, 0)].as_slice()));
+    // Ben's wrong tap came at the same moment a right one would have earned this
+    assert_eq!(q.worth.get(&1), Some(&quiz.cfg.speed_points(3500.0, 9400.0)));
+    assert_eq!(q.default_worth, quiz.cfg.min_points);
+    assert!(quiz.take_booked().is_empty(), "taken once");
+}
+
+#[test]
 fn claimed_time_is_bounded_by_lag() {
     let mut players = vec![Player::for_test(0, "Ana", true)];
     let mut quiz = Quiz::new(cfg(1), general_pack(), 0.0);

@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 pub use crate::avatars::AvatarSlot;
+pub use crate::protocol_admin::{AdminAward, AdminChoice, AdminEntry, AdminPlayer, AdminSheet, FixNote};
 pub use crate::cards::{Card, Rank, Suit};
 pub use crate::catalogue::GameEntry;
 pub use crate::protocol_board::{BoardAct, BoardPlayer, BoardScreen, Buzz, Clock, DrawOp};

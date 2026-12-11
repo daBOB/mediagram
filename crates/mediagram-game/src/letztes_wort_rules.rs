@@ -60,6 +60,10 @@ impl LetztesWortGame {
         if let Some(p) = self.holder.and_then(|w| players.iter_mut().find(|p| p.id == w)) {
             p.score += 1;
         }
+        // a round won wrongly moves its point; a round nobody won can be given
+        let awards = self.holder.map(|w| (w, 1)).into_iter().collect();
+        let question = crate::points_book::Question { label: format!("Runde {}", self.round), awards, default_worth: 1, ..Default::default() };
+        self.booked.push(crate::points_book::Booked::Question(question));
         self.stage = Stage::RoundEnd { winner: self.holder, ends_at: now + self.cfg.round_end_ms };
     }
 

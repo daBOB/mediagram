@@ -19,7 +19,7 @@ import "./phone-frame-pads.css";
  * this phone right now and the three slots of their bag; beside it
  * the screen itself. Before anyone has joined the grip is empty.
  */
-export function PhoneFrame({ me, total, bag, tricks, hidePoints, children }: { me: PlayerInfo | null; total?: number | null; bag: PowerPlay[]; tricks: PowerLoad[]; hidePoints: boolean; children: ReactNode }) {
+export function PhoneFrame({ me, total, bag, tricks, hidePoints, admin, children }: { me: PlayerInfo | null; total?: number | null; bag: PowerPlay[]; tricks: PowerLoad[]; hidePoints: boolean; admin?: ReactNode; children: ReactNode }) {
   const shell = me ? ({ "--player": me.color, "--grip-ink": gripInk(me.color) } as CSSProperties) : undefined;
   return (
     <div className="frame" style={shell}>
@@ -45,6 +45,8 @@ export function PhoneFrame({ me, total, bag, tricks, hidePoints, children }: { m
                 </li>
               ))}
             </ul>
+            {/* the admin's key under the bag, while there is a question to correct */}
+            {admin}
           </>
         )}
       </aside>

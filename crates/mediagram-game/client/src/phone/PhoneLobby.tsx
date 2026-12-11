@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Connection } from "../net";
+import type { AdminChoice } from "../protocol/AdminChoice";
 import type { LobbySettings } from "../protocol/LobbySettings";
 import type { PhoneScreen } from "../protocol/PhoneScreen";
 import type { PlayerInfo } from "../protocol/PlayerInfo";
@@ -10,7 +11,7 @@ import { Token } from "../ui/Token";
 
 type Lobby = Extract<PhoneScreen, { kind: "lobby" }>;
 
-type Props = { me: PlayerInfo; screen: Lobby; conn: Connection; onBecomeBoard: () => void };
+type Props = { me: PlayerInfo; screen: Lobby; conn: Connection; onBecomeBoard: () => void; adminChoice?: AdminChoice | null };
 
 type ChoiceProps<T> = { label: string; options: { mode: T; label: string }[]; value: T; pick: (mode: T) => void };
 
@@ -47,7 +48,7 @@ export function AndroidAppLink() {
   );
 }
 
-export function PhoneLobby({ me, screen, conn, onBecomeBoard }: Props) {
+export function PhoneLobby({ me, screen, conn, onBecomeBoard, adminChoice }: Props) {
   const { settings } = screen;
   const style = { "--player": me.color } as CSSProperties;
   // A plain-HTTP page cannot keep the screen on (no Wake Lock outside HTTPS, and Chrome ignored a
@@ -151,6 +152,25 @@ export function PhoneLobby({ me, screen, conn, onBecomeBoard }: Props) {
           onClick={() => configure({ kids_only: !settings.kids_only })}
         />
       </div>
+
+      {/* who may correct points in the game; the leader unless they name someone else */}
+      {adminChoice && adminChoice.players.length > 1 && (
+        <div className="toggle-row">
+          <span id="admin-label">Schiedsrichter</span>
+          <select
+            className="admin-pick"
+            aria-labelledby="admin-label"
+            value={adminChoice.admin}
+            onChange={(e) => conn.send({ t: "action", action: { t: "set_admin", player: Number(e.target.value) } })}
+          >
+            {adminChoice.players.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       {picker}
 

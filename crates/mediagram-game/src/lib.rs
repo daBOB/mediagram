@@ -56,6 +56,9 @@ pub mod lebensweg;
 pub mod feldzug;
 pub mod nachtwache;
 pub mod protocol;
+mod protocol_admin;
+mod points_book;
+mod room_admin;
 mod protocol_board;
 #[cfg(test)]
 mod protocol_board_tests;

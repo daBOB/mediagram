@@ -63,6 +63,8 @@ pub struct KopfnussGame {
     pub(crate) bag: BTreeMap<PlayerId, Vec<PowerPlay>>,
     /// Who has answered the current practice item.
     pub(crate) practiced: BTreeSet<PlayerId>,
+    /// Closings of the admin's points book: a paid-out guest round, the hill's head start.
+    pub(crate) booked: Vec<crate::points_book::Booked>,
 }
 
 impl Game for KopfnussGame {
@@ -96,11 +98,7 @@ impl Game for KopfnussGame {
         match self.stage {
             Stage::Bumper { ends_at, .. } if now >= ends_at => self.enter_step(ctx.players, now),
             Stage::Pick { closes_at } => {
-                let all_done = ctx
-                    .players
-                    .iter()
-                    .filter(|p| p.connected())
-                    .all(|p| self.sheets.get(&p.id).is_none_or(|s| s.step() == Step::Done));
+                let all_done = ctx.players.iter().filter(|p| p.connected()).all(|p| self.sheets.get(&p.id).is_none_or(|s| s.step() == Step::Done));
                 if now >= closes_at || all_done {
                     self.resolve(ctx.players, now);
                 }
@@ -168,6 +166,11 @@ impl Game for KopfnussGame {
 
     fn drawing(&self) -> Option<(u32, &[DrawOp])> {
         self.guest.as_ref().and_then(|g| g.game.drawing())
+    }
+
+    fn take_booked(&mut self) -> Vec<crate::points_book::Booked> {
+        let inner = self.quiz.as_mut().map(Game::take_booked).into_iter().chain(self.guest.as_mut().map(|g| g.game.take_booked()));
+        std::mem::take(&mut self.booked).into_iter().chain(inner.flatten()).collect()
     }
 
     fn sim_answer(&self, view: &ViewCtx, player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {

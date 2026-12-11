@@ -24,6 +24,8 @@ pub struct Quiz {
     pub(crate) results: Vec<QuizResult>,
     /// Players who can no longer answer this question and count as done.
     pub(crate) burnt: BTreeSet<PlayerId>,
+    /// Finished questions for the admin's corrections, until the room takes them.
+    pub(crate) booked: Vec<crate::points_book::Booked>,
 }
 
 impl Quiz {
@@ -48,6 +50,7 @@ impl Quiz {
             answers: BTreeMap::new(),
             burnt: BTreeSet::new(),
             results: Vec::new(),
+            booked: Vec::new(),
         };
         quiz.start_round(now);
         quiz
@@ -101,6 +104,13 @@ impl Quiz {
                 p.score += r.points;
             }
         }
+        // a wrong tap would have earned what a right one earns at its speed; whoever did not tap, the close's points
+        let worth = results.iter().filter(|r| r.choice.is_some() && r.points == 0);
+        let worth = worth.filter_map(|r| Some((r.player, self.cfg.speed_points(opens_at, self.answers.get(&r.player)?.at)))).collect();
+        let awards = results.iter().filter(|r| r.choice.is_some()).map(|r| (r.player, r.points)).collect();
+        let label = format!("Frage {}: {}", self.index + 1, self.round().text);
+        let question = crate::points_book::Question { label, awards, worth, default_worth: self.cfg.min_points, bonus: vec![] };
+        self.booked.push(crate::points_book::Booked::Question(question));
         results.sort_by_key(|r| (std::cmp::Reverse(r.points), r.ms.unwrap_or(u32::MAX)));
         self.results = results;
         self.stage = Stage::Reveal { ends_at: ctx.now + self.cfg.reveal_ms };
@@ -108,6 +118,10 @@ impl Quiz {
 }
 
 impl Game for Quiz {
+    fn take_booked(&mut self) -> Vec<crate::points_book::Booked> {
+        std::mem::take(&mut self.booked)
+    }
+
     fn sim_answer(&self, _view: &ViewCtx, _player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
         matches!(self.stage, Stage::Intro { .. } | Stage::Open { .. }).then(|| crate::sim_answer::SimAnswer::Key(self.round().correct))
     }

@@ -24,6 +24,9 @@ pub struct PosterGame {
     /// Accepted times of right taps this round.
     pub(crate) claims: Claims,
     pub(crate) winner: Option<(PlayerId, i32)>,
+    /// This round's wrong taps with the points a right tap would have earned then, for the admin.
+    pub(crate) misses: Vec<(PlayerId, i32)>,
+    pub(crate) booked: Vec<crate::points_book::Booked>,
 }
 
 impl PosterGame {
@@ -40,6 +43,8 @@ impl PosterGame {
             locked: BTreeSet::new(),
             claims: Claims::new(),
             winner: None,
+            misses: Vec::new(),
+            booked: Vec::new(),
         };
         game.start_round(now);
         game
@@ -56,6 +61,7 @@ impl PosterGame {
 
     fn start_round(&mut self, now: ServerTime) {
         self.locked.clear();
+        self.misses.clear();
         self.claims.clear();
         self.winner = None;
         let last_step = f64::from(self.cfg.steps - 1);
@@ -75,11 +81,19 @@ impl PosterGame {
             }
             self.winner = Some((player, points));
         }
+        let worth = self.misses.iter().copied().collect();
+        let default_worth = points_at_step(&self.cfg, self.cfg.steps - 1);
+        let question = crate::points_book::Question { label: format!("Plakat {}", self.index + 1), awards: self.winner.into_iter().collect(), worth, default_worth, bonus: vec![] };
+        self.booked.push(crate::points_book::Booked::Question(question));
         self.stage = Stage::Reveal { ends_at: ctx.now + self.cfg.reveal_ms };
     }
 }
 
 impl Game for PosterGame {
+    fn take_booked(&mut self) -> Vec<crate::points_book::Booked> {
+        std::mem::take(&mut self.booked)
+    }
+
     fn sim_answer(&self, _view: &ViewCtx, _player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
         matches!(self.stage, Stage::Showing { .. }).then(|| crate::sim_answer::SimAnswer::Key(self.round().correct))
     }
@@ -100,6 +114,7 @@ impl Game for PosterGame {
         }
         if index != self.round().correct {
             self.locked.insert(player);
+            self.misses.push((player, points_at_step(&self.cfg, step_at(&self.cfg, started_at, now))));
             return Ok(());
         }
         let hi = now.max(started_at);

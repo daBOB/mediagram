@@ -47,7 +47,19 @@ impl KritzeleiGame {
                 }
             }
         }
+        self.book(ctx, guesser);
         self.stage = Stage::Reveal { guesser, ends_at: ctx.now + self.cfg.reveal_ms };
         Ok(())
+    }
+
+    /// The turn for the admin: a given win pays the guesser and the drawer as a pick would; the drawer can't be given it.
+    fn book(&mut self, ctx: &GameCtx, guesser: Option<PlayerId>) {
+        let (drawer, cfg) = (self.drawer(), &self.cfg);
+        let awards = guesser.map_or_else(Vec::new, |g| vec![(g, cfg.guesser_points), (drawer, cfg.drawer_points)]);
+        let bonus = if guesser.is_none() { vec![(drawer, cfg.drawer_points)] } else { Vec::new() };
+        let label = format!("Zeichnung von {}", crate::game::name(ctx.players, drawer));
+        let worth = std::collections::BTreeMap::from([(drawer, 0)]);
+        let question = crate::points_book::Question { label, awards, worth, default_worth: cfg.guesser_points, bonus };
+        self.booked.push(crate::points_book::Booked::Question(question));
     }
 }

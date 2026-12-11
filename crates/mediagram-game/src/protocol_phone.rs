@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::protocol::{
-    AvatarSlot, BidRange, Buzz, CardDesk, ChoiceOption, ChoiceStatus, FluechtigPhone, GameEntry, HotelCard, LetztesWortPhone,
+    AdminChoice, AdminSheet, AvatarSlot, BidRange, Buzz, CardDesk, ChoiceOption, ChoiceStatus, FluechtigPhone, GameEntry, HotelCard, LetztesWortPhone,
     EstimateKeypad, LobbySettings, NachtwachePhone, OutcomeKey, PadKind, PlayerInfo, PriceKeypad, ServerTime, SheetLine, TapSetPhone, Tone, PowerLoad, PowerPlay,
 };
 
@@ -28,6 +28,12 @@ pub struct PhoneView {
     /// own from zero.
     #[serde(default)]
     pub points: Option<i32>,
+    /// The admin's phone only, while a game runs: the questions they may still correct.
+    #[serde(default)]
+    pub admin: Option<AdminSheet>,
+    /// The leader's phone only, in the lobby: who corrects points in the next game.
+    #[serde(default)]
+    pub admin_choice: Option<AdminChoice>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]

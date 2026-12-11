@@ -128,6 +128,12 @@ pub trait Game: Send {
         None
     }
 
+    /// The questions finished since the last call, for the admin's corrections; games outside the admin's
+    /// scope hand none.
+    fn take_booked(&mut self) -> Vec<crate::points_book::Booked> {
+        Vec::new()
+    }
+
     /// Log lines recorded since the last call, which the host appends to a
     /// file so a night's decisions can be measured afterwards; most games keep none.
     fn take_log(&mut self) -> Vec<serde_json::Value> {
