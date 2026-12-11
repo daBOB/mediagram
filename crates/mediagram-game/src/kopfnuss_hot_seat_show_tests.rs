@@ -1,7 +1,8 @@
+use crate::game::{Game, GameCtx};
 use crate::kopfnuss::Stage;
 use crate::kopfnuss::tests::{phone, run_until, scene, show_at, tap, tick, trio};
 use crate::kopfnuss_show::{SHOW, StepKind};
-use crate::protocol::{HotSeatMoment, KopfnussStage, PhoneScreen};
+use crate::protocol::{Action, HotSeatMoment, KopfnussStage, PhoneScreen};
 
 /// The Hot Seat's step in the show.
 fn step() -> usize {
@@ -40,7 +41,7 @@ fn after_the_last_seat_the_standings_show_what_the_round_brought_and_the_show_go
     assert_eq!(g.stage, Stage::HotSeat);
     // Ana bets 100 on "0 bis 2" for the first seat; nobody answers anything all round
     tap(&mut g, &mut players, 100.0, 0, 0).unwrap();
-    tap(&mut g, &mut players, 2000.0, 0, 0).unwrap();
+    g.on_action(&mut GameCtx { now: 2000.0, players: &mut players }, 0, &Action::Estimate { hundredths: 100 * 100 }).unwrap();
     let now = run_until(&mut g, &mut players, 2000.0, |g| g.stage != Stage::HotSeat);
     assert!(matches!(g.stage, Stage::Standings { .. }), "{:?}", g.stage);
     assert_eq!(players[0].score, 1000);

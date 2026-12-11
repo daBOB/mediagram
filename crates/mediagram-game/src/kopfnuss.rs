@@ -73,8 +73,8 @@ impl Game for KopfnussGame {
         if let (Stage::Guest, Some(guest)) = (self.stage, self.guest.as_mut()) {
             return guest.game.on_action(ctx, player, action);
         }
-        if let (Stage::Hill, Action::Estimate { hundredths }) = (self.stage, action) {
-            return self.hill.as_mut().map_or(Err(ActionError::Ignored), |h| h.estimate(player, *hundredths, ctx.now));
+        if let Action::Estimate { hundredths } = action {
+            return self.typed(player, *hundredths, ctx.now);
         }
         let Action::Choose { index, .. } = *action else { return Err(ActionError::Ignored) };
         match self.stage {

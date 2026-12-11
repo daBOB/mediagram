@@ -42,6 +42,10 @@ impl Round {
     fn tick(&mut self, now: f64) {
         self.hot.tick(&mut self.players, now, &mut self.supply, &mut self.rng);
     }
+    /// `player` types `points` as their stake and sends it at `now`.
+    fn stake(&mut self, now: f64, player: PlayerId, points: u32) -> Result<(), ActionError> {
+        self.hot.stake(player, points * 100, now)
+    }
     /// The seat answers its open question right or wrong at `now`.
     fn answer(&mut self, now: f64, right: bool) {
         let asked = self.hot.asked.last().unwrap();
@@ -65,25 +69,38 @@ fn the_last_place_sits_first_and_the_leader_last() {
 }
 
 #[test]
-fn a_player_is_offered_the_stakes_they_can_pay_and_everything_they_have() {
-    let r = round(12);
-    assert_eq!(r.hot.offers(2000), vec![100, 250, 500, 2000]);
-    assert_eq!(r.hot.offers(250), vec![100, 250]);
-    assert_eq!(r.hot.offers(60), vec![60]);
-    assert!(r.hot.offers(0).is_empty());
+fn a_stake_is_any_whole_amount_up_to_the_points_the_player_has() {
+    let mut r = round(12);
+    // Ben has 600
+    r.tap(1000.0, 1, 0).unwrap();
+    assert_eq!(r.stake(2600.0, 1, 0), Err(ActionError::Ignored), "nothing is no stake");
+    assert_eq!(r.stake(2600.0, 1, 601), Err(ActionError::Ignored), "more than he has");
+    // 37,50 on the number pad: parts of a point are dropped
+    assert_eq!(r.hot.stake(1, 3750, 2600.0), Ok(()));
+    assert_eq!(r.hot.bets[&1].stake, Some(37));
+    // everything is an amount like any other
+    r.tap(1000.0, 0, 3).unwrap();
+    assert_eq!(r.stake(2600.0, 0, 2000), Ok(()));
+    // without points there is nothing to stake, and the betting does not wait for that player
+    assert!(Bet { max: 0, ..Bet::default() }.done());
 }
 
 #[test]
-fn a_bet_is_a_range_and_then_a_stake_and_a_double_tap_does_not_pick_the_stake() {
+fn a_bet_is_a_range_tapped_and_then_a_stake_typed_once() {
     let mut r = round(12);
     assert!(matches!(r.phone(0), PhoneScreen::Choice { ref options, .. } if options.len() == 4 && options[3].label == "7 oder mehr"));
+    // a stake before the range is nothing
+    assert_eq!(r.stake(900.0, 0, 500), Err(ActionError::Ignored));
     r.tap(1000.0, 0, 1).unwrap();
-    // the same finger again, at once: the stakes have not opened yet
-    assert_eq!(r.tap(1100.0, 0, 1), Err(ActionError::Ignored));
-    assert!(matches!(r.phone(0), PhoneScreen::Choice { ref options, opens_at, .. } if options[3].label == "Alles: 2000" && opens_at == 2500.0));
-    r.tap(2600.0, 0, 2).unwrap();
-    assert_eq!(r.hot.bets[&0], Bet { range: Some(1), stake: Some(500), offers: vec![100, 250, 500, 2000], step_at: 2500.0 });
-    assert_eq!(r.tap(3000.0, 0, 0), Err(ActionError::Ignored));
+    // the range stands: a second tap picks no other, and the number pad has not opened yet
+    assert_eq!(r.tap(1100.0, 0, 2), Err(ActionError::Ignored));
+    assert_eq!(r.stake(1100.0, 0, 500), Err(ActionError::Ignored));
+    // the pad takes up to Ana's 2000 points
+    assert!(matches!(r.phone(0), PhoneScreen::Estimate { ref keypad } if keypad.max == 200_000 && keypad.opens_at == 2500.0 && keypad.send == "Einsatz setzen"));
+    r.stake(2600.0, 0, 500).unwrap();
+    assert_eq!(r.hot.bets[&0], Bet { range: Some(1), stake: Some(500), max: 2000, step_at: 2500.0 });
+    assert!(matches!(r.phone(0), PhoneScreen::Wait { ref title, text: Some(ref text) } if title == "Wette steht" && text == "3 bis 4 · 500 Punkte"));
+    assert_eq!(r.stake(3000.0, 0, 100), Err(ActionError::Ignored), "a bet is placed once");
     // the seat itself has nothing to tap while the others bet
     assert_eq!(r.tap(3000.0, 2, 0), Err(ActionError::Ignored));
     assert!(matches!(r.phone(2), PhoneScreen::Wait { .. }));
@@ -100,7 +117,7 @@ fn the_run_starts_when_every_bet_is_placed_or_the_time_is_up() {
     let mut early = round(12);
     for (player, at) in [(0, 1000.0), (1, 1200.0)] {
         early.tap(at, player, 0).unwrap();
-        early.tap(at + 1600.0, player, 0).unwrap();
+        early.stake(at + 1600.0, player, 100).unwrap();
     }
     // the betting stands four seconds at least, so the TV's card can be read
     early.tick(3000.0);
@@ -133,9 +150,9 @@ fn the_seat_answers_one_question_after_another_and_the_wait_does_not_tell_right_
 fn when_the_time_is_up_the_seat_is_paid_then_the_bets() {
     let mut r = round(12);
     // Ana bets 500 on 3 to 4, Ben everything (600) on 7 or more; Cem sits
-    for (player, range, stake) in [(0, 1, 2), (1, 3, 3)] {
+    for (player, range, stake) in [(0, 1, 500), (1, 3, 600)] {
         r.tap(1000.0, player, range).unwrap();
-        r.tap(3000.0, player, stake).unwrap();
+        r.stake(3000.0, player, stake).unwrap();
     }
     r.tick(4000.0);
     // through the run a bettor's phone keeps their own bet in sight
@@ -216,7 +233,7 @@ fn a_seat_whose_category_has_run_dry_is_passed_over_and_no_bet_on_it_counts() {
     let mut r = round(0);
     for player in [0, 1] {
         r.tap(1000.0, player, 0).unwrap();
-        r.tap(2600.0, player, 0).unwrap();
+        r.stake(2600.0, player, 100).unwrap();
     }
     let mut now = 0.0;
     while r.hot.moment != Moment::Done && now < 100_000.0 {

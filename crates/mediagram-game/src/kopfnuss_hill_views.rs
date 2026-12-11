@@ -69,6 +69,8 @@ impl Hill {
                     closes_at,
                     sent: self.guesses.get(&player).map(|g| g.0),
                     max: ESTIMATE_MAX,
+                    label: "Schätzfrage".into(),
+                    send: "Tipp abgeben".into(),
                 },
             },
             Moment::Guess { a, b, .. } => {

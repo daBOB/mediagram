@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.237.0 (Spieltisch) — Kopfnuss: a free stake on the Hot Seat
+
+### Changed
+- A Hot Seat bet's stake is typed on the phone's number pad now: any whole amount from 1 to the points the player has when the betting opens. The four stake buttons (100, 250, 500, everything) are gone. The range is still tapped first; the pad then reads "Dein Tipp: 3 bis 4 – wie viel setzt du?" with the player's points under it and the key "Einsatz setzen". A player without points sits the bet out, as before.
+
 ## 0.236.0 (Spieltisch) — Kopfnuss: Folge is back on the Gipfelsturm
 
 ### Changed

@@ -3,24 +3,17 @@
 use super::*;
 
 impl HotSeat {
-    /// A tap: a bettor's range and then stake, or the seat's answer.
+    /// A tap: a bettor's range, or the seat's answer.
     pub(crate) fn tap(&mut self, player: PlayerId, index: u8, now: ServerTime, supply: &mut QuestionSupply, rng: &mut StdRng) -> Result<(), ActionError> {
         let (lead, early) = (self.cfg.lead_ms, self.cfg.early_ms);
         match self.moment {
             Moment::Bets { .. } => {
-                let bet = self.bets.get_mut(&player).filter(|b| !b.done()).ok_or(ActionError::Ignored)?;
-                if now + early < bet.step_at {
+                let bet = self.bets.get_mut(&player).filter(|b| !b.done() && b.range.is_none()).ok_or(ActionError::Ignored)?;
+                if now + early < bet.step_at || usize::from(index) >= RANGES.len() {
                     return Err(ActionError::Ignored);
                 }
-                if bet.range.is_none() {
-                    if usize::from(index) >= RANGES.len() {
-                        return Err(ActionError::Ignored);
-                    }
-                    // the stakes come up where the ranges were: a second tap of the same finger must not pick one
-                    (bet.range, bet.step_at) = (Some(index), now + lead);
-                } else {
-                    bet.stake = Some(*bet.offers.get(usize::from(index)).ok_or(ActionError::Ignored)?);
-                }
+                // the number pad comes up where the ranges were: a second tap of the same finger must type nothing
+                (bet.range, bet.step_at) = (Some(index), now + lead);
                 Ok(())
             }
             Moment::Run { opens_at, closes_at } if Some(player) == self.seat() => {
@@ -33,6 +26,20 @@ impl HotSeat {
             }
             _ => Err(ActionError::Ignored),
         }
+    }
+
+    /// A bettor's stake, typed once the range is chosen: any whole amount from 1 to the points they had when
+    /// the betting opened. Parts of a point are dropped.
+    pub(crate) fn stake(&mut self, player: PlayerId, hundredths: u32, now: ServerTime) -> Result<(), ActionError> {
+        let (Moment::Bets { .. }, early) = (self.moment, self.cfg.early_ms) else { return Err(ActionError::Ignored) };
+        let open = |b: &&mut Bet| !b.done() && b.range.is_some() && now + early >= b.step_at;
+        let bet = self.bets.get_mut(&player).filter(open).ok_or(ActionError::Ignored)?;
+        let points = i32::try_from(hundredths / 100).unwrap_or(i32::MAX);
+        if !(1..=bet.max).contains(&points) {
+            return Err(ActionError::Ignored);
+        }
+        bet.stake = Some(points);
+        Ok(())
     }
 
     /// The next seat's betting. A seat whose player is away waits behind those who are here, and is passed
@@ -54,7 +61,7 @@ impl HotSeat {
         self.bets = players
             .iter()
             .filter(|p| p.connected() && p.id != seat)
-            .map(|p| (p.id, Bet { offers: self.offers(p.score), step_at: now, ..Bet::default() }))
+            .map(|p| (p.id, Bet { max: p.score.max(0), step_at: now, ..Bet::default() }))
             .collect();
         self.moment = Moment::Bets { closes_at: now + self.cfg.bet_ms };
     }

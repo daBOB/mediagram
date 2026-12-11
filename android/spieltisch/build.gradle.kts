@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         applicationId = "com.mediagram.spieltisch"
-        versionName = "0.236.0"
+        versionName = "0.237.0"
         versionCode = versionCodeOf(versionName!!)
         // Only a release build updates itself; debug builds are installed by adb.
         resValue("bool", "self_update", "false")

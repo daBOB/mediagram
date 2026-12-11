@@ -157,7 +157,8 @@ pub struct HillGuess {
     pub value: Option<u32>,
 }
 
-/// The phone of one of the two level at the top: type a number, send it once.
+/// A number typed on the phone and sent once: the estimate of one of the two level at the top of the hill, or
+/// the stake of a Hot Seat bet.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct EstimateKeypad {
@@ -168,4 +169,8 @@ pub struct EstimateKeypad {
     pub sent: Option<u32>,
     /// The largest number the keypad takes, in hundredths.
     pub max: u32,
+    /// The small line under the question: what kind of number this is.
+    pub label: String,
+    /// What the key that sends it says.
+    pub send: String,
 }

@@ -28,6 +28,15 @@ impl KopfnussGame {
         self.stage = Stage::HotSeat;
     }
 
+    /// A number typed on a phone: the stake of a Hot Seat bet, or an estimate on the hill.
+    pub(crate) fn typed(&mut self, player: PlayerId, hundredths: u32, now: ServerTime) -> Result<(), ActionError> {
+        match self.stage {
+            Stage::Hill => self.hill.as_mut().map_or(Err(ActionError::Ignored), |h| h.estimate(player, hundredths, now)),
+            Stage::HotSeat => self.hot_seat.as_mut().map_or(Err(ActionError::Ignored), |h| h.stake(player, hundredths, now)),
+            _ => Err(ActionError::Ignored),
+        }
+    }
+
     pub(crate) fn hot_seat_tap(&mut self, player: PlayerId, index: u8, now: ServerTime) -> Result<(), ActionError> {
         let hot = self.hot_seat.as_mut().ok_or(ActionError::Ignored)?;
         hot.tap(player, index, now, &mut self.supply, &mut self.rng)

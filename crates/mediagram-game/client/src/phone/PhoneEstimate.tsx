@@ -5,8 +5,9 @@ import { KEYS, plain, toCents, typeKey } from "../ui/price";
 import "./price-keypad.css";
 import { useSentGuess } from "./use-sent-guess";
 
-/** Gipfelsturm's estimate on the phone: the question, Preisfrage's keypad without the euro, one send. Locked once
- *  it is out. Numbers travel in hundredths, the keypad's arithmetic in cents. */
+/** A number typed on the phone and sent once: Gipfelsturm's estimate, or the stake of a Hot Seat bet. The
+ *  question, Preisfrage's keypad without the euro, one send; locked once it is out. Numbers travel in hundredths,
+ *  the keypad's arithmetic in cents. */
 export function PhoneEstimate({ keypad, conn }: { keypad: EstimateKeypad; conn: Connection }) {
   const now = useServerNow(conn);
   const [text, setText] = useState("");
@@ -24,7 +25,7 @@ export function PhoneEstimate({ keypad, conn }: { keypad: EstimateKeypad; conn: 
       <header className="pk-head">
         <div>
           <p className="pk-name">{keypad.question}</p>
-          <p className="pk-round">Schätzfrage{open && sent === null ? ` · noch ${Math.ceil(left / 1000)} s` : ""}</p>
+          <p className="pk-round">{keypad.label}{open && sent === null ? ` · noch ${Math.ceil(left / 1000)} s` : ""}</p>
         </div>
       </header>
       <div className="meter" aria-hidden="true">
@@ -49,7 +50,7 @@ export function PhoneEstimate({ keypad, conn }: { keypad: EstimateKeypad; conn: 
             ))}
           </div>
           <button className="cta pk-send" disabled={!open || value === null} onClick={send}>
-            {now < keypad.opens_at ? "Gleich geht's los …" : "Tipp abgeben"}
+            {now < keypad.opens_at ? "Gleich geht's los …" : keypad.send}
           </button>
         </>
       )}

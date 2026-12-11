@@ -4,6 +4,7 @@
 use crate::game::{ViewCtx, name};
 use crate::kopfnuss_hot_seat::{Bet, HotSeat, Moment, RANGES, range_name};
 use crate::protocol::{
+    EstimateKeypad,
     AnswerColor, ChoiceOption, HotSeatAnswer, HotSeatBet, HotSeatMoment, HotSeatScene, PhoneScreen, PlayerId, QuizQuestionView, ServerTime,
 };
 
@@ -91,7 +92,7 @@ impl HotSeat {
             Moment::Bets { .. } if sits => wait("Du sitzt auf dem Hot Seat", format!("Deine Kategorie: {}. Die anderen wetten auf dich.", self.category())),
             Moment::Bets { closes_at } => match self.bets.get(&player) {
                 None => wait("Hot Seat", "Du bist beim nächsten Platz dabei."),
-                Some(bet) if bet.offers.is_empty() => wait("Hot Seat", "Ohne Punkte keine Wette."),
+                Some(bet) if bet.max <= 0 => wait("Hot Seat", "Ohne Punkte keine Wette."),
                 Some(bet) => match (bet.range, bet.stake) {
                     (None, _) => choice(
                         format!("{who} · {}", self.category()),
@@ -100,11 +101,17 @@ impl HotSeat {
                         bet.step_at,
                         closes_at,
                     ),
-                    (Some(range), None) => {
-                        let all = bet.offers.len() - 1;
-                        let stakes = bet.offers.iter().enumerate().map(|(i, s)| if i == all { format!("Alles: {s}") } else { s.to_string() });
-                        choice(format!("Dein Tipp: {}", range_name(range)), Some("Wie viel setzt du?".into()), keys(stakes), bet.step_at, closes_at)
-                    }
+                    (Some(range), None) => PhoneScreen::Estimate {
+                        keypad: EstimateKeypad {
+                            question: format!("Dein Tipp: {} – wie viel setzt du?", range_name(range)),
+                            opens_at: bet.step_at,
+                            closes_at,
+                            sent: None,
+                            max: bet.max.unsigned_abs() * 100,
+                            label: format!("Du hast {} Punkte", bet.max),
+                            send: "Einsatz setzen".into(),
+                        },
+                    },
                     (Some(range), Some(stake)) => wait("Wette steht", format!("{} · {stake} Punkte", range_name(range))),
                 },
             },

@@ -31,8 +31,6 @@ pub struct HotSeatConfig {
     pub payout_ms: ServerTime,
     /// What the seat earns for each right answer.
     pub per_right: i32,
-    /// The stakes on offer besides "everything".
-    pub stakes: [i32; 3],
     /// A tap this much before its buttons open still counts.
     pub early_ms: ServerTime,
 }
@@ -48,7 +46,6 @@ impl Default for HotSeatConfig {
             resolve_ms: 8000.0,
             payout_ms: 7000.0,
             per_right: 200,
-            stakes: [100, 250, 500],
             early_ms: 150.0,
         }
     }
@@ -74,20 +71,20 @@ pub(crate) fn range_name(range: u8) -> String {
     }
 }
 
-/// One bettor's sheet: first the range, then the stake.
+/// One bettor's sheet: first the range, tapped, then the stake, typed: any whole amount of their points.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub(crate) struct Bet {
     pub range: Option<u8>,
     pub stake: Option<i32>,
-    /// The stakes this player can pay; empty for a player without points, who sits the bet out.
-    pub offers: Vec<i32>,
-    /// From when the buttons now on the phone count.
+    /// The most this player can stake: their points when the betting opened. Without points they sit the bet out.
+    pub max: i32,
+    /// From when what is now on the phone counts.
     pub step_at: ServerTime,
 }
 
 impl Bet {
     pub(crate) fn done(&self) -> bool {
-        self.offers.is_empty() || self.stake.is_some()
+        self.max <= 0 || self.stake.is_some()
     }
 
     pub(crate) fn won(&self, right: u8) -> Option<bool> {
@@ -157,14 +154,6 @@ impl HotSeat {
         self.asked.iter().filter(|a| a.right()).count() as u8
     }
 
-    /// What a player with `points` may stake: the fixed stakes they can pay, and everything they have.
-    pub(crate) fn offers(&self, points: i32) -> Vec<i32> {
-        let mut offers: Vec<i32> = self.cfg.stakes.iter().copied().filter(|&s| s < points).collect();
-        if points > 0 {
-            offers.push(points);
-        }
-        offers
-    }
 }
 
 #[path = "kopfnuss_hot_seat_run.rs"]
