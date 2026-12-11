@@ -12,7 +12,7 @@ use crate::kopfnuss_supply::QuestionSupply;
 use crate::protocol::LobbySettings;
 
 use crate::kopfnuss::{KopfnussGame, Stage};
-use crate::kopfnuss_climb::Climb;
+use crate::kopfnuss_hill::Hill;
 use crate::kopfnuss_picks::{Sheet, resolve_category};
 use crate::kopfnuss_power::{Landed, Sent, land};
 use crate::kopfnuss_show::{SHOW, StepKind};
@@ -48,13 +48,14 @@ impl KopfnussGame {
             landed: Landed::default(),
             quiz: None,
             from: None,
-            climb: None,
+            hill: None,
             order: Vec::new(),
             guest: None,
             rows: Vec::new(),
             skip_reason: String::new(),
             board_present: false,
             practiced: BTreeSet::new(),
+            bag: BTreeMap::new(),
         };
         game.open_show(players, now);
         game
@@ -90,7 +91,7 @@ impl KopfnussGame {
         match SHOW[self.step].kind {
             StepKind::Questions { .. } => self.open_pick(players, now),
             StepKind::Guest { game, pays } => self.open_guest(game, pays, players, now),
-            StepKind::Climb => self.enter_climb(players, now),
+            StepKind::Climb => self.enter_hill(players, now),
         }
     }
 
@@ -120,7 +121,8 @@ impl KopfnussGame {
             .map(|p| {
                 let play = *PowerPlay::ALL.choose(&mut self.rng).expect("five power plays");
                 let targets = targets.iter().copied().filter(|&t| t != p.id).collect();
-                (p.id, Sheet { play, targets, vote: None, target: None, step_at: now })
+                let bag_full = self.bag.get(&p.id).is_some_and(|&n| n >= self.cfg.bag_max);
+                (p.id, Sheet { play, targets, vote: None, target: None, kept: false, bag_full, step_at: now })
             })
             .collect();
         self.stage = Stage::Pick { closes_at: now + self.cfg.pick_ms };
@@ -140,6 +142,10 @@ impl KopfnussGame {
             .filter_map(|(&from, s)| Some(Sent { at: s.step_at, from, play: s.play, to: s.target? }))
             .collect();
         (self.landed, self.hits) = land(sent);
+        for (&p, _) in self.sheets.iter().filter(|(_, s)| s.kept) {
+            let charges = self.bag.entry(p).or_insert(0);
+            *charges = (*charges + 1).min(self.cfg.bag_max);
+        }
         self.stage = Stage::Resolve { ends_at: now + self.cfg.resolve_ms };
     }
 
@@ -181,10 +187,10 @@ impl KopfnussGame {
         }
     }
 
-    /// Gipfelsturm's clock starts with it, so it is made only now.
-    fn enter_climb(&mut self, players: &[Player], now: ServerTime) {
-        let deck = self.supply.deck(self.cfg.deck, &mut self.rng);
-        self.climb = Some(Climb::new(&self.cfg, deck, &mut self.rng, players, now));
-        self.stage = Stage::Climb;
+    /// Gipfelsturm starts from the points as they stand now, so the hill is made only now; the bag goes up with it.
+    fn enter_hill(&mut self, players: &[Player], now: ServerTime) {
+        let bag = std::mem::take(&mut self.bag);
+        self.hill = Some(Hill::new(self.cfg.hill.clone(), players, bag, self.night.clone(), self.rng.random(), now));
+        self.stage = Stage::Hill;
     }
 }

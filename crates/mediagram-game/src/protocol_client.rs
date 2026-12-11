@@ -100,6 +100,10 @@ pub enum Action {
     GuessPrice {
         cents: u32,
     },
+    /// Gipfelsturm's estimate in hundredths, sent once from a `PhoneScreen::Estimate` keypad.
+    Estimate {
+        hundredths: u32,
+    },
     /// One tap on a `PhoneScreen::TapSet`: `step` is how many taps this player's set already holds,
     /// `pick` the topic (0 or 1) or the slot of the tapped item.
     SetTap {

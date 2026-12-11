@@ -5,6 +5,21 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.219.0 (Spieltisch) — Kopfnuss: the new Gipfelsturm
+
+### Added
+- Gipfelsturm is a hill of 20 steps. Everyone starts on their share of the leader's points (the leader on step 10, nobody below 1), and the first to the top wins: no question limit and no clock.
+- Each round draws Folge or Vokale by lot and plays two of its puzzles on the buzzer. These Sag's doch einfach puzzles are asked only here. Folge shows its three hints one at a time, 15 s each; Vokale shows the category and all four items without vowels, on one 45 s clock. A buzz stops the clock, the buzzer says the answer out loud, the solution reaches their phone and they judge themself; wrong is out for that puzzle. A right answer pays 3, 2 or 1 by the hint or stage showing at the buzz.
+- The round's points place the players who scored: first climbs two steps, second one. Two level at the top type an estimate on a keypad (29 of Outquizzed's estimate questions); the closer climbs two.
+- *Behalten*: at a vote, the power play drawn can go into the bag instead of at someone, three at most ("Beutel voll"). Before each round on the hill, a 10 s window lets each holder throw a charge: *Ausrutscher* slips the target a step at once, *Bremsklotz* takes a step off the target's climb this round. Ausrutscher from every other player at the hill (at least two) sends the leader to step 1.
+
+### Changed
+- Kopfnuss's ending shows places, never points, on the TV ceremony and the phones: the hill decides the order. The summit bonus that lifted the winner's points is gone.
+- Until the hill of cubes exists, the 20 steps stand two to a tier on today's ten-tier pyramid, 3D and 2D.
+
+### Removed
+- The old 90-second climb with its own question stream and head start by rank.
+
 ## 0.218.0 (Spieltisch) — Kopfnuss power plays: Eiszeit, Glibber, Verschnürt, Lauffeuer, Lichtkegel
 
 ### Added

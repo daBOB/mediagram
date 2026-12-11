@@ -7,7 +7,7 @@ use ts_rs::TS;
 
 use crate::protocol::{
     AvatarSlot, BidRange, Buzz, CardDesk, ChoiceOption, ChoiceStatus, FluechtigPhone, GameEntry, HotelCard, LetztesWortPhone,
-    LobbySettings, NachtwachePhone, OutcomeKey, PadKind, PlayerInfo, PriceKeypad, ServerTime, SheetLine, TapSetPhone, Tone, PowerLoad,
+    EstimateKeypad, LobbySettings, NachtwachePhone, OutcomeKey, PadKind, PlayerInfo, PriceKeypad, ServerTime, SheetLine, TapSetPhone, Tone, PowerLoad,
 };
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -97,6 +97,10 @@ pub enum PhoneScreen {
     Price {
         keypad: PriceKeypad,
     },
+    /// Gipfelsturm's estimate between the two level at the top.
+    Estimate {
+        keypad: EstimateKeypad,
+    },
     /// Letztes Wort: a player's buzzer, the stick, or the round host's desk.
     LetztesWort {
         phone: LetztesWortPhone,
@@ -114,5 +118,7 @@ pub enum PhoneScreen {
         can_restart: bool,
         /// A side won together: rank 1 won, any other lost, and there are no points to show.
         side: bool,
+        /// The ending shows the place only, no points.
+        hide_points: bool,
     },
 }

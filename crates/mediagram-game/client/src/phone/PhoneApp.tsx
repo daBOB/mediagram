@@ -12,6 +12,7 @@ import { PhoneLobby } from "./PhoneLobby";
 import { PhoneLetztesWort } from "./PhoneLetztesWort";
 import { PhoneTapSet } from "./PhoneTapSet";
 import { PhoneNachtwache } from "./PhoneNachtwache";
+import { PhoneEstimate } from "./PhoneEstimate";
 import { PhonePriceKeypad } from "./PhonePriceKeypad";
 import { PhoneSheet } from "./PhoneSheet";
 import { PadScreen } from "./pad/PadScreen";
@@ -175,6 +176,9 @@ function Screen({ view, conn, onBecomeBoard }: { view: PhoneView; conn: Connecti
     case "price":
       // keyed by the article, so the next one starts with an empty keypad
       return <PhonePriceKeypad key={screen.keypad.opens_at} keypad={screen.keypad} conn={conn} />;
+    case "estimate":
+      // keyed by when it opened, so a new estimate starts with an empty keypad
+      return <PhoneEstimate key={screen.keypad.opens_at} keypad={screen.keypad} conn={conn} />;
     case "letztes_wort":
       return <PhoneLetztesWort phone={screen.phone} conn={conn} />;
     case "tap_set":
@@ -197,7 +201,7 @@ function Screen({ view, conn, onBecomeBoard }: { view: PhoneView; conn: Connecti
                 {screen.rank}.
               </p>
               <p className="screen-text">
-                Platz {screen.rank} von {screen.of} mit {screen.score} Punkten
+                Platz {screen.rank} von {screen.of}{screen.hide_points ? "" : ` mit ${screen.score} Punkten`}
               </p>
             </>
           )}

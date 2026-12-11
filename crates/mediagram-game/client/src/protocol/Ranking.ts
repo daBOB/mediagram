@@ -9,4 +9,9 @@ export type Ranking = { places: Array<Placed>,
  * A side won together (Flüchtig): its players share place 1, everyone else lost, and
  * points carry nothing, so the TV stages only the winners and the phones say won or lost.
  */
-side: boolean, };
+side: boolean, 
+/**
+ * The ending shows places only: the points did not decide the order (Kopfnuss), so they would
+ * contradict the podium.
+ */
+hide_points: boolean, };

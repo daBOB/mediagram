@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::protocol::{PlayerId, QuizScene, ServerTime, TvScene};
+use crate::protocol::{HillMoment, HillQuiz, PlayerId, QuizScene, ServerTime, TvScene};
 
 /// What one player throws at another before a question: it gets in the way of the target's finger on
 /// their answer buttons. The phone draws it; the host says which a phone carries and how strongly.
@@ -163,11 +163,13 @@ pub enum KopfnussStage {
         /// The film or series an insider question is about.
         from: Option<String>,
     },
-    /// Gipfelsturm: everyone climbs on their own question stream.
-    Climb {
+    /// Gipfelsturm: the hill, round by round.
+    Hill {
         steps: u8,
         climbers: Vec<Climber>,
-        ends_at: ServerTime,
+        round: u8,
+        quiz: HillQuiz,
+        moment: HillMoment,
     },
     /// The winner on the summit, before the ceremony. Named for the fun fact it once
     /// showed; the TV arena's camera for this moment still carries the name.
@@ -181,6 +183,6 @@ pub enum KopfnussStage {
     Standings { title: String, rows: Vec<ShowRow>, ends_at: ServerTime },
     /// Step `title` cannot be played tonight, for `reason`.
     Skipped { title: String, reason: String, ends_at: ServerTime },
-    /// Players in finishing order: the climb decides, not the points.
+    /// Players in finishing order: the hill decides, not the points.
     Final { order: Vec<PlayerId> },
 }

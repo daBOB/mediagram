@@ -29,6 +29,9 @@ pub struct Ranking {
     /// A side won together (Flüchtig): its players share place 1, everyone else lost, and
     /// points carry nothing, so the TV stages only the winners and the phones say won or lost.
     pub side: bool,
+    /// The ending shows places only: the points did not decide the order (Kopfnuss), so they would
+    /// contradict the podium.
+    pub hide_points: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]

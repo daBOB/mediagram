@@ -135,6 +135,11 @@ fn the_whole_show_runs_every_step_in_order_to_the_ceremony() {
         }
         now += 100.0;
         g.on_tick(&mut GameCtx { now, players: &mut players });
+        if g.stage == Stage::Hill {
+            // The hill has no clock and ends only on the top, so the first player buzzes and is right every time.
+            let (ana, tap) = (players[0].id, crate::protocol::Action::Choose { index: 0, at: now });
+            let _ = g.on_action(&mut GameCtx { now, players: &mut players }, ana, &tap);
+        }
         if let Stage::Bumper { step, .. } = g.stage
             && steps.last() != Some(&step)
         {

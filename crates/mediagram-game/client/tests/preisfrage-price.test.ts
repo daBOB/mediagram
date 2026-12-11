@@ -1,6 +1,6 @@
 // Run with `bun test` in crates/mediagram-game/client.
 import { expect, test } from "bun:test";
-import { euro, linePlace, stackPins, toCents, typeKey } from "../src/ui/price";
+import { euro, linePlace, plain, stackPins, toCents, typeKey } from "../src/ui/price";
 
 const MAX = 10_000_000;
 const typed = (keys: string) => [...keys].reduce((text, key) => typeKey(text, key, MAX), "");
@@ -36,4 +36,8 @@ test("a guess sits on the line from 0 to twice the price, beyond it at the end",
 test("pins too close to each other stack in rows", () => {
   expect(stackPins([0.5, 0.52, 0.9, 0.51], 0.05)).toEqual([0, 2, 0, 1]); // placed cheapest first
   expect(stackPins([0.1, 0.3], 0.05)).toEqual([0, 0]);
+});
+
+test("an estimate reads as typed, without a euro sign", () => {
+  expect([plain(1170), plain(197_100), plain(1455), plain(10_000_000)]).toEqual(["11,7", "1971", "14,55", "100000"]);
 });

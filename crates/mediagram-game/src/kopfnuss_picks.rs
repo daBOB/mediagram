@@ -24,6 +24,10 @@ pub(crate) struct Sheet {
     pub targets: Vec<PlayerId>,
     pub vote: Option<u8>,
     pub target: Option<PlayerId>,
+    /// The power play went into the bag instead of at someone.
+    pub kept: bool,
+    /// The bag holds as many as it may, so "Behalten" is closed.
+    pub bag_full: bool,
     /// When the current step's buttons opened; the phone keys its screen by it.
     pub step_at: ServerTime,
 }
@@ -33,7 +37,7 @@ impl Sheet {
         match (self.vote, self.target) {
             (None, _) => Step::Vote,
             // Nobody to throw at: voting is all there is.
-            _ if self.targets.is_empty() => Step::Done,
+            _ if self.targets.is_empty() || self.kept => Step::Done,
             (_, None) => Step::Target,
             _ => Step::Done,
         }
@@ -50,6 +54,8 @@ impl Sheet {
         match self.step() {
             Step::Vote if i < offered_categories => self.vote = Some(index),
             Step::Target if i < self.targets.len() => self.target = Some(self.targets[i]),
+            // The key after the targets keeps the power play for Gipfelsturm.
+            Step::Target if i == self.targets.len() && !self.bag_full => self.kept = true,
             _ => return false,
         }
         self.step_at = now + gap;

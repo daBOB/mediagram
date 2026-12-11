@@ -17,7 +17,8 @@ pub(crate) enum Stage {
     Standings { ends_at: ServerTime },
     /// The step cannot be played tonight; the TV says why.
     Skipped { ends_at: ServerTime },
-    Climb,
+    /// Gipfelsturm: the hill, round by round.
+    Hill,
     /// The winner on top, before the ceremony.
     Summit { ends_at: ServerTime },
     Final,

@@ -1,5 +1,6 @@
 import type { KopfnussScene } from "../../protocol/KopfnussScene";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
+import { slabOf } from "./mountain-trail";
 
 export type ArenaKind = "pick" | "resolve" | "question" | "reveal" | "climb" | "fact";
 export type ArenaPlayer = { id: number; avatar: string | null; color: string; step: number };
@@ -29,8 +30,11 @@ export function arenaView(scene: KopfnussScene, players: PlayerInfo[]): ArenaVie
             stage.film === "climb" ? "climb" : "pick"
           : stage.stage === "guest" || stage.stage === "standings" || stage.stage === "skipped" || stage.stage === "practice"
             ? "pick" // between the show's steps the arena waits in the door hall
-            : stage.stage;
-  const steps = new Map<number, number>(stage.stage === "climb" ? stage.climbers.map((c) => [c.player, c.step]) : []);
+            : stage.stage === "hill"
+              ? "climb"
+              : stage.stage;
+  // The Pyramid set has ten slabs; the hill's 20 steps stand two to a slab.
+  const steps = new Map<number, number>(stage.stage === "hill" ? stage.climbers.map((c) => [c.player, slabOf(c.step)]) : []);
   return {
     kind,
     winner: stage.stage === "fact" ? stage.winner : null,

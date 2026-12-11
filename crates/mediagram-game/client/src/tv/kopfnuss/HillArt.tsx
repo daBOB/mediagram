@@ -1,12 +1,9 @@
-import { useState, type CSSProperties } from "react";
-import { useServerNow, type Connection } from "../../net";
-import type { KopfnussStage } from "../../protocol/KopfnussStage";
+import { useState } from "react";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
 import { Token, avatarFigureUrl } from "../../ui/Token";
-import { TRAIL, VIEW, pointAt, spots } from "./mountain-trail";
+import { TRAIL, VIEW } from "./mountain-trail";
 
-type ClimbStage = Extract<KopfnussStage, { stage: "climb" }>;
-type FactStage = Extract<KopfnussStage, { stage: "fact" }>;
+// The Gipfelsturm drawing: ten candy tiers under a rainbow, until the hill of cubes exists.
 
 const TIER_COLORS = [
   "#7650c8", "#25b8bd", "#59bd71", "#a9cf45", "#f5d04c",
@@ -45,7 +42,7 @@ function TierPattern({ x, y, kind }: { x: number; y: number; kind: number }) {
 }
 
 /** Full-body figure, with the existing head token as its missing-image fallback. */
-function ClimberFigure({ player }: { player: PlayerInfo }) {
+export function ClimberFigure({ player }: { player: PlayerInfo }) {
   const [failed, setFailed] = useState<string | null>(null);
   const figure = player.avatar && failed !== player.avatar ? player.avatar : null;
   return figure ? (
@@ -61,51 +58,8 @@ function ClimberFigure({ player }: { player: PlayerInfo }) {
   );
 }
 
-/** Gipfelsturm: a candy pyramid; every player stands on their step. */
-export function KopfnussClimb({ stage, players, conn }: { stage: ClimbStage; players: PlayerInfo[]; conn: Connection }) {
-  const now = useServerNow(conn);
-  const left = Math.max(0, stage.ends_at - now);
-  const byId = new Map(players.map((p) => [p.id, p]));
-  const at = spots(stage.climbers, stage.steps);
-  const stations = Array.from({ length: stage.steps + 1 }, (_, i) => ({ step: i, ...pointAt(i / stage.steps) }));
-
-  return (
-    <section className="kn-climb">
-      <header className="tv-quiz-head">
-        <span className="tv-cat">Gipfelsturm</span>
-        <span className="tv-round">Antwortet auf euren Handys! · {Math.ceil(left / 1000)} s</span>
-      </header>
-      <div className="kn-mountain">
-        <div className="kn-stage">
-          <Mountain stations={stations} />
-          {stage.climbers.map((c) => {
-            const p = byId.get(c.player);
-            const spot = at.get(c.player);
-            if (!p || !spot) return null;
-            return (
-              <div
-                key={c.player}
-                className="kn-climber"
-                style={{
-                  left: `${(spot.x / VIEW.width) * 100}%`,
-                  top: `${(spot.y / VIEW.height) * 100}%`,
-                  zIndex: spot.y,
-                  "--player": p.color,
-                } as CSSProperties}
-              >
-                <ClimberFigure player={p} />
-                <span className="kn-climber-name" title={p.name}>{p.name}</span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /** Ten stacked candy tiers under the rainbow, with a star at the summit. */
-function Mountain({ stations }: { stations: { step: number; x: number; y: number }[] }) {
+export function Mountain({ stations }: { stations: { step: number; x: number; y: number }[] }) {
   return (
     <svg className="kn-mountain-art" viewBox={`0 0 ${VIEW.width} ${VIEW.height}`} aria-hidden="true">
       <rect className="kn-pyramid-sky" width={VIEW.width} height={VIEW.height} />
@@ -136,23 +90,12 @@ function Mountain({ stations }: { stations: { step: number; x: number; y: number
       <Cloud x={1510} y={842} scale={1.18} />
       <circle className="kn-summit-halo" cx="800" cy="118" r="108" />
       <polygon className="kn-summit-star" points={STAR_POINTS} />
-      {stations.map((s) => (
+      {stations.map((s, i) => (
         <g key={s.step} transform={`translate(${s.x} ${s.y})`}>
-          <circle className="kn-station-disc" r={s.step === 0 || s.step === 10 ? 21 : 17} />
+          <circle className="kn-station-disc" r={i === 0 || i === stations.length - 1 ? 21 : 17} />
           <text className="kn-station-no" y="6" textAnchor="middle">{s.step}</text>
         </g>
       ))}
     </svg>
-  );
-}
-
-/** The winner on top. */
-export function KopfnussFact({ stage, players }: { stage: FactStage; players: PlayerInfo[] }) {
-  const winner = players.find((p) => p.id === stage.winner);
-  return (
-    <section className="kn-fact">
-      {winner && <Token player={winner} size="lg" />}
-      <h1 className="kn-fact-title">{winner ? `${winner.name} erreicht den Gipfel!` : "Gipfel erreicht!"}</h1>
-    </section>
   );
 }

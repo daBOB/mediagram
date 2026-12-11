@@ -227,8 +227,6 @@ fn no_insider_question_outside_stammpublikum() {
             now = run_until(&mut g, &mut players, now, |g| g.stage != Stage::Question);
         }
     }
-    let g = show_at(13, &mut players, 6, 0.0);
-    assert!(g.climb.as_ref().unwrap().deck.iter().all(|q| !INSIDER.contains_key(&q.text)));
 }
 
 #[test]
@@ -237,8 +235,8 @@ fn questions_count_one_to_ten_on_the_tv() {
     let mut g = game(&mut players);
     let mut numbers: Vec<u8> = Vec::new();
     let mut now = 0.0;
-    while g.stage != Stage::Climb {
-        now = run_until(&mut g, &mut players, now, |g| g.stage == Stage::Question || g.stage == Stage::Climb);
+    while g.stage != Stage::Hill {
+        now = run_until(&mut g, &mut players, now, |g| g.stage == Stage::Question || g.stage == Stage::Hill);
         if g.stage == Stage::Question {
             numbers.push(scene(&g, &players).round);
             now = run_until(&mut g, &mut players, now, |g| g.stage != Stage::Question);
@@ -260,25 +258,6 @@ fn a_disconnected_player_neither_blocks_nor_is_thrown_at() {
 }
 
 #[test]
-fn after_the_last_step_come_the_summit_and_the_finish() {
-    let mut players = trio();
-    let mut g = show_at(13, &mut players, 9, 0.0);
-    let mut now = 0.0;
-    assert!(matches!(scene(&g, &players).stage, KopfnussStage::Climb { .. }));
-    while g.stage == Stage::Climb {
-        let climb = g.climb.as_ref().unwrap();
-        let right = climb.deck[climb.seats[&2].idx].correct;
-        now += 500.0;
-        tap(&mut g, &mut players, now, 2, right).unwrap();
-        tick(&mut g, &mut players, now);
-    }
-    assert!(matches!(g.stage, Stage::Summit { .. }));
-    assert_eq!(g.order[0], 2);
-    run_until(&mut g, &mut players, now, |g| g.stage == Stage::Final);
-    assert_eq!(g.ranking(&players).and_then(|r| r.place_of(2)), Some(1));
-}
-
-#[test]
 fn a_player_who_left_does_not_decide_a_tie() {
     for seed in 0..12 {
         // Ana left with the lowest score; of those still here, Ben is last.
@@ -292,23 +271,6 @@ fn a_player_who_left_does_not_decide_a_tie() {
         run_until(&mut g, &mut players, 100.0, |g| matches!(g.stage, Stage::Resolve { .. }));
         assert_eq!(g.chosen, 0, "seed {seed}: Ben's vote breaks the tie");
     }
-}
-
-#[test]
-fn the_climb_winner_ends_with_the_most_points() {
-    let mut players = trio();
-    players[0].score = 9000;
-    let mut g = show_at(13, &mut players, 9, 0.0);
-    let mut now = 0.0;
-    while g.stage == Stage::Climb {
-        let climb = g.climb.as_ref().unwrap();
-        let right = climb.deck[climb.seats[&2].idx].correct;
-        now += 500.0;
-        tap(&mut g, &mut players, now, 2, right).unwrap();
-        tick(&mut g, &mut players, now);
-    }
-    let top = players.iter().max_by_key(|p| p.score).unwrap().id;
-    assert_eq!((g.order[0], top), (2, 2), "Cem climbed to the top and leads the points");
 }
 
 /// The question after Ana and Cem threw `ana` and `cem` at Ben; returns the time its answers open.
@@ -383,4 +345,102 @@ fn a_late_tap_inside_the_tolerance_counts_though_the_others_have_answered() {
     }
     tick(&mut g, &mut players, opens + 6000.0 + early / 4.0);
     assert_eq!(tap(&mut g, &mut players, opens + 6000.0 + early / 2.0, 1, 0), Ok(()), "the box waited out the tolerance");
+}
+
+#[test]
+fn the_final_ranking_hides_points() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    g.order = vec![players[1].id, players[0].id, players[2].id];
+    g.stage = Stage::Final;
+    let ranking = g.ranking(&players).expect("the show is over");
+    assert!(ranking.hide_points, "the hill decides, so the ending shows no points");
+    assert_eq!(ranking.places.iter().map(|p| p.player).collect::<Vec<_>>(), g.order);
+}
+
+/// Ana (0) votes and keeps her power play; Ben and Cem vote and throw. Returns when the vote resolved.
+fn ana_keeps(g: &mut KopfnussGame, players: &mut [Player], now: f64) -> f64 {
+    tap(g, players, now, 0, 0).unwrap();
+    tap(g, players, now + 500.0, 0, 2).unwrap();
+    pick_all(g, players, now, 1);
+    pick_all(g, players, now, 2);
+    run_until(g, players, now + 600.0, |g| matches!(g.stage, Stage::Resolve { .. }))
+}
+
+#[test]
+fn a_kept_power_play_is_a_charge_and_never_lands() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    ana_keeps(&mut g, &mut players, 100.0);
+    assert_eq!(g.bag.get(&0), Some(&1));
+    assert!(g.hits.iter().all(|h| h.from != 0), "{:?}", g.hits);
+    let PhoneScreen::Wait { text: Some(news), .. } = phone(&g, &players, 0) else { panic!() };
+    assert!(news.contains("Behalten: 1 im Beutel."), "{news}");
+}
+
+#[test]
+fn the_bag_holds_three() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    g.bag.insert(0, 3);
+    run_until(&mut g, &mut players, 0.0, |g| matches!(g.stage, Stage::Resolve { .. }));
+    let now = run_until(&mut g, &mut players, 0.0, |g| g.asked == 1 && matches!(g.stage, Stage::Pick { .. }));
+    assert!(g.sheets[&0].bag_full);
+    tap(&mut g, &mut players, now + 100.0, 0, 0).unwrap();
+    let PhoneScreen::Choice { prompt, options, .. } = phone(&g, &players, 0) else { panic!() };
+    assert!(options.iter().all(|o| o.label != "Behalten" && o.label != "Beutel voll"), "no key that does nothing: {options:?}");
+    assert!(prompt.unwrap_or_default().ends_with("(Beutel voll)"));
+    assert_eq!(tap(&mut g, &mut players, now + 600.0, 0, 2), Err(ActionError::Ignored));
+}
+
+#[test]
+fn the_target_step_shows_the_bag() {
+    let mut players = trio();
+    let mut g = game(&mut players);
+    g.bag.insert(0, 1);
+    tap(&mut g, &mut players, 100.0, 0, 0).unwrap();
+    let PhoneScreen::Choice { prompt, options, .. } = phone(&g, &players, 0) else { panic!() };
+    assert!(prompt.unwrap_or_default().ends_with("(Beutel: 1 von 3)"));
+    assert_eq!(options.last().map(|o| o.label.as_str()), Some("Behalten"));
+}
+
+fn hill_moment(g: &KopfnussGame) -> crate::kopfnuss_hill::Moment {
+    g.hill.as_ref().expect("on the hill").moment
+}
+
+#[test]
+fn the_show_ends_on_the_hill() {
+    let mut players = trio();
+    players[2].score = 5_000;
+    let mut g = show_at(13, &mut players, 9, 0.0);
+    assert_eq!(g.stage, Stage::Hill);
+    assert!(matches!(scene(&g, &players).stage, KopfnussStage::Hill { steps: 20, round: 1, .. }));
+    g.hill.as_mut().unwrap().steps.insert(2, 19);
+    let now = run_until(&mut g, &mut players, 0.0, |g| matches!(hill_moment(g), crate::kopfnuss_hill::Moment::Puzzle { .. }));
+    tap(&mut g, &mut players, now + 500.0, 2, 0).unwrap();
+    tap(&mut g, &mut players, now + 3_500.0, 2, 0).unwrap();
+    let now = run_until(&mut g, &mut players, now + 3_500.0, |g| matches!(g.stage, Stage::Summit { .. }));
+    assert_eq!(g.order[0], 2, "Cem stands on top");
+    assert_eq!(players.iter().map(|p| p.score).collect::<Vec<_>>(), [0, 0, 5_000], "the hill changes no points");
+    run_until(&mut g, &mut players, now, |g| g.stage == Stage::Final);
+    let ranking = g.ranking(&players).expect("the show is over");
+    assert_eq!((ranking.place_of(2), ranking.hide_points), (Some(1), true));
+}
+
+#[test]
+fn the_bag_goes_up_the_hill() {
+    let mut players = trio();
+    let mut g = show_at(0, &mut players, 9, 0.0);
+    g.bag.insert(0, 2);
+    let g = g.starting_at(13, &mut players, 0.0);
+    assert_eq!(g.hill.as_ref().unwrap().bag.get(&0), Some(&2));
+}
+
+#[test]
+fn an_estimate_reaches_the_hill() {
+    let mut players = trio();
+    let mut g = show_at(13, &mut players, 9, 0.0);
+    g.hill.as_mut().unwrap().moment = crate::kopfnuss_hill::Moment::Guess { a: 0, b: 1, opens_at: 0.0, closes_at: 20_000.0 };
+    g.on_action(&mut GameCtx { now: 100.0, players: &mut players }, 0, &Action::Estimate { hundredths: 197_100 }).unwrap();
+    assert_eq!(g.hill.as_ref().unwrap().guesses[&0].0, 197_100);
 }
