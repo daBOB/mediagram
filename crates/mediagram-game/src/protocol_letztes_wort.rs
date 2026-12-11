@@ -25,6 +25,8 @@ pub struct LetztesWortScene {
 #[serde(tag = "stage", rename_all = "snake_case")]
 #[ts(export)]
 pub enum LetztesWortStage {
+    /// Before the round: who hosts it (`host` of the scene). The question is not shown yet.
+    HostUp,
     /// The buzzers are open from `opens_at`.
     Open { opens_at: ServerTime },
     /// `player` buzzed and answers out loud; `buzz` counts the round's buzzes, so each sounds once.
@@ -46,8 +48,10 @@ pub enum LetztesWortPhone {
     /// A player's avatar with the stick: this phone holds it, or it won the round.
     Stick { name: String, avatar: Option<String>, title: String, text: String },
     /// The round's host. While someone has the `floor`, `Choose` judges: an answer's index, then
-    /// `answers.len()` for Falsch, then `answers.len() + 1` for Auch richtig.
-    Host { question: String, answers: Vec<HostAnswer>, floor: Option<String> },
+    /// `answers.len()` for Falsch, then `answers.len() + 1` for Auch richtig. The rest is how the round
+    /// is going, which the host's eyes are not on the TV for: `line` while nobody has the floor, who
+    /// holds the stick and who is out, by name, and the round (1-based) of `rounds`.
+    Host { question: String, answers: Vec<HostAnswer>, floor: Option<String>, line: String, holder: Option<String>, out: Vec<String>, round: u8, rounds: u8 },
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]

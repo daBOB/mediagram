@@ -45,6 +45,8 @@ pub struct LetztesWortConfig {
     /// A round's hidden time runs for a time between these two, from when the buzzers first open.
     pub time_min_ms: ServerTime,
     pub time_max_ms: ServerTime,
+    /// Before each round the TV shows who hosts it for this long; the question comes after. 0: no such beat.
+    pub host_ms: ServerTime,
     /// The question shows this long before the buzzers open.
     pub intro_ms: ServerTime,
     /// After a verdict the buzzers reopen this much later, so a double tap answers nothing unseen.
@@ -65,6 +67,7 @@ impl Default for LetztesWortConfig {
             laps: 2,
             time_min_ms: 15_000.0,
             time_max_ms: 35_000.0,
+            host_ms: 4000.0,
             intro_ms: 3000.0,
             verdict_gap_ms: 400.0,
             judge_ms: 20_000.0,

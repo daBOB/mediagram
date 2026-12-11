@@ -10,8 +10,8 @@ import "./letztes-wort/letztes-wort.css";
 type Props = { scene: LetztesWortScene; players: PlayerInfo[] };
 
 /**
- * Letztes Wort on the TV: the question, who has the floor, the stick and its holder, and the
- * table with the host and who is out. Never an answer, never a clock.
+ * Letztes Wort on the TV: before each round who hosts it, then the question, who has the floor, the
+ * stick and its holder, and the table with the host and who is out. Never an answer, never a clock.
  */
 export function TvLetztesWort({ scene, players }: Props) {
   const { stage } = scene;
@@ -37,7 +37,15 @@ export function TvLetztesWort({ scene, players }: Props) {
         </span>
       </header>
 
-      {stage.stage === "round_end" ? (
+      {stage.stage === "host_up" ? (
+        // before each round: who judges it, large, so the table knows whom to speak to
+        <div className="lw-end lw-hostup">
+          <p className="lw-kicker">Diese Runde moderiert</p>
+          {host && <Token player={host} size="lg" />}
+          <p className="lw-who lw-hostname">{host?.name ?? "…"}</p>
+          <p className="lw-sub">Ihr buzzert und sagt eure Antwort laut · {host?.name ?? "die Moderation"} entscheidet</p>
+        </div>
+      ) : stage.stage === "round_end" ? (
         <div className="lw-end">
           <p className="lw-zeit">Zeit!</p>
           {stage.winner !== null && <Holder player={byId.get(stage.winner)} />}

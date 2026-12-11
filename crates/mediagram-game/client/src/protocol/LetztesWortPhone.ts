@@ -4,4 +4,4 @@ import type { HostAnswer } from "./HostAnswer";
 /**
  * A Letztes Wort phone: a player's buzzer, the stick, or the round host's desk.
  */
-export type LetztesWortPhone = { "view": "buzzer", question: string, opens_at: number, live: boolean, button: string, line: string, } | { "view": "stick", name: string, avatar: string | null, title: string, text: string, } | { "view": "host", question: string, answers: Array<HostAnswer>, floor: string | null, };
+export type LetztesWortPhone = { "view": "buzzer", question: string, opens_at: number, live: boolean, button: string, line: string, } | { "view": "stick", name: string, avatar: string | null, title: string, text: string, } | { "view": "host", question: string, answers: Array<HostAnswer>, floor: string | null, line: string, holder: string | null, out: Array<string>, round: number, rounds: number, };

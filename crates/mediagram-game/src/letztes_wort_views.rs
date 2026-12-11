@@ -34,7 +34,23 @@ impl LetztesWortGame {
                     Stage::Floor { player, .. } => Some(named(player)),
                     _ => None,
                 };
-                me(LetztesWortPhone::Host { question, answers: answers.collect(), floor })
+                let line = match self.stage {
+                    Stage::HostUp { .. } => "Du moderierst diese Runde – gleich geht's los",
+                    _ => "Du moderierst – warte auf einen Buzzer …",
+                };
+                me(LetztesWortPhone::Host {
+                    question,
+                    answers: answers.collect(),
+                    floor,
+                    line: line.into(),
+                    holder: self.holder.map(named),
+                    out: self.out.iter().map(|&p| named(p)).collect(),
+                    round: self.round,
+                    rounds: self.rounds,
+                })
+            }
+            Stage::HostUp { .. } => {
+                PhoneScreen::Wait { title: format!("{} moderiert", named(self.host())), text: Some("Gleich kommt die Frage.".into()) }
             }
             _ if self.out.contains(&player) => PhoneScreen::Outcome {
                 title: "Falsch – du bist raus".into(),
@@ -67,6 +83,7 @@ impl LetztesWortGame {
 
     pub(crate) fn tv_view(&self, view: &ViewCtx) -> TvScene {
         let stage = match self.stage {
+            Stage::HostUp { .. } => LetztesWortStage::HostUp,
             Stage::Open { opens_at } => LetztesWortStage::Open { opens_at },
             Stage::Floor { player, .. } => LetztesWortStage::Floor { player, buzz: self.buzzes },
             Stage::RoundEnd { winner, .. } => LetztesWortStage::RoundEnd { winner, next_host: self.next_host() },

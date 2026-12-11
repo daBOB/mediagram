@@ -119,6 +119,32 @@
   font-size: 0.8rem;
 }
 
+/* the host's view of the round: which one, who holds the stick, who is out */
+.lw-status {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.lw-status span {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--felt-deep);
+  color: var(--muted);
+}
+
+.lw-status .lw-status-stick {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.lw-status .lw-status-out {
+  color: #f3a59f;
+}
+
 .lw-hint {
   margin: 0;
   font-weight: 700;

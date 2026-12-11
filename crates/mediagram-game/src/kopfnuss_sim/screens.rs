@@ -21,7 +21,7 @@ pub(super) fn screen_key(screen: &PhoneScreen) -> Option<String> {
         PhoneScreen::LetztesWort { phone: LetztesWortPhone::Buzzer { question, opens_at, live: true, .. } } => {
             Some(format!("buzzer {question} {opens_at}"))
         }
-        PhoneScreen::LetztesWort { phone: LetztesWortPhone::Host { question, floor: Some(floor), answers } } => {
+        PhoneScreen::LetztesWort { phone: LetztesWortPhone::Host { question, floor: Some(floor), answers, .. } } => {
             Some(format!("host {question} {floor} {}", answers.iter().filter(|a| a.given_by.is_some()).count()))
         }
         _ => None,

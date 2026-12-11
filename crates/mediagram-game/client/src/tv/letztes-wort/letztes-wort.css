@@ -109,6 +109,28 @@
   color: var(--muted);
 }
 
+/* the round's host, shown before its question */
+.lw-kicker {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* as large as the stick's holder, so the table sees at a glance who it is */
+.lw-hostup .token {
+  width: 11rem;
+  height: 11rem;
+  font-size: 4.5rem;
+}
+
+.lw-hostname {
+  font-size: 4.4rem;
+  color: var(--yellow);
+}
+
 .lw-table .tv-seat {
   padding: 0.2rem 0.9rem 0.2rem 0.2rem;
   border-radius: 999px;

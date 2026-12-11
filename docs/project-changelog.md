@@ -5,6 +5,15 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.241.0 (Spieltisch) — Letztes Wort: the round's host is announced, and sees how the round goes
+
+### Added
+- Before each round the TV shows who hosts it for four seconds ("Diese Runde moderiert", the avatar, the name), and only then the question. The others' phones say "… moderiert"; the host's phone shakes and already shows the question with its answers to read ahead. Also in the first round, and when a host who left is replaced.
+- The host's phone shows how the round is going, which the host cannot follow on the TV while judging: the round of how many, who holds the stick, and who is out.
+
+### Changed
+- A round's hidden time still runs from when the buzzers open, now after the host's beat (`LetztesWortConfig.host_ms`, 0 in most tests).
+
 ## 0.240.0 (Spieltisch) — mixed categories, and a countdown before every game
 
 ### Changed

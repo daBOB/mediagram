@@ -13,9 +13,15 @@ pub(crate) struct Table {
 }
 
 impl Table {
+    /// A table whose rounds open at once, as most tests want: the beat that shows the round's host is 0.
     pub fn new(names: &[&str]) -> Self {
+        Self::with_host_beat(names, 0.0)
+    }
+
+    /// A table where each round first shows its host for `host_ms`.
+    pub fn with_host_beat(names: &[&str], host_ms: f64) -> Self {
         let players: Vec<Player> = names.iter().zip(1..).map(|(n, id)| Player::for_test(id, n, true)).collect();
-        let cfg = LetztesWortConfig { time_min_ms: TIME, time_max_ms: TIME, seed: Some(1), ..LetztesWortConfig::default() };
+        let cfg = LetztesWortConfig { time_min_ms: TIME, time_max_ms: TIME, host_ms, seed: Some(1), ..LetztesWortConfig::default() };
         let prompts = PROMPTS.iter().take(12).collect();
         let game = LetztesWortGame::new(cfg, prompts, &players, 0.0);
         Self { game, players, now: 0.0 }

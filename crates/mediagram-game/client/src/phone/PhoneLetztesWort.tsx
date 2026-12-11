@@ -83,8 +83,16 @@ function HostDesk({ screen, conn }: { screen: Of<"host">; conn: Connection }) {
           <span>Tipp die genannte Antwort an</span>
         </div>
       ) : (
-        <p className="lw-line lw-wait">Du moderierst – warte auf einen Buzzer …</p>
+        <p className="lw-line lw-wait">{screen.line}</p>
       )}
+      {/* how the round is going: the host's eyes are on this list, not on the TV */}
+      <p className="lw-status">
+        <span>
+          Runde {screen.round} von {screen.rounds}
+        </span>
+        <span className={screen.holder ? "lw-status-stick" : undefined}>Stab: {screen.holder ?? "noch niemand"}</span>
+        {screen.out.length > 0 && <span className="lw-status-out">Raus: {screen.out.join(", ")}</span>}
+      </p>
       <p className="lw-hint">
         {screen.answers.length} richtige Antworten · {given} schon gesagt
       </p>

@@ -6,7 +6,6 @@
 use std::collections::BTreeSet;
 
 use rand::rngs::StdRng;
-use rand::seq::IndexedRandom;
 use rand::{Rng, SeedableRng};
 
 use crate::ask::Ask;
@@ -18,6 +17,8 @@ use crate::room_seats::Player;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) enum Stage {
+    /// The round's host is shown until `until`; the question comes after.
+    HostUp { until: ServerTime },
     /// The buzzers are live from `opens_at` for everyone who may buzz.
     Open { opens_at: ServerTime },
     /// `player` buzzed at `since` and answers out loud; the host decides.
@@ -47,8 +48,8 @@ pub struct LetztesWortGame {
     pub(crate) time_up_at: ServerTime,
     /// Buzzes taken this round, so the TV plays each one once.
     pub(crate) buzzes: u16,
-    prompts: Vec<&'static Prompt>,
-    rng: StdRng,
+    pub(crate) prompts: Vec<&'static Prompt>,
+    pub(crate) rng: StdRng,
     pub(crate) booked: Vec<crate::points_book::Booked>,
 }
 
@@ -105,18 +106,6 @@ impl LetztesWortGame {
     pub(crate) fn is_given(&self, index: usize) -> bool {
         self.given.iter().any(|&(a, _)| a == Some(index))
     }
-
-    fn start_round(&mut self, host: PlayerId, now: ServerTime) {
-        self.ask = Ask::open(host, now, None);
-        self.prompt = self.prompts.pop().unwrap_or_else(|| PROMPTS.choose(&mut self.rng).expect("the bundled pack is never empty"));
-        self.given.clear();
-        self.holder = None;
-        self.out.clear();
-        self.buzzes = 0;
-        let opens_at = now + self.cfg.intro_ms;
-        self.time_up_at = opens_at + self.rng.random_range(self.cfg.time_min_ms..=self.cfg.time_max_ms);
-        self.stage = Stage::Open { opens_at };
-    }
 }
 
 impl Game for LetztesWortGame {
@@ -139,6 +128,7 @@ impl Game for LetztesWortGame {
                     self.start_round(host, now);
                 }
             }
+            Stage::HostUp { until } if now >= until => self.open_round(now),
             // A buzz before time ran out is still judged; only an open round ends on the clock.
             Stage::Open { .. } if now >= self.time_up_at => self.end_round(ctx.players, now),
             Stage::RoundEnd { ends_at, .. } if now >= ends_at => {
@@ -174,7 +164,8 @@ impl Game for LetztesWortGame {
 
     fn phone_buzz(&self, _view: &ViewCtx, player: PlayerId) -> Option<Buzz> {
         match self.stage {
-            Stage::Floor { .. } if player == self.host() => Some(Buzz::Turn),
+            // the round's host looks up: it is their desk now
+            Stage::HostUp { .. } | Stage::Floor { .. } if player == self.host() => Some(Buzz::Turn),
             Stage::Floor { player: p, .. } if p == player => Some(Buzz::Accepted),
             _ => None,
         }

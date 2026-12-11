@@ -3,11 +3,37 @@
 
 use crate::ask::Ask;
 use crate::game::{ActionError, GameCtx};
+use rand::Rng;
+use rand::seq::IndexedRandom;
+
 use crate::letztes_wort::{LetztesWortGame, Stage};
+use crate::letztes_wort_config::PROMPTS;
 use crate::protocol::{PlayerId, ServerTime};
 use crate::room_seats::Player;
 
 impl LetztesWortGame {
+    /// A new round under `host`: first the TV shows who hosts it, then the question opens.
+    pub(crate) fn start_round(&mut self, host: PlayerId, now: ServerTime) {
+        self.ask = Ask::open(host, now, None);
+        self.prompt = self.prompts.pop().unwrap_or_else(|| PROMPTS.choose(&mut self.rng).expect("the bundled pack is never empty"));
+        self.given.clear();
+        self.holder = None;
+        self.out.clear();
+        self.buzzes = 0;
+        if self.cfg.host_ms > 0.0 {
+            self.stage = Stage::HostUp { until: now + self.cfg.host_ms };
+        } else {
+            self.open_round(now);
+        }
+    }
+
+    /// The question is on the TV; the hidden time runs from when the buzzers open.
+    pub(crate) fn open_round(&mut self, now: ServerTime) {
+        let opens_at = now + self.cfg.intro_ms;
+        self.time_up_at = opens_at + self.rng.random_range(self.cfg.time_min_ms..=self.cfg.time_max_ms);
+        self.stage = Stage::Open { opens_at };
+    }
+
     pub(crate) fn buzz(&mut self, player: PlayerId, now: ServerTime) -> Result<(), ActionError> {
         let Stage::Open { opens_at } = self.stage else { return Err(ActionError::Ignored) };
         if now < opens_at - self.cfg.early_tolerance_ms || now >= self.time_up_at || !self.may_buzz(player) {
