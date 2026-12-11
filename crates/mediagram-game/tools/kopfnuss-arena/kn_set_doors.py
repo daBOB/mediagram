@@ -1,10 +1,9 @@
 """The category hall (Pick, Resolve): four ivory doors with glittering gold leaves on a marble floor."""
 import math
 
-from kn_common import ball, box, circle_points, empty, fx, prism, ring, tube
+from kn_common import ball, box, empty, prism, ring, tube
 from kn_lighting import light
 from kn_dressing import curtain, fx_quad, moulding
-from kn_materials import ANSWERS
 
 WORLD = {"ambient": "#e9e2f6", "strength": .3, "reflections": .8}
 SPOTS = [(-5.4, .2), (-3.5, -.2), (-.5, .1), (.6, .5), (3.6, .1), (6.1, .2)]
@@ -80,10 +79,8 @@ def hall(root, geo, fxc, M, tag=""):
         _leaf(door, i, geo, fxc, M)
         _crown(door, i, geo, M)
 
-    resolve = empty(f"{tag}Resolve_Stage", fxc)
-    for i in range(4):
-        points, _ = circle_points(((i - 1.5) * 3.6, .5, 1.1), 1.3, 0, math.pi, 48, vertical=True)
-        fx(tube(f"{tag}TrickArc_{i}", points, .07, None, fxc, resolve), "energy", ANSWERS[i])
+    # nothing of its own shows when a vote is resolved: the TV page draws each throw from player to player
+    empty(f"{tag}Resolve_Stage", fxc)
 
 
 def build(root, geo, fxc, lights, M):

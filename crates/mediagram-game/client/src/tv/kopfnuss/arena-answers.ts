@@ -11,12 +11,18 @@ export const FIELD = { xs: [-4.8, -1.6, 1.6, 4.8], z: 6.5, w: 2.9, d: 3.2 };
 /** Where the camera stands for a question: high enough to read the floor, with the rings and podiums behind. */
 const FIELD_CAMERA = { at: [0, 12.5, 22.5], look: [0, 0.6, 2.4], fov: 26.5 } as const;
 
-/** That camera's place, heading and opening, for the engine to steer its own camera to. */
-export function fieldCamera(): { pos: THREE.Vector3; quat: THREE.Quaternion; fov: number } {
+/** That camera, for the engine to steer its own to: `aim` writes its place and heading and returns its opening. */
+export function fieldCamera(): { aim(pos: THREE.Vector3, quat: THREE.Quaternion): number } {
   const eye = new THREE.PerspectiveCamera();
   eye.position.set(...FIELD_CAMERA.at);
   eye.lookAt(...FIELD_CAMERA.look);
-  return { pos: eye.position.clone(), quat: eye.quaternion.clone(), fov: FIELD_CAMERA.fov };
+  return {
+    aim(pos, quat) {
+      pos.copy(eye.position);
+      quat.copy(eye.quaternion);
+      return FIELD_CAMERA.fov;
+    },
+  };
 }
 const FILL = { blue: "#2c6bed", orange: "#f2862e", yellow: "#f6c731", pink: "#e5487f" };
 const INK = "#131a33";

@@ -356,9 +356,10 @@
   font-size: 0.62em;
 }
 
+/* the prompt and the vote's result hang over the doors, clear of the players who stand in front of them */
 .kn-category-show.is-3d .qcard {
   position: absolute;
-  bottom: 5.5vh;
+  top: 37vh;
   left: 50%;
   display: flex;
   width: max-content;
@@ -373,11 +374,18 @@
 .kn-category-show.is-3d .qtext,
 .kn-category-show.is-3d .qcard-foot {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: clamp(1.1rem, 1.7vw, 2.2rem);
 }
 
+/* who threw which power play at whom: read from the sofa */
 .kn-category-show.is-3d .kn-hits {
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.6vw, 2.1rem);
+}
+
+/* a full table throws up to eight: two columns keep the card over the doors and off the players */
+.kn-category-show.is-3d .kn-hits:has(li:nth-child(5)) {
+  columns: 2;
+  column-gap: 2.4vw;
 }
 
 .kn-category-show.is-3d .tv-table {
@@ -562,25 +570,25 @@
 
 /* A question in the quiz studio: its answers lie on the floor, so the answer cards, which would cover the
    players, are not drawn, and the question's card keeps to the top of the picture. */
-.kn-arena-canvas[data-set="Quiz"]:is([data-kind="question"], [data-kind="reveal"]) ~ .kn-show-content .tv-quiz .tv-answers {
+.kn-arena-canvas[data-answers="floor"] ~ .kn-show-content .tv-quiz .tv-answers {
   display: none;
 }
 
-.kn-arena-canvas[data-set="Quiz"]:is([data-kind="question"], [data-kind="reveal"]) ~ .kn-show-content .tv-quiz {
+.kn-arena-canvas[data-answers="floor"] ~ .kn-show-content .tv-quiz {
   grid-template-rows: auto auto auto 1fr;
   gap: 1.4vh;
 }
 
-.kn-arena-canvas[data-set="Quiz"]:is([data-kind="question"], [data-kind="reveal"]) ~ .kn-show-content .tv-quiz .qcard {
+.kn-arena-canvas[data-answers="floor"] ~ .kn-show-content .tv-quiz .qcard {
   padding: 2vh 2vw 1.2vh;
 }
 
-.kn-arena-canvas[data-set="Quiz"]:is([data-kind="question"], [data-kind="reveal"]) ~ .kn-show-content .tv-quiz .qtext {
+.kn-arena-canvas[data-answers="floor"] ~ .kn-show-content .tv-quiz .qtext {
   max-width: none;
   font-size: clamp(1.4rem, 2.7vw, 3.4rem);
 }
 
-.kn-arena-canvas[data-set="Quiz"]:is([data-kind="question"], [data-kind="reveal"]) ~ .kn-show-content .tv-quiz .tv-table {
+.kn-arena-canvas[data-answers="floor"] ~ .kn-show-content .tv-quiz .tv-table {
   align-self: start;
   padding-top: 0;
   border-top: 0;

@@ -143,14 +143,11 @@ export function startKopfnussArena(
           targetPos.y += Math.sin(now * 0.00017 + 1) * 0.15;
         }
       }
-      // a question's answers lie on the studio floor: its camera stands higher than the set's own, to read them
+      // a question's answers lie on the studio floor, read by a camera that stands higher than the set's own
       const asking = set === "Quiz" && view.set === "Quiz" && view.answers !== null;
       fields.show(view, asking, now / 1000);
-      if (asking) {
-        targetPos.copy(overFields.pos);
-        targetQuat.copy(overFields.quat);
-        targetFov = overFields.fov;
-      }
+      canvas.dataset.answers = asking ? "floor" : ""; // the page drops its answer cards only once the fields lie there
+      if (asking) targetFov = overFields.aim(targetPos, targetQuat);
       cast.place(set, view, stage, camera, reduced.matches ? 0 : dt, now / 1000);
     }
     const hp = HOST_POS[view.kind];
