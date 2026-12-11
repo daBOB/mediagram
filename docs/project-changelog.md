@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.232.1 (Spieltisch) — Kopfnuss: four more cases the walnut's lines can wait for
+
+### Fixed
+- Seven of the host's lines are bound to a case their group does not say, and were left unsaid once the lines' list labelled them. The TV now names those cases: two or more wrong answers ("Ihr seid sehr menschlich"), any question after the show's first ("Das hier war aber kein Anfang mehr"), a climber alone in front by one step ("Eine Nasenlänge voraus"), and a Kritzelei drawing that someone guessed ("Erkannt!").
+
 ## 0.231.0 (Spieltisch) — Kopfnuss: the walnut speaks, and the phone's small faults
 
 ### Added

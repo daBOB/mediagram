@@ -40,15 +40,22 @@ test("after an answer he has until the next clock: the show's own question is fo
 
 test("a football question gets the football joke, whatever the door", () => {
   const football = hostMoment(open, reveal([1, 0, 0, 0], { ...question, text: "Wer wurde 2014 Fußball-Weltmeister?" }), players)!;
-  expect([football.groups[0], football.labels]).toEqual([DOORS, ["Sport, football"]]);
-  expect(hostMoment(open, reveal([1, 0, 0, 0]), players)?.labels).toEqual([]);
+  expect([football.groups[0], football.labels]).toEqual([DOORS, ["several wrong", "Sport, football"]]);
+  expect(hostMoment(open, reveal([1, 0, 0, 0]), players)?.labels).not.toContain("Sport, football");
 });
 
 test("a reveal names what is true of it, for the lines that only fit then", () => {
   expect(hostMoment(open, reveal([null, null, null, null]), players)?.labels).toEqual(["nobody answered"]);
-  expect(hostMoment(open, reveal([0, 2, null, 3]), players)?.labels).toEqual([]);
+  expect(hostMoment(open, reveal([0, 2, null, 3]), players)?.labels).toEqual(["several wrong"]);
   expect(hostMoment(open, reveal([1, 1, 1, 1]), players)?.labels).toEqual(["all right"]);
   expect(hostMoment(open, reveal([1, 1, 1, null]), players)?.labels).toEqual([]);
+  // one wrong answer is not "ihr"
+  expect(hostMoment(open, reveal([1, 1, 0, null]), players)?.labels).toEqual([]);
+  // from the show's second question on, and in every guest round, it is no longer the opening
+  const second = { ...reveal([1, 1, 1, null]), round: 2 } as KopfnussScene;
+  expect(hostMoment({ ...open, round: 2 } as KopfnussScene, second, players)?.labels).toEqual(["not first"]);
+  const guestQuiz = (stage: unknown) => show({ stage: "guest", scene: { kind: "quiz", scene: { round: 1, rounds: 5, stage } } }, "Spruchreif");
+  expect(hostMoment(guestQuiz({ stage: "open" }), guestQuiz(answers([1, 1, 1, null])), players)?.labels).toEqual(["not first"]);
 });
 
 test("a vote gets one line: a joke about the door, or a word on what was thrown", () => {
@@ -88,7 +95,8 @@ test("standings and guest rounds have their own words", () => {
   expect(starts({ kind: "poster", scene: { stage: { stage: "showing", started_at: 2000 } } })).toBe(2000);
   expect(starts({ kind: "kritzelei", scene: { stage: { stage: "handover" } } })).toBeUndefined();
   const drawing = (stage: unknown) => guestOf({ kind: "kritzelei", scene: { stage } }, "Kritzelei");
-  expect(hostMoment(drawing({ stage: "picking" }), drawing({ stage: "reveal", ends_at: 8000 }), players)).toMatchObject({ groups: ["A Kritzelei drawing, more", "Kritzelei reveal"], everyOther: true, until: 8000 });
+  expect(hostMoment(drawing({ stage: "picking" }), drawing({ stage: "reveal", word: "x", guesser: null, ends_at: 8000 }), players)).toMatchObject({ groups: ["A Kritzelei drawing, more", "Kritzelei reveal"], labels: [], everyOther: true, until: 8000 });
+  expect(hostMoment(drawing({ stage: "picking" }), drawing({ stage: "reveal", word: "x", guesser: 2, ends_at: 8000 }), players)?.labels).toEqual(["guessed"]);
 });
 
 test("the hill and the end have their own words", () => {
@@ -102,6 +110,12 @@ test("the hill and the end have their own words", () => {
   const moved = hostMoment(window, hill({ moment: "moved", climbs: [{ player: 1, steps: 2, braked: 0 }], ends_at: 5 }), players)!;
   expect([moved.groups, moved.until, moved.everyOther, moved.labels]).toEqual([["Gipfelsturm, a climb", "The leader, the Gipfelsturm"], undefined, true, ["two steps"]]);
   expect(hostMoment(window, hill({ moment: "moved", climbs: [{ player: 1, steps: 1, braked: 0 }], ends_at: 5 }), players)?.labels).toEqual([]);
+  // the steps shown are the ones after the climb: a climber alone in front by one step is a nose ahead
+  const race = (steps: number[], climbs: unknown[]) =>
+    hostMoment(window, show({ stage: "hill", steps: 20, climbers: steps.map((step, i) => ({ player: i + 1, step })), round: 1, quiz: {}, moment: { moment: "moved", climbs, ends_at: 5 } }, "Gipfelsturm"), players)?.labels;
+  expect(race([12, 11, 9], [{ player: 1, steps: 1, braked: 0 }])).toEqual(["one step ahead"]);
+  expect(race([12, 12, 9], [{ player: 1, steps: 1, braked: 0 }])).toEqual([]);
+  expect(race([12, 11, 9], [{ player: 2, steps: 1, braked: 0 }])).toEqual([]); // the one in front did not climb
   const summit = show({ stage: "fact", winner: 1, ends_at: 6000 }, "Gipfelsturm");
   expect(hostMoment(window, summit, players)).toMatchObject({ groups: ["Gipfelsturm, at the top"], until: 6000 });
   expect(groups(summit, show({ stage: "final", order: [1, 2] }, "Gipfelsturm"))).toEqual(["Show end, more", "Show end"]);

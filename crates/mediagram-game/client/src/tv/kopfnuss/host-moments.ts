@@ -43,8 +43,9 @@ const CLOSE = 500;
 type QuizReveal = Extract<QuizStage, { stage: "reveal" }>;
 
 /** After a question's answer: a word on how the room did. `room` is how long after the answer he may still talk:
- *  the time the next question shows before its clock starts, or none when a vote or a film comes next. */
-function revealMoment(quiz: QuizReveal, room: number): HostMoment {
+ *  the time the next question shows before its clock starts, or none when a vote or a film comes next. `first`
+ *  says it was the show's first question. */
+function revealMoment(quiz: QuizReveal, room: number, first: boolean): HostMoment {
   const right = quiz.results.filter((r) => r.choice === quiz.correct).length;
   const answered = quiz.results.filter((r) => r.choice !== null).length;
   const outcome =
@@ -53,7 +54,12 @@ function revealMoment(quiz: QuizReveal, room: number): HostMoment {
     : right * 2 >= Math.max(answered, 2) ? ["Several or all right"]
     : ["Wrong answers, more", "Wrong answers"];
   const own = { until: quiz.ends_at + room, key: `reveal ${quiz.ends_at}` };
-  const labels = [answered === 0 ? "nobody answered" : "", right > 0 && right === quiz.results.length ? "all right" : ""].filter(Boolean);
+  const labels = [
+    answered === 0 ? "nobody answered" : "",
+    right > 0 && right === quiz.results.length ? "all right" : "",
+    answered - right > 1 ? "several wrong" : "",
+    first ? "" : "not first",
+  ].filter(Boolean);
   // a football question gets the football joke once, whatever its door said
   return /fu(ß|ss)ball/i.test(quiz.question.text)
     ? { ...own, groups: [DOORS, ...outcome], labels: [...labels, "Sport, football"] }
@@ -89,7 +95,7 @@ export function hostMoment(before: KopfnussScene | null, scene: KopfnussScene, p
       const quiz = st.quiz.stage;
       const wasReveal = was?.stage === "question" && was.quiz.stage.stage === "reveal";
       // the show's own question is followed by the next vote or by a round's film, not by another question
-      return quiz.stage === "reveal" && !wasReveal ? revealMoment(quiz, 0) : null;
+      return quiz.stage === "reveal" && !wasReveal ? revealMoment(quiz, 0, scene.round === 1) : null;
     }
     case "guest":
       return guestMoment(was?.stage === "guest" ? was.scene : null, st.scene, scene.part, intro);
@@ -114,7 +120,10 @@ export function hostMoment(before: KopfnussScene | null, scene: KopfnussScene, p
       }
       // after a climb comes the next window for throws, which leaves him the time to finish
       if (m.moment === "moved" && m.climbs.length > 0) {
-        const labels = m.climbs.some((c) => c.steps === 2) ? ["two steps"] : [];
+        // the steps are the ones after the climb: one climber alone in front, one step above the next
+        const [top, next] = [...st.climbers].sort((a, b) => b.step - a.step);
+        const nose = !!next && top.step - next.step === 1 && m.climbs.some((c) => c.player === top.player && c.steps > 0);
+        const labels = [m.climbs.some((c) => c.steps === 2) ? "two steps" : "", nose ? "one step ahead" : ""].filter(Boolean);
         return { groups: ["Gipfelsturm, a climb", "The leader, the Gipfelsturm"], labels, key: `hill moved ${m.ends_at}`, everyOther: true };
       }
       return null;
@@ -139,12 +148,14 @@ function guestMoment(was: TvScene | null, now: TvScene, part: string, intro: num
   }
   if (now.kind === "quiz" && was.kind === "quiz") {
     const [a, b] = [was.scene.stage, now.scene.stage];
-    return b.stage === "reveal" && a.stage !== "reveal" ? revealMoment(b, intro) : null;
+    // a guest round is never the show's opening: the first question is always one of the show's own
+    return b.stage === "reveal" && a.stage !== "reveal" ? revealMoment(b, intro, false) : null;
   }
   if (now.kind === "kritzelei" && was.kind === "kritzelei") {
     const [a, b] = [was.scene.stage, now.scene.stage];
     if (b.stage === "reveal" && a.stage !== "reveal") {
-      return { groups: ["A Kritzelei drawing, more", "Kritzelei reveal"], until: b.ends_at, key: `drawing ${b.ends_at}`, everyOther: true };
+      const labels = b.guesser !== null ? ["guessed"] : [];
+      return { groups: ["A Kritzelei drawing, more", "Kritzelei reveal"], labels, until: b.ends_at, key: `drawing ${b.ends_at}`, everyOther: true };
     }
   }
   return null;
