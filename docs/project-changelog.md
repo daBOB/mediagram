@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.229.3 (Spieltisch) — shelf art for the five newest minigames
+
+### Added
+- Letztes Wort, Gleich und Gleich, Der Reihe nach, Eulenspiegel and Im Bilde have a poster and a backdrop on the shelf; they were the only games without. Made like the rest of the set: each picture starts from a rule of its game, and the title sits in the scene (a departure board, a T-shirt, wall tiles, a sack, a framed embroidery).
+
 ## 0.223.0 (Spieltisch) — Avatars and 3D stages made for the funstation
 
 ### Changed

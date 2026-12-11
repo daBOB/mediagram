@@ -63,3 +63,21 @@ User: "we have still enough budgetpixel credits" — 3,267 were left, ~4,320 nee
 13 games now, 5 in December (the card games Tiến Lên, Euchre, Pikett, Schafkopf, Klabberjass). 26 images, all
 kept on the first try (3,120 credits; 147 left). Sheets: `visuals/coming-soon-{posters,backdrops}-sheet.jpg`.
 Weak spot: Sprechstunde's title is a small brass plate, faint at tile size.
+
+## Third batch: the five minigames that had no art (2026-12-11)
+User: "lets use budgetpixel to create all the missing poster and backdrops for spieltisch games". Missing were the
+five games added since November; every other shelf key had both files.
+
+| Game | Fact it starts from | Picture | Title |
+|---|---|---|---|
+| Letztes Wort | whoever holds the stick when the hidden clock runs out has the last word | snowy platform at blue hour, the station clock caked with snow; the granny holds the dispatcher's baton, the fox jumps for it, the android judges | split-flap departure board |
+| Gleich und Gleich | two topics, everyone sorts alone, the TV shows only at the end who was right | laundromat on a rainy afternoon: whites and colours, and the white wash comes out pink from one red sock | printed on the pink T-shirt |
+| Der Reihe nach | five events in order of time | Jugendstil swimming bath: five of the cast queue on the springboard stairs by their age in history, in the wrong order (android first, mummy last) | mosaic tiles on the end wall |
+| Eulenspiegel | a word or saying drawn literally | spice stall: "die Katze im Sack kaufen" and "Da liegt der Hase im Pfeffer" (both in the pack), an owl with a mirror for the name | stencilled on the jute sack |
+| Im Bilde | pictures of one category, e.g. "Figuren an der Kleidung erkennen" | a hallway on game night with only the cast's clothes on the hooks, their silhouettes on the glass door | cross-stitched picture in a frame |
+
+11 images, 1,320 credits (one backdrop redone: Gleich und Gleich, its characters sat behind the poster row).
+Sheets: `visuals/minigames-{posters,backdrops}-sheet.jpg`. On `main` as Spieltisch 0.229.3, not yet
+released to the funstation. Where the shelf leaves a backdrop free (1920×1080): right of 50 % and above 52 %; the QR box
+covers x > 74 % below 52 %, the poster row x < 62 % below 60 %. Still in the November 13 style: the five card
+games (Tiến Lên, Euchre, Pikett, Schafkopf, Klabberjass).
