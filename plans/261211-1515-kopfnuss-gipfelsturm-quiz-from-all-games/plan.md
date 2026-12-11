@@ -69,3 +69,6 @@ says otherwise), a joiner during the round does not place, Letztes Wort draws on
 on the pyramid before the climb, question sounds in later rounds, fewer worlds held during a drawn game. Its
 note to keep: the picture rounds, Letztes Wort and two-player Kritzelei end level whenever two different players
 win the two rounds, so the guessing decides often.
+
+2026-12-11 16:08, the user: "3. include Folge to Gipfelsturm". Folge is in the lot again (Spieltisch 0.236.0); the
+call "Folge leaves the lot" above was wrong.

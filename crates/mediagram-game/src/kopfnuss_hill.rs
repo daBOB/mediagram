@@ -20,8 +20,9 @@ use crate::room_seats::Player;
 
 /// Puzzles a round plays.
 pub(crate) const PUZZLES_PER_ROUND: usize = 2;
-/// The quizzes a round can draw by lot. Folge has left the lot; its puzzles stay.
-pub(crate) const QUIZZES: [HillQuiz; 14] = [
+/// The quizzes a round can draw by lot: the hill's three puzzles and twelve games of the show.
+pub(crate) const QUIZZES: [HillQuiz; 15] = [
+    HillQuiz::Folge,
     HillQuiz::Vokale,
     HillQuiz::Verbindung,
     HillQuiz::QualDerWahl,

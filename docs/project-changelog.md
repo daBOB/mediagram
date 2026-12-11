@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.236.0 (Spieltisch) — Kopfnuss: Folge is back on the Gipfelsturm
+
+### Changed
+- Folge is in the Gipfelsturm's lot again, beside Vokale, Verbindung and the twelve games of the show: fifteen kinds a round can draw. 0.235.0 had taken it out on a wrong reading of which puzzles were meant to stay.
+
 ## 0.235.0 (Spieltisch) — Kopfnuss: the Gipfelsturm draws its quiz from all the show's games
 
 ### Changed

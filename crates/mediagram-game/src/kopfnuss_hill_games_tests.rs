@@ -40,11 +40,11 @@ fn tonights_lot_holds_what_can_be_played_now() {
     let mut players = trio();
     let mut g = at_the_hill(&mut players);
     let lot = g.hill_lot(&players);
-    for quiz in [HillQuiz::Vokale, HillQuiz::Verbindung, HillQuiz::QualDerWahl, HillQuiz::Stammpublikum, HillQuiz::Grenzfall, HillQuiz::LetztesWort] {
+    for quiz in [HillQuiz::Folge, HillQuiz::Vokale, HillQuiz::Verbindung, HillQuiz::QualDerWahl, HillQuiz::Stammpublikum, HillQuiz::Grenzfall, HillQuiz::LetztesWort] {
         assert!(lot.contains(&quiz), "{quiz:?} can be played by three");
     }
-    // no drawing board, no posters and no articles in this night; Folge has left the lot
-    for quiz in [HillQuiz::Folge, HillQuiz::Kritzelei, HillQuiz::PosterRaten, HillQuiz::Preisfrage] {
+    // no drawing board, no posters and no articles in this night
+    for quiz in [HillQuiz::Kritzelei, HillQuiz::PosterRaten, HillQuiz::Preisfrage] {
         assert!(!lot.contains(&quiz), "{quiz:?} cannot be drawn");
     }
     g.board_presence(0.0, true);
