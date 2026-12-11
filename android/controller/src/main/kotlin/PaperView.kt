@@ -7,7 +7,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
-import android.view.MotionEvent
 import android.view.View
 
 /** How often the pen's points go to the page, as on the iPad. */
@@ -77,35 +76,32 @@ class PaperView(
         pen.stroke?.let { paint(canvas, it) }
     }
 
-    @SuppressLint("ClickableViewAccessibility") // drawing has no click to announce
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
-                val i = event.actionIndex
-                val (x, y) = ink(event.getX(i), event.getY(i))
-                if (pen.down(event.getPointerId(i), penColor, penWidth, x, y)) invalidate()
-            }
-            MotionEvent.ACTION_MOVE ->
-                for (i in 0 until event.pointerCount) {
-                    val finger = event.getPointerId(i)
-                    if (!pen.draws(finger)) continue
-                    // every sample since the last event, not only the newest: fast lines stay round
-                    for (h in 0 until event.historySize) {
-                        val (x, y) = ink(event.getHistoricalX(i, h), event.getHistoricalY(i, h))
-                        pen.move(finger, x, y)
-                    }
-                    val (x, y) = ink(event.getX(i), event.getY(i))
-                    pen.move(finger, x, y)
-                    invalidate()
-                }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> lift(event.getPointerId(event.actionIndex))
-            // the system took the touch (a gesture, a call): the line ends like a lift
-            MotionEvent.ACTION_CANCEL -> for (i in 0 until event.pointerCount) lift(event.getPointerId(i))
-        }
-        return true
+    // The fingers come from the paper's Compose node (BoardDrawingScreen), not from onTouchEvent: an
+    // embedded view is handed the whole window's touches, so a thumb resting beside the paper would
+    // keep it from ever seeing the drawing finger go down. Positions are in this view's pixels.
+
+    fun down(
+        finger: Long,
+        x: Float,
+        y: Float,
+    ) {
+        val (ix, iy) = ink(x, y)
+        if (pen.down(finger, penColor, penWidth, ix, iy)) invalidate()
     }
 
-    private fun lift(finger: Int) {
+    fun move(
+        finger: Long,
+        x: Float,
+        y: Float,
+    ) {
+        if (!pen.draws(finger)) return
+        val (ix, iy) = ink(x, y)
+        pen.move(finger, ix, iy)
+        invalidate()
+    }
+
+    /** The finger left the glass, or the system took its touch: the line ends either way. */
+    fun lift(finger: Long) {
         val line = pen.stroke ?: return
         val ops = pen.up(finger) ?: return
         onOps(ops)

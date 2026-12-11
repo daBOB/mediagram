@@ -33,6 +33,8 @@ interface MotionControl {
  */
 class MotionSource(
     private val activity: Activity,
+    /** The orientation the screen goes back to when no pad asks for one: free, or landscape for the drawing board. */
+    private val rest: Int = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED,
     private val sink: (String) -> Unit,
 ) : MotionControl,
     SensorEventListener {
@@ -78,7 +80,7 @@ class MotionSource(
     override fun stop() {
         main.post {
             halt()
-            activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            activity.requestedOrientation = rest
         }
     }
 

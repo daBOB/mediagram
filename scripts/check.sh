@@ -97,8 +97,9 @@ if [ -n "${ANDROID_HOME:-}" ]; then
   # That includes core:rust's RealCoreContractTest, which holds the real core to
   # core:testing's CoreContract, and core:data's EncryptedSettingsTest; running
   # them still takes a device (connectedDebugAndroidTest). testDebugUnitTest and lint run in every
-  # module, Spieltisch's (:spieltisch) and the controller's included.
-  (cd android && ./gradlew testDebugUnitTest :core:model:test lint :ui-tv:compileDebugAndroidTestKotlin :core:ffmpeg:compileDebugAndroidTestKotlin \
+  # module, Spieltisch's (:spieltisch) included. The controller builds two apps, so its tests carry
+  # the app's name and are named here.
+  (cd android && ./gradlew testDebugUnitTest :core:model:test :controller:testSpieltischDebugUnitTest lint :ui-tv:compileDebugAndroidTestKotlin :core:ffmpeg:compileDebugAndroidTestKotlin \
     :core:rust:compileDebugAndroidTestKotlin :core:data:compileDebugAndroidTestKotlin)
 else
   echo "skipping: no Android SDK (set ANDROID_HOME to run the Android checks)"

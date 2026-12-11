@@ -24,6 +24,8 @@ drives a native board through `window.mediagramApp` (`client/src/phone/board-nat
 - The page reads `board` and `boardOnly` as values, which Android's Java bridge cannot offer. Zeichenbrett
   therefore puts a plain object in front of the bridge at the document's start (androidx.webkit), built
   like the iPad's. No page change: it works with a box that is older than the app.
+  A system web view too old for that gets the bridge itself, with the two flags as methods, which the
+  page of a box from 0.238.0 on reads too.
 - The box hands Zeichenbrett out like the controller: the Spieltisch app carries `zeichenbrett.apk`,
   the game server serves `/zeichenbrett.apk`, and the join page offers it to an Android tablet.
 - The game's texts say "Tablet" or "Zeichenbrett" where they said "iPad". (Wording mine.)
@@ -39,7 +41,12 @@ drives a native board through `window.mediagramApp` (`client/src/phone/board-nat
 - [x] On the user's tablet (Xiaomi Pad 7 Pro, Android 16) over funstation's cable: installed, found the
       TV, the box took it as the board (seen: the board's waiting page)
 - [ ] The drawing screen seen on the tablet during a round
-- [ ] Review
+- [x] Review: the ported rules matched the iPad's; found in the Android glue and fixed: the landscape
+      lock was undone at the first page load (the motion source reset the orientation), a finger resting
+      beside the paper kept the paper from seeing the drawing finger (touches now come from the paper's
+      Compose node), `scripts/check.sh` no longer ran the controller's tests (the flavours renamed the
+      task), a tablet browser asking for the desktop site was offered no app, the fallback for old web
+      views, an emoji initial.
 
 ## Not done here
 

@@ -46,11 +46,12 @@ fun GameWebView(
                 settings.displayZoomControls = false
                 overScrollMode = View.OVER_SCROLL_NEVER
                 keepScreenOn = true
-                val scriptAtStart = asBoard && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
-                if (asBoard) {
+                if (asBoard && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
                     addJavascriptInterface(bridge, "mediagramNative")
-                    if (scriptAtStart) WebViewCompat.addDocumentStartJavaScript(this, BOARD_BRIDGE_SCRIPT, setOf("*"))
+                    WebViewCompat.addDocumentStartJavaScript(this, BOARD_BRIDGE_SCRIPT, setOf("*"))
                 } else {
+                    // Also Zeichenbrett on a system web view too old to run a script at the document's
+                    // start: the page of a box from 0.238.0 on reads the board's flags as methods too.
                     addJavascriptInterface(bridge, "mediagramApp")
                 }
                 webViewClient =
@@ -66,11 +67,7 @@ fun GameWebView(
                             view: WebView,
                             url: String?,
                             favicon: Bitmap?,
-                        ) {
-                            pageStarted()
-                            // an old system web view cannot run a script at the document's start: this is as early as it gets there
-                            if (asBoard && !scriptAtStart) view.evaluateJavascript(BOARD_BRIDGE_SCRIPT, null)
-                        }
+                        ) = pageStarted()
 
                         override fun onReceivedError(
                             view: WebView,

@@ -13,10 +13,11 @@ type NativeBridge = {
   vibrate(kind: string): void;
   getMemory(): string;
   setMemory(key: string, value: string | null): void;
-  // The iPad app alone sets `board` and draws the drawing board natively; the page drives it.
-  board?: boolean;
-  // The Zeichenbrett app sets `boardOnly`: it is the drawing board and never a player.
-  boardOnly?: boolean;
+  // An app that draws the drawing board natively sets `board`; the page drives it. A value on the
+  // iPad and in Zeichenbrett on Android, a method in Zeichenbrett on an old Android web view.
+  board?: boolean | (() => boolean);
+  // The Zeichenbrett apps set `boardOnly`: the drawing board and never a player.
+  boardOnly?: boolean | (() => boolean);
   showBoard?(json: string): void;
   hideBoard?(): void;
   // Spieltisch apps only: the sensors the pads read; see phone/pad/motion.ts.
@@ -46,25 +47,38 @@ export function inApp(): boolean {
   return bridge() !== null;
 }
 
-/** An Android phone in the browser: the box hands it the Spieltisch app at /spieltisch.apk. */
-export function offersAndroidApp(userAgent = globalThis.navigator?.userAgent ?? ""): boolean {
-  return !inApp() && /Android/i.test(userAgent);
-}
+const touchPoints = () => globalThis.navigator?.maxTouchPoints ?? 0;
 
 /**
- * An Android tablet in the browser: the box also hands it Zeichenbrett, the drawing board app, at
- * /zeichenbrett.apk. Android browsers say "Mobile" on phones only.
+ * Android browsers say "Mobile" on phones only. A large tablet's browser asks for the desktop site by
+ * itself and then calls the tablet a Linux computer; one with a touch screen is taken for a tablet.
  */
-export function offersBoardApp(userAgent = globalThis.navigator?.userAgent ?? ""): boolean {
-  return offersAndroidApp(userAgent) && !/Mobile/i.test(userAgent);
+function androidTablet(userAgent: string, touch: number): boolean {
+  return (/Android/i.test(userAgent) && !/Mobile/i.test(userAgent)) || (/X11; Linux/i.test(userAgent) && touch > 1);
+}
+
+/** An Android phone or tablet in the browser: the box hands it the Spieltisch app at /spieltisch.apk. */
+export function offersAndroidApp(userAgent = globalThis.navigator?.userAgent ?? "", touch = touchPoints()): boolean {
+  return !inApp() && (/Android/i.test(userAgent) || androidTablet(userAgent, touch));
+}
+
+/** An Android tablet in the browser: the box also hands it Zeichenbrett, the drawing board app, at /zeichenbrett.apk. */
+export function offersBoardApp(userAgent = globalThis.navigator?.userAgent ?? "", touch = touchPoints()): boolean {
+  return !inApp() && androidTablet(userAgent, touch);
+}
+
+function flag(name: "board" | "boardOnly"): boolean {
+  const app = bridge();
+  const value = app?.[name];
+  return typeof value === "function" ? value.call(app) === true : value === true;
 }
 
 export function boardCapable(): boolean {
-  return bridge()?.board === true;
+  return flag("board");
 }
 
 export function boardOnly(): boolean {
-  return bridge()?.boardOnly === true;
+  return flag("boardOnly");
 }
 
 export function showBoard(show: NativeBoardShow) {

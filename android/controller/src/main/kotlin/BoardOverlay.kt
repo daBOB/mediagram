@@ -101,6 +101,9 @@ internal fun Modifier.ledge(
     drawRoundRect(color, topLeft = Offset(0f, drop.toPx()), size = size, cornerRadius = CornerRadius(radius.toPx()))
 }
 
+/** A name's first character, whole also when it is an emoji, which a string holds as two units. */
+internal fun initial(name: String): String = if (name.isEmpty()) "" else String(Character.toChars(name.codePointAt(0))).uppercase()
+
 /** A player: their initial in their colour. */
 @Composable
 internal fun BoardToken(
@@ -109,7 +112,7 @@ internal fun BoardToken(
 ) {
     Box(Modifier.size(size).background(hexColor(player.color), CircleShape), contentAlignment = Alignment.Center) {
         Text(
-            player.name.take(1).uppercase(),
+            initial(player.name),
             color = BoardColor.Ink,
             fontFamily = BoardFonts.Display,
             fontWeight = FontWeight.ExtraBold,

@@ -17,6 +17,14 @@ class AppBridge(
     /** Set in the Zeichenbrett app alone: there the app is the drawing board and never a player. */
     private val board: BoardControl? = null,
 ) {
+    // Read by the page only where this bridge itself is `window.mediagramApp` (GameWebView): a bridge
+    // of this kind has methods and no values, so the two flags of a drawing board are methods there.
+    @JavascriptInterface
+    fun board(): Boolean = board != null
+
+    @JavascriptInterface
+    fun boardOnly(): Boolean = board != null
+
     @JavascriptInterface
     fun showBoard(json: String) {
         board?.show(json)

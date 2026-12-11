@@ -18,12 +18,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.TextStyle
@@ -59,19 +61,46 @@ private fun Paper(
     model: BoardModel,
     modifier: Modifier,
 ) {
+    var paper by remember { mutableStateOf<PaperView?>(null) }
     AndroidView(
-        modifier = modifier,
+        // Only the fingers that came down on the paper arrive here, each with every sample since the
+        // last frame, so fast lines stay round. A touch the system takes away reads as a lift.
+        modifier =
+            modifier.pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val view = paper ?: continue
+                        for (change in event.changes) {
+                            val finger = change.id.value
+                            when {
+                                change.pressed && !change.previousPressed -> view.down(finger, change.position.x, change.position.y)
+                                change.pressed -> {
+                                    for (past in change.historical) view.move(finger, past.position.x, past.position.y)
+                                    view.move(finger, change.position.x, change.position.y)
+                                }
+                                change.previousPressed -> view.lift(finger)
+                            }
+                            change.consume()
+                        }
+                    }
+                }
+            },
         factory = { context ->
             PaperView(context) { ops -> ops.forEach { model.act(BoardAct.Draw(it)) } }.also { view ->
                 view.redraw(model.ink.strokes)
                 model.onInkReplaced = { view.redraw(model.ink.strokes) }
+                paper = view
             }
         },
         update = { view ->
             view.penColor = model.pen.color
             view.penWidth = model.pen.width
         },
-        onRelease = { model.onInkReplaced = {} },
+        onRelease = {
+            model.onInkReplaced = {}
+            paper = null
+        },
     )
 }
 

@@ -1,6 +1,6 @@
 // Run with `bun test` in crates/mediagram-game/client.
 import { afterEach, expect, test } from "bun:test";
-import { boardCapable, buzz, inApp, listenToBoard, memory, offersAndroidApp, offersBoardApp } from "../src/phone/app-bridge";
+import { boardCapable, boardOnly, buzz, inApp, listenToBoard, memory, offersAndroidApp, offersBoardApp } from "../src/phone/app-bridge";
 
 type Bag = Record<string, string>;
 const g = globalThis as Record<string, unknown>;
@@ -153,5 +153,34 @@ test("only an Android tablet in the browser is offered Zeichenbrett", () => {
   expect(offersBoardApp("Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15")).toBe(false);
   g.mediagramApp = fakeBridge(); // already in an app
   expect(offersBoardApp(tablet)).toBe(false);
+  delete g.mediagramApp;
+});
+
+test("a tablet whose browser asks for the desktop site is still offered the apps", () => {
+  const desktop = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36";
+  expect(offersBoardApp(desktop, 5)).toBe(true);
+  expect(offersAndroidApp(desktop, 5)).toBe(true);
+  // a Linux computer without a touch screen is no tablet
+  expect(offersBoardApp(desktop, 0)).toBe(false);
+  expect(offersAndroidApp(desktop, 0)).toBe(false);
+});
+
+test("the board's flags are read as values or as methods of the bridge", () => {
+  g.mediagramApp = { ...fakeBridge(), board: true, boardOnly: true };
+  expect([boardCapable(), boardOnly()]).toEqual([true, true]);
+  // an Android bridge has methods only, and they must be called on the bridge itself
+  const app = {
+    ...fakeBridge(),
+    board() {
+      return this === g.mediagramApp;
+    },
+    boardOnly() {
+      return false;
+    },
+  };
+  g.mediagramApp = app;
+  expect([boardCapable(), boardOnly()]).toEqual([true, false]);
+  g.mediagramApp = fakeBridge();
+  expect([boardCapable(), boardOnly()]).toEqual([false, false]);
   delete g.mediagramApp;
 });

@@ -80,6 +80,13 @@ class BoardRulesTest {
         assertEquals(5.0, PaperStyle.lineWidth(color = 0, width = -1, paperWidth = 1000.0), 1e-9)
     }
 
+    @Test
+    fun aTokenShowsTheNamesFirstCharacterWhole() {
+        assertEquals("A", initial("anna"))
+        assertEquals("\uD83D\uDE00", initial("\uD83D\uDE00Bo"))
+        assertEquals("", initial(""))
+    }
+
     /** The same values as client/src/ink/ink-style.ts and the iPad's PaperStyle, which pin them on their side. */
     @Test
     fun thePaperConstantsMatchThePage() {

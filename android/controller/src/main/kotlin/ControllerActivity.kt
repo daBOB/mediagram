@@ -56,11 +56,15 @@ private val Yellow = Color(0xFFF6C731)
 class ControllerActivity : ComponentActivity() {
     /** True in the Zeichenbrett app: Kritzelei's drawing board and never a player. */
     private val boardOnly by lazy { resources.getBoolean(R.bool.board_only) }
+
+    // the board is laid out like the iPad's, which is landscape only
+    private val restOrientation
+        get() = if (boardOnly) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
     private val board = BoardModel()
     private val prefs by lazy { getSharedPreferences("controller", Context.MODE_PRIVATE) }
     private var webView: WebView? = null
     private val motion by lazy {
-        MotionSource(this) { json ->
+        MotionSource(this, restOrientation) { json ->
             webView?.evaluateJavascript("globalThis.mediagramMotion&&globalThis.mediagramMotion.receive('$json')", null)
         }
     }
@@ -73,8 +77,7 @@ class ControllerActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        // the board is laid out like the iPad's, which is landscape only
-        if (boardOnly) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        requestedOrientation = restOrientation
         screen = startScreen(prefs.getString(BOX_URL, null))
         // the page installs `mediagramBoard` only in board mode; the script checks for it
         board.send = { webView?.evaluateJavascript(boardReceiveScript(it), null) }

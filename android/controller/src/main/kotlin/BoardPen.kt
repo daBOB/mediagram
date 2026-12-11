@@ -8,14 +8,14 @@ class Pen {
     /** The line in progress as this board drew it since its last begin; null while no finger draws. */
     var stroke: Stroke? = null
         private set
-    private var finger: Int? = null
+    private var finger: Long? = null
     private val batcher = StrokeBatcher()
 
-    fun draws(finger: Int) = this.finger == finger
+    fun draws(finger: Long) = this.finger == finger
 
     /** Starts a line, unless another finger is drawing; false when this finger is ignored. */
     fun down(
-        finger: Int,
+        finger: Long,
         color: Int,
         width: Int,
         x: Int,
@@ -29,7 +29,7 @@ class Pen {
     }
 
     fun move(
-        finger: Int,
+        finger: Long,
         x: Int,
         y: Int,
     ) {
@@ -42,7 +42,7 @@ class Pen {
     fun flush(): List<DrawOp> = batcher.flush()
 
     /** The finger lifted, or its touch was cancelled: the line's last ops. Null for a finger that was not drawing. */
-    fun up(finger: Int): List<DrawOp>? {
+    fun up(finger: Long): List<DrawOp>? {
         if (!draws(finger)) return null
         this.finger = null
         stroke = null
