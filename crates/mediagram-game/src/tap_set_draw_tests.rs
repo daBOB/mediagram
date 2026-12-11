@@ -15,7 +15,7 @@ impl PackSet for Fake {
     fn kids(&self) -> bool {
         self.1
     }
-    fn task(&self) -> Task {
+    fn task(&self, _rng: &mut impl rand::Rng) -> Task {
         Task { title: "", line: "", body: Body::Order { items: Vec::new() } }
     }
 }

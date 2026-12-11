@@ -53,12 +53,11 @@ impl PackSet for TopicSet {
         self.kids
     }
 
-    fn task(&self) -> Task {
-        let mut rng = rand::rng();
+    fn task(&self, rng: &mut impl Rng) -> Task {
         // The left topic gets three, four or five of the eight, the right one the rest.
         let left = rng.random_range(3..=5);
         let mut draw = |topic: u8, count: usize| {
-            self.names[usize::from(topic)].choose_multiple(&mut rng, count).map(move |name| (name.clone(), topic)).collect::<Vec<_>>()
+            self.names[usize::from(topic)].choose_multiple(rng, count).map(move |name| (name.clone(), topic)).collect::<Vec<_>>()
         };
         let mut names = draw(0, left);
         names.extend(draw(1, 8 - left));

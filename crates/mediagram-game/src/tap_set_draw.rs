@@ -18,7 +18,8 @@ pub(crate) trait PackSet {
     fn key(&self) -> String;
     /// Children can solve it.
     fn kids(&self) -> bool;
-    fn task(&self) -> Task;
+    /// The set as played; `rng` is the night's, so a seeded night draws the same names again.
+    fn task(&self, rng: &mut impl Rng) -> Task;
 }
 
 /// A game's `count` sets in random order; in kids mode only marked ones. Sets played tonight (`used`)
@@ -57,7 +58,7 @@ pub(crate) fn start_from<S: PackSet>(pack: &[S], night: &mut Night, ctx: &mut Ga
 pub(crate) fn start_sets<S: PackSet>(pack: &[S], sets: usize, night: &mut Night, ctx: &mut GameCtx, settings: &LobbySettings) -> Box<dyn Game> {
     let cfg = TapSetConfig { sets, ..TapSetConfig::default().at(settings.speed) };
     let mut rng = night.rng();
-    let tasks = draw(pack, cfg.sets, settings.kids_only, &mut rng, &mut night.history()).into_iter().map(PackSet::task).collect();
+    let tasks = draw(pack, cfg.sets, settings.kids_only, &mut rng, &mut night.history()).into_iter().map(|set| set.task(&mut rng)).collect();
     Box::new(TapSetGame::new(cfg, tasks, ctx.players, ctx.now, rng))
 }
 

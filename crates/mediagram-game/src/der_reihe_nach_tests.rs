@@ -70,7 +70,7 @@ fn an_event_set_becomes_a_task_with_its_years_as_notes() {
         r#"{"kind": "events", "items": ["Untergang der Titanic", "Erste Mondlandung", "Fall der Berliner Mauer", "Der Euro kommt als Bargeld", "Das erste iPhone"], "years": [1912, 1969, 1989, 2002, 2007], "kids": false}"#,
     );
     assert!(set.key().starts_with("drn:Untergang der Titanic|Erste Mondlandung|"));
-    let task = set.task();
+    let task = set.task(&mut rand::rng());
     assert_eq!((task.title, task.line), ("Der Reihe nach", "Was war zuerst?"));
     let Body::Order { items } = task.body else { panic!() };
     assert_eq!((items.len(), items[0].clone()), (5, ("Untergang der Titanic".to_string(), "1912".to_string())));
@@ -80,7 +80,7 @@ fn an_event_set_becomes_a_task_with_its_years_as_notes() {
 fn a_sentence_becomes_a_task_without_notes() {
     let set = set(r#"{"kind": "sentence", "items": ["Wer anderen", "eine Grube gräbt,", "fällt", "selbst", "hinein."], "kids": true}"#);
     assert!(set.kids());
-    let task = set.task();
+    let task = set.task(&mut rand::rng());
     assert_eq!(task.line, "Wie geht der Satz?");
     let Body::Order { items } = task.body else { panic!() };
     assert!(items.iter().all(|(_, note)| note.is_empty()));

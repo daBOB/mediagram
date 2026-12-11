@@ -66,7 +66,7 @@ impl PackSet for OrderSet {
         self.kids
     }
 
-    fn task(&self) -> Task {
+    fn task(&self, _rng: &mut impl rand::Rng) -> Task {
         let line = match self.kind {
             OrderKind::Events => "Was war zuerst?",
             OrderKind::Sentence => "Wie geht der Satz?",
