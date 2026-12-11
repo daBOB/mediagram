@@ -15,6 +15,8 @@ type NativeBridge = {
   setMemory(key: string, value: string | null): void;
   // The iPad app alone sets `board` and draws the drawing board natively; the page drives it.
   board?: boolean;
+  // The Zeichenbrett app sets `boardOnly`: it is the drawing board and never a player.
+  boardOnly?: boolean;
   showBoard?(json: string): void;
   hideBoard?(): void;
   // Spieltisch apps only: the sensors the pads read; see phone/pad/motion.ts.
@@ -44,8 +46,17 @@ export function inApp(): boolean {
   return bridge() !== null;
 }
 
+/** An Android phone in the browser: the box hands it the Spieltisch app at /spieltisch.apk. */
+export function offersAndroidApp(userAgent = globalThis.navigator?.userAgent ?? ""): boolean {
+  return !inApp() && /Android/i.test(userAgent);
+}
+
 export function boardCapable(): boolean {
   return bridge()?.board === true;
+}
+
+export function boardOnly(): boolean {
+  return bridge()?.boardOnly === true;
 }
 
 export function showBoard(show: NativeBoardShow) {

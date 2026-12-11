@@ -1,0 +1,6 @@
+# Zeichenbrett, the iPad's drawing board app: the Spieltisch controller's code under its own id,
+# name and icon (scripts/prepare-zeichenbrett-package.sh copies this into the package it makes).
+version: 1
+bundleID: com.mediagram.zeichenbrett
+infoPath: Info.plist
+iconPath: AppIcon.png

@@ -30,10 +30,10 @@ export function NewIphonePrompt({ status, blocked }: { status: IphoneStatus | nu
     );
   }
   if (blocked || !asksForNewIphone(status, dismissed)) return null;
-  return <Ask onYes={() => setGuide(true)} onNo={() => setDismissed(true)} />;
+  return <Ask ipad={status!.new_ipad} onYes={() => setGuide(true)} onNo={() => setDismissed(true)} />;
 }
 
-function Ask({ onYes, onNo }: { onYes: () => void; onNo: () => void }) {
+function Ask({ ipad, onYes, onNo }: { ipad: boolean; onYes: () => void; onNo: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Enter") {
@@ -53,9 +53,9 @@ function Ask({ onYes, onNo }: { onYes: () => void; onNo: () => void }) {
   }, [onYes, onNo]);
 
   return (
-    <div className="tv-set tv-iph-ask" role="alertdialog" aria-label="Neues iPhone erkannt">
-      <h2 className="tv-set-title">Neues iPhone erkannt</h2>
-      <p className="tv-iph-ask-text">Spieltisch installieren?</p>
+    <div className="tv-set tv-iph-ask" role="alertdialog" aria-label={ipad ? "Neues iPad erkannt" : "Neues iPhone erkannt"}>
+      <h2 className="tv-set-title">{ipad ? "Neues iPad erkannt" : "Neues iPhone erkannt"}</h2>
+      <p className="tv-iph-ask-text">{ipad ? "Zeichenbrett installieren?" : "Spieltisch installieren?"}</p>
       <p className="tv-iph-ask-keys">
         <span className="tv-set-pill">OK</span>
         <span>Zurück = nein</span>

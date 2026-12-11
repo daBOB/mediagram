@@ -14,11 +14,12 @@ const phoneHello: ClientMsg = { t: "hello", role: "phone", name: "Ada", token: "
 let native: (boolean | "hide")[] = [];
 
 /** The app's bridge on an iPad (`board: true`) or an iPhone; every memory write, in order. */
-function fakeApp(stored: Bag, board: boolean) {
+function fakeApp(stored: Bag, board: boolean, boardOnly = false) {
   const writes: [string, string | null][] = [];
   native = [];
   g.mediagramApp = {
     board,
+    boardOnly,
     vibrate: () => {},
     getMemory: () => JSON.stringify(stored),
     setMemory: (k: string, v: string | null) => writes.push([k, v]),
@@ -55,6 +56,18 @@ test("an iPad with no choice joins as the board", () => {
   expect(mode.asBoard).toBe(true);
   conn.rehello(); // the socket opened
   expect(sent).toEqual([boardHello]);
+});
+
+test("the Zeichenbrett app is the board even over a remembered player choice, and stays it when refused", () => {
+  fakeApp({ [CHOICE]: "player" }, true, true);
+  const { mode, sent, conn } = boardMode(true);
+  expect(mode.asBoard).toBe(true);
+  conn.rehello();
+  expect(sent).toEqual([boardHello]);
+  const refused = { t: "error", code: "not_allowed", message: "Ein anderes Gerät ist gerade das Zeichenbrett." } as const;
+  expect(mode.onMessage(refused)).toBe(false);
+  expect(mode.asBoard).toBe(true);
+  expect(sent).toEqual([boardHello]); // no phone hello: it never plays
 });
 
 test("a remembered player choice keeps the iPad playing", () => {

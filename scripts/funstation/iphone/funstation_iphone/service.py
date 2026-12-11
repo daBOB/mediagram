@@ -22,6 +22,7 @@ class Service:
         self.known = store.load()
         self.plug = Plug()
         self.names: dict[str, str] = {}
+        self.ipads: dict[str, bool] = {}
         self.error: tuple[str, str] | None = None  # (udid, reason) of the last failed install
         self.signed_in = False
         self.auth_at: float | None = None
@@ -34,6 +35,7 @@ class Service:
         on = {s.udid for s in usb}
         self.plug.forget_gone(on)
         self.names = {u: n for u, n in self.names.items() if u in on}
+        self.ipads = {u: k for u, k in self.ipads.items() if u in on}
         if self.error and self.error[0] not in on:
             self.error = None
         # Spieltisch's heartbeat only decides something while a phone is on the cable; reading it
@@ -50,11 +52,12 @@ class Service:
     def _install(self, udid: str, usb: list[Seen], beat: Heartbeat) -> None:
         name = self._name(udid)
         self._send(usb, beat, udid)
-        error = self.phone.install(udid, self.ipa)
+        ipa = self._ipa(udid)
+        error = self.phone.install(udid, ipa)
         if error == JUST_REGISTERED:
             # once more in this same pass: a new phone must not wait 5 minutes for its first install
             self.clock.sleep(REGISTER_WAIT_S)
-            error = self.phone.install(udid, self.ipa)
+            error = self.phone.install(udid, ipa)
         now = int(self.clock.now())
         if error is None:
             log.info("installed on %s", name)
@@ -72,6 +75,16 @@ class Service:
                 old = self.known[udid]
                 self.known[udid] = Known(name=old.name, signed_at=old.signed_at, failures=old.failures + 1)
         self.store.save(self.known)
+
+    def _ipad(self, udid: str) -> bool:
+        if udid not in self.ipads:
+            self.ipads[udid] = self.phone.is_ipad(udid)
+        return self.ipads[udid]
+
+    def _ipa(self, udid: str) -> Path:
+        """An iPad gets Zeichenbrett, the drawing board app; an iPhone gets Spieltisch."""
+        board = self.ipa.with_name("Zeichenbrett.ipa")
+        return board if self._ipad(udid) and board.exists() else self.ipa
 
     def _name(self, udid: str) -> str:
         if udid not in self.names:
@@ -92,11 +105,13 @@ class Service:
     def _send(self, usb: list[Seen], beat: Heartbeat, installing: str | None) -> None:
         state = self._guide(usb, installing) if beat.guide_open else None
         # paired or not: the TV asks without a name, and only its OK opens the guide (the consent)
-        new_device = any(s.udid not in self.known for s in usb)
+        new = [s.udid for s in usb if s.udid not in self.known]
+        # an iPad gets the drawing board app, so the TV offers that instead
+        new_ipad = any(self._ipad(u) for u in new)
         now = self.clock.now()
-        key = status_json(0, self.signed_in, state, self.known, new_device)
+        key = status_json(0, self.signed_in, state, self.known, bool(new), new_ipad)
         # the time stamp changes every poll, so only the rest decides whether anything changed
         if key == self.sent_key and now - self.sent_at < RESEND_S:
             return
-        self.phone.broadcast(status_json(int(now), self.signed_in, state, self.known, new_device))
+        self.phone.broadcast(status_json(int(now), self.signed_in, state, self.known, bool(new), new_ipad))
         self.sent_key, self.sent_at = key, now

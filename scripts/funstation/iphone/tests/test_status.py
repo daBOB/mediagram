@@ -77,8 +77,10 @@ class StatusJsonTest(unittest.TestCase):
     def test_status_json_shape(self):
         known = {**anna(5), "B": Known(name="iPad (Malen)", signed_at=NOW, failures=0)}
         out = json.loads(status_json(NOW, True, None, known))
-        self.assertEqual(list(out), ["version", "at", "signed_in", "new_device", "guide", "devices", "problem"])
+        self.assertEqual(list(out), ["version", "at", "signed_in", "new_device", "new_ipad", "guide", "devices", "problem"])
         self.assertFalse(out["new_device"])
+        self.assertFalse(out["new_ipad"])
+        self.assertTrue(json.loads(status_json(NOW, True, None, known, True, True))["new_ipad"])
         self.assertTrue(json.loads(status_json(NOW, True, None, known, new_device=True))["new_device"])
         self.assertEqual(out["version"], 1)
         self.assertEqual(out["at"], NOW)

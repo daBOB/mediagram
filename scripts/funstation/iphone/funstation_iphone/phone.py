@@ -99,6 +99,10 @@ class Phone:
     def name(self, udid: str) -> str:
         return (_out(["ideviceinfo", "-u", udid, "-k", "DeviceName"], 10) or "").strip() or udid
 
+    def is_ipad(self, udid: str) -> bool:
+        # -s reads it before „Vertrauen“ is tapped: the TV asks before any pairing
+        return (_out(["ideviceinfo", "-u", udid, "-s", "-k", "DeviceClass"], 10) or "").strip() == "iPad"
+
     def devmode(self, udid: str) -> bool | None:
         return parse_devmode(_out(["idevicedevmodectl", "list", "-u", udid], 10), udid)
 

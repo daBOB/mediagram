@@ -43,6 +43,7 @@ mod kopfnuss_supply;
 mod kopfnuss_views;
 mod kopfnuss_votes;
 pub mod game;
+mod controller_apk;
 mod game_log;
 pub mod general;
 mod grenzfall;

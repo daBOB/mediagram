@@ -49,6 +49,16 @@ class ServiceTest(ServiceCase):
         self.tick(svc)
         self.assertFalse(self.phone.sent[-1]["new_device"])
 
+    def test_new_ipad_is_announced_as_one(self):
+        svc = self.service()
+        self.phone.devices = [Seen("A", False)]
+        self.tick(svc)
+        self.assertFalse(self.phone.sent[-1]["new_ipad"])
+        self.phone.devices = [Seen("A", False), Seen("B", False)]
+        self.tick(svc)
+        self.assertTrue(self.phone.sent[-1]["new_ipad"])
+        self.assertEqual(self.phone.count("install") + self.phone.count("pair"), 0)
+
     def test_known_phone_is_not_announced(self):
         self.know_anna()
         svc = self.service()
@@ -91,6 +101,26 @@ class ServiceTest(ServiceCase):
         self.assertIn(["done", "working", "todo", "todo"], [s["guide"]["steps"] for s in self.phone.sent if s["guide"]])
         self.assertEqual(self.phone.sent[-1]["guide"]["steps"], ["done", "done", "todo", "todo"])
         self.assertEqual(self.phone.sent[-1]["devices"], [{"name": "Annas iPhone", "days_left": 7, "plug_in": False}])
+
+    def test_ipad_gets_the_drawing_board_app_and_iphone_the_controller(self):
+        with tempfile.TemporaryDirectory() as d:
+            ipa = Path(d) / "Spieltisch.ipa"
+            ipa.touch()
+            (Path(d) / "Zeichenbrett.ipa").touch()
+            svc = Service(self.phone, self.store, ipa, self.clock)
+            self.phone.devices = [Seen("A", True), Seen("B", True)]
+            self.phone.guide_open(self.clock)
+            self.tick(svc)
+            self.phone.guide_open(self.clock)
+            self.tick(svc)
+        self.assertEqual(sorted(self.phone.installed), [("A", "Spieltisch.ipa"), ("B", "Zeichenbrett.ipa")])
+
+    def test_ipad_without_the_drawing_board_app_gets_the_controller(self):
+        svc = self.service()  # /ipa/Zeichenbrett.ipa does not exist
+        self.phone.devices = [Seen("B", True)]
+        self.phone.guide_open(self.clock)
+        self.tick(svc)
+        self.assertEqual(self.phone.installed, [("B", "Spieltisch.ipa")])
 
     def test_broadcast_on_change_and_every_minute(self):
         svc = self.service()

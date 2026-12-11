@@ -115,6 +115,18 @@ p {
   box-shadow: 0 1px 0 var(--yellow-edge);
 }
 
+/* the join screen's quiet second choice: Android phones fetch the app from the box */
+.app-install {
+  display: block;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  text-align: center;
+  color: var(--card);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .cta:disabled,
 .cta[aria-disabled="true"] {
   background: var(--felt-line);

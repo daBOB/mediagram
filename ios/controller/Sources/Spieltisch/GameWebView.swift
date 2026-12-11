@@ -74,7 +74,10 @@ struct GameWebView: UIViewRepresentable {
         func installBridge() {
             guard let content else { return }
             content.removeAllUserScripts()
-            let source = bridgeScript(memory: PageMemory.load(), board: UIDevice.current.userInterfaceIdiom == .pad, motion: motion.support)
+            // the Zeichenbrett app (same code, own Info.plist) is only ever the drawing board
+            let boardOnly = Bundle.main.object(forInfoDictionaryKey: "SpieltischBoardOnly") as? Bool == true
+            let board = boardOnly || UIDevice.current.userInterfaceIdiom == .pad
+            let source = bridgeScript(memory: PageMemory.load(), board: board, boardOnly: boardOnly, motion: motion.support)
             let script = WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true)
             content.addUserScript(script)
         }
@@ -157,7 +160,7 @@ enum PageMemory {
     }
 }
 
-private func bridgeScript(memory: [String: String], board: Bool, motion: String) -> String {
+private func bridgeScript(memory: [String: String], board: Bool, boardOnly: Bool, motion: String) -> String {
     let data = (try? JSONSerialization.data(withJSONObject: memory)) ?? Data("{}".utf8)
     let json = String(data: data, encoding: .utf8) ?? "{}"
     return """
@@ -170,6 +173,7 @@ private func bridgeScript(memory: [String: String], board: Bool, motion: String)
         webkit.messageHandlers.mediagramApp.postMessage({ setMemory: k, value: v })
       },
       board: \(board),
+      boardOnly: \(boardOnly),
       showBoard(j) { webkit.messageHandlers.mediagramApp.postMessage({ showBoard: j }) },
       hideBoard() { webkit.messageHandlers.mediagramApp.postMessage({ hideBoard: true }) },
       motionSupport() { return "\(motion)" },

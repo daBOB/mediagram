@@ -83,7 +83,7 @@ private struct WaitingView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Spieltisch").font(.system(size: 40, weight: .heavy)).foregroundColor(card)
+            Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Spieltisch").font(.system(size: 40, weight: .heavy)).foregroundColor(card)
             Text("Warte auf den Fernseher …").font(.title2).foregroundColor(card).padding(.top, 24)
             Text("Starte auf dem Fernseher den Spieleabend.").font(.body).foregroundColor(muted).padding(.top, 8)
             if let notice {

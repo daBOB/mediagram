@@ -6,6 +6,7 @@ import type { ServerMsg } from "../protocol/ServerMsg";
 import { BoardPage } from "./BoardPage";
 import { PhoneFrame } from "./PhoneFrame";
 import { Centered, Screen } from "./PhoneScreens";
+import { AndroidAppLink } from "./PhoneLobby";
 import { buzz, memory as store } from "./app-bridge";
 import { motionSupport } from "./pad/motion";
 import { rememberAvatar, rememberedAvatar } from "./avatar-memory";
@@ -156,6 +157,7 @@ function JoinScreen(props: {
       <button className="cta" type="submit" disabled={props.disabled}>
         {props.disabled ? "Suche den Fernseher …" : "Mitspielen"}
       </button>
+      <AndroidAppLink />
     </form>
   );
 }

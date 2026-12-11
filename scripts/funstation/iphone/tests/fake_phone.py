@@ -27,6 +27,7 @@ class FakePhone:
         self.app_open = False
         self.calls: list[tuple] = []
         self.sent: list[dict] = []
+        self.installed: list[tuple[str, str]] = []
 
     def usb(self):
         return list(self.devices)
@@ -36,6 +37,9 @@ class FakePhone:
 
     def name(self, udid):
         return {"A": "Annas iPhone", "B": "iPad (Malen)"}.get(udid, udid)
+
+    def is_ipad(self, udid):
+        return udid == "B"
 
     def devmode(self, udid):
         return self.devmode_on
@@ -49,6 +53,7 @@ class FakePhone:
 
     def install(self, udid, ipa):
         self.calls.append(("install", udid))
+        self.installed.append((udid, ipa.name))
         return self.install_result
 
     def signed_in(self):

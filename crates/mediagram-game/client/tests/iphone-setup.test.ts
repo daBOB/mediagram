@@ -8,6 +8,7 @@ const status = (patch: Record<string, unknown> = {}) => ({
   at: AT,
   signed_in: true,
   new_device: false,
+  new_ipad: false,
   guide: { name: "Annas iPhone", steps: ["done", "working", "todo", "todo"], error: null },
   devices: [{ name: "Annas iPhone", days_left: 5, plug_in: false }],
   problem: null,
@@ -47,6 +48,13 @@ test("new_device is read, and an older service without it means no new phone", (
   const { new_device: _, ...older } = status();
   expect(sanitize(older)?.new_device).toBe(false);
   expect(sanitize(status({ new_device: "yes" }))).toBeNull();
+});
+
+test("new_ipad is read only beside a new device, and an older service without it means an iPhone", () => {
+  expect(sanitize(status({ new_device: true, new_ipad: true }))?.new_ipad).toBe(true);
+  expect(sanitize(status({ new_device: false, new_ipad: true }))?.new_ipad).toBe(false);
+  expect(sanitize(status({ new_device: true }))?.new_ipad).toBe(false);
+  expect(sanitize(status({ new_ipad: 1 }))).toBeNull();
 });
 
 test("the TV asks once per plug-in", () => {
