@@ -4,6 +4,7 @@ import type { GameKind } from "../protocol/GameKind";
 import type { TvScene } from "../protocol/TvScene";
 import type { TvView } from "../protocol/TvView";
 import { gameLine, seatsLine } from "../ui/lobby";
+import { StartCountdown } from "../ui/StartCountdown";
 import { okStarts, shelfLine, stepIndex } from "../ui/shelf";
 import { BADGE_TEXT, GROUPS, shelfItems, upcomingLine, type ShelfGroup, type ShelfItem } from "../ui/shelf-games";
 import { ShelfBackdrop } from "./lobby/ShelfBackdrop";
@@ -76,7 +77,8 @@ export function TvLobby({ view, scene, conn }: { view: TvView; scene: Lobby; con
 
   // Registered afresh each render, so the keys act on what is on screen now.
   useEffect(() => {
-    if (settingsOpen) return;
+    // a started game counts down: the remote changes nothing any more
+    if (settingsOpen || scene.starts_at != null) return;
     const onKey = (e: KeyboardEvent) => {
       const dx = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
       if (dx) {
@@ -133,6 +135,7 @@ export function TvLobby({ view, scene, conn }: { view: TvView; scene: Lobby; con
       <ShelfRow key={item.group} items={row} index={index} focused={zone === "row"} onPoster={pickOrStart} />
       {settingsOpen && <TvSettingsPanel onClose={closeSettings} />}
       <NewIphonePrompt status={iphone} blocked={settingsOpen} />
+      {scene.starts_at != null && <StartCountdown startsAt={scene.starts_at} game={item.name} conn={conn} over beep />}
     </section>
   );
 }

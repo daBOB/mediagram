@@ -38,6 +38,7 @@ impl Game for Sketch {
             blocked: None,
             games: Vec::new(),
             board: false,
+            starts_at: None,
         }
     }
     fn ranking(&self, _: &[crate::room_seats::Player]) -> Option<crate::protocol::Ranking> {

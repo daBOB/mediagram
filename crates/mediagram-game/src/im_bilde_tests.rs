@@ -25,12 +25,30 @@ fn at_least_twenty_categories_hold_five_pictures() {
 }
 
 #[test]
-fn a_game_shows_five_pictures_of_one_category() {
-    let (mut rng, mut used) = (StdRng::seed_from_u64(3), HashSet::new());
-    let shown = pictures(5, &mut rng, &mut used);
-    assert_eq!(shown.len(), 5);
-    let categories: HashSet<_> = shown.iter().map(|p| p.category.clone()).collect();
-    assert_eq!(categories.len(), 1);
-    assert!(shown.iter().all(|p| p.image.starts_with("/fragen/oq-")));
-    assert!(used.len() >= 5 && used.iter().all(|k| k.starts_with("bild:")), "marked as asked tonight");
+fn a_game_mixes_its_pictures_from_the_whole_pack() {
+    for seed in 0..20 {
+        let (mut rng, mut used) = (StdRng::seed_from_u64(seed), HashSet::new());
+        let shown = pictures(8, &mut rng, &mut used);
+        assert_eq!(shown.len(), 8);
+        let categories: HashSet<_> = shown.iter().map(|p| p.category.clone()).collect();
+        assert_eq!(categories.len(), 8, "seed {seed}: every picture from another category");
+        assert!(shown.iter().all(|p| p.image.starts_with("/fragen/oq-") && !p.ask.is_empty()));
+        assert!(used.len() == 8 && used.iter().all(|k| k.starts_with("bild:")), "marked as asked tonight");
+    }
+}
+
+#[test]
+fn no_picture_comes_twice_until_the_pack_has_run_out_and_then_it_starts_over() {
+    let (mut rng, mut used) = (StdRng::seed_from_u64(1), HashSet::new());
+    used.insert("spruch:Irren".to_string());
+    let mut seen = HashSet::new();
+    for _ in 0..SHOTS.len() / 8 {
+        for picture in pictures(8, &mut rng, &mut used) {
+            assert!(seen.insert(picture.image.clone()), "{} twice", picture.image);
+        }
+    }
+    // fewer than a game's worth are left: the pictures start over, the other games' history stays
+    assert_eq!(pictures(8, &mut rng, &mut used).len(), 8);
+    assert!(used.contains("spruch:Irren"));
+    assert_eq!(used.iter().filter(|k| k.starts_with("bild:")).count(), 8);
 }

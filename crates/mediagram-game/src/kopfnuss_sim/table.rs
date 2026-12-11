@@ -58,6 +58,8 @@ impl Table {
             max_players: ROOM_CAP,
             kids_locked: false,
             readiness: Readiness::of(&pool, &articles),
+            // the simulation plays shows, not lobbies
+            start_countdown_ms: 0.0,
         };
         let night = Night::new(pool, Arc::new(general_pack()), None, articles, None, Some(seed));
         let mut table = Self { room: Room::new(cfg, night_factory(night)), now: 0.0, phones: Vec::new(), tv: 0, board: None, next_conn: 0 };

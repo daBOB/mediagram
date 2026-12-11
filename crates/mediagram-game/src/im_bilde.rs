@@ -1,10 +1,10 @@
-//! Im Bilde: the picture questions of `questions/outquizzed.json`, played as a buzzer round. As in the
-//! show they come from, a game shows pictures of one category.
+//! Im Bilde: the picture questions of `questions/outquizzed.json`, played as a buzzer round. A game
+//! mixes its pictures from the whole pack, each with its own category's question.
 
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
-use rand::seq::{IndexedRandom, SliceRandom};
+use rand::seq::SliceRandom;
 use rand::Rng;
 use serde::Deserialize;
 
@@ -27,7 +27,7 @@ pub(crate) struct Shot {
     pub kind: String,
     #[serde(default)]
     pub category: String,
-    /// What the TV asks, the same for the whole category.
+    /// What the TV asks about the picture; pictures of one category mostly share it.
     #[serde(default)]
     pub text: String,
     #[serde(default)]
@@ -65,24 +65,20 @@ fn key(s: &Shot) -> String {
     format!("{PREFIX}{}", s.image)
 }
 
-/// `count` pictures of one category, drawn among the categories that still have that many not shown
-/// tonight; when none has, the pack starts over, the other packs' history kept.
+/// `count` pictures by lot from the whole pack, every one from another category while there are that
+/// many: the user, after eight dragons in a row, wanted every game mixed. None comes twice in a night
+/// until fewer than a game's worth are left; then the pictures start over, the other packs' history kept.
 pub(crate) fn pictures(count: usize, rng: &mut impl Rng, used: &mut HashSet<String>) -> Vec<Picture> {
-    let fresh_in = |used: &HashSet<String>, category: &str| -> Vec<&'static Shot> {
-        SHOTS.iter().filter(|s| s.category == category && !used.contains(&key(s))).collect()
-    };
-    let mut categories: Vec<&str> = SHOTS.iter().map(|s| s.category.as_str()).collect();
-    categories.sort_unstable();
-    categories.dedup();
-    let open = |used: &HashSet<String>| -> Vec<&str> { categories.iter().copied().filter(|c| fresh_in(used, c).len() >= count).collect() };
-    if open(used).is_empty() {
+    let fresh = |used: &HashSet<String>| -> Vec<&'static Shot> { SHOTS.iter().filter(|s| !used.contains(&key(s))).collect() };
+    if fresh(used).len() < count {
         used.retain(|k| !k.starts_with(PREFIX));
     }
-    // A game longer than any category plays the largest one.
-    let largest = categories.iter().copied().max_by_key(|c| fresh_in(used, c).len());
-    let Some(category) = open(used).choose(rng).copied().or(largest) else { return Vec::new() };
-    let mut shown = fresh_in(used, category);
-    shown.shuffle(rng);
+    let mut drawn = fresh(used);
+    drawn.shuffle(rng);
+    // the first of each category go ahead of the rest, so a category repeats only when the others are spent
+    let mut seen = HashSet::new();
+    let (mut shown, rest): (Vec<_>, Vec<_>) = drawn.into_iter().partition(|s| seen.insert(s.category.as_str()));
+    shown.extend(rest);
     shown.truncate(count);
     used.extend(shown.iter().map(|s| key(s)));
     shown

@@ -97,6 +97,17 @@ fn the_shows_own_questions_on_the_hill_are_two_asked_on_the_studio_floor_without
 }
 
 #[test]
+fn the_hills_own_two_questions_come_from_two_categories() {
+    for insider in [false, true] {
+        let mut players = trio();
+        let mut g = at_the_hill(&mut players);
+        let (_, asks) = g.hill_questions(insider, 0.0).expect("the pack has questions");
+        assert_eq!(asks.len(), 2);
+        assert_ne!(asks[0].0, asks[1].0, "insider {insider}: {asks:?}");
+    }
+}
+
+#[test]
 fn a_drawn_game_that_cannot_start_places_nobody_and_the_hill_goes_on() {
     let mut players = trio();
     let mut g = at_the_hill(&mut players);

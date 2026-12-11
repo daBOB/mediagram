@@ -31,7 +31,11 @@ avatars: Array<AvatarSlot>,
 /**
  * The game catalogue, in lobby order.
  */
-games: Array<GameEntry>, } | { "kind": "pad", pad: PadKind, calibrate: boolean, title: string, } | { "kind": "wait", title: string, text: string | null, } | { "kind": "choice", prompt: string | null, 
+games: Array<GameEntry>, 
+/**
+ * The game was started and begins at this time: the lobby counts down to it.
+ */
+starts_at: number | null, } | { "kind": "pad", pad: PadKind, calibrate: boolean, title: string, } | { "kind": "wait", title: string, text: string | null, } | { "kind": "choice", prompt: string | null, 
 /**
  * The question itself, shown large on the phone; None where the prompt is all there is to read.
  */

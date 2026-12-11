@@ -125,6 +125,7 @@ impl Host {
                 max_players: cfg.max_players,
                 kids_locked: cfg.kids_locked,
                 readiness: cfg.readiness,
+                start_countdown_ms: crate::room::START_COUNTDOWN_MS,
             },
             factory,
         );

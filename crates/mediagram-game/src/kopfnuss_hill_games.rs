@@ -148,8 +148,8 @@ impl KopfnussGame {
         game
     }
 
-    /// The show's own questions as a quiz of two, without a vote: one category by lot for Qual der Wahl,
-    /// insider questions with their film or series for Stammpublikum. None when there is nothing to ask.
+    /// The show's own questions as a quiz of two, without a vote: every question from another category
+    /// by lot, for Stammpublikum insider questions with their film or series. None when there is nothing to ask.
     fn hill_questions(&mut self, insider: bool, now: ServerTime) -> Option<(Box<dyn Game>, Asks)> {
         let (questions, asks, quiz): (Vec<Question>, Asks, QuizConfig) = if insider {
             let categories = self.supply.offer_insider(ROUNDS, &mut self.rng);
@@ -161,9 +161,12 @@ impl KopfnussGame {
             let (questions, asks) = drawn.unzip();
             (questions, asks, self.cfg.insider_quiz.clone())
         } else {
-            let category = self.supply.offer(&mut self.rng, 1, ROUNDS).pop()?;
-            let questions = self.supply.take(&category, ROUNDS, &mut self.rng);
-            let asks = questions.iter().map(|_| (category.clone(), None)).collect();
+            let categories = self.supply.offer(&mut self.rng, ROUNDS, 1);
+            let wanted = if categories.is_empty() { 0 } else { ROUNDS };
+            let drawn = categories.iter().cycle().take(wanted).filter_map(|category| {
+                Some((self.supply.take(category, 1, &mut self.rng).pop()?, (category.clone(), None)))
+            });
+            let (questions, asks) = drawn.unzip();
             (questions, asks, self.cfg.quiz.clone())
         };
         if questions.is_empty() {

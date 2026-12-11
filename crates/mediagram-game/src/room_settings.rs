@@ -5,11 +5,9 @@ use crate::catalogue::{Kids, Need, Seats, entry};
 use crate::poster_config::poster_ready;
 use crate::preisfrage_draw::enough_articles;
 use crate::protocol::{PadSupport, GameKind, GameLength, GameSpeed, LobbySettings, QuizMode};
-use crate::game::GameCtx;
-use crate::protocol::{ErrorCode, ServerMsg, ServerTime};
 use crate::quiz_config::QuizConfig;
 use crate::quiz_mix::kids_quiz_capacity;
-use crate::room::{Room, error};
+use crate::room::Room;
 use crate::titles::TitlePool;
 
 /// Whether the night's material holds what the games need.
@@ -79,7 +77,7 @@ impl Room {
     /// Leader or TV only, and only while no game runs. `false` if refused.
     /// `wanted.kids_locked` is ignored: only the night's start locks kids mode.
     pub(crate) fn configure(&mut self, allowed: bool, wanted: LobbySettings) -> bool {
-        if !allowed || self.game.is_some() {
+        if !allowed || self.game.is_some() || self.starts_at.is_some() {
             return false;
         }
         let kids_locked = self.settings.kids_locked;
@@ -90,27 +88,6 @@ impl Room {
     /// The TV's poster row picks only the game: a pick crossing the leader's kids-mode tap must not undo it.
     pub(crate) fn pick_game(&mut self, game: GameKind) -> bool {
         self.configure(true, LobbySettings { game, ..self.settings.clone() })
-    }
-
-    /// Seats only the connected players, zeroes scores and builds the chosen game.
-    #[allow(clippy::result_large_err)]
-    pub(crate) fn start_game(&mut self, now: ServerTime) -> Result<(), ServerMsg> {
-        if let Some(why) = self.blocked() {
-            return Err(error(ErrorCode::NotAllowed, why));
-        }
-        if self.connected_count() < self.cfg.min_players {
-            return Err(error(ErrorCode::NotAllowed, "Noch zu wenige Spieler.".into()));
-        }
-        self.players.retain(|p| p.connected());
-        for p in &mut self.players {
-            p.score = 0;
-        }
-        let mut ctx = GameCtx { now, players: &mut self.players };
-        self.game = Some((self.factory)(&mut ctx, &self.settings));
-        self.ended = None;
-        self.admin.clear();
-        self.announce_board(now);
-        Ok(())
     }
 
     /// Why the chosen game cannot start, if it cannot: kids mode first, then the

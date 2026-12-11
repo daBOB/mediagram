@@ -49,3 +49,25 @@ export function playBuzzer(volume = 0.6) {
     // no sound on this device
   }
 }
+
+/** A short clear tone at `hz`, as a countdown's tick. Never throws. */
+export function playBeep(hz = 880, volume = 0.5, seconds = 0.14) {
+  unlock();
+  if (!ctx) return;
+  try {
+    const t = ctx.currentTime;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(volume * 0.3, t + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + seconds);
+    gain.connect(ctx.destination);
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = hz;
+    osc.connect(gain);
+    osc.start(t);
+    osc.stop(t + seconds);
+  } catch {
+    // no sound on this device
+  }
+}

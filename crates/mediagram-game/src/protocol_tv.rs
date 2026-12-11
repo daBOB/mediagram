@@ -7,7 +7,7 @@ use ts_rs::TS;
 use crate::protocol::{
     CardsScene, DreifelderScene, FixNote, FluechtigScene, GameEntry, GrandAlleeScene, KopfnussScene, KritzeleiScene,
     LetztesWortScene, LobbySettings, NachtwacheScene, PlayerId, PlayerInfo, PosterScene, PreisfrageScene,
-    BuzzRoundScene, QuizScene, RaceScene, SpielwieseScene, TapSetScene, ZuendstoffScene,
+    BuzzRoundScene, QuizScene, RaceScene, ServerTime, SpielwieseScene, TapSetScene, ZuendstoffScene,
 };
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -58,6 +58,8 @@ pub enum TvScene {
         games: Vec<GameEntry>,
         /// A drawing board is connected.
         board: bool,
+        /// The game was started and begins at this time: the lobby counts down to it.
+        starts_at: Option<ServerTime>,
     },
     Quiz { scene: QuizScene },
     Poster { scene: PosterScene },

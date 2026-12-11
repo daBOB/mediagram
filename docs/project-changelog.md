@@ -5,6 +5,15 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.240.0 (Spieltisch) — mixed categories, and a countdown before every game
+
+### Changed
+- Im Bilde mixes its pictures from the whole pack: every picture of a game comes from another category while there are that many, each with its own category's question. It used to show one category per game (seen at a game night: three flags, then eight dragons in a row). In Kopfnuss this holds for the Im Bilde round and for Im Bilde on the Gipfelsturm.
+- The Gipfelsturm's own two questions (Qual der Wahl without a vote) come from two categories drawn by lot, not both from one.
+
+### Added
+- A started game begins after a countdown of three seconds on every screen: the TV lays "Macht euch bereit", the game's name and 3-2-1 over its lobby with a tone per number, every phone shows the same in its frame and shakes once. The start can be called off with "back to the lobby", nothing can be changed while it counts, and a table that can no longer play when it ends stays in the lobby. The room counts (`room_start.rs`, `RoomConfig.start_countdown_ms`; tests and the simulation start at once).
+
 ## 0.239.0 (Spieltisch) — a player can change their name
 
 ### Added

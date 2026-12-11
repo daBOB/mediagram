@@ -43,6 +43,7 @@ impl Room {
                             blocked: self.blocked(),
                             games: CATALOGUE.to_vec(),
                             board: self.board_connected(),
+                            starts_at: self.starts_at,
                         },
                     },
                     ranking: self.ranking().map(Box::new),
@@ -77,6 +78,7 @@ impl Room {
                             blocked,
                             avatars: crate::avatars::slots_for(&self.players, p.id),
                             games: CATALOGUE.to_vec(),
+                            starts_at: self.starts_at,
                         }
                     }
                 };

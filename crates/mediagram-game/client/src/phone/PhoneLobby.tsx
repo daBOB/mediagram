@@ -1,12 +1,13 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import type { Connection } from "../net";
 import type { AdminChoice } from "../protocol/AdminChoice";
 import type { LobbySettings } from "../protocol/LobbySettings";
 import type { PhoneScreen } from "../protocol/PhoneScreen";
 import type { PlayerInfo } from "../protocol/PlayerInfo";
-import { boardCapable } from "./app-bridge";
+import { boardCapable, buzz } from "./app-bridge";
 import { LobbyProfile } from "./LobbyProfile";
 import { LENGTHS, QUIZ_MODES, SPEEDS } from "../ui/lobby";
+import { StartCountdown } from "../ui/StartCountdown";
 import { Token } from "../ui/Token";
 
 type Lobby = Extract<PhoneScreen, { kind: "lobby" }>;
@@ -38,11 +39,25 @@ function Choice<T extends string>({ label, options, value, pick }: ChoiceProps<T
   );
 }
 
+/** The countdown to a started game; the phone shakes once so its player looks up. */
+function Starting(props: { startsAt: number; game: string; conn: Connection }) {
+  useEffect(() => buzz("turn"), []);
+  return <StartCountdown {...props} />;
+}
+
 export function PhoneLobby({ me, screen, conn, onBecomeBoard, adminChoice }: Props) {
   const { settings } = screen;
   const style = { "--player": me.color } as CSSProperties;
   // Name and avatar get a view of their own (LobbyProfile).
   const [picking, setPicking] = useState(false);
+  if (screen.starts_at != null) {
+    const name = screen.games.find((g) => g.kind === settings.game)?.name ?? "";
+    return (
+      <section className="screen lobby" style={style}>
+        <Starting startsAt={screen.starts_at} game={name} conn={conn} />
+      </section>
+    );
+  }
   if (picking) {
     return (
       <section className="screen lobby lobby-avatars" style={style}>

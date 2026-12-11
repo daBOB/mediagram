@@ -53,6 +53,8 @@ pub enum PhoneScreen {
         avatars: Vec<AvatarSlot>,
         /// The game catalogue, in lobby order.
         games: Vec<GameEntry>,
+        /// The game was started and begins at this time: the lobby counts down to it.
+        starts_at: Option<ServerTime>,
     },
     /// A motion pad: the phone streams its sensors to the TV and shows only `title`;
     /// `calibrate` asks for a calibration before the first frame.

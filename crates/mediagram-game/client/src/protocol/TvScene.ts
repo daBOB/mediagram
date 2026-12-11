@@ -30,4 +30,8 @@ games: Array<GameEntry>,
 /**
  * A drawing board is connected.
  */
-board: boolean, } | { "kind": "quiz", scene: QuizScene, } | { "kind": "poster", scene: PosterScene, } | { "kind": "race", scene: RaceScene, } | { "kind": "cards", scene: CardsScene, } | { "kind": "kopfnuss", scene: KopfnussScene, } | { "kind": "grand_allee", scene: GrandAlleeScene, } | { "kind": "dreifelder", scene: DreifelderScene, } | { "kind": "fluechtig", scene: FluechtigScene, } | { "kind": "preisfrage", scene: PreisfrageScene, } | { "kind": "kritzelei", scene: KritzeleiScene, } | { "kind": "zuendstoff", scene: ZuendstoffScene, } | { "kind": "letztes_wort", scene: LetztesWortScene, } | { "kind": "tap_set", scene: TapSetScene, } | { "kind": "buzz_round", scene: BuzzRoundScene, } | { "kind": "nachtwache", scene: NachtwacheScene, } | { "kind": "spielwiese", scene: SpielwieseScene, };
+board: boolean, 
+/**
+ * The game was started and begins at this time: the lobby counts down to it.
+ */
+starts_at: number | null, } | { "kind": "quiz", scene: QuizScene, } | { "kind": "poster", scene: PosterScene, } | { "kind": "race", scene: RaceScene, } | { "kind": "cards", scene: CardsScene, } | { "kind": "kopfnuss", scene: KopfnussScene, } | { "kind": "grand_allee", scene: GrandAlleeScene, } | { "kind": "dreifelder", scene: DreifelderScene, } | { "kind": "fluechtig", scene: FluechtigScene, } | { "kind": "preisfrage", scene: PreisfrageScene, } | { "kind": "kritzelei", scene: KritzeleiScene, } | { "kind": "zuendstoff", scene: ZuendstoffScene, } | { "kind": "letztes_wort", scene: LetztesWortScene, } | { "kind": "tap_set", scene: TapSetScene, } | { "kind": "buzz_round", scene: BuzzRoundScene, } | { "kind": "nachtwache", scene: NachtwacheScene, } | { "kind": "spielwiese", scene: SpielwieseScene, };

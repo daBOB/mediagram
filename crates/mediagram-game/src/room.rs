@@ -4,7 +4,7 @@ use crate::game::{Game, GameCtx, GameFactory};
 use crate::protocol::{Action, ClientMsg, ErrorCode, LobbySettings, PlayerId, Role, ServerMsg, ServerTime};
 use crate::room_board::action_reply;
 use crate::room_seats::{Conn, LOBBY_GRACE_MS, Player};
-use crate::room_settings::{Readiness, initial_settings};
+use crate::room_settings::initial_settings;
 
 pub use crate::room_pad::Handled;
 pub type ConnId = u64;
@@ -12,16 +12,9 @@ pub type ConnId = u64;
 /// Serialized messages to send, addressed by connection.
 pub type Outbox = Vec<(ConnId, String)>;
 
-#[derive(Debug, Clone)]
-pub struct RoomConfig {
-    /// URL phones open to join, shown as QR code on the TV.
-    pub join_url: String,
-    pub min_players: u8,
-    pub max_players: u8,
-    /// Set when a kids profile started the night: the toggle stays on.
-    pub kids_locked: bool,
-    pub readiness: Readiness,
-}
+#[path = "room_start.rs"]
+mod start;
+pub use start::{RoomConfig, START_COUNTDOWN_MS};
 
 /// Transport-agnostic room state. The server feeds it connection events and
 /// ticks; everything here is synchronous and deterministic given `now`.
@@ -37,6 +30,8 @@ pub struct Room {
     /// The game's ranking as it stood when the first player joined after its end.
     pub(crate) ended: Option<crate::protocol::Ranking>,
     pub(crate) admin: crate::room_admin::AdminState,
+    /// When the started game begins: until then every screen counts down in the lobby.
+    pub(crate) starts_at: Option<ServerTime>,
 }
 
 impl Room {
@@ -52,6 +47,7 @@ impl Room {
             board: None,
             ended: None,
             admin: Default::default(),
+            starts_at: None,
         }
     }
 
@@ -63,8 +59,9 @@ impl Room {
         self.game.is_some()
     }
 
-    /// Ends a running game. `true` if one was running.
+    /// Ends a running game, or calls a start off that still counts down. `true` if one was running.
     pub fn back_to_lobby(&mut self) -> bool {
+        self.starts_at = None;
         self.game.take().is_some()
     }
 
@@ -79,6 +76,7 @@ impl Room {
     }
 
     pub fn tick(&mut self, now: ServerTime) {
+        self.begin_when_counted_down(now);
         if let Some(game) = self.game.as_mut() {
             let mut ctx = GameCtx { now, players: &mut self.players };
             game.on_tick(&mut ctx);

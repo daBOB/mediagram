@@ -21,6 +21,7 @@ impl Game for Idle {
             blocked: None,
             games: Vec::new(),
             board: false,
+            starts_at: None,
         }
     }
     fn ranking(&self, _: &[crate::room_seats::Player]) -> Option<crate::protocol::Ranking> {
@@ -35,6 +36,7 @@ pub(crate) fn cfg(max: u8) -> RoomConfig {
         max_players: max,
         kids_locked: false,
         readiness: Readiness::default(),
+        start_countdown_ms: 0.0,
     }
 }
 
