@@ -37,6 +37,18 @@ of cubes".
 
 ## The worlds ("is correct", 2026-12-10)
 
+**Amended the same day, after the first renders.** The first worlds were built as literal places and rejected: "the
+stages are mostly ugly as hell. we are in a TV studio arena. for example the hot seat stage is awesome." The rule
+since then: every guest round's stage is a **set in the TV studio arena**, in the Hot Seat stage's language: a dark
+floor that takes light, ONE giant prop on a round riser with a glowing ring in the round's colour, one hard spot,
+footlights, the house beyond as aisle lights in the dark. Approved as rendered ("yes much better", then "yes looks
+good go on"): Kritzelei the pencil drawing on a sheet (mint), Spruchreif a potted pear tree with two tagged pears
+and a basket (green), Poster-Raten the half-pasted billboard (blue), Grenzfall the barrier with its country sign
+(red), Letztes Wort the speaker's chair beside the clock without hands (gold), Preisfrage the opened parcel on a
+roller conveyor (amber), Eulenspiegel the wavy mirror with the owl (pink), Im Bilde the developing tray under a
+safelight (deep red). Kept from the first renders: the chamber, the evening hall, the hill of cubes. The table
+below is the first proposal; where it describes a place, read the prop named above.
+
 | Step | World |
 |---|---|
 | Qual der Wahl | the door hall and the quiz studio, as now |

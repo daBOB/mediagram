@@ -26,6 +26,7 @@ shots="$work/$kind"
 mkdir -p "$shots" "$(dirname "$out")"
 
 samples=48
+[ "$kind" = draft ] && samples="${BUMPER_SAMPLES:-48}" # a quick look at many drafts can do with fewer; a final never
 # shellcheck disable=SC2086
 built_from="$(python3 "$here/bumper_built_from.py" "$film" $res $samples)"
 if [ "$(cat "$shots/built-from" 2>/dev/null)" != "$built_from" ]; then

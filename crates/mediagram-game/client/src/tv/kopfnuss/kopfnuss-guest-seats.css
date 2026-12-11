@@ -1,0 +1,109 @@
+/* The show's card rules (see kopfnuss-guest-cards.css) for the players' heads on a guest round's screen: who is
+   done, who has buzzed, whose tip is in. The avatars themselves stand on the stage, so the heads are small, and
+   from five players on they form one row under the players' feet instead of wrapping across them. */
+
+/* who is done: a row under the players' feet, where the stage floor is empty */
+.kn-show.is-3d + .kn-guest .tts-players {
+  position: fixed;
+  right: 0;
+  bottom: 1.2vh;
+  left: 0;
+  margin: 0;
+  gap: 0 2vw;
+}
+
+.kn-show.is-3d + .kn-guest .tts-players li {
+  grid-auto-flow: column;
+  align-items: center;
+  padding: 0.5vh 1.2vw 0.5vh 0.5vh;
+  border-radius: 999px;
+  background: var(--kn-card);
+  font-size: 2.3vh;
+}
+
+/* the tick of a player who is done sits on the pill's corner, clear of the name */
+.kn-show.is-3d + .kn-guest .tts-players .is-done::after {
+  top: -0.8vh;
+  right: -0.8vh;
+}
+
+/* from five players on the row is heads only: eight named pills would wrap into a second row, across the players */
+.kn-show.is-3d + .kn-guest .tts-players:has(li:nth-child(5)) {
+  flex-wrap: nowrap;
+  gap: 0 1.2vw;
+}
+
+.kn-show.is-3d + .kn-guest .tts-players:has(li:nth-child(5)) li {
+  padding: 0.5vh;
+  font-size: 0;
+}
+
+.kn-show.is-3d + .kn-guest .tts-players .token {
+  width: 5vh;
+  height: 5vh;
+}
+
+/* eight seats in two rows of four inside the side card: smaller heads, closer together */
+.kn-show.is-3d + .kn-guest .br-seats,
+.kn-show.is-3d + .kn-guest .pf-players {
+  gap: 1.4vh 0.6vw;
+  margin-top: 2.4vh;
+}
+
+.kn-show.is-3d + .kn-guest .br-seats li,
+.kn-show.is-3d + .kn-guest .pf-players li {
+  min-width: 0;
+  width: calc(25% - 0.6vw);
+  font-size: 2vh;
+}
+
+.kn-show.is-3d + .kn-guest .br-seats .token,
+.kn-show.is-3d + .kn-guest .pf-players .token {
+  width: 7vh;
+  height: 7vh;
+}
+
+/* from five players on the seats leave the side card for a row of heads under the players' feet: with a long
+   question, its solution and eight seats the card would otherwise reach down across the players */
+.kn-show.is-3d + .kn-guest .br-seats:has(li:nth-child(5)),
+.kn-show.is-3d + .kn-guest .pf-players:has(li:nth-child(5)) {
+  position: fixed;
+  bottom: 1vh;
+  left: 50%;
+  width: max-content;
+  margin: 0;
+  padding: 0.6vh 1.2vw;
+  border-radius: 2.4vh;
+  background: var(--kn-card);
+  flex-wrap: nowrap;
+  gap: 0 1.4vw;
+  transform: translateX(-50%);
+}
+
+.kn-show.is-3d + .kn-guest .br-seats:has(li:nth-child(5)) li,
+.kn-show.is-3d + .kn-guest .pf-players:has(li:nth-child(5)) li {
+  width: auto;
+  min-width: 5vh;
+  font-size: 0;
+}
+
+.kn-show.is-3d + .kn-guest .br-seats:has(li:nth-child(5)) .token,
+.kn-show.is-3d + .kn-guest .pf-players:has(li:nth-child(5)) .token {
+  width: 5vh;
+  height: 5vh;
+}
+
+.kn-show.is-3d + .kn-guest .br-seats:has(li:nth-child(5)) i {
+  min-height: 0;
+  font-size: 1.7vh;
+}
+
+/* the tick of a player whose tip is in sits on the head's corner */
+.kn-show.is-3d + .kn-guest .pf-players:has(li:nth-child(5)) .is-done::after {
+  top: -0.6vh;
+  right: -0.8vh;
+  width: 2.6vh;
+  height: 2.6vh;
+  font-size: 1.7vh;
+  line-height: 2.6vh;
+}

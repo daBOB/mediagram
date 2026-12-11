@@ -6,7 +6,7 @@ import { avatarFigureUrl } from "../../ui/Token";
 import { Performer, flatFigure, loadAvatar, loadFigure } from "../ceremony/ceremony-avatar";
 import type { StudioLook } from "../ceremony/ceremony-studio-look";
 import { blobShadow, shadowTexture } from "./arena-fx";
-import type { ArenaView } from "./arena-view";
+import { hillPlace, rowPlace, spotOf, type ArenaSet, type ArenaView } from "./arena-view";
 
 type CastMember = { holder: THREE.Group; performer: Performer | null; avatar: string | null };
 
@@ -42,6 +42,18 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
   const cast = new Map<number, CastMember>();
   let castKey = "";
   let alive = true;
+  const rows = new WeakMap<THREE.Object3D, THREE.Vector3[]>();
+
+  /** A world's row of places, in seat order, read from it once: they never move. */
+  const rowOf = (stage: THREE.Object3D, set: ArenaSet) => {
+    let row = rows.get(stage);
+    if (!row) {
+      row = [];
+      for (let spot; (spot = stage.getObjectByName(spotOf(set, row.length, 0))); ) row.push(spot.getWorldPosition(new THREE.Vector3()));
+      rows.set(stage, row);
+    }
+    return row;
+  };
 
   const drop = (member: CastMember) => {
     member.performer?.dispose();
@@ -87,27 +99,24 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
     }));
   };
 
-  /** Stands every member on their spot of `stage` for this view, turned to the camera, and moves them on by `dt`. */
-  const place = (view: ArenaView, stage: THREE.Object3D, camera: THREE.Camera, dt: number, seconds: number) => {
-    const point = (name: string, fallback: THREE.Vector3) => {
-      const obj = stage.getObjectByName(name);
-      return obj ? obj.getWorldPosition(new THREE.Vector3()) : fallback;
-    };
-    // climbers who share a tier stand side by side on it
-    const tiers = new Map<number, number[]>();
-    if (view.kind === "climb") for (const p of view.players) tiers.set(p.step, [...(tiers.get(p.step) ?? []), p.id]);
+  /** Stands every member on their spot of `stage`, the world `set`, turned to the camera, and moves them on by `dt`. */
+  const place = (set: ArenaSet, view: ArenaView, stage: THREE.Object3D, camera: THREE.Camera, dt: number, seconds: number) => {
+    // climbers who share a step stand on neighbouring cubes of its row: one cube is 1.2 wide
+    const steps = new Map<number, number[]>();
+    if (set === "Pyramid") for (const p of view.players) steps.set(p.step, [...(steps.get(p.step) ?? []), p.id]);
     for (const [id, member] of cast) {
       const index = view.players.findIndex((p) => p.id === id);
       const p = view.players[index];
       if (!p) continue;
-      let pos: THREE.Vector3;
-      if (view.kind === "fact") pos = point("WinnerSpot", new THREE.Vector3(0, 0.7, 6.2));
-      else if (view.kind === "climb") {
-        const peers = tiers.get(p.step) ?? [id];
-        pos = point(`ClimbSpot_${p.step}`, new THREE.Vector3(0, 0.3 + p.step * 0.6, 9 - p.step * 1.7));
-        pos.x += (peers.indexOf(id) - (peers.length - 1) / 2) * 0.58;
-      } else if (view.kind === "pick" || view.kind === "resolve") pos = point(`CategorySpot_${index}`, new THREE.Vector3((index - 2.5) * 1.8, 0.1, -0.2));
-      else pos = point(`PlayerSpot_${index}`, new THREE.Vector3((index - 2.5) * 1.6, 0.3, 7));
+      // the hill and the winner's place are named outright; everywhere else the players share the world's row
+      const alone = set === "Pyramid" || set === "Winner";
+      const row = alone ? [] : rowOf(stage, set);
+      const at = rowPlace(index, view.players.length, row.length);
+      const pos = alone
+        ? stage.getObjectByName(spotOf(set, index, p.step))?.getWorldPosition(new THREE.Vector3())
+        : row[Math.floor(at)]?.clone().lerp(row[Math.ceil(at)] ?? row[Math.floor(at)], at % 1);
+      if (!pos) continue; // a world still without its places leaves the player where they stood
+      pos.x += hillPlace((steps.get(p.step) ?? [id]).indexOf(id), p.step) * 1.2;
       member.holder.position.copy(pos);
       member.holder.rotation.y = Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z);
       member.performer?.update(dt, seconds);

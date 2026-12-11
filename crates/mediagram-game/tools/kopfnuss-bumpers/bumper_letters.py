@@ -42,8 +42,11 @@ def _letter(ch, face, ink, side):
     bm.free()
     xs = [v.co.x for v in mesh.vertices]
     mid, width = (min(xs) + max(xs)) / 2, max(xs) - min(xs)
+    # a tail under the line (Q) would sink into the floor the letters stand on: such a letter stands on its tail
+    sunk = min(0.0, min(v.co.y for v in mesh.vertices))
     for v in mesh.vertices:
         v.co.x -= mid
+        v.co.y -= sunk
     mesh.materials.append(ink)
     mesh.materials.append(side)
     mesh.polygons.foreach_set("material_index", [0 if p.normal.z > .7 else 1 for p in mesh.polygons])

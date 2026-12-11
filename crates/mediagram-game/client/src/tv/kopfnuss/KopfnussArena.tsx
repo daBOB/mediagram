@@ -26,7 +26,7 @@ export function KopfnussArena({ scene, players, children }: { scene: KopfnussSce
   const view = arenaView(scene, players);
   const category = view.kind === "pick" || view.kind === "resolve";
   return (
-    <main className={`tv kn-show${category ? " kn-category-show" : ""}${ready ? " is-3d" : ""}`} data-3d={ready ? "ready" : "fallback"}>
+    <main className={`tv kn-show${category ? " kn-category-show" : ""}${ready ? " is-3d" : ""}`} data-3d={ready ? "ready" : "fallback"} data-set={view.set}>
       <Suspense fallback={null}>
         <ArenaCanvas view={view} onReady={setReady} />
       </Suspense>

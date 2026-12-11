@@ -67,10 +67,16 @@ with tempfile.TemporaryDirectory() as tmp:
     assert open(cut, "rb").read() == good, "a film that fails its check must not take the place of one that passed"
     assert os.listdir(at("cut")) == ["climb.mp4"], "and nothing of it stays in the folder a release reads"
 
-    # the release stages `questions` and `climb`
+    # a release ships the films of the show that exist, and says which are missing
     shutil.copy(red, at("films", "questions.mp4"))
     film(at("films", "climb.mp4"), "blue", size="960x540")
     assert not passes(STAGE, at("films"), at("app")) and not os.path.exists(at("app", "climb.mp4")), "a draft-sized film is not staged"
     shutil.copy(blue, at("films", "climb.mp4"))
-    assert passes(STAGE, at("films"), at("app")) and sorted(os.listdir(at("app"))) == ["climb.mp4", "questions.mp4"]
+    os.makedirs(at("app"), exist_ok=True)
+    open(at("app", "spruchreif.mp4"), "wb").write(b"an older release's film")
+    staged = subprocess.run([STAGE, at("films"), at("app")], capture_output=True, text=True)
+    assert staged.returncode == 0, staged.stderr
+    assert sorted(os.listdir(at("app"))) == ["climb.mp4", "questions.mp4"], "a film taken back for rework must not ship from an older copy"
+    missing = [line for line in staged.stderr.splitlines() if "is missing" in line]
+    assert len(missing) == 11 and any("spruchreif" in line for line in missing), staged.stderr
 print("ok")

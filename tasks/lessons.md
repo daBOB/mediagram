@@ -270,3 +270,63 @@ two, a third goes back to its thrower") and later treated the cap and the return
 the option. He called it "nonsense". Rule: an option offers one choice. A rule taken over from today's code is named
 as such ("today a trick past three bounces off; keep that?") and asked on its own, never bundled into a label the
 user picks for another reason.
+
+## 2026-12-10 — A round's theme is a set piece in the studio, not a place to go
+
+Kopfnuss worlds: I turned each guest round's theme into a literal location (a glasshouse, a road at dusk, a depot
+hall, a darkroom) built from plain boxes, and showed eleven of them at once. The user: "the stages are mostly ugly
+as hell. we are in a TV studio arena. for example the hot seat stage is awesome."
+Rule: before designing a new look, open what the user has already called good and write down what it is made of
+(the Hot Seat stage: a dark floor that takes light, one big prop on a plate with a glowing ring, one hard spot,
+footlights, the dark beyond); build the new thing in that language. For a show, a theme is staged in the studio.
+And when a batch of looks rests on one style choice nobody has seen yet, show one or two before building the batch.
+
+## 2026-12-10 — A look test drawn with stand-ins is judged as the look
+
+Controller: the user had chosen the toy plastic style for the phone controller and asked to see the power plays
+in it. I drew all five as flat vector shapes laid over the handheld (a green blob for slime, zigzag flames,
+striped lines for ropes, emoji for the avatar) and called them stand-ins. The user: "power plays in the toy
+plastic is crazy ugly".
+Rule: a look test is finished to the look it is testing, or it is not shown. When the style is a material (toy
+plastic), whatever lies on it is drawn as a material too, with thickness, light and shadow, and it keeps the
+object under it readable. Draw one piece to that finish first and show it, before the other four. A caption
+that says "stand-in" does not make a rough picture a fair test.
+
+## 2026-12-10 — Decide what every part of a screen is for before drawing it a second time
+
+Controller, same day: after the flat power-play drawings failed I rendered the controller in 3D with slime on it.
+The user: "where is the toy plasctic look ?", "why do we have duplicate button ?", "you havnet think that trough
+at all". Both were true. The four answers stood on the controller twice, as bars on its screen and as four round
+buttons, from the first mockup on, and I had never decided which of them is pressed. And the render was a new
+look, not the one they had chosen.
+Rule: before a design gets its second picture, write one line per element: what it is for, and what the player
+does with it. Two elements with the same job, or one with none, means the design is not ready to draw; settle
+it in words with the user first. And a look the user has chosen is fixed: when something else is tested on it
+(an effect, a state), it is drawn into exactly that picture, same shapes, same proportions, same rendering.
+
+## 2026-12-10 — Do not recommend away what the game does today
+
+Controller: asked which of the two sets of answer buttons should stay, I recommended four round buttons with
+marks only and the answers' texts on the TV alone. The user: "A is nonsense. WE SHOW THE SOLOTIONS AS CLICKABLE
+BUTTONS". The phone has always shown each answer as a button with its text; my pick would have removed that.
+Rule: when a redesign has to choose, first write down what the screen does today and treat that as kept unless
+the user asked to change it. An option that takes a working thing away is at most an alternative, named as a
+loss, never the recommendation.
+
+## 2026-12-10 — A correction on one of a set goes to the whole set before the next one is shown
+
+Controller power plays, shown one at a time. On the ropes the user said "dont fade in ropes". I changed the
+ropes and then still showed the goo pouring in, and drew the ice creeping in, so the user had to say it again:
+"the goo starts fullcovered". The game had the answer all along: its covers are there when the answers open.
+Rule: when the user corrects one of several things of the same kind, check every sibling against the
+correction at once, the ones already shown and the ones still to draw, and say which ones changed. Before
+inventing how something arrives, read what the game does today.
+
+## 2026-12-10 — A number worked out from the user's words is said back as a number
+
+Eiszeit: the user wrote "tap 8 times each layer" and "1 time reeze has 2 layer". I multiplied that to 16 taps
+a button, drew it, and named the 16 only two answers later, where the user stopped me: "you havent count
+correctly. why 16 times the ice layer ?". Rule: when I work out a figure the user never said (a product, a
+total, a length of time), I say that figure back in the same reply, in one line, before anything is drawn
+from it. And when the user waves a question dialog away and answers in their own words, I go on with the
+reading that fits all their words and say plainly which reading it is, instead of asking again.

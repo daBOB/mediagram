@@ -3,7 +3,7 @@ import math
 
 from mathutils import Vector
 
-from kn_common import add_sphere, fx, place, pydata
+from kn_common import add_sphere, box, empty, fx, place, pydata
 
 
 def curtain(name, start, end, z0, z1, mat, coll, parent=None, folds=10, depth=.28, tex=.6):
@@ -108,3 +108,25 @@ def cyclorama(name, radius, start, end, height, mat, coll, parent=None, z=0.0, t
     wall = place(name, pydata(name, verts, faces), mat, coll, parent, smooth=True, tex=tex)
     wall["open"] = True
     return wall
+
+
+def row(y, z=0.0, count=8, step=1.75, bow=.15):
+    """Where a full room of players stands: a row across the stage, its ends a little nearer the camera."""
+    return [((i - (count - 1) / 2) * step, y - abs(i - (count - 1) / 2) * bow, z) for i in range(count)]
+
+
+def spots(prefix, points, coll, parent):
+    """The players' places, <prefix>Spot_1 … from the left as the stage camera sees them."""
+    return [empty(f"{prefix}Spot_{i + 1}", coll, parent, at=at) for i, at in enumerate(points)]
+
+
+def open_box(name, bottom, size, wall, mat, coll, parent=None):
+    """A box without a lid, standing on `bottom` (its floor's centre): a tray, a parcel. Unbevelled pieces, so
+    they can be merged."""
+    (x, y, z), (w, d, h) = bottom, size
+    up, tall = z + wall + (h - wall) / 2, h - wall  # the walls stand on the floor, so no two faces share a plane
+    return [box(name + "Floor", (x, y, z + wall / 2), (w, d, wall), mat, coll, parent, 0),
+            box(name + "Wall", (x, y - d / 2 + wall / 2, up), (w, wall, tall), mat, coll, parent, 0),
+            box(name + "Wall", (x, y + d / 2 - wall / 2, up), (w, wall, tall), mat, coll, parent, 0),
+            box(name + "Wall", (x - w / 2 + wall / 2, y, up), (wall, d - 2 * wall, tall), mat, coll, parent, 0),
+            box(name + "Wall", (x + w / 2 - wall / 2, y, up), (wall, d - 2 * wall, tall), mat, coll, parent, 0)]

@@ -62,7 +62,7 @@ def pydata(name, verts, faces):
     return mesh
 
 
-def box(name, at, size, mat, coll, parent=None, bevel=.06, tex=1.0):
+def box(name, at, size, mat, coll, parent=None, bevel=.06, tex=1.0, segments=3):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1)
     for v in bm.verts:
@@ -71,7 +71,7 @@ def box(name, at, size, mat, coll, parent=None, bevel=.06, tex=1.0):
     if bevel:
         mod = obj.modifiers.new("Soft edges", "BEVEL")
         mod.width = bevel
-        mod.segments = 3
+        mod.segments = segments
         obj.modifiers.new("Weighted corners", "WEIGHTED_NORMAL")
     return obj
 

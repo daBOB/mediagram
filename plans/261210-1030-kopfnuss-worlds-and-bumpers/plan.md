@@ -14,7 +14,8 @@
 
 - Base: `feat/kopfnuss-sim` (Spieltisch 0.220.0). Branch `feat/kopfnuss-worlds`, worktree `../mediagram-kopfnuss-worlds`. Merges after the power plays, Gipfelsturm and the simulation.
 - Spieltisch 0.221.0 in all five manifests, bumped by pattern.
-- The worlds (approved "is correct"): Doors and Quiz as now; Desk (Kritzelei, its bumper place); Chamber (Gleich und Gleich, Der Reihe nach: "place all characters in a chamber where little pieces flying around and chamber is connected to huge pipes"); Evening (Stammpublikum's votes: the door hall in the evening, title boards, runners); Orchard (Spruchreif: glasshouse, proverb halves hang like fruit and drop when ripe); Billboard (Poster-Raten: billboard wall at night, a paste-up crew pastes strip by strip); Border (Grenzfall: customs booth, barrier boom, the country shape on the barrier); Council (Letztes Wort: horseshoe of desks, the chair moves seat by seat, a wall clock without hands); Depot (Preisfrage: the article rides in on a conveyor in its opened box); Mirrors (Eulenspiegel: funhouse mirrors, an owl on a frame); Darkroom (Im Bilde: red light, the picture rises in the developing tray); Pyramid becomes the hill of cubes stacked over its corner, 20 steps; Winner as now.
+- **Amended 2026-12-10 after the first renders** ("the stages are mostly ugly as hell. we are in a TV studio arena. for example the hot seat stage is awesome", then "yes much better", "yes looks good go on"): the eight guest stages (Desk, Orchard, Billboard, Border, Council, Depot, Mirrors, Darkroom) are sets in the TV studio arena built on `kn_studio.py`: one giant prop on a riser with a glowing ring, footlights, the house in the dark; Chamber, Evening and Pyramid stay as first rendered. Where the next line describes a place, the approved prop stands for it.
+- The worlds (first proposal, "is correct"): Doors and Quiz as now; Desk (Kritzelei, its bumper place); Chamber (Gleich und Gleich, Der Reihe nach: "place all characters in a chamber where little pieces flying around and chamber is connected to huge pipes"); Evening (Stammpublikum's votes: the door hall in the evening, title boards, runners); Orchard (Spruchreif: glasshouse, proverb halves hang like fruit and drop when ripe); Billboard (Poster-Raten: billboard wall at night, a paste-up crew pastes strip by strip); Border (Grenzfall: customs booth, barrier boom, the country shape on the barrier); Council (Letztes Wort: horseshoe of desks, the chair moves seat by seat, a wall clock without hands); Depot (Preisfrage: the article rides in on a conveyor in its opened box); Mirrors (Eulenspiegel: funhouse mirrors, an owl on a frame); Darkroom (Im Bilde: red light, the picture rises in the developing tray); Pyramid becomes the hill of cubes stacked over its corner, 20 steps; Winner as now.
 - "1. beat per question": one short move per new question, picture, set or proverb; content stays on the cards; the 3D carries no other game state.
 - Stammpublikum: votes in Evening, questions in Quiz.
 - Avatars stand in every world where the cards leave room.
@@ -36,7 +37,7 @@
 
 ---
 
-### Task 1: Renders of every world for the user's look (stop for his word)
+### Task 1: Renders of every world for the user's look (stop for their word)
 
 **Files:**
 - Create: `crates/mediagram-game/tools/kopfnuss-arena/kn_set_{desk,chamber,orchard,billboard,border,council,depot,mirrors,darkroom}.py`; `qa_sets.py` (the `blender-asset-qa` checks on one set's collections: clipping, holes, floating parts, z-fighting, flipped normals; prints each finding, exits 1 on any; `blender -b kopfnuss-stages.blend --python qa_sets.py -- <Set>`)
@@ -50,7 +51,7 @@
 - [ ] **Step 1:** Build each new set (geometry, materials from `kn_library`, lights, world) so `blender -b --python build_arena.py -- --preview <Set>` renders `~/.cache/kopfnuss-arena/worlds/<set>.png` at 1920×1080 in under 5 minutes.
 - [ ] **Step 2:** Run `qa_sets.py <Set>` on every new set and the hill. Expected: exit 0, no findings (fix and rerun until so).
 - [ ] **Step 3:** Render all eleven stills (the nine new sets, Evening, the hill) and a contact sheet `~/.cache/kopfnuss-arena/worlds/sheet.jpg`; open each at full size and judge it first.
-- [ ] **Step 4:** Commit the kit (`feat(arena): eleven new Kopfnuss worlds for the look check`), then **stop**: show the user the sheet and the stills. Redo and show again any world he rejects. Record his words verbatim in the ledger. Nothing in Tasks 2–9 starts before his word.
+- [ ] **Step 4:** Commit the kit (`feat(arena): eleven new Kopfnuss worlds for the look check`), then **stop**: show the user the sheet and the stills. Redo and show again any world they reject. Record their words verbatim in the ledger. Nothing in Tasks 2–9 starts before their word.
 
 ### Task 2: Bake the sets, one GLB per world
 
@@ -126,12 +127,12 @@ test("each guest kind counts its own items", () => { /* beatOf for a guest scene
 
 ### Task 6: Frame rate on the funstation (needs the user's go)
 
-- [ ] **Step 1:** Ask the user for the funstation sitting; without his go, stop here and go on with Task 7.
+- [ ] **Step 1:** Ask the user for the funstation sitting; without their go, stop here and go on with Task 7.
 - [ ] **Step 2:** With the go: install the branch build, play each world with its round's screen on top for a minute, reading `canvas.dataset.fps` (Task 3) every few seconds. Expected: at or above 30 fps everywhere.
 - [ ] **Step 3:** A world below 30 fps: halve its atlas, cut its geometry or its effects, rebake, measure again. Put the funstation back on its former build afterwards.
 - [ ] **Step 4:** Ledger the numbers per world; commit any slimming as `perf(arena): <world> holds 30 fps on the funstation`.
 
-### Task 7: Thirteen bumper places, the host's voice, drafts (stop for his look)
+### Task 7: Thirteen bumper places, the host's voice, drafts (stop for their look)
 
 **Files:**
 - Create: `tools/kopfnuss-bumpers/place_{gleich_und_gleich,der_reihe_nach,stammpublikum,spruchreif,poster_raten,grenzfall,letztes_wort,preisfrage,eulenspiegel,im_bilde}.py` (each builds its film's place from its world's `kn_set_<world>.py`)
@@ -153,7 +154,7 @@ def test_the_mouth_moves_while_the_name_is_said():
 - [ ] **Step 2–4:** Run to fail (`cd tools/kopfnuss-bumpers && python3 -m pytest -q`), implement, run to pass.
 - [ ] **Step 5:** Make the thirteen voice takes (`uv run --with faster-whisper python bumper_sound_takes.py <film> --again` for the three old films): whisper must hear each name. Expected cost well under 1,000 credits; say so first if not.
 - [ ] **Step 6:** Render all thirteen drafts (`make-bumper.sh <film>`, 540p) and a reel; judge them first; commit the kit (`feat(bumpers): every round's film in its world, named by the host`).
-- [ ] **Step 7: Stop:** show the user the reel. Finals (Task 9) start after his word.
+- [ ] **Step 7: Stop:** show the user the reel. Finals (Task 9) start after their word.
 
 ### Task 8: A release ships the films that exist
 

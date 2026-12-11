@@ -1,9 +1,11 @@
-"""Build the Kopfnuss TV stages: four lit Cycles sets, baked to one atlas each and exported for the TV.
+"""Build the Kopfnuss TV stages: a lit Cycles set per world of the show, baked to one atlas each, for the TV.
 
 Sources first:  python3 fetch_textures.py
 Whole build:    blender -b --python build_arena.py -- --bake [--size 2048] [--samples 160] [--out <folder>]
 One set again:  ... -- --bake --rebake Doors      (the other sets keep the atlas already in the cache)
 Export again:   ... -- --bake --rebake none       (every set from the cache, a few seconds)
+Look check:     blender -b --python build_arena.py -- --preview Orchard [--samples 128]
+                (one still with a full room of players, ~/.cache/kopfnuss-arena/worlds/orchard.png; no bake)
 Live lookdev:   import build_arena; build_arena.build()   (Blender MCP)
 
 Each set gets its own scene (KN_Set_<Name>) with its lights and world, so `look` shows it as it will bake.
@@ -21,27 +23,57 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import kn_bake
+import kn_bake_parts
+import kn_beat
 import kn_common
 import kn_dressing
 import kn_export
 import kn_library
+import kn_library_worlds
 import kn_materials
 import kn_host
 import kn_lighting
+import kn_pipes
+import kn_preview
+import kn_set_billboard
+import kn_set_border
+import kn_set_chamber
+import kn_set_council
+import kn_set_darkroom
+import kn_set_depot
+import kn_set_desk
 import kn_set_doors
+import kn_set_evening
+import kn_set_mirrors
+import kn_set_orchard
 import kn_set_pyramid
 import kn_set_quiz
 import kn_set_winner
+import kn_studio
 
-SETS = {"Doors": kn_set_doors, "Quiz": kn_set_quiz, "Pyramid": kn_set_pyramid, "Winner": kn_set_winner}
+SETS = {"Doors": kn_set_doors, "Quiz": kn_set_quiz, "Pyramid": kn_set_pyramid, "Winner": kn_set_winner,
+        "Evening": kn_set_evening, "Desk": kn_set_desk, "Chamber": kn_set_chamber, "Orchard": kn_set_orchard,
+        "Billboard": kn_set_billboard, "Border": kn_set_border, "Council": kn_set_council, "Depot": kn_set_depot,
+        "Mirrors": kn_set_mirrors, "Darkroom": kn_set_darkroom}
 # stage -> (its set, camera position, camera target, lens). The HTML layout is tuned to these framings.
 STAGES = {
     "Pick": ("Doors", (.35, -18.5, 5.2), (0, 1.3, 2.9), 48),
     "Resolve": ("Doors", (.35, -18.5, 5.2), (0, 1.3, 2.9), 48),
     "Question": ("Quiz", (0, -23, 10), (0, 0, 2.0), 43),
     "Reveal": ("Quiz", (0, -21, 8.5), (0, .4, 2.2), 43),
-    "Climb": ("Pyramid", (12, -29, 18), (0, 1.5, 3.2), 43),
+    "Climb": ("Pyramid", (0, -42, 17), (0, 1, 9.6), 40),
     "Fact": ("Winner", (7, -19, 8), (0, .3, 2.2), 43),
+    # the guest rounds' worlds: one camera each, named for its world
+    "Evening": ("Evening", (.35, -18.5, 5.2), (0, 1.3, 2.9), 44),
+    "Desk": ("Desk", (0, -21, 6.5), (0, 1.5, 3.2), 40),
+    "Chamber": ("Chamber", (0, -25.5, 8.2), (0, 0, 4.4), 43),
+    "Orchard": ("Orchard", (0, -21, 6.5), (0, 1.5, 3.2), 40),
+    "Billboard": ("Billboard", (0, -21, 6.5), (0, 1.5, 3.2), 40),
+    "Border": ("Border", (0, -21, 6.5), (0, 1.5, 3.2), 40),
+    "Council": ("Council", (0, -21, 6.5), (0, 1.5, 3.2), 40),
+    "Depot": ("Depot", (0, -21, 6.5), (0, 1.5, 3.2), 40),
+    "Mirrors": ("Mirrors", (0, -21, 6.5), (0, 1.5, 3.2), 40),
+    "Darkroom": ("Darkroom", (0, -21, 6.5), (0, 1.5, 3.2), 40),
 }
 
 
@@ -83,6 +115,8 @@ def _render_settings(scene):
     scene.cycles.samples = 128
     scene.cycles.use_denoising = True
     scene.cycles.sample_clamp_indirect = 8.0
+    scene.cycles.transparent_max_bounces = 24  # glass behind glass, as in the chamber
+    scene.render.fps = 30
     scene.render.resolution_x, scene.render.resolution_y = 960, 540
     scene.view_settings.view_transform = "AgX"
     try:
@@ -94,8 +128,8 @@ def _render_settings(scene):
 def build():
     """Build the four set scenes with materials, lights, world and stage cameras, and the host. Always all of
     them: the material library is rebuilt each time, and a set left out would keep slots pointing at nothing."""
-    for module in (kn_common, kn_materials, kn_library, kn_lighting, kn_dressing, kn_host, kn_bake, kn_export,
-                   *SETS.values()):
+    for module in (kn_common, kn_materials, kn_library_worlds, kn_library, kn_lighting, kn_dressing, kn_beat, kn_pipes, kn_studio, kn_host, kn_bake_parts,
+                   kn_bake, kn_export, kn_preview, *SETS.values()):
         importlib.reload(module)
     M = kn_library.build()
     for old in [s for s in bpy.data.scenes if s.name.startswith("KN_") and not s.name.startswith("KN_Set_")]:
@@ -126,9 +160,8 @@ def build():
 
 
 def bake(size=2048, samples=160, rebake=None, out=PUBLIC):
-    """Build afresh, bake every set and write the two GLBs the TV loads into `out`. With `rebake`, only the
-    named sets are rendered again and the rest reuse their cached atlas. Always a whole arena: the TV needs
-    all four sets in the one file."""
+    """Build afresh, bake every set and write one file per world (world-<set>.glb), and the host's, into `out`.
+    With `rebake`, only the named sets are rendered again and the rest reuse their cached atlas."""
     unknown = [name for name in rebake or () if name not in SETS and name != "none"]
     if unknown:
         raise SystemExit(f"--rebake: no set named {unknown}. The sets are {list(SETS)}; 'none' only exports again.")
@@ -137,13 +170,22 @@ def bake(size=2048, samples=160, rebake=None, out=PUBLIC):
         kn_bake.bake_set(bpy.data.scenes["KN_Set_" + name], name, size, samples,
                          reuse=rebake is not None and name not in rebake)
     os.makedirs(out, exist_ok=True)
-    kn_export.export_arena(os.path.join(out, "kopfnuss-arena.glb"), list(SETS))
+    for name in SETS:
+        kn_export.export_world(os.path.join(out, f"world-{name.lower()}.glb"), name)
     kn_export.export_host(os.path.join(out, "showmaster.glb"))
 
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     option = lambda flag, default: args[args.index(flag) + 1] if flag in args else default
+    if "--preview" in args:  # a look-check still: the build is not saved, so the cast never reaches the .blend
+        name = option("--preview", "")
+        if name not in SETS:
+            raise SystemExit(f"--preview: no set named {name!r}. The sets are {list(SETS)}.")
+        build()
+        stage = next(stage for stage, (set_name, *_) in STAGES.items() if set_name == name)
+        kn_preview.render(name, "Camera_" + stage, int(option("--samples", 128)))
+        raise SystemExit(0)
     if "--bake" in args:
         bake(int(option("--size", 2048)), int(option("--samples", 160)),
              option("--rebake", "").split(",") if "--rebake" in args else None, option("--out", PUBLIC))

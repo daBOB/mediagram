@@ -4,16 +4,15 @@ import bpy
 from mathutils import Vector
 
 import build_arena
-import cube_hill
 import kn_common
 import kn_lighting
 import kn_materials
 import kn_set_pyramid
 from bumper_film import Place
+from bumper_place_studio import MOVE_AT, delay
 
 ROW_Y = -13.0  # the name stands in front of the island
-HILL = .5      # the hill is built at its true 17 m and shown at half size, so name, walnut and camera keep their staging
-REPLACED = ("PyramidTier", "PyramidNosing", "ClimbNumber", "ClimbSpot", "StartPad", "StarPole", "SummitStar")
+HILL = .5      # the set is built at its true 17 m and shown at half size, so name, walnut and camera keep their staging
 
 
 def build(scene, M):
@@ -21,19 +20,16 @@ def build(scene, M):
     fxc.hide_render = True  # the TV's runtime effects: not part of a rendered picture
     root = kn_common.empty("Set_Pyramid", geo)
     kn_set_pyramid.build(root, geo, fxc, lights, M)
-    # the hill of cubes, twenty steps, in place of the set's ten slabs
-    for obj in list(scene.objects):
-        if obj.name.startswith(REPLACED):
-            bpy.data.objects.remove(obj, do_unlink=True)
-    hill = kn_common.empty("CubeHill", geo)
-    hill.scale = (HILL,) * 3
-    summit = cube_hill.build(geo, M, hill) * HILL
-    root.scale = (1.7 * HILL,) * 3  # the island and its dressing, enlarged to carry twenty steps
+    root.scale = (HILL,) * 3
+    summit = (kn_set_pyramid.CORNER + Vector((0, 0, kn_set_pyramid.STEPS * kn_set_pyramid.EDGE))) * HILL
+    for obj in geo.objects:
+        if obj.get("beat"):
+            delay(obj, MOVE_AT)  # the star turns once the name stands
     for obj in lights.objects:
-        if obj.type == "LIGHT":  # further away and that much stronger: the same light on a taller hill
-            obj.location *= 2.2 * HILL
-            obj.data.energy *= (2.2 * HILL) ** 2
-            obj.data.size *= 2.2 * HILL
+        if obj.type == "LIGHT":  # nearer and that much weaker: the same light on a hill half the size
+            obj.location *= HILL
+            obj.data.energy *= HILL ** 2
+            obj.data.size *= HILL
     # the set's dome is tuned to light a bake; seen by a camera it comes out grey, so the bumper wears a richer one
     bpy.data.objects["SkyDome"].data.materials[0] = kn_materials.sky(
         "BumperSky", ((0, "#ffb38a"), (.3, "#ff7fc0"), (.62, "#8f7bff"), (1, "#4a66ff")), low=-14.0, high=34.0)

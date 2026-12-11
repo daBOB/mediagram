@@ -1,27 +1,12 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { bakeStudioLook } from "../ceremony/ceremony-studio-look";
+import { BeatPlayer } from "./arena-beat";
 import { arenaCast, disposeTree } from "./arena-cast";
-import { clock, confetti, dressStage, skyTexture } from "./arena-fx";
-import { ARENA_SET, type ArenaKind, type ArenaSet, type ArenaView } from "./arena-view";
-
-const HOST_POS = {
-  pick: [10.5, 3.6, -2.8],
-  resolve: [-10.5, 3.6, -2.8],
-  question: [0, 3.6, -2.3],
-  reveal: [0, 3.6, -2.3],
-  climb: [-6.8, 3.5, 3],
-  fact: [5.4, 3.6, -0.9],
-} as const;
-const PRETTY = { pick: "Pick", resolve: "Resolve", question: "Question", reveal: "Reveal", climb: "Climb", fact: "Fact" } as const;
-/** Per set: what shows past the set's edge (the pyramid stands in open sky, painted top to bottom), and how
- *  brightly the host, the one lit thing, is lit there. */
-const MOOD: Record<ArenaSet, { sky: string[]; fill: number; rim: number }> = {
-  Doors: { sky: ["#ddd4e9"], fill: 2.1, rim: 8 },
-  Quiz: { sky: ["#05061a"], fill: 1.25, rim: 28 },
-  Pyramid: { sky: ["#93a8ff", "#cdb8f4", "#f7bcdc", "#ffd9c4"], fill: 2.3, rim: 6 },
-  Winner: { sky: ["#1c0508"], fill: 1.1, rim: 20 },
-};
+import { clock, confetti, skyTexture } from "./arena-fx";
+import { loadWorld, playBeat, releaseWorld, type World } from "./arena-stage";
+import type { ArenaSet, ArenaView } from "./arena-view";
+import { HOST_POS, MOOD, PRETTY, WorldCache } from "./arena-worlds";
 
 /** Blender supplies the stage and fixed seats; React keeps all timing and game text authoritative. */
 export function startKopfnussArena(
@@ -58,19 +43,25 @@ export function startKopfnussArena(
   camera.lookAt(0, 2, 0);
   const look = bakeStudioLook(renderer, camera);
   const loader = new GLTFLoader();
+  const worlds = new WorldCache<World>(
+    (set) => loadWorld(loader, set as ArenaSet, renderer.capabilities.getMaxAnisotropy()),
+    releaseWorld,
+  );
+  const beats = new BeatPlayer();
   const cast = arenaCast(scene, renderer, look.dress);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const targetPos = camera.position.clone();
   const targetQuat = camera.quaternion.clone();
   let targetFov = 36;
   let currentFov = 36;
-  let stage: THREE.Group | null = null;
+  let stage: World | null = null;
   let host: THREE.Group | null = null;
   let jaw: THREE.Object3D | null = null;
   const flakes = confetti();
   flakes.visible = false;
   scene.add(flakes);
   let alive = true;
+  let announced = false;
   let raf = 0;
 
   const fail = () => {
@@ -82,19 +73,11 @@ export function startKopfnussArena(
     onReady(false);
   };
   canvas.addEventListener("webglcontextlost", fail);
-  void Promise.all([
-    loader.loadAsync("/kopfnuss/kopfnuss-arena.glb"),
-    loader.loadAsync("/kopfnuss/showmaster.glb"),
-  ]).then(([arena, walnut]) => {
+  void loader.loadAsync("/kopfnuss/showmaster.glb").then((walnut) => {
     if (!alive) return;
-    stage = arena.scene;
-    dressStage(stage, renderer.capabilities.getMaxAnisotropy());
-    scene.add(stage);
     host = walnut.scene;
     scene.add(host);
     jaw = host.getObjectByName("WalnutJaw") ?? null;
-    canvas.dataset.ready = "true";
-    onReady(true);
   }).catch(fail);
 
   const resize = () => {
@@ -110,6 +93,8 @@ export function startKopfnussArena(
   let last = performance.now();
   const started = last; // the effects' clock counts from here: a page open for days would wear its precision thin
   let talked = 0;
+  let counted = 0;
+  let countedFrom = last;
 
   const frame = (now: number) => {
     if (!alive) return;
@@ -117,7 +102,20 @@ export function startKopfnussArena(
     const dt = Math.min((now - last) / 1000, 0.06);
     last = now;
     const view = getView();
-    const set = ARENA_SET[view.kind];
+    // a world still on its way leaves the last one standing
+    worlds.want(view.hold);
+    const world = worlds.shown(view.set);
+    if (world && world !== stage) {
+      stage?.removeFromParent();
+      stage = world;
+      scene.add(stage);
+    }
+    if (stage && host && !announced) {
+      announced = true;
+      canvas.dataset.ready = "true";
+      onReady(true);
+    }
+    const set = stage?.userData.set ?? view.set;
     const mood = MOOD[set];
     scene.background = skies[set];
     ambient.intensity = mood.fill;
@@ -125,16 +123,13 @@ export function startKopfnussArena(
     flakes.visible = view.kind === "fact" && !reduced.matches; // frozen confetti would only hang in the air
     if (!reduced.matches) clock.value = (now - started) / 1000;
     void cast.sync(view);
+    const moved = beats.next(view.beat);
     if (stage) {
-      for (const [stageKind, name] of Object.entries(PRETTY) as [ArenaKind, string][]) {
-        const group = stage.getObjectByName(`${name}_Stage`);
-        if (group) group.visible = view.kind === stageKind;
-      }
-      for (const name of Object.keys(MOOD)) {
-        const group = stage.getObjectByName(`Set_${name}`);
-        if (group) group.visible = name === set;
-      }
-      const source = stage.getObjectByName(`Camera_${PRETTY[view.kind]}`) as THREE.PerspectiveCamera | undefined;
+      // one move per question, in the world the question plays in; never for a viewer who asked for stillness
+      if (moved && !reduced.matches && stage.userData.set === view.set) playBeat(stage);
+      stage.userData.mixer.update(dt);
+      for (const group of stage.userData.groups) group.visible = group.name.endsWith(`${PRETTY[view.kind]}_Stage`);
+      const source = stage.getObjectByName(view.camera) as THREE.PerspectiveCamera | undefined;
       if (source) {
         source.getWorldPosition(targetPos);
         source.getWorldQuaternion(targetQuat);
@@ -145,10 +140,11 @@ export function startKopfnussArena(
           targetPos.y += Math.sin(now * 0.00017 + 1) * 0.15;
         }
       }
-      cast.place(view, stage, camera, reduced.matches ? 0 : dt, now / 1000);
+      cast.place(set, view, stage, camera, reduced.matches ? 0 : dt, now / 1000);
     }
-    if (host) {
-      const hp = HOST_POS[view.kind];
+    const hp = HOST_POS[view.kind];
+    if (host) host.visible = hp !== null;
+    if (host && hp) {
       host.position.set(hp[0], hp[1], hp[2]);
       if (!reduced.matches) host.position.y += Math.sin(now * 0.0014) * 0.12;
     }
@@ -163,6 +159,13 @@ export function startKopfnussArena(
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
     canvas.dataset.kind = view.kind;
+    canvas.dataset.set = set;
+    counted += 1;
+    if (now - countedFrom >= 1000) { // frames drawn in the last whole second, for measuring a world on a real TV
+      canvas.dataset.fps = String(Math.round((counted * 1000) / (now - countedFrom)));
+      counted = 0;
+      countedFrom = now;
+    }
   };
   raf = requestAnimationFrame(frame);
 
@@ -171,9 +174,9 @@ export function startKopfnussArena(
     cancelAnimationFrame(raf);
     observer.disconnect();
     canvas.removeEventListener("webglcontextlost", fail);
-    // everything this game put on the GPU goes with it: the four set pictures alone are some 90 MB
+    // everything this game put on the GPU goes with it: a world's picture alone is some 20 MB there
     cast.dispose();
-    if (stage) disposeTree(stage, true);
+    worlds.dispose();
     if (host) disposeTree(host);
     flakes.geometry.dispose();
     (flakes.material as THREE.Material).dispose();

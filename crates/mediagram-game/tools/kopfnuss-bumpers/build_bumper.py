@@ -20,7 +20,7 @@ import bpy
 import build_arena
 import bumper_film
 import kn_library
-from bumper_rounds import ROUNDS
+from bumper_rounds import ROUNDS, said_s
 
 film, out, *options = sys.argv[sys.argv.index("--") + 1:]
 if film not in ROUNDS:
@@ -32,5 +32,5 @@ for obj in list(scene.objects):
 M = kn_library.build()
 build_arena._render_settings(scene)
 place = importlib.import_module(place_module).build(scene, M)
-bumper_film.shoot(place, name, scene)
+bumper_film.shoot(place, name, scene, said_s(film))
 bumper_film.render(scene, os.path.expanduser(out), options)

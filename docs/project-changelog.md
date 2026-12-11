@@ -5,6 +5,33 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.221.0 (Spieltisch) — Kopfnuss: every step on its own stage, and a film for each
+
+### Added
+- Ten new stages in the stage kit, fourteen in all, each baked into its own file (`client/public/kopfnuss/world-<set>.glb`, 0.3–2.8 MB): the door hall, the quiz studio, the evening hall (Stammpublikum's vote), the glass chamber (Gleich und Gleich, Der Reihe nach), eight studio stages with one giant prop on a riser (Kritzelei's pencil, Spruchreif's pear tree, Poster-Raten's billboard, Grenzfall's barrier, Letztes Wort's chair and clock, Preisfrage's parcel, Eulenspiegel's mirror, Im Bilde's developing tray), the hill of cubes with twenty steps, and the winner's stage. Every guest stage has eight places.
+- The TV plays each step of the show on its stage. It holds only the running step's stages (door hall and quiz studio together, evening hall and quiz studio, hill and winner's stage), a bumper already brings in the coming one underneath, and a stage that has not arrived leaves the last one standing. `canvas.dataset.fps` reports the frames drawn per second, for measuring on a real TV.
+- One move per question: each stage's prop plays its move when the round on it reaches a new question or turn (the barrier lifts, a pear drops, the chair turns), and the hill's star turns with each round. A TV that joins mid-round plays no old moves; nothing moves under reduced motion.
+- In the show, a guest round's screen plays as cards over its stage once the 3D arena is up: the felt goes, every card ends above the row where the players stand, and loose text gets a dark card of its own. The standings after a round sit above the players too, and so do the practice round's card and the card for a step that falls out. From five players on, the heads on a round's screen (who is done, who buzzed, whose tip is in) form one row under the players' feet. Games played on their own, and the show without 3D, look as before.
+- Bumper films: all thirteen steps have a place for their film, built from the game's own stages, and the stage's prop makes its move once the name stands. The name is called in the host's voice, and the walnut's mouth moves for as long as the take needs (`said_s` in `sound/manifest.json`).
+- A release ships the bumper films that exist: `scripts/stage-kopfnuss-bumpers.sh` looks for all thirteen, names the missing ones and skips them (their rounds show the name on a card), and still refuses a film that fails its check.
+
+### Changed
+- Players stand on their stage's own places. A group smaller than the row stands in its middle; more players than a stage has places (seven or eight in the door hall and the quiz studio) share the row from end to end.
+- The host leaves the stage while a guest round plays: its cards fill the upper part of the picture and the players the lower. During Gipfelsturm he hovers on the right of the hill, clear of the puzzle card.
+- Stammpublikum's vote in the evening hall: the header and the seats are cream on the dark wall, and the category names stand on the four lit boards.
+- Gipfelsturm's climbers stand on the hill's own twenty steps; two on one step stand on neighbouring cubes.
+- Preisfrage's price reveal in the show: a smaller price, and who won what in a row under the players' feet.
+- The question rounds' film is called "Qual der Wahl" (was the stand-in "Fragerunde"). A letter with a tail under the line stands on its tail: QUAL read OUAL.
+
+### Removed
+- The single stage file `kopfnuss-arena.glb`, and the bumper kit's own cube hill (`cube_hill.py`): the films use the stage kit's.
+
+### Not done
+- No film is final: drafts in half resolution exist, the 1080p renders are still to be made, so a release from this state shows every round's name on a card.
+- The frame rate has not been measured on the funstation; everything was checked in a browser on the development machine.
+- Stammpublikum's evening hall comes out nearly as bright in its film as the hall by day.
+- With eight players the cards were checked on test pages with the real styles, not in a game with eight phones.
+
 ## 0.220.0 (Spieltisch) — Kopfnuss simulation
 
 ### Added
