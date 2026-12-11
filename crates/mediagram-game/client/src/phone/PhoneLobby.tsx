@@ -4,9 +4,8 @@ import type { AdminChoice } from "../protocol/AdminChoice";
 import type { LobbySettings } from "../protocol/LobbySettings";
 import type { PhoneScreen } from "../protocol/PhoneScreen";
 import type { PlayerInfo } from "../protocol/PlayerInfo";
-import { AndroidAppLink } from "./AndroidAppLink";
-import { boardCapable, inApp } from "./app-bridge";
-import { AvatarPicker } from "./AvatarPicker";
+import { boardCapable } from "./app-bridge";
+import { LobbyProfile } from "./LobbyProfile";
 import { LENGTHS, QUIZ_MODES, SPEEDS } from "../ui/lobby";
 import { Token } from "../ui/Token";
 
@@ -42,23 +41,12 @@ function Choice<T extends string>({ label, options, value, pick }: ChoiceProps<T
 export function PhoneLobby({ me, screen, conn, onBecomeBoard, adminChoice }: Props) {
   const { settings } = screen;
   const style = { "--player": me.color } as CSSProperties;
-  // A plain-HTTP page cannot keep the screen on (no Wake Lock outside HTTPS, and Chrome ignored a
-  // hidden looping video), so the player turns the phone's screen timeout off themselves. The
-  // controller apps keep the screen on, so they skip the hint.
-  // The 22 avatars get a view of their own: beside the game's settings in the landscape frame they crowded
-  // the lobby (the user: "heavily overcrowded"). The tip and the app link go with them, read once at joining.
+  // Name and avatar get a view of their own (LobbyProfile).
   const [picking, setPicking] = useState(false);
   if (picking) {
     return (
       <section className="screen lobby lobby-avatars" style={style}>
-        <AvatarPicker avatars={screen.avatars} mine={me.avatar} conn={conn} />
-        {!inApp() && (
-          <p className="hint">Tipp: Schalte für den Spieleabend die automatische Bildschirmsperre deines Handys aus, sonst geht es mitten im Spiel aus.</p>
-        )}
-        <AndroidAppLink />
-        <button className="cta" onClick={() => setPicking(false)}>
-          Fertig
-        </button>
+        <LobbyProfile me={me} avatars={screen.avatars} conn={conn} onDone={() => setPicking(false)} />
       </section>
     );
   }
@@ -66,7 +54,7 @@ export function PhoneLobby({ me, screen, conn, onBecomeBoard, adminChoice }: Pro
     <>
       <div className="seg">
         <button className="seg-btn" onClick={() => setPicking(true)}>
-          Avatar wählen
+          Name und Avatar
         </button>
       </div>
       {boardCapable() && settings.game === "kritzelei" && (

@@ -5,6 +5,11 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.239.0 (Spieltisch) — a player can change their name
+
+### Added
+- The lobby's "Avatar wählen" is now "Name und Avatar": its page starts with a field for the player's name. A phone that joined before never sees the join screen again, and the controller apps keep the name for good, so until now a name could not be changed at all. The new name goes to the box with a hello on the seat's token, which the box has always taken over; the TV and the other phones show it at once.
+
 ## 0.238.0 (Spieltisch) — Zeichenbrett for Android tablets
 
 ### Added

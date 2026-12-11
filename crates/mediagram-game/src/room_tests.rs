@@ -84,6 +84,28 @@ fn reconnect_with_token_keeps_seat() {
 }
 
 #[test]
+fn a_seated_phone_brings_a_new_name_on_the_socket_it_holds() {
+    let mut r = room(8);
+    let ServerMsg::Welcome { player: Some(id), token: Some(token), .. } = hello(&mut r, 1, "Andre", None) else {
+        panic!()
+    };
+    hello(&mut r, 2, "Bo", None);
+    r.flush(0.0);
+    // the lobby's name field: the same socket says hello again with its seat's token
+    let msg = ClientMsg::Hello { role: Role::Phone, name: Some(" André ".into()), token: Some(token), avatar: None, pad: None };
+    let out = r.handle(1, &serde_json::to_string(&msg).unwrap(), 0.0);
+    let ServerMsg::Welcome { player: Some(again), .. } = decode(&out[0].1) else { panic!() };
+    assert_eq!(again, id);
+    assert_eq!(r.players().len(), 2);
+    let me = r.players().iter().find(|p| p.id == id).unwrap();
+    assert_eq!(me.name, "André");
+    assert!(me.connected());
+    // the other phone hears of it with the next flush: its lobby names who starts the game
+    let told: Vec<_> = r.flush(0.0).into_iter().filter(|(conn, _)| *conn == 2).collect();
+    assert!(told.len() == 1 && told[0].1.contains("André"), "{told:?}");
+}
+
+#[test]
 fn lobby_seat_expires_after_grace() {
     let mut r = room(8);
     hello(&mut r, 1, "Ana", None);

@@ -36,7 +36,7 @@
 }
 
 /* The lobby: what there is to read and set, in one column; the avatars have a view of their own behind
-   „Avatar wählen“. Who you are stands on the grip, so the large token and the name are not repeated here. */
+   „Name und Avatar“. Who you are stands on the grip, so the large token and the name are not repeated here. */
 .frame-content > .screen.lobby {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -96,6 +96,22 @@
 .frame .lobby .avatar-title {
   font-size: calc(14 * var(--u));
   margin-bottom: calc(6 * var(--u));
+}
+
+/* the name on one line with its field, sized to the glass like the avatars under it */
+.frame .lobby .field {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  font-size: calc(14 * var(--u));
+}
+
+.frame .lobby .field input {
+  width: auto;
+  flex: 0 1 calc(190 * var(--u));
+  padding: calc(6 * var(--u)) calc(10 * var(--u));
+  border-radius: calc(10 * var(--u));
+  font-size: calc(16 * var(--u));
 }
 
 /* the avatars' own view: all 22 in two rows across the glass */

@@ -12,11 +12,11 @@ import { buzz, memory as store } from "./app-bridge";
 import { motionSupport } from "./pad/motion";
 import { rememberAvatar, rememberedAvatar } from "./avatar-memory";
 import { buzzForView } from "./buzz-moments";
+import { NAME_KEY, NAME_MAX } from "./player-name";
 import { goFullscreen } from "./phone-fullscreen";
 import { padHold, useLandscape } from "./landscape";
 import { useBoardMode } from "./use-board-mode";
 
-const NAME_KEY = "spieltisch.name";
 const TOKEN_KEY = "spieltisch.token";
 
 export function PhoneApp() {
@@ -55,6 +55,8 @@ export function PhoneApp() {
       case "error":
         if (msg.code === "name_required" || msg.code === "room_full") {
           store.set(TOKEN_KEY, null);
+          // the name may have been changed in the lobby since this screen last showed
+          setName(store.get(NAME_KEY) ?? "");
           setJoined(false);
           setView(null);
         }
@@ -148,7 +150,7 @@ function JoinScreen(props: {
         <input
           value={props.name}
           onChange={(e) => props.setName(e.target.value)}
-          maxLength={16}
+          maxLength={NAME_MAX}
           autoComplete="nickname"
           autoCapitalize="words"
           enterKeyHint="go"
