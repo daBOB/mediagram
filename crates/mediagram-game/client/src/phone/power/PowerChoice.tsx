@@ -7,7 +7,7 @@ import { keyText } from "../key-grid";
 import { fraction, isSideways } from "../landscape";
 import { DoubleTap } from "./double-tap";
 import { Ice } from "./ice";
-import type { KeyFace } from "./ice-sheets";
+import { dropSheets, type KeyFace } from "./ice-sheets";
 import { lifted } from "./lifted";
 import { paint } from "./paint";
 import { freed, type PowerState } from "./power-gate";
@@ -89,14 +89,18 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
       if (s.ice && box && faces.current?.of !== look) {
         const list = [...box.querySelectorAll<HTMLElement>(".key")].map((el): KeyFace => {
           const [key, label] = [getComputedStyle(el), getComputedStyle(el.querySelector(".key-label") ?? el)];
-          return { label: el.querySelector(".key-label")?.textContent ?? "", fill: key.backgroundColor, ink: key.color, font: `${label.fontWeight} ${label.fontSize} ${label.fontFamily}` };
+          const text = (part: string) => el.querySelector(part)?.textContent ?? "";
+          return { label: text(".key-label"), mark: text(".key-mark"), fill: key.backgroundColor, ink: key.color, font: `${label.fontWeight} ${label.fontSize} ${label.fontFamily}` };
         });
         faces.current = { of: look, list };
       }
       paint(ctx, { w, h, dpr, rects, now, opensAt: shown.opens_at, loads: shown.tricks, state: s, light: at && [at[0] * w, at[1] * h], faces: faces.current?.list });
     };
     frame = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      dropSheets();
+    };
   }, [conn]);
 
   const at = (e: PointerEvent<HTMLCanvasElement>): Point => fraction(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect(), isSideways());
@@ -146,6 +150,15 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
     if (did !== null && latest.current.picked === null && freed(did, screen.tricks, s, now)) latest.current.onPick(did);
   };
 
+  /** A touch the system took away (a swipe from the edge, a call) is no tap: it breaks no ice and answers nothing. */
+  const onCancel = (e: PointerEvent<HTMLCanvasElement>) => {
+    if (!last.current.delete(e.pointerId)) return;
+    spent.current.delete(e.pointerId);
+    state.current?.slime?.lift();
+    if (last.current.size === 0) light.current = null;
+    taps.current.forget(e.pointerId);
+  };
+
   // Before the answers open the keys sit as on the TV, and the dark does not give their places away.
   const rects = open ? state.current.rects : buttonRects(screen.options.length, [], screen.opens_at);
   const small = open && !!loadOf(screen.tricks, "lichtkegel");
@@ -164,7 +177,7 @@ export function PowerChoice({ screen, conn, picked, onPick }: { screen: Choice; 
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={onCancel}
         onContextMenu={(e) => e.preventDefault()}
       />
     </div>

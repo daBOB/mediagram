@@ -46,3 +46,11 @@ export function stackPins(places: number[], gap: number): number[] {
   }
   return rows;
 }
+
+/** How long a picture of the keypad that was already on its way may still arrive after a guess left. */
+const GUESS_ECHO_MS = 1500;
+
+/** Whether a guess sent at `sentAt` never reached the box: a picture of the keypad that comes later than an
+ *  echo could, and still holds no guess (`landed`). A phone whose connection dropped as it sent is in this state. */
+export const guessLost = (sentAt: number | null, landed: number | null, now: number) =>
+  sentAt !== null && landed === null && now - sentAt >= GUESS_ECHO_MS;

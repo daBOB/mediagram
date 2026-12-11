@@ -62,7 +62,7 @@ test("a key that lights up gets a new sheet of ice", () => {
     });
   g.document = { createElement: () => ({ width: 0, height: 0, getContext: brush }) };
   try {
-    const face = { label: "Gelb", font: "800 23px Bricolage" };
+    const face = { label: "Gelb", mark: "■", font: "800 23px Bricolage" };
     const unlit = sheetOf(0, rect, 1, true, false, { ...face, fill: "rgba(23, 27, 46, 0.85)", ink: "rgb(44, 107, 237)" }, 2);
     const lit = sheetOf(0, rect, 1, true, false, { ...face, fill: "rgb(246, 199, 49)", ink: "rgb(27, 36, 64)" }, 2);
     expect(lit).not.toBe(unlit);

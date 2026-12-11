@@ -2,11 +2,12 @@
 // the ice itself (`ice`), kept apart so a piece that breaks off is ice and not a piece of the key. More layers
 // blur the answer more and hide more of the key's colour; with Glibber on the phone too the ice is green.
 
-import { rng } from "./ice-cracks";
+import { wrapLines } from "../../ui/wrap-lines";
+import { rng } from "./rng";
 import type { Rect } from "./power-rules";
 
 /** A key as the page shows it, to be seen blurred through the ice. */
-export type KeyFace = { label: string; fill: string; ink: string; font: string };
+export type KeyFace = { label: string; mark: string; fill: string; ink: string; font: string };
 export type Sheet = { seen: HTMLCanvasElement; ice: HTMLCanvasElement; pad: number };
 
 /** How ice of `layers` hides a key: `haze` is how much of the ice's own colour lies over it, `blur` how far
@@ -77,9 +78,12 @@ function smeared(src: HTMLCanvasElement, radius: number): HTMLCanvasElement {
 
 const kept = new Map<string, Sheet>();
 
+/** Lets go of every kept sheet: a question's sheets are of no use to the next one. */
+export const dropSheets = () => kept.clear();
+
 /** The ice over key `key` of size `rect`, `layers` thick; `outer` while its outermost, frosted layer is on. */
 export function sheetOf(key: number, rect: Rect, layers: number, outer: boolean, goo: boolean, face: KeyFace, dpr: number): Sheet {
-  const id = [key, layers, outer, goo, Math.round(rect.w), Math.round(rect.h), dpr, face.label, face.font, face.fill, face.ink].join("|");
+  const id = [key, layers, outer, goo, Math.round(rect.w), Math.round(rect.h), dpr, face.label, face.mark, face.font, face.fill, face.ink].join("|");
   const have = kept.get(id);
   if (have) return have;
   if (kept.size > 40) kept.clear();
@@ -106,7 +110,13 @@ export function sheetOf(key: number, rect: Rect, layers: number, outer: boolean,
   p.font = face.font;
   p.textAlign = "center";
   p.textBaseline = "middle";
-  p.fillText(face.label, rect.w / 2, rect.h / 2);
+  // broken into lines as the key breaks it: one long line would run off both sides
+  const size = Number(/([\d.]+)px/.exec(face.font)?.[1] ?? 20);
+  const rows = wrapLines(face.label, rect.w - 22 * s, (piece) => p.measureText(piece).width);
+  rows.forEach((row, i) => p.fillText(row, rect.w / 2, rect.h / 2 + (i - (rows.length - 1) / 2) * size * 1.1));
+  p.textAlign = "left";
+  p.font = face.font.replace(/[\d.]+px/, `${Math.round(size * 0.62)}px`);
+  p.fillText(face.mark, 11 * s, 15 * s);
   const [seen, b] = make();
   b.save();
   b.beginPath();

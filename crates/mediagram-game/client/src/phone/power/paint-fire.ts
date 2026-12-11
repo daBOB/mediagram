@@ -3,6 +3,7 @@
 // 163 wide and scale with the key.
 
 import type { Rect } from "./power-rules";
+import { rng } from "./rng";
 
 type Ctx = CanvasRenderingContext2D;
 type Tongue = { x: number; h: number; w: number; lean: number; phase: number; speed: number };
@@ -12,15 +13,6 @@ type Parts = { tongues: Tongue[]; cracks: [number, number][][]; sparks: Spark[] 
 const REF = 163;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const wobble = (x: number) => Math.sin(x * 1.3 + 1.7) * 0.5 + Math.sin(x * 2.9 + 0.3) * 0.3 + Math.sin(x * 5.3 + 2.1) * 0.2;
-
-function rng(seed: number) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), seed | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** A key's fire, the same on every redraw: its tongues, the cracks in what it burnt, its sparks. */
 const made = new Map<number, Parts>();

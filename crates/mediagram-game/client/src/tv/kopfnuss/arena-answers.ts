@@ -4,6 +4,7 @@
 
 import * as THREE from "three";
 import { ANSWER_COLORS, ANSWER_MARKS } from "../../ui/answers";
+import { wrapLines } from "../../ui/wrap-lines";
 import type { ArenaView } from "./arena-view";
 
 /** The four fields: side by side like the studio's four podiums, each `w` wide and `d` deep around `z`. */
@@ -52,17 +53,6 @@ export function standOf(view: ArenaView, id: number): [number, number] | null {
 
 type Look = "open" | "right" | "wrong";
 
-/** Breaks `label` into lines no wider than `width`, where its words allow. */
-function wrap(ctx: CanvasRenderingContext2D, label: string, width: number): string[] {
-  const out: string[] = [];
-  for (const word of label.trim().split(/\s+/)) {
-    const tried = out.length ? `${out[out.length - 1]} ${word}` : word;
-    if (out.length && ctx.measureText(tried).width <= width) out[out.length - 1] = tried;
-    else out.push(word);
-  }
-  return out;
-}
-
 function paintField(canvas: HTMLCanvasElement, index: number, label: string, look: Look, font: string) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
@@ -92,7 +82,7 @@ function paintField(canvas: HTMLCanvasElement, index: number, label: string, loo
   let rows: string[] = [];
   for (; size > 30; size -= 6) {
     ctx.font = `800 ${size}px ${font}`;
-    rows = wrap(ctx, label, wide);
+    rows = wrapLines(label, wide, (piece) => ctx.measureText(piece).width);
     if (rows.length <= 3 && rows.length * size * 1.05 <= high && rows.every((row) => ctx.measureText(row).width <= wide)) break;
   }
   ctx.textAlign = "center";

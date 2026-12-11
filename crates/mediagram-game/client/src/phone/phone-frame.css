@@ -127,6 +127,12 @@
 }
 
 /* beside the grip: the screen, on dark glass set into the shell */
+/* On a turned page the frame lies a quarter turn on: its left, the grip, is the window's top, its top the
+   window's right. The cutout is kept clear of on the window's own sides. */
+.phone.framed.sideways .frame {
+  padding: env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px) env(safe-area-inset-top, 0px);
+}
+
 .frame-content {
   min-width: 0;
   min-height: 0;
@@ -136,8 +142,7 @@
 }
 
 .frame-content > .screen,
-.frame-content > .join,
-.frame-content > .frame-glass {
+.frame-content > .join {
   flex: 1;
   min-height: 0;
   max-width: none;
@@ -157,4 +162,9 @@
   bottom: calc(8 * 100cqh / 378);
   transform: translateX(-50%);
   margin: 0;
+}
+
+/* a passing word stands over the standing one, so both can be read at once */
+.phone.framed .toast {
+  bottom: calc(44 * 100cqh / 378);
 }

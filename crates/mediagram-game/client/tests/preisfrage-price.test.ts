@@ -1,6 +1,6 @@
 // Run with `bun test` in crates/mediagram-game/client.
 import { expect, test } from "bun:test";
-import { euro, linePlace, plain, stackPins, toCents, typeKey } from "../src/ui/price";
+import { euro, guessLost, linePlace, plain, stackPins, toCents, typeKey } from "../src/ui/price";
 
 const MAX = 10_000_000;
 const typed = (keys: string) => [...keys].reduce((text, key) => typeKey(text, key, MAX), "");
@@ -40,4 +40,12 @@ test("pins too close to each other stack in rows", () => {
 
 test("an estimate reads as typed, without a euro sign", () => {
   expect([plain(1170), plain(197_100), plain(1455), plain(10_000_000)]).toEqual(["11,7", "1971", "14,55", "100000"]);
+});
+
+test("a guess the box never got is sent again once the box shows it has none", () => {
+  // sent at 1000; the box's next picture of this keypad still holds no guess
+  expect(guessLost(1000, null, 1000 + 1499)).toBe(false); // a picture already on its way when the guess left
+  expect(guessLost(1000, null, 1000 + 1500)).toBe(true);
+  expect(guessLost(1000, 2599, 9000)).toBe(false); // it landed
+  expect(guessLost(null, null, 9000)).toBe(false); // nothing was sent
 });

@@ -3,6 +3,7 @@
 // says. Worked out on a small grid and drawn scaled up, so a phone keeps its frame rate.
 
 import type { WipeMask } from "./wipe-mask";
+import { rng } from "./rng";
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -10,15 +11,6 @@ type Ctx = CanvasRenderingContext2D;
 const GW = 192;
 const T = 0.5;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
-function rng(seed: number) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), seed | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** How covered the point (`u`, `v`) of the block is (0..1 across and down), read between the mask's cells. */
 export function coverAt(bytes: Uint8Array, cols: number, rows: number, u: number, v: number): number {

@@ -3,7 +3,8 @@
 // glints on ice nobody has broken into yet. Sizes were drawn for a key 163 wide and scale with the key.
 
 import type { Ice } from "./ice";
-import { cracksFor, piecesFor, rng } from "./ice-cracks";
+import { cracksFor, piecesFor } from "./ice-cracks";
+import { rng } from "./rng";
 import { sheetOf, TINTS, type KeyFace, type Sheet } from "./ice-sheets";
 import type { Rect } from "./power-rules";
 

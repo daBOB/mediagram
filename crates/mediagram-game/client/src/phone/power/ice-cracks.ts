@@ -2,19 +2,11 @@
 // Both come from a seed, so a redraw draws the same cracks and the same pieces.
 
 import type { Rect } from "./power-rules";
+import { rng } from "./rng";
 
 export type Point = [number, number];
 /** One flying piece: its corners, its middle, how fast it flies from the last tap and how it spins. */
 export type Piece = { tri: [Point, Point, Point]; cx: number; cy: number; speed: number; spin: number };
-
-export function rng(seed: number) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), seed | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** The cracks tap number `tap` (0 first) leaves from where it hit: three or four jagged rays with side cracks,
  *  longer as the ice weakens. `s` scales them with the key. */

@@ -1,6 +1,8 @@
 // The power plays' rules on the phone, as pure functions of the question's times and the finger, so every
 // redraw agrees with the last one and they can be tested. The box decides what lands; these decide how it plays.
 
+import { rng } from "./rng";
+
 /** A rectangle in answer-area units: 0..1 across and down. */
 export type Rect = { x: number; y: number; w: number; h: number };
 /** A rope across one button, from `a` to `b`, in answer-area units. */
@@ -43,16 +45,6 @@ function hash(n: number): number {
   return (h ^ (h >>> 16)) >>> 0;
 }
 
-/** A small seeded random stream (mulberry32). */
-function stream(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(a ^ (a >>> 15), a | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** The TV's 2×2 order anywhere in the 3×3 grid: a player who read the TV would find the buttons blind. */
 const TV_ORDER = new Set([0, 1, 3, 4].map((k) => [k, k + 1, k + 3, k + 4].join()));
@@ -60,7 +52,7 @@ const TV_ORDER = new Set([0, 1, 3, 4].map((k) => [k, k + 1, k + 3, k + 4].join()
 /** Lichtkegel: option i sits in cell `cells[i]` of a 3×3 grid, new each question, never in the TV's order. */
 export function darkCells(opensAt: number): number[] {
   for (let roll = 0; ; roll++) {
-    const next = stream(hash(Math.floor(opensAt) * 31 + roll));
+    const next = rng(hash(Math.floor(opensAt) * 31 + roll));
     const cells = [...Array(9).keys()];
     for (let i = cells.length - 1; i > 0; i--) {
       const j = Math.floor(next() * (i + 1));
@@ -74,7 +66,7 @@ export function darkCells(opensAt: number): number[] {
 /** Verschnürt: `ropeCount(count)` ropes over each button, every one from its top edge to its bottom edge,
  *  spread across it and a little off true, as if tied by hand. */
 export function ropesFor(count: number, opensAt: number, rects: Rect[]): Rope[] {
-  const next = stream(hash(Math.floor(opensAt) * 17));
+  const next = rng(hash(Math.floor(opensAt) * 17));
   const n = ropeCount(count);
   const gap = Math.min(0.3, 0.8 / (n - 1));
   return rects.flatMap((r, button) =>

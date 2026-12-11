@@ -13,10 +13,6 @@ type Box = { left: number; top: number; right: number; bottom: number; width: nu
 /** A window taller than it is wide: the phone is upright. */
 export const isUpright = (w: number, h: number) => h > w;
 
-/** A point of an upright window `w` wide, in the coordinates of the frame the page has turned: the frame's
- *  upper left corner is the window's upper right, and its width runs down the window. */
-export const turned = ([x, y]: Point, w: number, _h: number): Point => [y, w - x];
-
 /** Where a touch at (`x`, `y`) falls inside an element, 0..1 across and down in the element's own directions.
  *  `box` is what the window reports for the element; on a turned page that box lies on its side. */
 export function fraction(x: number, y: number, box: Box, sideways: boolean): Point {

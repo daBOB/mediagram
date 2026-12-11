@@ -3,21 +3,20 @@ import { useServerNow, type Connection } from "../net";
 import type { EstimateKeypad } from "../protocol/EstimateKeypad";
 import { KEYS, plain, toCents, typeKey } from "../ui/price";
 import "./price-keypad.css";
+import { useSentGuess } from "./use-sent-guess";
 
 /** Gipfelsturm's estimate on the phone: the question, Preisfrage's keypad without the euro, one send. Locked once
  *  it is out. Numbers travel in hundredths, the keypad's arithmetic in cents. */
 export function PhoneEstimate({ keypad, conn }: { keypad: EstimateKeypad; conn: Connection }) {
   const now = useServerNow(conn);
   const [text, setText] = useState("");
-  const [sentHere, setSentHere] = useState<number | null>(null);
-  const sent = keypad.sent ?? sentHere;
+  const [sent, sendGuess] = useSentGuess(keypad.sent, keypad, (hundredths) => conn.send({ t: "action", action: { t: "estimate", hundredths } }));
   const open = now >= keypad.opens_at && now < keypad.closes_at;
   const value = toCents(text);
   const left = Math.max(0, keypad.closes_at - Math.max(now, keypad.opens_at));
   const send = () => {
     if (!open || value === null || sent !== null) return;
-    setSentHere(value);
-    conn.send({ t: "action", action: { t: "estimate", hundredths: value } });
+    sendGuess(value);
   };
 
   return (

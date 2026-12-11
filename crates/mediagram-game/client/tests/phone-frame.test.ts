@@ -35,3 +35,12 @@ test("a turned page is as long as the window that is visible", async () => {
   expect(turned).toMatch(/width:\s*100dvh/);
   expect(turned.indexOf("100dvh")).toBeGreaterThan(turned.indexOf("width: 100vh"));
 });
+
+test("on a turned page the frame keeps clear of the cutout on the window's own sides", async () => {
+  // the frame lies a quarter turn on: its left (the grip) is the window's top, its top the window's right
+  const css = await Bun.file(new URL("../src/phone/phone-frame.css", import.meta.url)).text();
+  const turned = css.slice(css.indexOf(".phone.framed.sideways .frame {")).split("}")[0];
+  const order = ["right", "bottom", "left", "top"].map((side) => turned.indexOf(`safe-area-inset-${side}`));
+  expect(order.every((at) => at > 0)).toBe(true);
+  expect([...order].sort((a, b) => a - b)).toEqual(order);
+});

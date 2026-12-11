@@ -3,20 +3,19 @@ import { useServerNow, type Connection } from "../net";
 import type { PriceKeypad } from "../protocol/PriceKeypad";
 import { KEYS, euro, toCents, typeKey } from "../ui/price";
 import "./price-keypad.css";
+import { useSentGuess } from "./use-sent-guess";
 
 /** Preisfrage on the phone: the article, a calculator keypad and one send. Locked once the guess is out. */
 export function PhonePriceKeypad({ keypad, conn }: { keypad: PriceKeypad; conn: Connection }) {
   const now = useServerNow(conn);
   const [text, setText] = useState("");
-  const [sentHere, setSentHere] = useState<number | null>(null);
-  const sent = keypad.sent ?? sentHere;
+  const [sent, sendGuess] = useSentGuess(keypad.sent, keypad, (cents) => conn.send({ t: "action", action: { t: "guess_price", cents } }));
   const open = now >= keypad.opens_at && now < keypad.closes_at;
   const cents = toCents(text);
   const left = Math.max(0, keypad.closes_at - Math.max(now, keypad.opens_at));
   const send = () => {
     if (!open || cents === null || sent !== null) return;
-    setSentHere(cents);
-    conn.send({ t: "action", action: { t: "guess_price", cents } });
+    sendGuess(cents);
   };
 
   return (
