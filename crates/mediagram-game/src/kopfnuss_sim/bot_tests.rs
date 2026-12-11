@@ -6,12 +6,12 @@ use crate::sim_answer::SimAnswer;
 
 fn view(screen: PhoneScreen) -> PhoneView {
     let me = PlayerInfo { id: 1, name: "Ana".into(), color: "#fff".into(), avatar: None, score: 0, connected: true, leader: false };
-    PhoneView { me, screen, buzz: None }
+    PhoneView { me, screen, buzz: None, bag: vec![], hide_points: false, points: None }
 }
 
 fn choice(prompt: &str, labels: &[&str], opens_at: f64) -> PhoneScreen {
     let options = labels.iter().map(|l| ChoiceOption { label: l.to_string(), color: AnswerColor::Yellow }).collect();
-    PhoneScreen::Choice { prompt: Some(prompt.into()), options, opens_at, closes_at: None, picked: None, tricks: vec![], numbered: false, status: None }
+    PhoneScreen::Choice { question: None, prompt: Some(prompt.into()), options, opens_at, closes_at: None, picked: None, tricks: vec![], numbered: false, status: None }
 }
 
 fn public(scores: &[(&str, i32)], steps: &[(&str, u8)], show_step: usize) -> Public {
@@ -59,28 +59,27 @@ fn a_weak_bot_is_slow_and_sometimes_silent() {
     assert!((0.15..0.25).contains(&share), "{share}");
 }
 
-/// The share of vote screens on which the bot keeps its power play, at show step `step`.
-fn keeps(step: usize) -> f64 {
+/// Of the throw screens a bot taps, the share on which it throws nothing.
+fn passes() -> f64 {
     let mut bot = Bot::new(BotKind::Average, 3);
-    let kept = (0..2_000)
-        .filter(|&n| {
+    let taps: Vec<_> = (0..3_000)
+        .filter_map(|n| {
             let at = f64::from(n) * 100_000.0;
-            let screen = choice("Eiszeit: Friert ein. Auf wen? (Beutel: 0 von 3)", &["Ben", "Cem", "Behalten"], at);
-            index_of(&bot.decide(&view(screen), None, &public(&[("Ben", 10), ("Cem", 5)], &[], step), at)) == Some(2)
+            let screen = choice("Power-Play werfen?", &["Eiszeit", "Nicht werfen"], at);
+            index_of(&bot.decide(&view(screen), None, &public(&[("Ben", 10), ("Cem", 5)], &[], 3), at))
         })
-        .count();
-    kept as f64 / 2_000.0
+        .collect();
+    taps.iter().filter(|&&i| i == 1).count() as f64 / taps.len() as f64
 }
 
 #[test]
-fn a_bot_keeps_a_third_then_two_thirds() {
-    assert!((0.28..0.39).contains(&keeps(3)), "{}", keeps(3));
-    assert!((0.61..0.72).contains(&keeps(5)), "Stammpublikum's votes are the show's last: {}", keeps(5));
+fn a_bot_passes_two_votes_in_three() {
+    assert!((0.60..0.73).contains(&passes()), "{}", passes());
 }
 
 #[test]
 fn a_bot_throws_at_the_leader() {
-    let screen = choice("Eiszeit: Friert ein. Auf wen? (Beutel voll)", &["Ben", "Cem"], 0.0);
+    let screen = choice("Eiszeit: Eis auf jedem Knopf. Auf wen?", &["Ben", "Cem"], 0.0);
     let throw = |scores: &[(&str, i32)]| index_of(&Bot::new(BotKind::Average, 4).decide(&view(screen.clone()), None, &public(scores, &[], 3), 0.0));
     assert_eq!(throw(&[("Ana", 100), ("Ben", 9_000), ("Cem", 3_000)]), Some(0), "Ben leads");
     assert_eq!(throw(&[("Ana", 100), ("Ben", 900), ("Cem", 3_000)]), Some(1), "Cem leads");

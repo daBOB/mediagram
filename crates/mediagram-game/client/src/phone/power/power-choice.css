@@ -1,10 +1,20 @@
-/* The answer area under power plays: one canvas that takes every touch, so a rub never scrolls the page. */
-.power-area {
-  flex: 1;
+/* The answer block under power plays: the keys where they sit, and over them one canvas that draws what lies
+   on them and takes every touch, so a rub never scrolls the page. */
+.frame .choice .keys.keys-power {
   display: block;
+  position: relative;
+  padding: 0;
+}
+
+.frame .choice .keys-power .key {
+  position: absolute;
+}
+
+.power-layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  min-height: 0;
-  margin: 0.5rem 0 0.6rem;
+  height: 100%;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;

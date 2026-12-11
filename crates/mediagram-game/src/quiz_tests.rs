@@ -143,3 +143,12 @@ fn quiz_burn_ends_the_wait_without_an_answer() {
     assert!(matches!(quiz.stage, Stage::Reveal { .. }), "{:?}", quiz.stage);
     assert_eq!(players[1].score, 0);
 }
+
+#[test]
+fn the_phone_reads_the_question() {
+    let mut players = vec![Player::for_test(0, "Ana", true)];
+    let mut quiz = Quiz::new(cfg(1), general_pack(), 0.0);
+    tick(&mut quiz, &mut players, 3500.0);
+    let crate::protocol::PhoneScreen::Choice { question, .. } = quiz.phone_view(0) else { panic!("no answer screen") };
+    assert_eq!(question, Some(quiz.round().text.clone()));
+}

@@ -96,3 +96,9 @@ fn a_leader_who_leaves_or_sleeps_does_not_stop_the_show() {
         finishes(&play_show(&ShowSetup { board: Some(false), ..setup(seed, 4, Mix::Messy) }));
     }
 }
+
+#[test]
+fn bots_keep_some_power_plays_for_the_hill() {
+    let kept: u32 = (1..=3).map(|seed| play_show(&setup(seed, 4, Mix::Normal)).hill.map_or(0, |h| h.kept)).sum();
+    assert!(kept > 0, "a bot throws nothing at two votes in three");
+}

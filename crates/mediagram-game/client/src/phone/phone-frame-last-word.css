@@ -1,0 +1,72 @@
+/* Letztes Wort on the controller's glass: what is asked on the left, the buzzer on the right; at the host's
+   desk the answers in the middle scroll while the verdicts stay on screen. Sizes in --u, the frame's unit. */
+
+.frame-content > .screen.lw-phone:not(.lw-center) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  column-gap: calc(16 * var(--u));
+  row-gap: calc(7 * var(--u));
+  align-items: start;
+  overflow: hidden;
+}
+
+.frame .lw-phone:not(.lw-center) > * {
+  grid-column: 1;
+  margin: 0;
+}
+
+.frame .lw-question {
+  font-size: calc(17 * var(--u));
+}
+
+.frame .lw-line,
+.frame .lw-hint {
+  font-size: calc(12 * var(--u));
+}
+
+/* a player's buzzer: as large as the glass is high */
+.frame .lw-phone > .lw-buzz-area {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: stretch;
+  min-height: 0;
+}
+
+.frame .lw-buzzer {
+  width: auto;
+  height: 88%;
+  font-size: calc(40 * var(--u));
+  box-shadow: 0 calc(12 * var(--u)) 0 #9e2620, 0 calc(16 * var(--u)) calc(26 * var(--u)) rgb(0 0 0 / 0.35);
+}
+
+/* the host's desk: the answers on the right, scrolling; who is on, and the two verdicts, on the left */
+.frame .lw-host > .lw-answers {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: stretch;
+  align-content: start;
+  overflow-y: auto;
+  gap: calc(6 * var(--u));
+  padding-bottom: calc(4 * var(--u));
+}
+
+.frame .lw-answer {
+  font-size: calc(14 * var(--u));
+}
+
+.frame .lw-host > .lw-verdicts {
+  grid-row: 4;
+  align-self: end;
+  margin: 0;
+  gap: calc(8 * var(--u));
+}
+
+.frame .lw-verdicts button {
+  font-size: calc(15 * var(--u));
+}
+
+.frame .lw-desk-floor {
+  padding: calc(7 * var(--u)) calc(10 * var(--u));
+  border-radius: calc(12 * var(--u));
+}

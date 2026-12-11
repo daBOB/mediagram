@@ -79,7 +79,17 @@ impl Room {
                         }
                     }
                 };
-                Some(ServerMsg::Phone { view: PhoneView { me: self.info(p), screen, buzz: self.game.as_ref().and_then(|g| g.phone_buzz(&vctx, p.id)) } })
+                let game = self.game.as_ref();
+                Some(ServerMsg::Phone {
+                    view: PhoneView {
+                        me: self.info(p),
+                        screen,
+                        buzz: game.and_then(|g| g.phone_buzz(&vctx, p.id)),
+                        bag: game.map_or_else(Vec::new, |g| g.phone_bag(p.id)),
+                        hide_points: game.is_some_and(|g| g.hides_points()),
+                        points: game.and_then(|g| g.grip_points(p.id)),
+                    },
+                })
             }
         }
     }

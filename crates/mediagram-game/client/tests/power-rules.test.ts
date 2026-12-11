@@ -1,8 +1,9 @@
 import { expect, test } from "bun:test";
 import {
   burnShare,
-  cutsBy,
   darkCells,
+  firstCut,
+  iceLayers,
   lightRadius,
   ropeCount,
   ropesFor,
@@ -20,7 +21,8 @@ const grid: Rect[] = [
 
 test("the same power play is 1, 1.5 and 2 times as strong, and no stronger", () => {
   expect([1, 2, 3, 5].map(strength)).toEqual([1, 1.5, 2, 2]);
-  expect([1, 2, 3].map(ropeCount)).toEqual([2, 3, 4]);
+  expect([1, 2, 3, 5].map(ropeCount)).toEqual([3, 5, 6, 6]);
+  expect([1, 2, 3, 5].map(iceLayers)).toEqual([1, 2, 3, 3]);
   expect([1, 2, 3].map(slimeBackMs)).toEqual([1500, 1000, 750]);
   expect([1, 2, 3].map((n) => Math.round(lightRadius(400, n)))).toEqual([50, 33, 25]);
 });
@@ -51,12 +53,40 @@ test("every button gets its ropes", () => {
   }
 });
 
-test("a swipe across two buttons cuts ropes on both", () => {
-  const ropes = ropesFor(1, 5000, grid);
-  const cut = cutsBy([0.02, 0.25], [0.98, 0.25], ropes).map((i) => ropes[i].button);
-  expect(new Set(cut)).toEqual(new Set([0, 1]));
+test("every rope runs from its key's top to its bottom", () => {
+  for (const rope of ropesFor(2, 5000, grid)) {
+    const key = grid[rope.button];
+    expect(rope.a[1]).toBeCloseTo(key.y, 5);
+    expect(rope.b[1]).toBeCloseTo(key.y + key.h, 5);
+    for (const [x] of [rope.a, rope.b]) expect(x > key.x && x < key.x + key.w).toBe(true);
+  }
 });
 
-test("a swipe beside the buttons cuts nothing", () => {
-  expect(cutsBy([0, 1.2], [1, 1.2], ropesFor(1, 5000, grid))).toEqual([]);
+test("a key's ropes stand apart, left to right", () => {
+  const mine = ropesFor(1, 5000, grid).filter((r) => r.button === 0).map((r) => (r.a[0] + r.b[0]) / 2);
+  expect(mine).toEqual([...mine].sort((a, b) => a - b));
+  expect(mine[1] - mine[0]).toBeGreaterThan(0.08);
+});
+
+test("a stroke cuts only the first rope it crosses", () => {
+  const ropes = ropesFor(1, 5000, grid);
+  const mine = ropes.flatMap((r, i) => (r.button === 0 ? [i] : []));
+  const cut = new Set<number>();
+  // left to right across the whole first key: the leftmost rope goes, then the next one on the next stroke
+  for (const expected of mine) {
+    const hit = firstCut([0.0, 0.25], [0.5, 0.25], ropes, cut);
+    expect(hit).toBe(expected);
+    cut.add(hit!);
+  }
+  expect(firstCut([0.0, 0.25], [0.5, 0.25], ropes, cut)).toBe(null);
+});
+
+test("a stroke the other way meets the last rope first", () => {
+  const ropes = ropesFor(1, 5000, grid);
+  const mine = ropes.flatMap((r, i) => (r.button === 0 ? [i] : []));
+  expect(firstCut([0.5, 0.25], [0.0, 0.25], ropes, new Set())).toBe(mine[mine.length - 1]);
+});
+
+test("a stroke beside the keys cuts nothing", () => {
+  expect(firstCut([0, 1.2], [1, 1.2], ropesFor(1, 5000, grid), new Set())).toBe(null);
 });

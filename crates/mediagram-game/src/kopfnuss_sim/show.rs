@@ -158,7 +158,7 @@ fn play(p: &mut SimPlayer, table: &mut Table, public: &Public, mut log: Option<&
             other => other,
         };
         if let (Action::Choose { index, .. }, PhoneScreen::Choice { options, .. }) = (&action, &view.screen) {
-            *kept += u32::from(options.get(usize::from(*index)).is_some_and(|o| o.label == "Behalten"));
+            *kept += u32::from(options.get(usize::from(*index)).is_some_and(|o| o.label == "Nicht werfen"));
         }
         if let Some(log) = log.as_deref_mut() {
             log.push(format!("{:>8.1}s {} ({:?}) {:?}", now / 1000.0, p.name, p.bot.kind, action));

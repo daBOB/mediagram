@@ -3,7 +3,6 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use rand::rngs::StdRng;
-use rand::seq::IndexedRandom;
 use rand::{Rng, SeedableRng};
 
 use crate::factory::Night;
@@ -13,10 +12,9 @@ use crate::protocol::LobbySettings;
 
 use crate::kopfnuss::{KopfnussGame, Stage};
 use crate::kopfnuss_hill::Hill;
-use crate::kopfnuss_picks::{Sheet, resolve_category};
-use crate::kopfnuss_power::{Landed, Sent, land};
+use crate::kopfnuss_power::Landed;
 use crate::kopfnuss_show::{SHOW, StepKind};
-use crate::protocol::{PowerPlay, ServerTime};
+use crate::protocol::ServerTime;
 use crate::quiz::Quiz;
 use crate::quiz_config::QuizConfig;
 use crate::room_seats::Player;
@@ -89,7 +87,10 @@ impl KopfnussGame {
     /// What follows the current step's bumper.
     pub(crate) fn enter_step(&mut self, players: &mut [Player], now: ServerTime) {
         match SHOW[self.step].kind {
-            StepKind::Questions { .. } => self.open_pick(players, now),
+            StepKind::Questions { .. } => {
+                self.deal_round(players);
+                self.open_pick(players, now);
+            }
             StepKind::Guest { game, pays } => self.open_guest(game, pays, players, now),
             StepKind::Climb => self.enter_hill(players, now),
         }
@@ -103,50 +104,6 @@ impl KopfnussGame {
     /// Whether the current step asks insider questions.
     pub(crate) fn insider(&self) -> bool {
         matches!(SHOW.get(self.step).map(|s| s.kind), Some(StepKind::Questions { insider: true, .. }))
-    }
-
-    /// The doors of the next vote, and the vote sheets for whoever is here now.
-    fn open_pick(&mut self, players: &mut [Player], now: ServerTime) {
-        self.categories = if self.insider() {
-            self.supply.offer_insider(self.cfg.insider_offered, &mut self.rng)
-        } else {
-            self.supply.offer(&mut self.rng, self.cfg.offered, 1)
-        };
-        if self.categories.is_empty() {
-            return self.next_step(players, now);
-        }
-        let targets: Vec<_> = players.iter().filter(|p| p.connected()).map(|p| p.id).collect();
-        self.sheets = players
-            .iter()
-            .map(|p| {
-                let play = *PowerPlay::ALL.choose(&mut self.rng).expect("five power plays");
-                let targets = targets.iter().copied().filter(|&t| t != p.id).collect();
-                let bag_full = self.bag.get(&p.id).is_some_and(|&n| n >= self.cfg.bag_max);
-                (p.id, Sheet { play, targets, vote: None, target: None, kept: false, bag_full, step_at: now })
-            })
-            .collect();
-        self.stage = Stage::Pick { closes_at: now + self.cfg.pick_ms };
-    }
-
-    pub(crate) fn resolve(&mut self, players: &[Player], now: ServerTime) {
-        let votes: Vec<_> = self.sheets.iter().filter_map(|(&p, s)| s.vote.map(|v| (p, v))).collect();
-        // Last place among those still playing: one who left casts no vote to break a tie with.
-        let here = || players.iter().filter(|p| p.connected());
-        let lowest = here().map(|p| p.score).min().unwrap_or(0);
-        let last: Vec<_> = here().filter(|p| p.score == lowest).map(|p| p.id).collect();
-        self.chosen = resolve_category(&votes, &last, self.categories.len(), &mut self.rng);
-        self.votes = (0..self.categories.len() as u8).map(|c| votes.iter().filter(|v| v.1 == c).count() as u8).collect();
-        let sent = self
-            .sheets
-            .iter()
-            .filter_map(|(&from, s)| Some(Sent { at: s.step_at, from, play: s.play, to: s.target? }))
-            .collect();
-        (self.landed, self.hits) = land(sent);
-        for (&p, _) in self.sheets.iter().filter(|(_, s)| s.kept) {
-            let charges = self.bag.entry(p).or_insert(0);
-            *charges = (*charges + 1).min(self.cfg.bag_max);
-        }
-        self.stage = Stage::Resolve { ends_at: now + self.cfg.resolve_ms };
     }
 
     /// The vote's one question, from the chosen category; Stammpublikum's names its film or series.
@@ -187,9 +144,10 @@ impl KopfnussGame {
         }
     }
 
-    /// Gipfelsturm starts from the points as they stand now, so the hill is made only now; the bag goes up with it.
+    /// Gipfelsturm starts from the points as they stand now, so the hill is made only now. Every power play
+    /// still held is one throw up there, whatever its kind; the kinds stay here for the phones to show.
     fn enter_hill(&mut self, players: &[Player], now: ServerTime) {
-        let bag = std::mem::take(&mut self.bag);
+        let bag = self.bag.iter().map(|(&p, held)| (p, held.len() as u8)).collect();
         self.hill = Some(Hill::new(self.cfg.hill.clone(), players, bag, self.night.clone(), self.rng.random(), now));
         self.stage = Stage::Hill;
     }

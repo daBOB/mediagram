@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { bakeStudioLook } from "../ceremony/ceremony-studio-look";
 import { renderScale } from "../render-scale";
+import { answerFields, fieldCamera } from "./arena-answers";
 import { BeatPlayer } from "./arena-beat";
 import { arenaCast, disposeTree } from "./arena-cast";
 import { clock, confetti, pixelRatio, skyTexture } from "./arena-fx";
@@ -50,6 +51,8 @@ export function startKopfnussArena(
   );
   const beats = new BeatPlayer();
   const cast = arenaCast(scene, renderer, look.dress);
+  const fields = answerFields(scene);
+  const overFields = fieldCamera();
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const targetPos = camera.position.clone();
   const targetQuat = camera.quaternion.clone();
@@ -143,6 +146,11 @@ export function startKopfnussArena(
           targetPos.y += Math.sin(now * 0.00017 + 1) * 0.15;
         }
       }
+      // a question's answers lie on the studio floor, read by a camera that stands higher than the set's own
+      const asking = set === "Quiz" && view.set === "Quiz" && view.answers !== null;
+      fields.show(view, asking, now / 1000);
+      canvas.dataset.answers = asking ? "floor" : ""; // the page drops its answer cards only once the fields lie there
+      if (asking) targetFov = overFields.aim(targetPos, targetQuat);
       cast.place(set, view, stage, camera, reduced.matches ? 0 : dt, now / 1000);
     }
     const hp = HOST_POS[view.kind];
@@ -179,6 +187,7 @@ export function startKopfnussArena(
     canvas.removeEventListener("webglcontextlost", fail);
     // everything this game put on the GPU goes with it: a world's picture alone is some 20 MB there
     cast.dispose();
+    fields.dispose();
     worlds.dispose();
     if (host) disposeTree(host);
     flakes.geometry.dispose();

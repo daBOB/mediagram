@@ -17,7 +17,7 @@ use crate::kopfnuss_picks::{Sheet, Step};
 use crate::kopfnuss_power::Landed;
 use crate::kopfnuss_supply::QuestionSupply;
 use crate::protocol::{
-    Action, BoardAct, BoardScreen, Buzz, DrawOp, LobbySettings, PhoneScreen, PlayerId, Ranking, PowerHit, ServerTime, ShowRow,
+    Action, BoardAct, BoardScreen, Buzz, DrawOp, LobbySettings, PhoneScreen, PlayerId, PowerPlay, Ranking, PowerHit, ServerTime, ShowRow,
     TvScene,
 };
 use crate::quiz::Quiz;
@@ -58,8 +58,9 @@ pub struct KopfnussGame {
     pub(crate) skip_reason: String,
     /// Whether the drawing board is connected, as the room last said.
     pub(crate) board_present: bool,
-    /// Power plays kept at the votes, one charge each, for Gipfelsturm.
-    pub(crate) bag: BTreeMap<PlayerId, u8>,
+    /// The power plays each player holds, three at most: one is dealt when a quiz round opens, one may be
+    /// thrown at each vote, and what is left is thrown on Gipfelsturm's hill.
+    pub(crate) bag: BTreeMap<PlayerId, Vec<PowerPlay>>,
     /// Who has answered the current practice item.
     pub(crate) practiced: BTreeSet<PlayerId>,
 }
@@ -170,19 +171,19 @@ impl Game for KopfnussGame {
     }
 
     fn sim_answer(&self, view: &ViewCtx, player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
-        use crate::sim_answer::SimAnswer;
-        match self.stage {
-            // Every practice item's first answer is the right one, and any answer passes.
-            Stage::Practice { .. } => Some(SimAnswer::Key(0)),
-            Stage::Question => self.quiz.as_ref()?.sim_answer(view, player),
-            Stage::Guest => self.guest.as_ref()?.game.sim_answer(view, player),
-            Stage::Hill => {
-                let hill = self.hill.as_ref()?;
-                let crate::kopfnuss_hill::Moment::Guess { a, b, .. } = hill.moment else { return None };
-                [a, b].contains(&player).then(|| SimAnswer::Hundredths(hill.estimate.as_ref().map_or(0, |e| e.hundredths)))
-            }
-            _ => None,
-        }
+        self.answer_for_sim(view, player)
+    }
+
+    fn phone_bag(&self, player: PlayerId) -> Vec<PowerPlay> {
+        self.held(player)
+    }
+
+    fn hides_points(&self) -> bool {
+        matches!(self.stage, Stage::Hill | Stage::Summit { .. } | Stage::Final)
+    }
+
+    fn grip_points(&self, player: PlayerId) -> Option<i32> {
+        self.guest.as_ref().and_then(|g| g.before.get(&player).copied())
     }
 
     fn phone_buzz(&self, view: &ViewCtx, player: PlayerId) -> Option<Buzz> {

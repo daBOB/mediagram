@@ -98,7 +98,7 @@ fn hill(out: &mut String, finished: &[&&ShowRecord]) {
     let per = |f: fn(&super::record::HillRecord) -> u32| mean(hills.iter().map(|h| f64::from(f(h))));
     let _ = writeln!(
         out,
-        "per hill: {:.1} guessings, {:.2} critical hits, {:.1} power plays kept, {:.1} thrown",
+        "per hill: {:.1} guessings, {:.2} critical hits, {:.1} votes without a throw, {:.1} thrown",
         per(|h| h.guesses),
         per(|h| h.critical_hits),
         per(|h| h.kept),

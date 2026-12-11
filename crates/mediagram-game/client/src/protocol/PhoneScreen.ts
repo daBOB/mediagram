@@ -31,7 +31,11 @@ avatars: Array<AvatarSlot>,
 /**
  * The game catalogue, in lobby order.
  */
-games: Array<GameEntry>, } | { "kind": "pad", pad: PadKind, calibrate: boolean, title: string, } | { "kind": "wait", title: string, text: string | null, } | { "kind": "choice", prompt: string | null, options: Array<ChoiceOption>, opens_at: number, closes_at: number | null, picked: number | null, 
+games: Array<GameEntry>, } | { "kind": "pad", pad: PadKind, calibrate: boolean, title: string, } | { "kind": "wait", title: string, text: string | null, } | { "kind": "choice", prompt: string | null, 
+/**
+ * The question itself, shown large on the phone; None where the prompt is all there is to read.
+ */
+question: string | null, options: Array<ChoiceOption>, opens_at: number, closes_at: number | null, picked: number | null, 
 /**
  * Kopfnuss power plays drawn over the buttons; empty in every other game.
  */

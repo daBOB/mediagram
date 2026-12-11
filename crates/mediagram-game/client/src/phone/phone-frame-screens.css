@@ -1,0 +1,146 @@
+/* How the screens that were laid out for an upright phone sit on the controller's glass. Their parts keep their
+   look; they are only arranged for a screen that is wider than it is high. Sizes in --u, the frame's unit. */
+
+/* A screen's parts stand in the middle while they fit and are read from the top when they do not: centring
+   alone would push the top of a long screen out of reach. */
+.frame-content > .screen:not(.choice, .lobby, .tap-set, .price-keypad, .lw-phone, .desk) {
+  justify-content: flex-start;
+}
+
+.frame-content > .screen:not(.choice, .lobby, .tap-set, .price-keypad, .lw-phone, .desk) > :first-child {
+  margin-top: auto;
+}
+
+.frame-content > .screen:not(.choice, .lobby, .tap-set, .price-keypad, .lw-phone, .desk) > :last-child {
+  margin-bottom: auto;
+}
+
+.frame .screen-title {
+  font-size: calc(40 * var(--u));
+}
+
+.frame .screen-text {
+  font-size: calc(17 * var(--u));
+  max-width: none;
+}
+
+.frame .hint {
+  font-size: calc(12 * var(--u));
+}
+
+/* The join form: the name and its button side by side in the middle. */
+.frame-content > .join {
+  justify-content: center;
+  gap: calc(14 * var(--u));
+  max-width: none;
+}
+
+/* The lobby: what there is to read and set on the left, the avatars on the right. Who you are stands on the
+   grip, so the large token and the name are not repeated here. */
+.frame-content > .screen.lobby {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  column-gap: calc(16 * var(--u));
+  row-gap: calc(5 * var(--u));
+  align-content: center;
+  align-items: center;
+  text-align: left;
+}
+
+.frame-content > .lobby > * {
+  grid-column: 1;
+  margin: 0;
+}
+
+/* each setting on one line: its name, then its choices */
+.frame-content > .lobby > [role="group"] {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+}
+
+.frame .lobby .choice-label {
+  flex: none;
+  width: calc(48 * var(--u));
+  margin: 0;
+  font-size: calc(9 * var(--u));
+}
+
+.frame .lobby .seg {
+  flex: 1;
+  margin: 0;
+}
+
+.frame .lobby .hint {
+  font-size: calc(10 * var(--u));
+  line-height: 1.3;
+}
+
+.frame-content > .lobby > .avatar-picker {
+  grid-column: 2;
+  grid-row: 1 / span 14;
+  align-self: center;
+  max-width: none;
+}
+
+.frame-content > .lobby:not(.lobby-leader) > .token,
+.frame-content > .lobby:not(.lobby-leader) > .screen-title {
+  display: none;
+}
+
+.frame .lobby .lobby-title {
+  font-size: calc(26 * var(--u));
+}
+
+.frame .lobby .lobby-head {
+  margin: 0;
+}
+
+.frame .lobby .avatar-title {
+  font-size: calc(14 * var(--u));
+  margin-bottom: calc(6 * var(--u));
+}
+
+.frame .lobby .avatar-grid {
+  grid-template-columns: repeat(6, 1fr);
+  gap: calc(5 * var(--u));
+}
+
+.frame .lobby .avatar-pick {
+  min-height: 0;
+  padding: calc(2 * var(--u));
+  border-width: calc(2.5 * var(--u));
+}
+
+.frame .lobby .cta {
+  padding: calc(7 * var(--u)) calc(16 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+
+.frame .lobby .toggle-row {
+  margin: 0;
+  font-size: calc(14 * var(--u));
+}
+
+/* three choices share half the glass: their text follows the glass's width on a narrow phone */
+.frame .lobby .seg-btn {
+  padding: calc(5 * var(--u)) 0;
+  font-size: min(calc(13 * var(--u)), 1.6cqw);
+}
+
+/* Flüchtig and Nachtwache bring long screens of their own: they sit in the glass and scroll in it. */
+.frame-content > :is(.flp, .nw-phone) {
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  overflow-y: auto;
+  border-radius: calc(26 * var(--u));
+  box-shadow: 0 calc(2 * var(--u)) 0 #ffffff40;
+}
+
+.frame-content > .flp {
+  padding: calc(14 * var(--u)) calc(18 * var(--u));
+  background: var(--glass);
+  color: #f4efe4;
+}

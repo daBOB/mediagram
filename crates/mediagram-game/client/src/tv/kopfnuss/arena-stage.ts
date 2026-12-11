@@ -21,7 +21,11 @@ export async function loadWorld(loader: GLTFLoader, set: ArenaSet, anisotropy: n
   // the move ends where it began, so the prop simply rests again once it is through
   const beat = clip ? mixer.clipAction(clip).setLoop(THREE.LoopOnce, 1) : null;
   const groups: THREE.Object3D[] = [];
-  root.traverse((o) => void (o.name.endsWith("_Stage") && groups.push(o)));
+  root.traverse((o) => {
+    if (o.name.endsWith("_Stage")) groups.push(o);
+    // the door hall was baked with four fixed bows in front of its doors; the real throws are drawn live
+    if (o.name.includes("TrickArc")) o.visible = false;
+  });
   Object.assign(root.userData, { set, groups, mixer, beat });
   return root;
 }

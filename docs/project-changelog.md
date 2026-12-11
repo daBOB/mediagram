@@ -17,6 +17,34 @@ to `main`. Full phase-by-phase detail lives in
 - Zündstoff loads the avatars' KTX2 textures. It could read only the old WebP copies, so with copies made since 0.192.8 every seat showed a flat figure.
 - The Kopfnuss arena's confetti keeps its size at a higher drawing scale, where it would have shrunk to a quarter.
 
+## 0.222.0 (Spieltisch) — the controller: a toy handheld in landscape, power plays you can touch, and precious
+
+### Added
+- Every phone screen sits in one frame held sideways: a grip on the left in the player's colour with their avatar, name and points, the power plays working on this phone and the three slots of their bag, and the screen on dark glass beside it. The apps hold the phone in landscape; a browser page held upright lays itself out sideways, and a touch lands where the finger is. Before anyone has joined the grip is empty; where the show hides the points the grip hides them too, and through a guest round, which counts its own points from zero, it keeps showing the show's total.
+- Kopfnuss's question screen: the question and the clock in the middle, the answers as moulded keys on the right with their text in the centre, laid out for two to eight answers. A buzz round shows one round buzzer with "Passe" under it.
+- The five power plays are drawn over the real keys and are handled by touch: Lauffeuer burns across the keys, Verschnürt lays ropes from top to bottom (three, five when it landed twice, six at most) that are cut one swipe at a time, Glibber covers every key from the first moment and is rubbed off, Eiszeit puts a layer of ice on every key for each hit and a layer breaks after eight taps, Lichtkegel leaves a cone of light in the dark.
+- Two power plays on one phone: ice with slime under it turns green and is harder to read through; fire in the dark shows its flames and lights next to nothing around them.
+- Power plays are precious: one is dealt at the start of each quiz round (Qual der Wahl twice, Stammpublikum once), so three a show. Everyone at the table is dealt to, also a phone that is asleep at that moment; who joins later waits for the next round. The bag keeps kinds in three slots. At a vote a player may throw one, picks which, and may answer "Nicht werfen"; what is left is thrown at Gipfelsturm as before.
+- The host tells each phone its bag, whether the points are hidden, and the question's text (`PhoneView.bag`, `PhoneView.hide_points`, `PhoneScreen::Choice.question`).
+- On the TV a question's four answers lie on the quiz studio's floor as fields in the answer colours, in front of the players' rings, and when the question is resolved every character steps onto the field of its answer; who gave none stays on the ring. The right field lights up and breathes, the others dim. The answer cards that covered the players are gone there, and the question's card keeps to the top.
+- On the TV every power play of a vote flies in a bow from the player who threw it to the player it hits, in step with its sound, and the hit character shows it from the moment it lands and while the answers are open: a block of ice (Eiszeit), ropes (Verschnürt), flames (Lauffeuer), slime (Glibber), a cone of light in the dark (Lichtkegel).
+
+### Changed
+- The show's stage and its films fill the TV screen; only what is written keeps the page's margin. Before, the stage sat inside that margin with the page's green around it.
+- Every vote of Qual der Wahl offers four categories, one for each of the hall's four doors (three before), each on a cream sign over its door; the chosen one's sign turns gold. The prompt and the vote's result hang over the doors, clear of the players.
+- Eiszeit is tapped off instead of wiped; its line in the vote reads "Eis auf jedem Knopf", and the practice round says how to get through each power play under its new rule. Its line on the TV about the dealing reads "Jede Quizrunde bringt dir ein Power-Play. Wirf es vor einer Frage auf jemanden oder heb es dir auf."
+- The other screens are arranged for a wide glass, their parts unchanged: the lobby (settings on the left, avatars on the right), Gleich und Gleich and Der Reihe nach (what is asked on the left, what is tapped on the right), the number keypads of Preisfrage and the estimate (the keys on the right, all on screen), Letztes Wort (buzzer on the right; the host's answers scroll while the verdicts stay), and the card desk (the hand along the bottom).
+- The aim and throw pads, which are played upright, keep the phone upright and get no frame.
+- The simulation's bots throw at one vote in three and its report counts the votes without a throw.
+- A tap on ice and a cut rope are felt in the hand: the apps vibrate through the kinds they already know, so neither needs a new build for it.
+
+### Removed
+- The four fixed bows in front of the doors when a vote was resolved: they showed no throw. They are hidden at load and gone from the stage kit's source, so the next bake drops them.
+- The WebGL layer that drew the power plays (`gl-layer.ts`, `power-frame.ts`, the shaders): they are drawn on a 2D canvas over the keys, which every phone the household owns can do.
+
+### Not done
+- Seen only as pages in a desktop browser: not yet on a real phone, in the Android or the iOS app, or by the players. The five looks on the TV, the answer fields and the throws were built in one night and have no verdict yet.
+
 ## 0.221.0 (Spieltisch) — Kopfnuss: every step on its own stage, and a film for each
 
 ### Added

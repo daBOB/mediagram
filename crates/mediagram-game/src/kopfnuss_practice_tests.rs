@@ -87,3 +87,10 @@ fn the_tv_names_the_play_and_its_move() {
     let KopfnussStage::Practice { play, how, index, of, .. } = s.stage else { panic!() };
     assert_eq!((play, how.as_str(), index, of), (PowerPlay::Eiszeit, PowerPlay::Eiszeit.how(), 0, 5));
 }
+
+#[test]
+fn the_practice_says_how_each_power_play_is_beaten_now() {
+    assert!(PowerPlay::Eiszeit.how().contains("Tippe das Eis"), "ice is tapped, not rubbed");
+    assert!(PowerPlay::Verschnuert.how().contains("eins nach dem anderen"), "one stroke cuts one rope");
+    assert!(!PowerPlay::Eiszeit.hint().contains("Frost"), "the vote names ice");
+}

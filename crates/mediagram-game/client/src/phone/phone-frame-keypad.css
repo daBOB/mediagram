@@ -1,0 +1,76 @@
+/* The number keypads (Preisfrage's price, Gipfelsturm's estimate) on the controller's glass: what is asked,
+   the number as typed and "send" on the left, the keys on the right, so every key is on screen.
+   Sizes in --u, the frame's unit. */
+
+.frame-content > .screen.price-keypad {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  column-gap: calc(14 * var(--u));
+  row-gap: calc(8 * var(--u));
+  align-items: center;
+  text-align: left;
+  overflow: hidden;
+}
+
+.frame .price-keypad > * {
+  grid-column: 1;
+  margin: 0;
+}
+
+.frame .price-keypad > .pk-keys {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: stretch;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: calc(8 * var(--u));
+}
+
+/* after sending, the tip stands alone in the middle */
+.frame .price-keypad > .pk-sent {
+  grid-column: 1 / -1;
+  grid-row: 3 / -1;
+  align-self: center;
+}
+
+.frame .pk-head {
+  gap: calc(10 * var(--u));
+}
+
+.frame .pk-thumb {
+  width: calc(54 * var(--u));
+  height: calc(54 * var(--u));
+  border-radius: calc(12 * var(--u));
+  padding: calc(4 * var(--u));
+}
+
+.frame .pk-name {
+  font-size: calc(17 * var(--u));
+}
+
+.frame .pk-round {
+  font-size: calc(12 * var(--u));
+  margin-top: calc(2 * var(--u));
+}
+
+.frame .pk-display {
+  padding: calc(12 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(18 * var(--u));
+  font-size: calc(40 * var(--u));
+}
+
+.frame .pk-key {
+  height: auto;
+  min-height: 0;
+  border-radius: calc(16 * var(--u));
+  font-size: calc(26 * var(--u));
+}
+
+.frame .pk-send {
+  padding: calc(10 * var(--u)) calc(16 * var(--u));
+  font-size: calc(18 * var(--u));
+}
+
+.frame .pk-sent-price {
+  font-size: calc(40 * var(--u));
+}

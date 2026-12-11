@@ -18,7 +18,7 @@ export interface Cue {
 /** Each landed trick appears on the TV this long after the one before (TvKopfnuss's animation delay). */
 export const HIT_STEP_MS = 450;
 /** The first trick lands this long after the category is chosen. */
-const FIRST_HIT_MS = 100;
+export const FIRST_HIT_MS = 100;
 /** Cues are handed out this far ahead, so Web Audio can start them on time. */
 const LOOKAHEAD_MS = 150;
 /** A cue more than this late is skipped: a TV joining late stays quiet. */

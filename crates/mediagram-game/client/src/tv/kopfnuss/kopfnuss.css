@@ -201,10 +201,15 @@
 }
 
 /* Blender arena: readable HTML above the 3D set, old screens only as fallback. */
+/* The show's picture fills the screen: the stage and the films reach over the TV page's margin (`.tv`'s
+   padding), and only what is written stays inside it. */
 .kn-show {
+  --edge-y: 3.5vh;
+  --edge-x: 4vw;
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: calc(100% + 2 * var(--edge-x));
+  height: calc(100% + 2 * var(--edge-y));
+  margin: calc(-1 * var(--edge-y)) calc(-1 * var(--edge-x));
   padding: 0;
   overflow: hidden;
   background: #03030d;
@@ -219,9 +224,8 @@
 }
 
 .kn-show-content {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: var(--edge-y) var(--edge-x);
 }
 
 .kn-show.is-3d .tv-quiz,
@@ -302,28 +306,34 @@
   text-shadow: none;
 }
 
+/* one sign over each of the hall's four doors, which stand 24vw apart from 12.5vw of the screen */
 .kn-category-show.is-3d .tv-answers {
   position: absolute;
   top: 10.5vh;
-  right: 4vw;
-  left: 4vw;
+  right: 1vw;
+  left: -2vw;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.2vw;
+  gap: 3vw;
 }
 
+/* Each category stands on a cream sign over its door: loose letters on the hall's wall were hard to read. */
 .kn-category-show.is-3d .tv-answer {
   display: flex;
-  min-height: 0;
+  min-height: 8.5vh;
+  align-items: center;
   justify-content: center;
-  padding: 0.35rem;
+  padding: 0.6vh 0.9vw;
   border: 0;
-  background: transparent;
-  box-shadow: none;
-  color: #39204e;
-  font-size: clamp(1rem, 1.65vw, 2rem);
+  border-radius: 1.4vh;
+  background: #fff8f0;
+  box-shadow: 0 0.6vh 0 #d8c7a4, 0 1.2vh 2.6vh rgb(57 32 78 / 0.3);
+  color: #2b1a4f;
+  font-size: clamp(1.2rem, 2.25vw, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
   text-align: center;
-  text-shadow: 0 1px 0 #fff8f0;
+  text-shadow: none;
 }
 
 .kn-category-show.is-3d .key-mark {
@@ -331,22 +341,25 @@
 }
 
 .kn-category-show.is-3d .tv-answer.is-wrong {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
-.kn-category-show.is-3d .tv-answer.is-correct .tv-answer-label {
-  text-decoration: underline 0.16em #b7892e;
-  text-underline-offset: 0.2em;
+/* the door the table chose: its sign turns gold */
+.kn-category-show.is-3d .tv-answer.is-correct {
+  background: #f6c731;
+  box-shadow: 0 0.6vh 0 #b7892e, 0 1.2vh 2.6vh rgb(57 32 78 / 0.3);
 }
 
 .kn-category-show.is-3d .kn-votes {
-  margin-left: 0.5rem;
-  font-size: 1.05rem;
+  flex: none;
+  margin-left: 0.6vw;
+  font-size: 0.62em;
 }
 
+/* the prompt and the vote's result hang over the doors, clear of the players who stand in front of them */
 .kn-category-show.is-3d .qcard {
   position: absolute;
-  bottom: 5.5vh;
+  top: 37vh;
   left: 50%;
   display: flex;
   width: max-content;
@@ -361,11 +374,18 @@
 .kn-category-show.is-3d .qtext,
 .kn-category-show.is-3d .qcard-foot {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: clamp(1.1rem, 1.7vw, 2.2rem);
 }
 
+/* who threw which power play at whom: read from the sofa */
 .kn-category-show.is-3d .kn-hits {
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.6vw, 2.1rem);
+}
+
+/* a full table throws up to eight: two columns keep the card over the doors and off the players */
+.kn-category-show.is-3d .kn-hits:has(li:nth-child(5)) {
+  columns: 2;
+  column-gap: 2.4vw;
 }
 
 .kn-category-show.is-3d .tv-table {
@@ -395,9 +415,9 @@
 .kn-bumper,
 .kn-bumper-card {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: calc(-1 * var(--edge-y)) calc(-1 * var(--edge-x));
+  width: calc(100% + 2 * var(--edge-x));
+  height: calc(100% + 2 * var(--edge-y));
 }
 
 .kn-bumper {
@@ -546,4 +566,30 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* A question in the quiz studio: its answers lie on the floor, so the answer cards, which would cover the
+   players, are not drawn, and the question's card keeps to the top of the picture. */
+.kn-arena-canvas[data-answers="floor"] ~ .kn-show-content .tv-quiz .tv-answers {
+  display: none;
+}
+
+.kn-arena-canvas[data-answers="floor"] ~ .kn-show-content .tv-quiz {
+  grid-template-rows: auto auto auto 1fr;
+  gap: 1.4vh;
+}
+
+.kn-arena-canvas[data-answers="floor"] ~ .kn-show-content .tv-quiz .qcard {
+  padding: 2vh 2vw 1.2vh;
+}
+
+.kn-arena-canvas[data-answers="floor"] ~ .kn-show-content .tv-quiz .qtext {
+  max-width: none;
+  font-size: clamp(1.4rem, 2.7vw, 3.4rem);
+}
+
+.kn-arena-canvas[data-answers="floor"] ~ .kn-show-content .tv-quiz .tv-table {
+  align-self: start;
+  padding-top: 0;
+  border-top: 0;
 }

@@ -1,14 +1,22 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import type { PowerPlay } from "../../protocol/PowerPlay";
 import { avatarFigureUrl } from "../../ui/Token";
 import { Performer, flatFigure, loadAvatar, loadFigure } from "../ceremony/ceremony-avatar";
 import type { StudioLook } from "../ceremony/ceremony-studio-look";
 import { ktx2Loader } from "../ktx2-loader";
+import { standOf } from "./arena-answers";
 import { blobShadow, shadowTexture } from "./arena-fx";
+import { dropLook, liveLook, lookOf } from "./arena-looks";
+import { throwsLayer } from "./arena-throws";
 import { hillPlace, rowPlace, spotOf, type ArenaSet, type ArenaView } from "./arena-view";
 
-type CastMember = { holder: THREE.Group; performer: Performer | null; avatar: string | null };
+type CastMember = {
+  holder: THREE.Group; performer: Performer | null; avatar: string | null; stage: THREE.Object3D | null;
+  /** The power plays this character shows, by kind. */
+  looks: Map<PowerPlay, THREE.Group>;
+};
 
 /** Frees a subtree's geometry and materials; with `textures` their pictures too, for when nothing will draw them again. */
 export function disposeTree(root: THREE.Object3D, textures = false) {
@@ -43,6 +51,7 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
   let castKey = "";
   let alive = true;
   const rows = new WeakMap<THREE.Object3D, THREE.Vector3[]>();
+  const throws = throwsLayer(scene);
 
   /** A world's row of places, in seat order, read from it once: they never move. */
   const rowOf = (stage: THREE.Object3D, set: ArenaSet) => {
@@ -56,6 +65,7 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
   };
 
   const drop = (member: CastMember) => {
+    for (const look of member.looks.values()) dropLook(look);
     member.performer?.dispose();
     member.holder.removeFromParent();
     disposeTree(member.holder);
@@ -79,7 +89,7 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
       if (old) drop(old);
       const holder = new THREE.Group();
       holder.add(blobShadow(shade));
-      const member: CastMember = { holder, performer: null, avatar: p.avatar };
+      const member: CastMember = { holder, performer: null, avatar: p.avatar, stage: null, looks: new Map() };
       cast.set(p.id, member);
       scene.add(holder);
       try {
@@ -117,9 +127,44 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
         : row[Math.floor(at)]?.clone().lerp(row[Math.ceil(at)] ?? row[Math.floor(at)], at % 1);
       if (!pos) continue; // a world still without its places leaves the player where they stood
       pos.x += hillPlace((steps.get(p.step) ?? [id]).indexOf(id), p.step) * 1.2;
-      member.holder.position.copy(pos);
-      member.holder.rotation.y = Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z);
+      // in the quiz studio a resolved question calls everyone onto the field of their answer
+      const field = set === "Quiz" ? standOf(view, id) : null;
+      if (field) pos.set(field[0], pos.y, field[1]);
+      const here = member.holder.position;
+      if (member.stage !== stage || dt === 0) {
+        here.copy(pos); // a new world, or a viewer who asked for stillness: no travelling
+        member.stage = stage;
+      } else {
+        // a walk within the world is a hop: up while the way is long, down as it ends
+        const gap = Math.hypot(pos.x - here.x, pos.z - here.z);
+        here.x += (pos.x - here.x) * (1 - Math.exp(-dt * 5));
+        here.z += (pos.z - here.z) * (1 - Math.exp(-dt * 5));
+        here.y = pos.y + Math.min(0.7, gap * 0.3);
+      }
+      member.holder.rotation.y = Math.atan2(camera.position.x - here.x, camera.position.z - here.z);
       member.performer?.update(dt, seconds);
+    }
+    // power plays fly from head to head; whoever one has hit, or answers under one, shows it
+    const headOf = (id: number) => {
+      const at = cast.get(id)?.holder.position;
+      return at ? ([at.x, at.y + 1.75, at.z] as const) : null;
+    };
+    const worn = throws.fly(view, headOf, seconds);
+    for (const [id, member] of cast) {
+      const plays = worn.get(id) ?? [];
+      for (const [play, look] of member.looks) {
+        if (plays.includes(play)) continue;
+        dropLook(look);
+        member.looks.delete(play);
+      }
+      for (const play of plays) {
+        if (!member.looks.has(play)) {
+          const look = lookOf(play);
+          member.holder.add(look);
+          member.looks.set(play, look);
+        }
+        liveLook(member.looks.get(play)!, dt === 0 ? 0 : seconds);
+      }
     }
   };
 
@@ -130,6 +175,7 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
       member.performer?.dispose();
       disposeTree(member.holder, true);
     }
+    throws.dispose();
     shade.dispose();
     ktx2.dispose();
   };

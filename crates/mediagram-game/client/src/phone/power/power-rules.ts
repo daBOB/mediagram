@@ -18,7 +18,14 @@ export const DOUBLE_MS = 350;
 
 /** How much stronger the same power play is when it landed `count` times: ×1, ×1.5, ×2, and no more. */
 export const strength = (count: number) => 1 + 0.5 * (Math.min(Math.max(count, 1), 3) - 1);
-export const ropeCount = (count: number) => Math.round(2 * strength(count));
+/** Verschnürt ties three ropes round a key, five and six when it lands again. */
+export const ropeCount = (count: number) => Math.round(3 * strength(count));
+/** Eiszeit lays one layer of ice on every key each time it lands, three at most. */
+export const iceLayers = (count: number) => Math.min(3, Math.max(1, count));
+/** Taps that break one layer of ice. */
+export const ICE_TAPS = 8;
+/** After a key's last layer breaks, taps on it do not answer for this long: the tapping that broke it runs on. */
+export const ICE_REST_MS = 400;
 /** Lichtkegel's circle of light is a quarter of the width across, smaller the stronger it is. */
 export const lightRadius = (width: number, count: number) => width / 8 / strength(count);
 export const slimeBackMs = (count: number) => SLIME_BACK_MS / strength(count);
@@ -64,26 +71,38 @@ export function darkCells(opensAt: number): number[] {
   }
 }
 
-/** Verschnürt: `ropeCount(count)` ropes across each button, crossing it corner to corner with a little play. */
+/** Verschnürt: `ropeCount(count)` ropes over each button, every one from its top edge to its bottom edge,
+ *  spread across it and a little off true, as if tied by hand. */
 export function ropesFor(count: number, opensAt: number, rects: Rect[]): Rope[] {
   const next = stream(hash(Math.floor(opensAt) * 17));
+  const n = ropeCount(count);
+  const gap = Math.min(0.3, 0.8 / (n - 1));
   return rects.flatMap((r, button) =>
-    [...Array(ropeCount(count)).keys()].map((i): Rope => {
-      const low = r.y + r.h * (0.1 + 0.2 * next());
-      const high = r.y + r.h * (0.9 - 0.2 * next());
-      const [ya, yb] = i % 2 === 0 ? [low, high] : [high, low];
-      return { button, a: [r.x + r.w * 0.02, ya], b: [r.x + r.w * 0.98, yb] };
+    [...Array(n).keys()].map((i): Rope => {
+      const x = r.x + r.w * (0.5 + (i - (n - 1) / 2) * gap);
+      const lean = r.w * 0.025 * (next() * 2 - 1);
+      return { button, a: [x + lean, r.y], b: [x - lean, r.y + r.h] };
     }),
   );
 }
 
 type Point = [number, number];
-const turn = (p: Point, q: Point, r: Point) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+const cross = (a: Point, b: Point) => a[0] * b[1] - a[1] * b[0];
+const minus = (a: Point, b: Point): Point => [a[0] - b[0], a[1] - b[1]];
 
-/** The indexes of the ropes the stroke from `from` to `to` crosses: a knife cut. */
-export function cutsBy(from: Point, to: Point, ropes: Rope[]): number[] {
-  return ropes.flatMap((rope, i) => {
-    const crosses = turn(from, to, rope.a) !== turn(from, to, rope.b) && turn(rope.a, rope.b, from) !== turn(rope.a, rope.b, to);
-    return crosses ? [i] : [];
+/** The uncut rope the stroke from `from` to `to` crosses first on its way, or null: one stroke cuts one rope. */
+export function firstCut(from: Point, to: Point, ropes: Rope[], cut: Set<number>): number | null {
+  const way = minus(to, from);
+  let best: [number, number] | null = null;
+  ropes.forEach((rope, i) => {
+    if (cut.has(i)) return;
+    const along = minus(rope.b, rope.a);
+    const turn = cross(way, along);
+    if (turn === 0) return;
+    const t = cross(minus(rope.a, from), along) / turn;   // how far along the stroke
+    const u = cross(minus(rope.a, from), way) / turn;     // how far along the rope
+    if (t < 0 || t > 1 || u < 0 || u > 1) return;
+    if (!best || t < best[1]) best = [i, t];
   });
+  return best ? (best as [number, number])[0] : null;
 }

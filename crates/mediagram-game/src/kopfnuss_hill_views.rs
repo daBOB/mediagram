@@ -13,7 +13,7 @@ fn wait(title: impl Into<String>, text: Option<String>) -> PhoneScreen {
 }
 
 fn choice(prompt: String, options: Vec<ChoiceOption>, opens_at: ServerTime, closes_at: Option<ServerTime>) -> PhoneScreen {
-    PhoneScreen::Choice { prompt: Some(prompt), options, opens_at, closes_at, picked: None, tricks: Vec::new(), numbered: false, status: None }
+    PhoneScreen::Choice { question: None, prompt: Some(prompt), options, opens_at, closes_at, picked: None, tricks: Vec::new(), numbered: false, status: None }
 }
 
 fn keys(labels: impl IntoIterator<Item = String>) -> Vec<ChoiceOption> {

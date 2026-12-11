@@ -28,28 +28,20 @@ impl KopfnussGame {
                 };
                 let (prompt, options) = match sheet.step() {
                     Step::Vote => ("Welche Kategorie?".to_string(), buttons(self.categories.iter().cloned())),
-                    // A full bag offers no "Behalten": a key that does nothing would lock the phone's one tap.
+                    Step::Throw => (
+                        "Power-Play werfen?".to_string(),
+                        buttons(sheet.bag.iter().map(|p| p.name().to_string()).chain(["Nicht werfen".to_string()])),
+                    ),
                     Step::Target => (
-                        match sheet.bag_full {
-                            true => format!("{}: {}. Auf wen? (Beutel voll)", sheet.play.name(), sheet.play.hint()),
-                            false => format!(
-                                "{}: {}. Auf wen? (Beutel: {} von {})",
-                                sheet.play.name(),
-                                sheet.play.hint(),
-                                self.bag.get(&player).copied().unwrap_or(0),
-                                self.cfg.bag_max
-                            ),
-                        },
-                        buttons(
-                            sheet.targets.iter().map(|&t| name(view.players, t).to_string())
-                                .chain((!sheet.bag_full).then(|| "Behalten".to_string())),
-                        ),
+                        sheet.play().map_or_else(String::new, |p| format!("{}: {}. Auf wen?", p.name(), p.hint())),
+                        buttons(sheet.targets.iter().map(|&t| name(view.players, t).to_string())),
                     ),
                     Step::Done => {
                         return PhoneScreen::Wait { title: "Erledigt!".into(), text: Some("Gleich wird ausgezählt …".into()) };
                     }
                 };
                 PhoneScreen::Choice {
+                    question: None,
                     prompt: Some(prompt),
                     options,
                     opens_at: sheet.step_at,
@@ -67,9 +59,10 @@ impl KopfnussGame {
             Stage::Question => {
                 let Some(quiz) = &self.quiz else { return PhoneScreen::Wait { title: String::new(), text: None } };
                 match quiz.phone_view(player) {
-                    PhoneScreen::Choice { prompt, options, opens_at, closes_at, picked, numbered, status, .. } => {
+                    PhoneScreen::Choice { question, options, opens_at, closes_at, picked, numbered, status, .. } => {
                         PhoneScreen::Choice {
-                            prompt,
+                            question,
+                            prompt: Some(format!("{} · Frage {}", SHOW[self.step].title, self.asked + 1)),
                             options,
                             opens_at,
                             closes_at,
@@ -100,6 +93,24 @@ impl KopfnussGame {
         }
     }
 
+    /// The right action on `player`'s screen, for the simulation's bots.
+    pub(crate) fn answer_for_sim(&self, view: &ViewCtx, player: PlayerId) -> Option<crate::sim_answer::SimAnswer> {
+        use crate::game::Game as _;
+        use crate::sim_answer::SimAnswer;
+        match self.stage {
+            // Every practice item's first answer is the right one, and any answer passes.
+            Stage::Practice { .. } => Some(SimAnswer::Key(0)),
+            Stage::Question => self.quiz.as_ref()?.sim_answer(view, player),
+            Stage::Guest => self.guest.as_ref()?.game.sim_answer(view, player),
+            Stage::Hill => {
+                let hill = self.hill.as_ref()?;
+                let crate::kopfnuss_hill::Moment::Guess { a, b, .. } = hill.moment else { return None };
+                [a, b].contains(&player).then(|| SimAnswer::Hundredths(hill.estimate.as_ref().map_or(0, |e| e.hundredths)))
+            }
+            _ => None,
+        }
+    }
+
     /// What hit `player` this vote, and which pairs cancelled on their phone. Only this phone hears of a cancel.
     fn power_news(&self, players: &[Player], player: PlayerId) -> String {
         let mut news: Vec<String> = self
@@ -113,9 +124,6 @@ impl KopfnussGame {
         }
         if news.is_empty() {
             news.push("Diesmal trifft dich nichts.".into());
-        }
-        if self.sheets.get(&player).is_some_and(|s| s.kept) {
-            news.push(format!("Behalten: {} im Beutel.", self.bag.get(&player).copied().unwrap_or(0)));
         }
         news.join(" · ")
     }

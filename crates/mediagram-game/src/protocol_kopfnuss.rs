@@ -39,7 +39,7 @@ impl PowerPlay {
     /// What the target will suffer, for the vote's prompt. Short: a phone line is narrow.
     pub fn hint(self) -> &'static str {
         match self {
-            Self::Eiszeit => "Frost über allen Knöpfen",
+            Self::Eiszeit => "Eis auf jedem Knopf",
             Self::Glibber => "Schleim, der zurückfließt",
             Self::Verschnuert => "Seile um jeden Knopf",
             Self::Lauffeuer => "Knöpfe brennen ab",
@@ -50,9 +50,9 @@ impl PowerPlay {
     /// How to get through it, for the practice round.
     pub fn how(self) -> &'static str {
         match self {
-            Self::Eiszeit => "Reib das Eis weg, dann tippe doppelt auf deine Antwort.",
+            Self::Eiszeit => "Tippe das Eis kaputt, achtmal je Schicht, dann tippe doppelt auf deine Antwort.",
             Self::Glibber => "Wisch den Glibber weg und tipp schnell doppelt – er fließt zurück!",
-            Self::Verschnuert => "Zerschneide die Seile mit einem Wisch, dann tippe doppelt.",
+            Self::Verschnuert => "Wisch die Seile durch, eins nach dem anderen, dann tippe doppelt.",
             Self::Lauffeuer => "Tippe doppelt, bevor die Knöpfe abbrennen.",
             Self::Lichtkegel => "Dein Finger ist die Taschenlampe: such deine Antwort und tippe doppelt.",
         }

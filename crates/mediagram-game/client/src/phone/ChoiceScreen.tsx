@@ -1,16 +1,18 @@
-import { useState, type KeyboardEvent } from "react";
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import { useServerNow, type Connection } from "../net";
 import type { PhoneScreen } from "../protocol/PhoneScreen";
 import { ANSWER_MARKS } from "../ui/answers";
-import { POWER_NAMES } from "../ui/power-plays";
 import { PowerChoice } from "./power/PowerChoice";
+import { isBuzz, keyGrid, keyText } from "./key-grid";
 import "./numbered-keys.css";
+import "./choice-screen.css";
+import "./choice-keys.css";
 
 type Choice = Extract<PhoneScreen, { kind: "choice" }>;
 
-/** Answer buttons that light up on every phone at `opens_at`. Kopfnuss power plays (`screen.tricks`) cover
- *  them, and then the answer area is the power-play canvas; without them they are the plain buzzer buttons
- *  every game uses. */
+/** A question on the controller: on the glass what is asked and how long is left, beside it the answers as
+ *  keys that light up on every phone at `opens_at`. Kopfnuss power plays (`screen.tricks`) cover the keys, and
+ *  then the answer block is the power plays'. */
 export function ChoiceScreen({ screen, conn }: { screen: Choice; conn: Connection }) {
   const now = useServerNow(conn);
   const [localPick, setLocalPick] = useState<number | null>(null);
@@ -44,40 +46,37 @@ export function ChoiceScreen({ screen, conn }: { screen: Choice; conn: Connectio
   const total = closes - screen.opens_at;
   const powered = screen.tricks.length > 0;
 
+  // The question is what is read large; a choice without one (a vote, a pick) has its prompt there instead.
+  const large = screen.question ?? screen.prompt;
+  const grid = { "--cols": keyGrid(screen.options.length).cols } as CSSProperties;
+
   return (
     <section className={`screen choice${screen.status?.out ? " choice-out" : ""}`}>
-      <header className="choice-head">
-        <span>{screen.prompt}</span>
+      <div className="choice-glass">
+        <header className="choice-head">
+          {screen.question && <span>{screen.prompt}</span>}
+          {timed && (
+            <span className="choice-clock" aria-live="polite">
+              {!open ? `Gleich … ${Math.ceil((screen.opens_at - now) / 1000)}` : picked !== null ? "Eingeloggt" : `${Math.ceil(left / 1000)} s`}
+            </span>
+          )}
+        </header>
         {timed && (
-          <span className="choice-clock" aria-live="polite">
-            {!open ? `Gleich … ${Math.ceil((screen.opens_at - now) / 1000)}` : picked !== null ? "Eingeloggt" : `${Math.ceil(left / 1000)} s`}
-          </span>
+          <div className="meter" aria-hidden="true">
+            <div className="meter-fill" style={{ transform: `scaleX(${open ? left / total : 1})` }} />
+          </div>
         )}
-      </header>
-      {powered && (
-        <ul className="choice-tricks" aria-label="Power-Plays auf deinem Handy">
-          {screen.tricks.map((t) => (
-            <li key={t.play} className={`choice-trick choice-trick-${t.play}`}>
-              {POWER_NAMES[t.play]}
-              {t.count > 1 && ` ×${t.count}`}
-            </li>
-          ))}
-        </ul>
-      )}
-      {timed && (
-        <div className="meter" aria-hidden="true">
-          <div className="meter-fill" style={{ transform: `scaleX(${open ? left / total : 1})` }} />
-        </div>
-      )}
-      {screen.status && <p className="choice-status">{screen.status.text}</p>}
+        <p className={`choice-question${(large?.length ?? 0) > 80 ? " choice-question-long" : ""}`}>{large}</p>
+        {screen.status && <p className="choice-status">{screen.status.text}</p>}
+      </div>
       {powered ? (
         <PowerChoice screen={screen} conn={conn} picked={picked} onPick={pick} />
       ) : (
-        <div className={`keys${open ? " keys-open" : ""}`}>
+        <div className={`keys${open ? " keys-open" : ""}${isBuzz(screen.options) ? " keys-buzz" : ""}`} style={grid}>
           {screen.options.map((o, i) => (
             <button
               key={i}
-              className={`key key-${o.color}${picked === i ? " key-picked" : ""}${picked !== null && picked !== i ? " key-dim" : ""}`}
+              className={`key key-${o.color} key-text-${keyText(o.label, screen.options.length)}${picked === i ? " key-picked" : ""}${picked !== null && picked !== i ? " key-dim" : ""}`}
               aria-disabled={!live}
               aria-label={screen.numbered ? `${i + 1}: ${o.label}` : o.label}
               onPointerDown={() => pick(i)}

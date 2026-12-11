@@ -330,3 +330,27 @@ correctly. why 16 times the ice layer ?". Rule: when I work out a figure the use
 total, a length of time), I say that figure back in the same reply, in one line, before anything is drawn
 from it. And when the user waves a question dialog away and answers in their own words, I go on with the
 reading that fits all their words and say plainly which reading it is, instead of asking again.
+
+## 2026-12-11 — A host anyone may look at is checked on its own port, with every file it has to serve
+
+The user: "the eulenspiegel images are not shown". The test host I had left running was built in a worktree.
+Eulenspiegel's 399 pictures are ignored by git and exist only in the main checkout, so that host answered
+404 for each of them. I had not seen it, because my own looks went through a second server that fetched the
+pictures from the main checkout. Rule: before I leave a host running, or name one to the user, I ask that
+host itself, on its own port, for the files that are not in git (here: every picture the puzzles name) and
+count the misses. A look through a helper server proves the helper, not the host. And a worktree gets the
+ignored files linked in when it is made, not when someone misses them.
+
+## 2026-12-11 — A show is checked against every definition before it is called done, and watched once from start to end
+
+The user watched the first bot-played show and found four of their own definitions missing on the TV: "why its
+not fullscreen ? We defined always 4 categories!", "We defined in Qual der Wahl a stage with the 4 soolutions on
+the ground and the character placed on the chosen anwser", "the power play effects on TV missing totally", and
+of four fixed bows in front of the doors: "what that supposed to mean ?". I had reported the stages and the
+controller as done; I had looked at single moments, never at a whole show, and never held the screens against
+what the user had defined for them. Rules: (1) before I call a screen of the show done, I list what the user
+defined for it (the game's memory, the designs) and check each point on the picture; a definition I cannot find
+in the build is named as missing, not left out. (2) I watch one whole show on the TV page before I hand it over.
+(3) Anything on a stage must mean something: a shape that shows nothing is a defect, also when an older build
+left it there. (4) While the user watches a host, I start no games on it: looks are taken from still scenes on
+a page of my own ("stop playing").

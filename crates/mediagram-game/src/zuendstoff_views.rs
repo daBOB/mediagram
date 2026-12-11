@@ -23,6 +23,7 @@ fn lives_text(lives: u8) -> String {
 /// Live from `opens_at` with no clock: the phone gives no hint of the fuse or the catch window.
 fn choice(prompt: String, options: Vec<ChoiceOption>, opens_at: f64, picked: Option<u8>) -> PhoneScreen {
     PhoneScreen::Choice {
+        question: None,
         prompt: Some(prompt),
         options,
         opens_at,

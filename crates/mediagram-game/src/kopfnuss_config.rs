@@ -28,7 +28,7 @@ pub struct KopfnussConfig {
     pub next_gap_ms: ServerTime,
     /// Each item of the practice round before question 1; zero skips the round.
     pub practice_ms: ServerTime,
-    /// Power plays a player can keep for Gipfelsturm.
+    /// Power plays a player can hold at once.
     pub bag_max: u8,
     /// Lauffeuer burns the buttons down this long after the answers open, divided by its strength.
     pub burn_ms: ServerTime,
@@ -56,7 +56,7 @@ impl Default for KopfnussConfig {
     fn default() -> Self {
         let quiz = QuizConfig { intro_ms: 3000.0, reveal_ms: 4000.0, ..QuizConfig::default() };
         Self {
-            offered: 3,
+            offered: 4,
             insider_offered: 4,
             pick_ms: 12_000.0,
             resolve_ms: 4000.0,

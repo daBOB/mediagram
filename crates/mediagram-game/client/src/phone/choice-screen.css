@@ -1,0 +1,93 @@
+/* The question screen on the controller: on the glass the round, the clock and the question; beside it, on the
+   shell, the answers as moulded keys. Sizes in --u, the frame's unit. */
+
+.frame-content > .screen.choice {
+  /* no glass of its own: it lays out the glass and the keys */
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+  display: grid;
+  /* the answer block keeps its share of the width on a phone that is less wide than the picture */
+  grid-template-columns: minmax(0, 1fr) min(calc(366 * var(--u)), 44.6cqw);
+  gap: calc(8 * var(--u));
+  align-items: stretch;
+  text-align: left;
+}
+
+.choice-glass {
+  container-type: inline-size;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+  padding: calc(14 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(26 * var(--u));
+  background: var(--glass);
+  color: #f4efe4;
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) #0b0e1a, inset 0 calc(5 * var(--u)) calc(14 * var(--u)) #00000080, 0 calc(2 * var(--u)) 0 #ffffff40;
+}
+
+.frame .choice-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: calc(13 * var(--u));
+  min-height: calc(24 * var(--u));
+}
+
+.frame .choice-head > span:first-child:not(.choice-clock) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frame .choice-clock {
+  margin-left: auto;
+  padding: calc(3 * var(--u)) calc(11 * var(--u));
+  border-radius: 99px;
+  background: #f4efe4;
+  color: #1b2440;
+  font-size: calc(14 * var(--u));
+}
+
+.frame .choice .meter {
+  height: calc(7 * var(--u));
+  border-radius: 99px;
+  background: #ffffff1f;
+}
+
+.frame .choice .meter-fill {
+  margin: 0;
+  border-radius: 99px;
+}
+
+.choice-question {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  display: grid;
+  align-content: center;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: min(calc(23 * var(--u)), 9.4cqi);
+  line-height: 1.12;
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+.choice-question-long {
+  font-size: min(calc(17 * var(--u)), 7cqi);
+}
+
+.frame .choice-status {
+  margin: 0;
+  font-size: calc(12 * var(--u));
+  color: #b9c2dc;
+}

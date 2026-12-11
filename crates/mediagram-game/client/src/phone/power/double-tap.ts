@@ -18,6 +18,18 @@ export class DoubleTap {
     if (touch && Math.hypot(x - touch.x, y - touch.y) > TAP_PX) touch.moved = true;
   }
 
+  /** Whether touch `id`, lifting at `t`, was a tap: short and still. */
+  wasTap(id: number, t: number): boolean {
+    const touch = this.touches.get(id);
+    return !!touch && !touch.moved && t - touch.t <= TAP_MS;
+  }
+
+  /** Drops touch `id` and any first tap waiting for its second: the tap went to something else (the ice). */
+  forget(id: number): void {
+    this.touches.delete(id);
+    this.pending = null;
+  }
+
   /** The finger lifted over `button` (or none); returns the button when this completes a double tap. */
   up(id: number, t: number, button: number | null): number | null {
     const touch = this.touches.get(id);

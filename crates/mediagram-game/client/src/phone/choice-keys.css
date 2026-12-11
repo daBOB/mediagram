@@ -1,0 +1,142 @@
+/* The answers of a choice on the controller: moulded keys on the shell. Sizes in --u, the frame's unit. */
+
+/* the answers: each one a moulded key with its mark in the corner and its text in the middle */
+.frame .choice .keys {
+  /* the keys' text is measured on the block's width, so it shrinks with the block */
+  container-type: inline-size;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: calc(14 * var(--u));
+  padding: calc(8 * var(--u)) calc(6 * var(--u)) calc(9 * var(--u)) 0;
+}
+
+.frame .choice .key {
+  display: grid;
+  place-items: center;
+  /* the shared key spreads its parts top to bottom; here the one text sits in the middle */
+  justify-content: stretch;
+  align-content: stretch;
+  padding: calc(12 * var(--u)) calc(12 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(24 * var(--u));
+  background: var(--c);
+  color: #1b2440;
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 800;
+  box-shadow: inset 0 calc(4 * var(--u)) 0 #ffffff70, inset 0 calc(-6 * var(--u)) 0 #00000035, 0 calc(5 * var(--u)) 0 #00000045, 0 calc(9 * var(--u)) calc(12 * var(--u)) #0006;
+}
+
+.frame .choice .key-blue,
+.frame .choice .key-pink {
+  color: #fff;
+}
+
+.frame .choice .key-label {
+  width: 100%;
+  text-align: center;
+  font-weight: 800;
+  font-size: min(calc(23 * var(--u)), 6.3cqi);
+  line-height: 1.08;
+}
+
+.frame .choice .key-text-mid .key-label {
+  font-size: min(calc(18 * var(--u)), 4.9cqi);
+}
+
+.frame .choice .key-text-small .key-label {
+  font-size: min(calc(14 * var(--u)), 3.8cqi);
+}
+
+.frame .choice .key-mark,
+.frame .choice .key-mark-corner {
+  position: absolute;
+  top: calc(10 * var(--u));
+  left: calc(13 * var(--u));
+  right: auto;
+  font-size: calc(17 * var(--u));
+  opacity: 0.72;
+}
+
+/* numbered fields: the number takes the mark's corner, the mark moves to the other one */
+.frame .choice .key-num {
+  position: absolute;
+  top: calc(8 * var(--u));
+  left: calc(13 * var(--u));
+  font-size: calc(24 * var(--u));
+}
+
+.frame .choice .key-num + .key-mark-corner {
+  left: auto;
+  right: calc(13 * var(--u));
+}
+
+/* three keys: the third takes the whole lower row */
+.frame .choice .key:nth-child(3):last-child {
+  grid-column: 1 / -1;
+}
+
+.frame .choice .key:only-child,
+.frame .choice .key:first-child:nth-last-child(2),
+.frame .choice .key:nth-child(2):last-child {
+  grid-area: auto;
+}
+
+/* before the answers open the keys are unlit: outlines in their colour */
+.frame .choice .keys:not(.keys-open) .key {
+  background: #171b2ed9;
+  color: var(--c);
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--c);
+}
+
+.frame .choice .key-picked {
+  transform: translateY(calc(4 * var(--u)));
+  box-shadow: inset 0 calc(4 * var(--u)) 0 #ffffff70, inset 0 calc(-2 * var(--u)) 0 #00000035, 0 calc(1 * var(--u)) 0 #00000045;
+}
+
+.frame .choice .key-picked::after {
+  top: calc(8 * var(--u));
+  right: calc(12 * var(--u));
+  font-size: calc(20 * var(--u));
+}
+
+.frame .choice .key-dim {
+  background: var(--c);
+  color: #1b2440;
+  filter: saturate(0.2) brightness(0.62);
+  box-shadow: inset 0 calc(4 * var(--u)) 0 #ffffff40, inset 0 calc(-6 * var(--u)) 0 #00000035, 0 calc(5 * var(--u)) 0 #00000045;
+}
+
+/* the buzz round: one big round buzzer, and whatever else is offered small beneath it */
+.frame .choice .keys-buzz {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.frame .choice .keys-buzz .key:first-child {
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.frame .choice .keys-buzz .key:first-child .key-label {
+  font-size: min(calc(40 * var(--u)), 11cqi);
+}
+
+.frame .choice .keys-buzz .key:not(:first-child) {
+  min-width: 60%;
+  padding: calc(8 * var(--u)) calc(16 * var(--u)) calc(11 * var(--u));
+  border-radius: 99px;
+}
+
+.frame .choice .keys-buzz .key:not(:first-child) .key-label {
+  font-size: calc(16 * var(--u));
+}
+
+.frame .choice .keys-buzz .key-mark {
+  display: none;
+}

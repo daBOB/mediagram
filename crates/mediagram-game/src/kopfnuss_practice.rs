@@ -70,6 +70,7 @@ impl KopfnussGame {
         }
         let (_, question, options) = PRACTICE[usize::from(index)];
         PhoneScreen::Choice {
+            question: None,
             prompt: Some(format!("Übung: {question}")),
             options: options.iter().zip(AnswerColor::ALL).map(|(label, color)| ChoiceOption { label: (*label).into(), color }).collect(),
             opens_at: ends_at - self.cfg.practice_ms,
