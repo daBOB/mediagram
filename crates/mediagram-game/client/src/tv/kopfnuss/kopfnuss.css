@@ -382,8 +382,8 @@
   font-size: clamp(1rem, 1.6vw, 2.1rem);
 }
 
-/* a full table throws up to eight: two columns keep the card over the doors and off the players */
-.kn-category-show.is-3d .kn-hits:has(li:nth-child(5)) {
+/* a full table throws up to eight: from three on, two columns keep the card over the doors and off the players */
+.kn-category-show.is-3d .kn-hits:has(li:nth-child(3)) {
   columns: 2;
   column-gap: 2.4vw;
 }
