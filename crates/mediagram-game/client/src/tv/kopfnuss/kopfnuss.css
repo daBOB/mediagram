@@ -384,7 +384,8 @@
 
 /* a full table throws up to eight: from three on, two columns keep the card over the doors and off the players */
 .kn-category-show.is-3d .kn-hits:has(li:nth-child(3)) {
-  columns: 2;
+  display: grid;
+  grid-template-columns: auto auto;
   column-gap: 2.4vw;
 }
 
