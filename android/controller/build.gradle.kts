@@ -44,6 +44,20 @@ android {
         }
     }
 
+    // BoardLookTest draws the board with the app's own fonts, icons and manifest
+    testOptions { unitTests { isIncludeAndroidResources = true } }
+
+    // Two apps from one source: Spieltisch, the controller, and Zeichenbrett, Kritzelei's drawing
+    // board for a tablet (src/zeichenbrett: its name, its icon and the flag that makes it board only).
+    flavorDimensions += "app"
+    productFlavors {
+        create("spieltisch") { dimension = "app" }
+        create("zeichenbrett") {
+            dimension = "app"
+            applicationId = "com.mediagram.zeichenbrett"
+        }
+    }
+
     buildTypes {
         release {
             // The page reaches the bridge by reflection; nothing here is worth shrinking.
@@ -57,9 +71,13 @@ dependencies {
     implementation(libs.findLibrary("androidx.compose.material3").get())
     implementation(libs.findLibrary("kotlinx.coroutines.android").get())
     implementation(libs.findLibrary("play.services.code.scanner").get())
+    // Zeichenbrett puts its bridge object in front of the page before any of its scripts run
+    implementation(libs.findLibrary("androidx.webkit").get())
 
     // AppBridge keeps the page's memory in SharedPreferences and answers with org.json,
     // both of which the plain unit-test android.jar only stubs.
     testImplementation(libs.findLibrary("robolectric").get())
     testImplementation(libs.findLibrary("androidx.junit").get())
+    // BoardLookTest draws the board's screens into pictures
+    debugImplementation(libs.findLibrary("androidx.compose.ui.test.manifest").get())
 }

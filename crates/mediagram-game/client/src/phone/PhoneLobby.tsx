@@ -4,7 +4,8 @@ import type { AdminChoice } from "../protocol/AdminChoice";
 import type { LobbySettings } from "../protocol/LobbySettings";
 import type { PhoneScreen } from "../protocol/PhoneScreen";
 import type { PlayerInfo } from "../protocol/PlayerInfo";
-import { boardCapable, inApp, offersAndroidApp } from "./app-bridge";
+import { AndroidAppLink } from "./AndroidAppLink";
+import { boardCapable, inApp } from "./app-bridge";
 import { AvatarPicker } from "./AvatarPicker";
 import { LENGTHS, QUIZ_MODES, SPEEDS } from "../ui/lobby";
 import { Token } from "../ui/Token";
@@ -35,16 +36,6 @@ function Choice<T extends string>({ label, options, value, pick }: ChoiceProps<T
         ))}
       </div>
     </div>
-  );
-}
-
-/** For an Android phone in the browser, on the join screen and in the lobby: a phone that joined before never sees the join screen again. */
-export function AndroidAppLink() {
-  if (!offersAndroidApp()) return null;
-  return (
-    <a className="app-install" href="/spieltisch.apk" download="Spieltisch.apk">
-      Spieltisch-App installieren
-    </a>
   );
 }
 

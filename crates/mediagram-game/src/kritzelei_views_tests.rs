@@ -66,7 +66,7 @@ fn the_drawer_fetches_the_ipad_and_the_rest_guess_out_loud() {
     let ps = players(3);
     let g = game(&ps);
     let v = vc(&ps, 0.0);
-    assert_eq!(g.phone_view(&v, 0), waits("Du zeichnest – hol dir das iPad", None));
+    assert_eq!(g.phone_view(&v, 0), waits("Du zeichnest – hol dir das Zeichenbrett", None));
     assert_eq!(g.phone_view(&v, 1), waits("Rate laut!", Some("Ana zeichnet.")));
 }
 

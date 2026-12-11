@@ -48,7 +48,7 @@ pub(crate) fn router(state: AppState) -> Router {
         .route("/img/article/{asin}", get(article_photo))
         .route("/grand-allee-log", get(crate::game_log::serve_log))
         .route("/question-history", get(crate::question_history::serve_history))
-        .route("/spieltisch.apk", get(crate::controller_apk::serve))
+        .merge(crate::controller_apk::routes())
         .fallback(static_handler)
         .with_state(state)
 }

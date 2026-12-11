@@ -5,6 +5,16 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.238.0 (Spieltisch) — Zeichenbrett for Android tablets
+
+### Added
+- Zeichenbrett, Kritzelei's drawing board, as an Android app (`com.mediagram.zeichenbrett`), behaving as the iPad's does: the handover, the paper with colours, widths, eraser, undo and clear, and who got it. It is a second flavour of `android/controller`; the board is drawn natively in Kotlin (`Board*.kt`, `PaperView.kt`), its logic carried over from the iPad app with its tests. It is the board and never a player; the Spieltisch app on Android is never the board.
+- The box hands it out like the controller app: the Spieltisch app carries `zeichenbrett.apk`, the game server serves `/zeichenbrett.apk`, and the join page shows "Zeichenbrett-App installieren" to an Android tablet in the browser.
+
+### Changed
+- The game's texts call the drawing board a tablet, not an iPad: "Du zeichnest – hol dir das Zeichenbrett", "Dieses Tablet ist das Zeichenbrett. …", "Kritzelei braucht ein Tablet als Zeichenbrett.".
+- `scripts/stage-controller-apk.sh` stages both Android apps; the controller's own file is now `controller-spieltisch-release.apk`.
+
 ## Funstation — iPhones and Apple's limit of three
 
 ### Fixed

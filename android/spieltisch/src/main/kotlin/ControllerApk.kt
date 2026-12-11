@@ -6,25 +6,32 @@ import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
 
-/** Its name in this app's assets and in the files folder, where the game server looks for it (controller_apk.rs). */
-private const val CONTROLLER_APK = "spieltisch-controller.apk"
+/**
+ * The Android apps this build carries, by their names in its assets and in the files folder, where the
+ * game server looks for them (controller_apk.rs): Spieltisch, the controller, and Zeichenbrett, the
+ * drawing board for a tablet.
+ */
+private val CARRIED_APKS = listOf("spieltisch-controller.apk", "zeichenbrett.apk")
 
 /**
- * Puts the Android controller app this build carries where the game server hands it to Android phones
- * that joined in the browser (`/spieltisch.apk`). Copied again only after this app was updated; a build
- * without one in its assets serves none.
+ * Puts the Android apps this build carries where the game server hands them to devices that joined in
+ * the browser (`/spieltisch.apk`, `/zeichenbrett.apk`). Copied again only after this app was updated;
+ * a build without one in its assets serves none.
  */
 fun Context.placeControllerApk() {
-    val target = File(filesDir, CONTROLLER_APK)
-    if (target.lastModified() > packageManager.getPackageInfo(packageName, 0).lastUpdateTime) return
-    try {
-        val part = File(filesDir, "$CONTROLLER_APK.part")
-        assets.open(CONTROLLER_APK).use { input -> part.outputStream().use { input.copyTo(it) } }
-        // renamed whole, so a phone never downloads half an app
-        if (!part.renameTo(target)) part.delete()
-    } catch (e: FileNotFoundException) {
-        target.delete()
-    } catch (e: IOException) {
-        Log.w("ControllerApk", "the controller app could not be placed", e)
+    val updated = packageManager.getPackageInfo(packageName, 0).lastUpdateTime
+    for (name in CARRIED_APKS) {
+        val target = File(filesDir, name)
+        if (target.lastModified() > updated) continue
+        try {
+            val part = File(filesDir, "$name.part")
+            assets.open(name).use { input -> part.outputStream().use { input.copyTo(it) } }
+            // renamed whole, so a phone never downloads half an app
+            if (!part.renameTo(target)) part.delete()
+        } catch (e: FileNotFoundException) {
+            target.delete()
+        } catch (e: IOException) {
+            Log.w("ControllerApk", "$name could not be placed", e)
+        }
     }
 }

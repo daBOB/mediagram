@@ -135,7 +135,7 @@ impl Room {
             return Some(why.into());
         }
         if game.board && !self.board_connected() {
-            return Some(format!("{name} braucht das iPad als Zeichenbrett."));
+            return Some(format!("{name} braucht ein Tablet als Zeichenbrett."));
         }
         if game.pads
             && let Some((p, pad)) = self.players.iter().filter_map(|p| Some((p, self.conns.get(&p.conn?)?.pad))).find(|(_, pad)| *pad != Some(PadSupport::Ok))

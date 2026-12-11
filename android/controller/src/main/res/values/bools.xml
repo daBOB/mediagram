@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- True in the Zeichenbrett app (src/zeichenbrett): Kritzelei's drawing board and never a player. -->
+    <bool name="board_only">false</bool>
+</resources>

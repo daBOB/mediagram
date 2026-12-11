@@ -54,7 +54,7 @@ impl Room {
                     Some(g) => g.board_screen(&vctx),
                     None => BoardScreen::Wait {
                         title: "Zeichenbrett".into(),
-                        text: Some("Das iPad ist das Zeichenbrett. Es geht los, sobald die Spielleitung startet.".into()),
+                        text: Some("Dieses Tablet ist das Zeichenbrett. Es geht los, sobald die Spielleitung startet.".into()),
                         can_leave: true,
                     },
                 },

@@ -7,7 +7,7 @@ import { BoardPage } from "./BoardPage";
 import { AdminKey } from "./AdminPanel";
 import { PhoneFrame } from "./PhoneFrame";
 import { Centered, Screen } from "./PhoneScreens";
-import { AndroidAppLink } from "./PhoneLobby";
+import { AndroidAppLink } from "./AndroidAppLink";
 import { buzz, memory as store } from "./app-bridge";
 import { motionSupport } from "./pad/motion";
 import { rememberAvatar, rememberedAvatar } from "./avatar-memory";

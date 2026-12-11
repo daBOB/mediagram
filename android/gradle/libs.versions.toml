@@ -45,6 +45,7 @@ mockkVersion = "1.14.11"
 mockwebserver = "5.4.0"
 profileinstaller = "1.4.1"
 robolectric = "4.16.1"
+webkit = "1.18.0"
 spotless = "8.8.0"
 targetSdk = "37"
 truth = "1.4.5"
@@ -115,6 +116,7 @@ ksp-gradlePlugin = { group = "com.google.devtools.ksp", name = "com.google.devto
 mockk = { module = "io.mockk:mockk", version.ref = "mockkVersion" }
 mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "mockwebserver" }
 plugin-detekt = { group = "dev.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
+androidx-webkit = { group = "androidx.webkit", name = "webkit", version.ref = "webkit" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 

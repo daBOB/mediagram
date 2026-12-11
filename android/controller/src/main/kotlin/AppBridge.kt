@@ -14,7 +14,19 @@ class AppBridge(
     private val prefs: SharedPreferences,
     private val buzz: (String) -> Unit,
     private val motion: MotionControl,
+    /** Set in the Zeichenbrett app alone: there the app is the drawing board and never a player. */
+    private val board: BoardControl? = null,
 ) {
+    @JavascriptInterface
+    fun showBoard(json: String) {
+        board?.show(json)
+    }
+
+    @JavascriptInterface
+    fun hideBoard() {
+        board?.hide()
+    }
+
     @JavascriptInterface
     fun vibrate(kind: String) = buzz(kind)
 

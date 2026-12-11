@@ -44,7 +44,7 @@ impl KritzeleiGame {
         let drawer = self.drawer();
         match self.stage {
             Stage::Handover | Stage::Look { .. } | Stage::Drawing | Stage::Picking { .. } if player == drawer => {
-                PhoneScreen::Wait { title: "Du zeichnest – hol dir das iPad".into(), text: None }
+                PhoneScreen::Wait { title: "Du zeichnest – hol dir das Zeichenbrett".into(), text: None }
             }
             Stage::Handover | Stage::Look { .. } | Stage::Drawing | Stage::Picking { .. } => PhoneScreen::Wait {
                 title: "Rate laut!".into(),

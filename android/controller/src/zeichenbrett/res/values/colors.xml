@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The dark room around the glowing drawing in the icon's picture. -->
+    <color name="launcher_background">#0D0804</color>
+</resources>

@@ -1,6 +1,7 @@
 package com.mediagram.controller
 
 import android.content.Context
+import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.webkit.WebView
 import androidx.activity.ComponentActivity
@@ -8,6 +9,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -52,6 +54,9 @@ private val Ink = Color(0xFF0C2A22)
 private val Yellow = Color(0xFFF6C731)
 
 class ControllerActivity : ComponentActivity() {
+    /** True in the Zeichenbrett app: Kritzelei's drawing board and never a player. */
+    private val boardOnly by lazy { resources.getBoolean(R.bool.board_only) }
+    private val board = BoardModel()
     private val prefs by lazy { getSharedPreferences("controller", Context.MODE_PRIVATE) }
     private var webView: WebView? = null
     private val motion by lazy {
@@ -59,13 +64,20 @@ class ControllerActivity : ComponentActivity() {
             webView?.evaluateJavascript("globalThis.mediagramMotion&&globalThis.mediagramMotion.receive('$json')", null)
         }
     }
-    private val bridge by lazy { AppBridge(prefs, Buzzer(applicationContext)::buzz, motion) }
+    private val bridge by lazy {
+        val boardBridge = if (boardOnly) BoardBridge(board) { runOnUiThread(it) } else null
+        AppBridge(prefs, Buzzer(applicationContext)::buzz, motion, boardBridge)
+    }
     private var screen by mutableStateOf<ControllerScreen>(ControllerScreen.Searching())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // the board is laid out like the iPad's, which is landscape only
+        if (boardOnly) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         screen = startScreen(prefs.getString(BOX_URL, null))
+        // the page installs `mediagramBoard` only in board mode; the script checks for it
+        board.send = { webView?.evaluateJavascript(boardReceiveScript(it), null) }
 
         // Discovery runs while the app is in front, and starts afresh each time the app falls
         // back to waiting, so a box that is still announced is found again.
@@ -84,19 +96,24 @@ class ControllerActivity : ComponentActivity() {
             LaunchedEffect(playing) { playingChrome(playing) }
             when (s) {
                 is ControllerScreen.Playing ->
-                    GameWebView(
-                        s.url,
-                        bridge,
-                        onFailed = { on(ControllerEvent.PageFailed(it)) },
-                        onWebView = { webView = it },
-                        onPageStarted = motion::stop,
-                        onReleased = {
-                            webView = null
-                            motion.stop()
-                        },
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                is ControllerScreen.Searching -> Waiting(s.notice, onScan = ::scan)
+                    Box(Modifier.fillMaxSize()) {
+                        GameWebView(
+                            s.url,
+                            bridge,
+                            asBoard = boardOnly,
+                            onFailed = { on(ControllerEvent.PageFailed(it)) },
+                            onWebView = { webView = it },
+                            // a page that reloads shows the board again itself, with its drawing resynced
+                            onPageStarted = ::pageGone,
+                            onReleased = {
+                                webView = null
+                                pageGone()
+                            },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                        BoardOverlay(board)
+                    }
+                is ControllerScreen.Searching -> Waiting(getString(R.string.app_name), s.notice, onScan = ::scan)
             }
         }
     }
@@ -104,6 +121,12 @@ class ControllerActivity : ComponentActivity() {
     override fun onPause() {
         motion.stop()
         super.onPause()
+    }
+
+    /** Nothing of the last page may linger: its sensors stop and its board steps aside. */
+    private fun pageGone() {
+        motion.stop()
+        board.hide()
     }
 
     private fun on(event: ControllerEvent) {
@@ -137,6 +160,7 @@ class ControllerActivity : ComponentActivity() {
 
 @Composable
 private fun Waiting(
+    title: String,
     notice: String?,
     onScan: () -> Unit,
 ) {
@@ -145,7 +169,7 @@ private fun Waiting(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Spieltisch", color = Card, fontSize = 40.sp, fontWeight = FontWeight.ExtraBold)
+        Text(title, color = Card, fontSize = 40.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(24.dp))
         Text("Warte auf den Fernseher …", color = Card, fontSize = 22.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))

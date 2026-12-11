@@ -293,7 +293,7 @@ fn kritzelei_waits_for_the_board() {
     hello(&mut r, 1, "Ana", None);
     hello(&mut r, 2, "Ben", None);
     configure(&mut r, 1, GameKind::Kritzelei, QuizMode::Mixed, false);
-    assert_eq!(blocked_text(&mut r, 1).as_deref(), Some("Kritzelei braucht das iPad als Zeichenbrett."));
+    assert_eq!(blocked_text(&mut r, 1).as_deref(), Some("Kritzelei braucht ein Tablet als Zeichenbrett."));
     r.connect(3, false);
     r.handle(3, r#"{"t":"hello","role":"board"}"#, 0.0);
     assert_eq!(blocked_text(&mut r, 1), None);

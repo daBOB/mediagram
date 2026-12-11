@@ -1,6 +1,6 @@
 // Run with `bun test` in crates/mediagram-game/client.
 import { afterEach, expect, test } from "bun:test";
-import { boardCapable, buzz, inApp, listenToBoard, memory, offersAndroidApp } from "../src/phone/app-bridge";
+import { boardCapable, buzz, inApp, listenToBoard, memory, offersAndroidApp, offersBoardApp } from "../src/phone/app-bridge";
 
 type Bag = Record<string, string>;
 const g = globalThis as Record<string, unknown>;
@@ -141,5 +141,17 @@ test("only an Android phone in the browser is offered the app", () => {
   expect(offersAndroidApp("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15")).toBe(false);
   g.mediagramApp = fakeBridge(); // already in the app
   expect(offersAndroidApp(android)).toBe(false);
+  delete g.mediagramApp;
+});
+
+test("only an Android tablet in the browser is offered Zeichenbrett", () => {
+  const tablet = "Mozilla/5.0 (Linux; Android 16; 24091RPADG) AppleWebKit/537.36 Chrome/131 Safari/537.36";
+  const phone = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36";
+  expect(offersBoardApp(tablet)).toBe(true);
+  expect(offersAndroidApp(tablet)).toBe(true);
+  expect(offersBoardApp(phone)).toBe(false);
+  expect(offersBoardApp("Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15")).toBe(false);
+  g.mediagramApp = fakeBridge(); // already in an app
+  expect(offersBoardApp(tablet)).toBe(false);
   delete g.mediagramApp;
 });

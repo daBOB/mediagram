@@ -51,6 +51,14 @@ export function offersAndroidApp(userAgent = globalThis.navigator?.userAgent ?? 
   return !inApp() && /Android/i.test(userAgent);
 }
 
+/**
+ * An Android tablet in the browser: the box also hands it Zeichenbrett, the drawing board app, at
+ * /zeichenbrett.apk. Android browsers say "Mobile" on phones only.
+ */
+export function offersBoardApp(userAgent = globalThis.navigator?.userAgent ?? ""): boolean {
+  return offersAndroidApp(userAgent) && !/Mobile/i.test(userAgent);
+}
+
 export function boardCapable(): boolean {
   return bridge()?.board === true;
 }
