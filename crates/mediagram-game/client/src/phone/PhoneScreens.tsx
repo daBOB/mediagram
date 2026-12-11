@@ -24,7 +24,7 @@ export function Screen({ view, conn, onBecomeBoard }: { view: PhoneView; conn: C
     case "wait":
       return <Centered title={screen.title} text={screen.text} />;
     case "choice":
-      return <ChoiceScreen key={screen.opens_at} screen={screen} conn={conn} />;
+      return <ChoiceScreen key={`${screen.opens_at}:${conn.opens}`} screen={screen} conn={conn} />;
     case "cards":
       return <CardsDesk desk={screen.desk} conn={conn} />;
     case "sheet":

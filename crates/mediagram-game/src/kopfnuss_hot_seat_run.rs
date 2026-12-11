@@ -27,13 +27,36 @@ impl HotSeat {
                 let open = self.asked.last_mut().filter(|a| a.choice.is_none() && usize::from(index) < a.options.len());
                 let asked = open.filter(|_| now + early >= opens_at && now < closes_at).ok_or(ActionError::Ignored)?;
                 asked.choice = Some(index);
-                let gap = if asked.right() { self.cfg.right_gap_ms } else { self.cfg.wrong_gap_ms };
-                self.moment = Moment::Run { opens_at: now + gap, closes_at };
+                self.moment = Moment::Run { opens_at: now + self.cfg.gap_ms, closes_at };
                 self.draw(supply, rng);
                 Ok(())
             }
             _ => Err(ActionError::Ignored),
         }
+    }
+
+    /// The next seat's betting. A seat whose player is away waits behind those who are here, and is passed
+    /// over only when nobody else is left to sit: a phone asleep for a moment must not cost its player the
+    /// turn. Without a category for the seat the round is over.
+    pub(super) fn open_bets(&mut self, players: &[Player], now: ServerTime) {
+        let here = |id: PlayerId| players.iter().any(|p| p.id == id && p.connected());
+        while self.seat().is_some_and(|s| !here(s)) {
+            match (self.at + 1..self.order.len()).find(|&later| here(self.order[later])) {
+                Some(later) => self.order.swap(self.at, later),
+                None => self.at += 1,
+            }
+        }
+        let Some(seat) = self.seat().filter(|_| self.at < self.categories.len()) else {
+            self.moment = Moment::Done;
+            return;
+        };
+        self.asked.clear();
+        self.bets = players
+            .iter()
+            .filter(|p| p.connected() && p.id != seat)
+            .map(|p| (p.id, Bet { offers: self.offers(p.score), step_at: now, ..Bet::default() }))
+            .collect();
+        self.moment = Moment::Bets { closes_at: now + self.cfg.bet_ms };
     }
 
     /// Puts the next question of the seat's category on its phone, if the category has one left.
@@ -49,8 +72,15 @@ impl HotSeat {
     /// Moves the seat on when its clock says so, and pays: the seat when its time is up, the bets after that.
     pub(crate) fn tick(&mut self, players: &mut [Player], now: ServerTime, supply: &mut QuestionSupply, rng: &mut StdRng) {
         match self.moment {
-            Moment::Bets { closes_at } if now >= closes_at || self.bets.values().all(Bet::done) => {
+            Moment::Bets { closes_at }
+                if now >= closes_at || (self.bets.values().all(Bet::done) && now >= closes_at - self.cfg.bet_ms + self.cfg.min_bet_ms) =>
+            {
                 self.draw(supply, rng);
+                if self.asked.is_empty() {
+                    // the category has run dry: on a seat that is asked nothing, nobody wins or loses a bet
+                    self.at += 1;
+                    return self.open_bets(players, now);
+                }
                 let opens_at = now + self.cfg.lead_ms;
                 self.moment = Moment::Run { opens_at, closes_at: opens_at + self.cfg.run_ms };
             }

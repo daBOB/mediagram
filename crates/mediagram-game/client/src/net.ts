@@ -25,6 +25,9 @@ export class Connection {
   private timers: number[] = [];
   private closedByUs = false;
   private reopened = false;
+  /** How often the socket has opened. A screen that locked itself on a tap is shown afresh after a
+   *  reconnect: the tap may have gone down with the old socket. */
+  opens = 0;
 
   constructor(
     private hello: () => ClientMsg | null,
@@ -51,6 +54,7 @@ export class Connection {
       // a socket that comes back may meet an updated box: its page then reloads itself
       if (this.reopened) void reloadIfStale();
       this.reopened = true;
+      this.opens += 1;
       this.retryMs = 500;
       this.samples = []; // the old estimate may predate a sleep
       this.onStatus("open");

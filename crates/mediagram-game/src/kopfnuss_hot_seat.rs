@@ -16,15 +16,16 @@ use crate::room_seats::Player;
 
 #[derive(Debug, Clone)]
 pub struct HotSeatConfig {
-    /// How long the others have to bet.
+    /// How long the others have to bet, and how long the betting stands at least: the TV's card wants reading.
     pub bet_ms: ServerTime,
+    pub min_bet_ms: ServerTime,
     /// The seat's time, from its first question.
     pub run_ms: ServerTime,
     /// Before the first question opens, and before a bettor's second tap counts.
     pub lead_ms: ServerTime,
-    /// From an answer to the next question: short after a right one, a moment's penalty after a wrong one.
-    pub right_gap_ms: ServerTime,
-    pub wrong_gap_ms: ServerTime,
+    /// From an answer to the next question, the same after a right and a wrong one: the wait must not tell
+    /// the seat which it was.
+    pub gap_ms: ServerTime,
     /// How long the answers stand on the TV, then the bets.
     pub resolve_ms: ServerTime,
     pub payout_ms: ServerTime,
@@ -40,10 +41,10 @@ impl Default for HotSeatConfig {
     fn default() -> Self {
         Self {
             bet_ms: 20_000.0,
+            min_bet_ms: 4000.0,
             run_ms: 30_000.0,
             lead_ms: 1500.0,
-            right_gap_ms: 400.0,
-            wrong_gap_ms: 1500.0,
+            gap_ms: 500.0,
             resolve_ms: 8000.0,
             payout_ms: 7000.0,
             per_right: 200,
@@ -165,24 +166,6 @@ impl HotSeat {
         offers
     }
 
-    /// The next seat's betting; a seat whose player has left, or without a category, is passed over.
-    fn open_bets(&mut self, players: &[Player], now: ServerTime) {
-        let here = |id: PlayerId| players.iter().any(|p| p.id == id && p.connected());
-        while self.seat().is_some_and(|s| !here(s)) {
-            self.at += 1;
-        }
-        let Some(seat) = self.seat().filter(|_| self.at < self.categories.len()) else {
-            self.moment = Moment::Done;
-            return;
-        };
-        self.asked.clear();
-        self.bets = players
-            .iter()
-            .filter(|p| p.connected() && p.id != seat)
-            .map(|p| (p.id, Bet { offers: self.offers(p.score), step_at: now, ..Bet::default() }))
-            .collect();
-        self.moment = Moment::Bets { closes_at: now + self.cfg.bet_ms };
-    }
 }
 
 #[path = "kopfnuss_hot_seat_run.rs"]

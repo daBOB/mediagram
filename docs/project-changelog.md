@@ -5,6 +5,15 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.234.1 (Spieltisch) — Kopfnuss: the Hot Seat after its review
+
+### Fixed
+- A player whose phone was asleep at the moment their turn on the Hot Seat came lost the turn for good. They now wait behind the players who are there and sit as soon as they are back; only a player who is still away when everyone else has sat is passed over.
+- The wait before the next question told the seat whether the answer had been right: 0.4 seconds after a right one, 1.5 after a wrong one. It is half a second after every answer now, so the seat learns its result with the room when the time is up. A wrong answer no longer costs extra time.
+- A seat whose category has no question left is passed over and no bet on it counts. Before, it ended at once with "0 richtig" and every bet on 0 to 2 won.
+- The betting stands for at least four seconds, also when nobody can bet (a table of two where the other has no points). The seat's first question came 1.5 seconds after the round's name before.
+- A phone that lost its connection while an answer was on its way kept its answer keys locked until the clock ran out, which on the Hot Seat is the rest of the run. After a reconnect a question is shown afresh with its keys open.
+
 ## 0.234.0 (Spieltisch) — Kopfnuss: the Hot Seat, and Verbindung on the Gipfelsturm
 
 ### Added
