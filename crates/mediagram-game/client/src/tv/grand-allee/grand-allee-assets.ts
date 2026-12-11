@@ -5,7 +5,7 @@
 
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
+import { ktx2Loader } from "../ktx2-loader";
 import { mark } from "./grand-allee-timing";
 import { loadLayout, type Board } from "./grand-allee-layout";
 
@@ -21,8 +21,7 @@ export interface Assets {
 
 /** `renderer` tells the KTX2 loader which compressed formats the GPU takes. */
 export async function loadAssets(renderer: THREE.WebGLRenderer): Promise<Assets> {
-  // three's Basis transcoder (examples/jsm/libs/basis), copied as it is
-  const ktx = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(renderer);
+  const ktx = ktx2Loader(renderer);
   const loader = new GLTFLoader().setKTX2Loader(ktx);
   const glb = (name: string) =>
     loader.loadAsync(`${DIR}${name}.glb`).then((g) => {

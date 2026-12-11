@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
 import { avatarFigureUrl, avatarHeadUrl } from "../../ui/Token";
+import { renderScale } from "../render-scale";
 import { HUD_FONT } from "./hud-font";
 import { TvSound, type Effects } from "./tv-sound";
 
@@ -112,7 +113,7 @@ export async function startStage<S extends { seats: { player: number }[] }, N ex
   let renderer: THREE.WebGLRenderer | null = null, board: Board<N> | null = null, observer: ResizeObserver | null = null, size = "";
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const sharpness = renderScale(renderer);
     renderer.autoClear = false;
     if (game.localClipping) renderer.localClippingEnabled = true;
     renderer.info.autoReset = false; // the board and the HUD are two renders of one frame
@@ -160,6 +161,7 @@ export async function startStage<S extends { seats: { player: number }[] }, N ex
     let frame = 0;
     const draw = (ms: number) => {
       frame = requestAnimationFrame(draw);
+      if (sharpness.frame(ms)) resize();
       const host = now();
       b.move(ms, host);
       if (soundReady) b.cue(sound, host);

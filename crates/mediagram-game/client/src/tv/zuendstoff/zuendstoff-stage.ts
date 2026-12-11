@@ -7,6 +7,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import type { ZuendstoffScene } from "../../protocol/ZuendstoffScene";
 import { loadAvatar } from "../ceremony/ceremony-avatar";
+import { ktx2Loader } from "../ktx2-loader";
 import { BOARD_SOUNDS } from "../table/board-sounds";
 import { disposeScene, startStage, type Live, type StageHandle } from "../table/stage-host";
 import { Bomb } from "./zuendstoff-bomb";
@@ -40,16 +41,17 @@ function buildTable(scene: THREE.Scene) {
 }
 
 /** Every seat's avatar, or null where there is none or it failed (the flat figure stands in). */
-function loadAvatars(live: Live<ZuendstoffScene>): Promise<(Avatar | null)[]> {
+function loadAvatars(live: Live<ZuendstoffScene>, renderer: THREE.WebGLRenderer): Promise<(Avatar | null)[]> {
   const { scene, players } = live(), avatarOf = new Map(players.map((p) => [p.id, p.avatar]));
-  // the shipped files are meshopt-compressed with WebP textures
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  // the shipped files are meshopt-compressed with KTX2 UASTC textures, the podium's copies
+  const ktx = ktx2Loader(renderer);
+  const loader = new GLTFLoader().setKTX2Loader(ktx).setMeshoptDecoder(MeshoptDecoder);
   // front faces only: Meshy marks the closed figures double-sided
   const dress = (m: THREE.MeshStandardMaterial) => ((m.side = THREE.FrontSide), m);
   return Promise.all(scene.seats.map((s) => {
     const id = avatarOf.get(s.player);
     return id ? loadAvatar(loader, id, AVATAR_H, dress).catch((e) => (console.warn(`avatar ${id}`, e), null)) : null;
-  }));
+  })).finally(() => ktx.dispose());
 }
 
 /** Draws the table into a canvas of its own inside `container`; `live()` returns the latest scene and players, `now()` the server clock. */
@@ -61,7 +63,7 @@ export function startZuendstoff(container: HTMLElement, live: Live<ZuendstoffSce
     fontWeights: ["700", "800"],
     figures: true,
     uploadTextures: true,
-    load: () => loadAvatars(live),
+    load: (r) => loadAvatars(live, r),
     build({ renderer: r, looks, assets }) {
       r.toneMapping = THREE.ACESFilmicToneMapping;
       r.shadowMap.enabled = true;

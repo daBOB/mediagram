@@ -1238,25 +1238,48 @@ The winner plays `victory` and now and then `Happy_Jump`, second
 winner jingle (through the TV settings) open it as the curtain parts. The 22 ceremony avatars are
 cut from the 2K game copies (`<id>.glb`, not the 15k-triangle TV copies,
 whose ETC1S colour blotched and whose faces looked faceted close up) by
-`tools/make-ceremony-avatars.mjs`: five clips, all ~51k triangles,
+`tools/make-ceremony-avatars.mjs`: twelve clips, all ~51k triangles,
 re-unwrapped by xatlas into fewer charts with gaps between them, with the 4K
 master's colour and normal maps baked onto them (`tools/rebake-texture-atlas.mjs`;
 Meshy's thousands of edge-to-edge islands bled into each other at every
 smaller mip level). Each normal is turned into the new chart's frame, the frame
-three.js derives on screen for a mesh without tangents. The output is a 2048
-KTX2 UASTC colour map and a 1024 UASTC normal map (the format every 3D avatar copy uses, user
-2026-11-15), with meshopt: 82 MB in all (WebP was 40 MB until 0.192.8), into
+three.js derives on screen for a mesh without tangents. The copies are made for
+the funstation, not the TV box (user, 2026-12-09): a 4096 KTX2 UASTC colour map
+and a 2048 UASTC normal map (UASTC is the format every 3D avatar copy uses, user
+2026-11-15), with meshopt: 245 MB in all (82 MB at 2048/1024 until 0.223.0), into
 `android/spieltisch/src/main/assets/game-avatars/` — generated,
 not committed, like the native libraries — and Spieltisch's WebView answers
 `/game-avatars/<id>.glb` from its APK assets (`GamePageClient.kt`), so they are
 in the app once instead of in the core per ABI, and the phones and the Rust
-host never see them. Quality comes first, with 30 fps as the floor (the
-user's call). The canvas draws at full resolution with MSAA, and the camera
-stands back so the winner and its block fill about two thirds of the band.
-Measured on the box with three avatars: 42–43 fps. The scale steps down by
-0.25, to 1.25 at the lowest, if 90 frames average under ~32 fps, leaving out
-the slowest tenth of them. Triangles, per-pixel lights, MSAA and double-sided
-faces set the cost, not vertices.
+host never see them. `scripts/release-spieltisch.sh` deletes and rebuilds them
+on every release from the Meshy files (`scripts/sync-game-assets.sh pull`);
+until 0.223.0 it skipped the tool once those files had moved off this machine,
+and releases shipped the November copies. Those carried WebP textures, which
+is how Zündstoff's loader, with no KTX2 support, still found avatars; with copies
+made since 0.192.8 it fell back to flat figures. Every loader of these copies goes
+through `tv/ktx2-loader.ts`, which transcodes to BC7 wherever the GPU has it:
+the funstation's Mesa lists ASTC too but only unpacks it in software, to full
+RGBA at four times the memory, and three.js would take ASTC first. A Mali box
+has no BC7 and keeps ASTC.
+
+Quality comes first, with 30 fps as the floor (the user's call). Every 3D stage
+(the podium, the Kopfnuss arena, the table games' `table/stage-host.ts`) draws at
+the screen's own pixel ratio through `tv/render-scale.ts`: on the funstation
+that is 4 (Android at 3840x2160, the page at 960x540 CSS pixels). Before
+0.223.0 the arena drew at ratio 1 and the others at 2. When 2.5 s and at least 20
+frames, leaving out the slowest tenth, average under ~32 fps, the scale drops
+once to what that stretch fits (pixels grow with its square), at least 0.25 lower,
+never back up; the podium never goes below 1.25. A frame counts at most 0.1 s,
+so a pause in the background or a run of avatar loads stays a few hitches. A
+table game then lays its HUD out again, since that counts drawing-buffer pixels;
+the arena's confetti scales its point size with the ratio. Measured on the
+funstation with four avatars (0.223.0, 2026-12-11), none stepped down: the arena
+at 3532x2008 ran 45–67 fps and the podium 86 fps. Zündstoff at 3840x2160 ran 50
+fps, but with the flat figures; it has not been measured with its avatars. The
+1 GiB carve-out was full and the rest went to system memory: up to 2 GB in
+GTT, against 0.85 GB in the lobby. On the box with three avatars the podium ran
+42–43 fps. Triangles, per-pixel lights, MSAA and double-sided faces set the cost,
+not vertices.
 
 **The phone page cannot keep the screen on; players switch the lock off.**
 The page is plain LAN HTTP, so the Wake Lock API is missing. The NoSleep

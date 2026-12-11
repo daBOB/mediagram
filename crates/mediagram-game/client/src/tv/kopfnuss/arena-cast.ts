@@ -1,10 +1,10 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { avatarFigureUrl } from "../../ui/Token";
 import { Performer, flatFigure, loadAvatar, loadFigure } from "../ceremony/ceremony-avatar";
 import type { StudioLook } from "../ceremony/ceremony-studio-look";
+import { ktx2Loader } from "../ktx2-loader";
 import { blobShadow, shadowTexture } from "./arena-fx";
 import { hillPlace, rowPlace, spotOf, type ArenaSet, type ArenaView } from "./arena-view";
 
@@ -36,7 +36,7 @@ export function disposeTree(root: THREE.Object3D, textures = false) {
 /** The players on stage: loads each one's avatar, keeps the cast in step with the view, and stands every
  *  member on their spot of the set. */
 export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dress: StudioLook["dress"]) {
-  const ktx2 = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(renderer);
+  const ktx2 = ktx2Loader(renderer);
   const avatars = new GLTFLoader().setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder);
   const shade = shadowTexture();
   const cast = new Map<number, CastMember>();

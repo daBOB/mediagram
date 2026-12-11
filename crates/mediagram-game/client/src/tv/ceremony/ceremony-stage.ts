@@ -5,29 +5,18 @@
 
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { Performer, flatFigure, loadAvatar, loadFigure } from "./ceremony-avatar";
 import { hangCurtain } from "./ceremony-curtain";
 import { CeremonySound } from "./ceremony-sound";
 import { PLACES, buildSet, slotX } from "./ceremony-set";
 import { type StudioLook, bakeStudioLook } from "./ceremony-studio-look";
+import { ktx2Loader } from "../ktx2-loader";
+import { renderScale } from "../render-scale";
 
-/**
- * The canvas is drawn at this many device pixels per CSS pixel (at most the
- * screen's own: the TV page is 960x540 CSS px at DPR 2, so full resolution),
- * with MSAA. Quality first: the user's floor is 30 fps, not 60. Measured on the
- * box with three 51k-triangle normal-mapped avatars at the set's framing:
- * 2 → 36.4 fps, 1.75 → 38.6.
- */
-const RENDER_SCALE = 2;
-/** The scale is lowered by a step whenever a window's frames, the slowest tenth left out, average slower than
- *  this (seconds; ~32 fps, a margin above the 30 fps floor)… */
-const SLOW_FRAME = 1 / 32;
-/** …down to this: at 1 the box's avatars looked blurred. */
+/** The canvas is drawn with MSAA as sharp as the device holds at 30 fps (render-scale.ts), never below this: at 1
+ *  the box's avatars looked blurred. */
 const MIN_SCALE = 1.25;
-/** Frames per measuring window (~2.5 s at 36 fps; a multiple of 10, for the tenth left out). */
-const WINDOW = 90;
 /** The curtain opens by then even if an avatar is still loading; the flat figure stands in for it. Measured on the
  *  box: all three avatars in after 3.8–4.7 s. */
 const MAX_CLOSED_S = 8;
@@ -91,7 +80,7 @@ export async function startCeremony(container: HTMLElement, contenders: Contende
 
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, RENDER_SCALE));
+    const sharpness = renderScale(renderer, MIN_SCALE);
     // the viewer's tone mapping: the studio light goes above 1 in places, and neutral tone mapping rolls it off
     // while keeping the colours
     renderer.toneMapping = THREE.NeutralToneMapping;
@@ -128,26 +117,15 @@ export async function startCeremony(container: HTMLElement, contenders: Contende
     if (loading === 0) reveal();
 
     // `last` starts now: from 0 the first frame counted as a 0.1 s one and skewed the first average
-    let last = performance.now() / 1000, scale = Math.min(devicePixelRatio, RENDER_SCALE), n = 0, seen = 0;
-    const times = new Float32Array(WINDOW);
+    let last = performance.now() / 1000, seen = 0;
     const draw = (ms: number) => {
       frame = requestAnimationFrame(draw);
       const t = ms / 1000, dt = Math.min(0.1, t - last);
       last = t;
-      // the device sets its own sharpness: slower than ~32 fps over a window drops the scale a step. An arriving
-      // avatar starts a new window, and the slowest tenth of each is left out: one texture upload or garbage
-      // collection is no measure, and it had dropped the box from full resolution without cause. Nothing is
-      // measured until the curtain is open: the closed stage says nothing about the open one.
-      if (performers.length !== seen || !curtain.opened) (seen = performers.length), (n = 0);
-      else if (((times[n] = dt), ++n === WINDOW)) {
-        const kept = times.slice().sort().subarray(0, WINDOW - WINDOW / 10);
-        if (kept.reduce((a, b) => a + b, 0) / kept.length > SLOW_FRAME && scale > MIN_SCALE) {
-          scale = Math.max(MIN_SCALE, scale - 0.25);
-          renderer!.setPixelRatio(scale);
-          resize();
-        }
-        n = 0;
-      }
+      // An arriving avatar starts the measure afresh, and nothing is measured until the curtain is open: the closed
+      // stage says nothing about the open one.
+      if (performers.length !== seen || !curtain.opened) (seen = performers.length), sharpness.restart();
+      else if (sharpness.frame(ms)) resize();
       for (const p of performers) p.update(dt, t);
       set.update(dt, t);
       curtain.update(t);
@@ -158,8 +136,8 @@ export async function startCeremony(container: HTMLElement, contenders: Contende
     // 3D avatars: never awaited by the screen; a missing file just leaves the flat figure
     const r = renderer;
     // the shipped files are meshopt-compressed with KTX2 UASTC textures: a worker transcodes them into a format the
-    // GPU keeps compressed (three's Basis transcoder in /basis/, as Grand Allee loads its atlases)
-    const ktx = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(r);
+    // GPU keeps compressed
+    const ktx = ktx2Loader(r);
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx);
     const loads = contenders.map((c, i) => {
       if (!c.avatar) return null;
