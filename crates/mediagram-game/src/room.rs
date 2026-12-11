@@ -175,27 +175,21 @@ pub(crate) fn encode(msg: &ServerMsg) -> String {
 #[cfg(test)]
 #[path = "room_tests.rs"]
 pub(crate) mod tests;
-
 #[cfg(test)]
 #[path = "room_sketch.rs"]
 mod sketch;
-
 #[cfg(test)]
 #[path = "room_board_tests.rs"]
 mod board_tests;
-
 #[cfg(test)]
 #[path = "room_draw_tests.rs"]
 mod draw_tests;
-
 #[cfg(test)]
 #[path = "room_kritzelei_tests.rs"]
 mod kritzelei_tests;
-
 #[cfg(test)]
 #[path = "room_avatar_tests.rs"]
 mod avatar_tests;
-
 #[cfg(test)]
 #[path = "room_pad_tests.rs"]
 mod pad_tests;
