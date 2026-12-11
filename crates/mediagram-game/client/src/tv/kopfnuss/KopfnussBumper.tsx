@@ -37,7 +37,10 @@ export function KopfnussBumper({ stage, conn }: { stage: BumperStage; conn: Conn
     if (import.meta.env.VITE_BUMPER_STATS) stops.push(watchStats(v, stage.film, showStats));
     // A browser that lets nothing sound unasked still shows the film; one that lets nothing play shows the name.
     v.play()
-      .catch(() => {
+      .catch((why: unknown) => {
+        // the silent second try is for a browser that lets nothing sound unasked. A film taken off the screen
+        // because it was given up fails here too, and must not then play on unseen under the round's start.
+        if ((why as { name?: string } | null)?.name !== "NotAllowedError") throw why;
         silenced = true;
         level();
         return v.play();

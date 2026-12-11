@@ -5,6 +5,28 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.231.0 (Spieltisch) — Kopfnuss: the walnut speaks, and the phone's small faults
+
+### Added
+- The host says his recorded lines on the TV. At a moment of the show the TV picks one that fits: after a question's answer (by how many were right), one per vote (a joke about the door's category when nothing was thrown, otherwise a word on the throw), on about every other standings card, after Eulenspiegel and Im Bilde, before a guest round, at the Gipfelsturm's start, throws, climbs and summit, and at the show's start and end. A question about football gets the football joke.
+- He keeps quiet while the room is asked something on a clock, and a line has to be over before the next clock or round film starts, so a line that is too long for its moment stays unsaid. A line he has said rests for three game nights; a moment with no line left is silent. The TV remembers what he has said.
+- His jaw moves only while a line plays; it used to flap all the time.
+- He is in the picture where he talks in the show's own quiz rounds: at the doors he stands in the row with the players, and while the answers lie on the studio floor he floats beside the podiums. Before, he hovered outside the doors' picture and behind the question card.
+- A line that only fits a narrower case than its group ("Alle richtig", "Zweimal dasselbe", "Zwei Stufen") is said only when that case is true, once the lines' list labels it so.
+- The recordings are not in git. The app serves `/kopfnuss-host/` from its assets, and `scripts/stage-kopfnuss-host-lines.sh` (run by `release-spieltisch.sh`) copies the list and every recording it names there. A release made without them has a silent host and says so while it is made.
+
+### Changed
+- In Kopfnuss's own quiz rounds the answer stays up 5 s, as in every other quiz, instead of 4: the host's word on it needs that long.
+
+### Fixed
+- A round film that was given up because it started too late no longer plays on unseen and muted under the round's start.
+- A long answer under the ice wraps and keeps its mark, and its pictures are thrown away when the screen closes.
+- A touch the phone cancels is no longer a tap on an iced answer or a rope.
+- A price or estimate sent while the connection was gone is sent again instead of leaving the keypad locked.
+- On a phone held upright the turned frame keeps clear of the camera cutout.
+- Dreifelder, Letztes Wort and Zündstoff keep the points off the grip, like the other games without a running score.
+- A quiz round that falls out for lack of questions deals no power play.
+
 ## 0.229.3 (Spieltisch) — shelf art for the five newest minigames
 
 ### Added

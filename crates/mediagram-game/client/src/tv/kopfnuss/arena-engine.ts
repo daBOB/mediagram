@@ -8,7 +8,7 @@ import { arenaCast, disposeTree } from "./arena-cast";
 import { clock, confetti, pixelRatio, skyTexture } from "./arena-fx";
 import { loadWorld, playBeat, releaseWorld, type World } from "./arena-stage";
 import type { ArenaSet, ArenaView } from "./arena-view";
-import { HOST_POS, MOOD, PRETTY, WorldCache } from "./arena-worlds";
+import { MOOD, PRETTY, WorldCache, placeHost } from "./arena-worlds";
 import { hostSpeaking } from "./host-voice";
 
 /** Blender supplies the stage and fixed seats; React keeps all timing and game text authoritative. */
@@ -131,6 +131,7 @@ export function startKopfnussArena(
     if (!reduced.matches) clock.value = (now - started) / 1000;
     void cast.sync(view);
     const moved = beats.next(view.beat);
+    let asking = false;
     if (stage) {
       // one move per question, in the world the question plays in; never for a viewer who asked for stillness
       if (moved && !reduced.matches && stage.userData.set === view.set) playBeat(stage);
@@ -148,18 +149,13 @@ export function startKopfnussArena(
         }
       }
       // a question's answers lie on the studio floor, read by a camera that stands higher than the set's own
-      const asking = set === "Quiz" && view.set === "Quiz" && view.answers !== null;
+      asking = set === "Quiz" && view.set === "Quiz" && view.answers !== null;
       fields.show(view, asking, now / 1000);
       canvas.dataset.answers = asking ? "floor" : ""; // the page drops its answer cards only once the fields lie there
       if (asking) targetFov = overFields.aim(targetPos, targetQuat);
       cast.place(set, view, stage, camera, reduced.matches ? 0 : dt, now / 1000);
     }
-    const hp = HOST_POS[view.kind];
-    if (host) host.visible = hp !== null;
-    if (host && hp) {
-      host.position.set(hp[0], hp[1], hp[2]);
-      if (!reduced.matches) host.position.y += Math.sin(now * 0.0014) * 0.12;
-    }
+    if (host) placeHost(host, view.kind, asking, reduced.matches ? 0 : Math.sin(now * 0.0014) * 0.12);
     // his jaw moves while one of his lines plays, and rests otherwise
     if (jaw) jaw.rotation.x = reduced.matches || now >= hostSpeaking.until ? 0.08 : 0.08 + Math.abs(Math.sin(talked * 8)) * 0.48;
     talked += dt;

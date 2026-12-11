@@ -1,7 +1,7 @@
 // Run with `bun test kopfnuss-host-voice` in crates/mediagram-game/client.
 import { expect, test } from "bun:test";
 import { pickLine, remember, type HostLine, type Said } from "../src/tv/kopfnuss/host-lines";
-import { clockRuns, hostMoment, introLength } from "../src/tv/kopfnuss/host-moments";
+import { keepsQuiet, hostMoment, introLength } from "../src/tv/kopfnuss/host-moments";
 import type { KopfnussScene } from "../src/protocol/KopfnussScene";
 import type { PlayerInfo } from "../src/protocol/PlayerInfo";
 
@@ -29,28 +29,43 @@ test("he speaks after a reveal, by how many were right, and never while the answ
   expect(groups(reveal([1, 1, 1, 1]), reveal([1, 1, 1, 1]))).toBeNull();
 });
 
-test("after a reveal he may talk on while the next question shows, until its clock starts", () => {
+test("after an answer he has until the next clock: the show's own question is followed by a vote or a film", () => {
   expect(introLength(intro, 1000)).toBe(3000);
   expect(introLength(open, 1000)).toBeNull();
-  expect(hostMoment(open, reveal([1, 1, 1, 1]), players, 3000)?.until).toBe(18_000);
-  expect(hostMoment(open, reveal([1, 1, 1, 1]), players)?.until).toBe(15_000);
+  expect(hostMoment(open, reveal([1, 1, 1, 1]), players, 3000)?.until).toBe(15_000);
+  // a guest quiz shows its next question first, and he may talk into that
+  const guestQuiz = (stage: unknown) => show({ stage: "guest", scene: { kind: "quiz", scene: { round: 1, rounds: 5, stage } } }, "Spruchreif");
+  expect(hostMoment(guestQuiz({ stage: "open" }), guestQuiz(answers([1, 1, 1, 1])), players, 3500)?.until).toBe(18_500);
 });
 
 test("a football question gets the football joke, whatever the door", () => {
   const football = hostMoment(open, reveal([1, 0, 0, 0], { ...question, text: "Wer wurde 2014 Fußball-Weltmeister?" }), players)!;
-  expect([football.groups[0], football.label]).toEqual([DOORS, "Sport, football"]);
-  expect(hostMoment(open, reveal([1, 0, 0, 0]), players)?.label).toBeUndefined();
+  expect([football.groups[0], football.labels]).toEqual([DOORS, ["Sport, football"]]);
+  expect(hostMoment(open, reveal([1, 0, 0, 0]), players)?.labels).toEqual([]);
+});
+
+test("a reveal names what is true of it, for the lines that only fit then", () => {
+  expect(hostMoment(open, reveal([null, null, null, null]), players)?.labels).toEqual(["nobody answered"]);
+  expect(hostMoment(open, reveal([0, 2, null, 3]), players)?.labels).toEqual([]);
+  expect(hostMoment(open, reveal([1, 1, 1, 1]), players)?.labels).toEqual(["all right"]);
+  expect(hostMoment(open, reveal([1, 1, 1, null]), players)?.labels).toEqual([]);
 });
 
 test("a vote gets one line: a joke about the door, or a word on what was thrown", () => {
   const vote = (hits: unknown[]) => show({ stage: "resolve", categories: ["Musik", "Sport", "Alltag", "Geografie"], votes: [], chosen: 1, hits, ends_at: 4000 });
   const pick = show({ stage: "pick", categories: [], done: [], closes_at: 1 });
-  expect(hostMoment(pick, vote([]), players, 3000)).toMatchObject({ groups: [DOORS], label: "Sport", until: 7000, oncePerNight: true });
+  expect(hostMoment(pick, vote([]), players, 3000)).toMatchObject({ groups: [DOORS], labels: ["Sport"], until: 7000, oncePerNight: true });
   const one = hostMoment(pick, vote([{ from: 1, to: 3, play: "glibber" }]), players)!;
-  expect([one.groups, one.label]).toEqual([["Glibber", "Power plays landing"], "Glibber"]);
-  // two at one player, or one at whoever leads, is the throw worth a word
-  expect(groups(pick, vote([{ from: 1, to: 3, play: "glibber" }, { from: 2, to: 3, play: "eiszeit" }]))?.[0]).toBe("Power plays, the best throw of a vote");
-  expect(groups(pick, vote([{ from: 2, to: 1, play: "eiszeit" }]))?.[0]).toBe("Power plays, the best throw of a vote");
+  expect([one.groups, one.labels]).toEqual([["Glibber", "Power plays landing"], ["Glibber"]]);
+  // several throws, or one at whoever leads, are worth a word on the throwing; what is true of them is named
+  const two = hostMoment(pick, vote([{ from: 1, to: 3, play: "glibber" }, { from: 2, to: 3, play: "eiszeit" }]), players)!;
+  expect([two.groups[0], two.labels]).toEqual(["Power plays, the best throw of a vote", ["Glibber", "several at one"]]);
+  const same = hostMoment(pick, vote([{ from: 1, to: 3, play: "eiszeit" }, { from: 3, to: 4, play: "eiszeit" }]), players)!;
+  expect([same.groups[0], same.labels]).toEqual(["Power plays, the best throw of a vote", ["Eiszeit", "same twice"]]);
+  const lead = hostMoment(pick, vote([{ from: 2, to: 1, play: "eiszeit" }]), players)!;
+  expect([lead.groups[0], lead.labels]).toEqual(["Power plays, the best throw of a vote", ["Eiszeit", "at the leader"]]);
+  // nobody leads while the totals are level
+  expect(hostMoment(pick, vote([{ from: 2, to: 1, play: "eiszeit" }]), players.map((p) => ({ ...p, score: 0 })))?.groups).toEqual(["Eiszeit, more", "Power plays landing"]);
   expect(groups(vote([]), vote([]))).toBeNull();
 });
 
@@ -85,7 +100,8 @@ test("the hill and the end have their own words", () => {
   expect(groups(window, hill({ moment: "thrown", throws: [{ from: 2, to: 1, play: "ausrutscher" }], critical: [2], ends_at: 5 }))).toEqual(["Gipfelsturm, the critical hit"]);
   expect(groups(window, hill({ moment: "thrown", throws: [], critical: [], ends_at: 5 }))).toBeNull();
   const moved = hostMoment(window, hill({ moment: "moved", climbs: [{ player: 1, steps: 2, braked: 0 }], ends_at: 5 }), players)!;
-  expect([moved.groups, moved.until, moved.everyOther]).toEqual([["Gipfelsturm, a climb", "The leader, the Gipfelsturm"], undefined, true]);
+  expect([moved.groups, moved.until, moved.everyOther, moved.labels]).toEqual([["Gipfelsturm, a climb", "The leader, the Gipfelsturm"], undefined, true, ["two steps"]]);
+  expect(hostMoment(window, hill({ moment: "moved", climbs: [{ player: 1, steps: 1, braked: 0 }], ends_at: 5 }), players)?.labels).toEqual([]);
   const summit = show({ stage: "fact", winner: 1, ends_at: 6000 }, "Gipfelsturm");
   expect(hostMoment(window, summit, players)).toMatchObject({ groups: ["Gipfelsturm, at the top"], until: 6000 });
   expect(groups(summit, show({ stage: "final", order: [1, 2] }, "Gipfelsturm"))).toEqual(["Show end, more", "Show end"]);
@@ -125,25 +141,30 @@ test("a line has to fit the time before the show moves on", () => {
 });
 
 test("a labelled line is only said where its label fits, and a door's joke once a night", () => {
-  const door = { groups: [DOORS], label: "Sport", key: "d", oncePerNight: true };
+  const door = { groups: [DOORS], labels: ["Sport"], key: "d", oncePerNight: true };
   expect(pickLine(lines, door, {}, "n", null, () => 0.99)?.id).toBe("28"); // not the football joke: no question says football
-  expect(pickLine(lines, { ...door, label: "Musik" }, {}, "n", null, () => 0)).toBeNull();
+  expect(pickLine(lines, { ...door, labels: ["Musik"] }, {}, "n", null, () => 0)).toBeNull();
   expect(pickLine(lines, door, { "28": "n" }, "n", null, () => 0)).toBeNull();
-  const ropes = { groups: ["Verschnürt, more", "Power plays landing"], label: "Verschnürt", key: "v" };
+  const ropes = { groups: ["Verschnürt, more", "Power plays landing"], labels: ["Verschnürt"], key: "v" };
   expect(pickLine(lines, ropes, {}, "n", null, () => 0.99)?.id).toBe("13");
+  // a moment that names nothing gets no labelled line: another power play's words would be wrong
+  expect(pickLine(lines, { groups: ["Power plays landing"], key: "p" }, {}, "n", null, () => 0)).toBeNull();
   // the football joke first, then a plain word on the answer
-  const football = { groups: [DOORS, "Only one right"], label: "Sport, football", key: "f" };
+  const football = { groups: [DOORS, "Only one right"], labels: ["Sport, football"], key: "f" };
   expect(pickLine(lines, football, {}, "n", null, () => 0)?.id).toBe("27");
   expect(pickLine(lines, football, { "27": "n" }, "n", null, () => 0)?.id).toBe("01");
 });
 
 test("he knows when the room is being asked something on a clock", () => {
-  expect(clockRuns(open)).toBe(true);
-  expect(clockRuns(show({ stage: "pick", categories: [], done: [], closes_at: 1 }))).toBe(true);
-  expect(clockRuns(reveal([1, 1, 1, 1]))).toBe(false);
-  expect(clockRuns(intro)).toBe(false);
-  expect(clockRuns(show({ stage: "guest", scene: { kind: "quiz", scene: { round: 1, rounds: 5, stage: { stage: "open" } } } }))).toBe(true);
+  expect(keepsQuiet(open)).toBe(true);
+  // the vote for a door is no question: a line that ends a moment late is not cut off there
+  expect(keepsQuiet(show({ stage: "pick", categories: [], done: [], closes_at: 1 }))).toBe(false);
+  expect(keepsQuiet(reveal([1, 1, 1, 1]))).toBe(false);
+  expect(keepsQuiet(intro)).toBe(false);
+  expect(keepsQuiet(show({ stage: "guest", scene: { kind: "quiz", scene: { round: 1, rounds: 5, stage: { stage: "open" } } } }))).toBe(true);
   const hill = (moment: string) => show({ stage: "hill", steps: 20, climbers: [], round: 1, quiz: {}, moment: { moment } });
-  expect([clockRuns(hill("guess")), clockRuns(hill("puzzle")), clockRuns(hill("window")), clockRuns(hill("moved"))]).toEqual([true, true, false, false]);
-  expect(clockRuns(show({ stage: "standings", title: "x", rows: [], ends_at: 1 }))).toBe(false);
+  expect([keepsQuiet(hill("guess")), keepsQuiet(hill("puzzle")), keepsQuiet(hill("window")), keepsQuiet(hill("moved"))]).toEqual([true, true, false, false]);
+  expect(keepsQuiet(show({ stage: "standings", title: "x", rows: [], ends_at: 1 }))).toBe(false);
+  // in a round's film he keeps his mouth shut
+  expect(keepsQuiet(show({ stage: "bumper", film: "x", title: "x", ends_at: 1 }))).toBe(true);
 });

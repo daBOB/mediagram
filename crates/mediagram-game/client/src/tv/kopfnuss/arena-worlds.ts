@@ -2,20 +2,34 @@
 // host hovers, and the cache that holds only the running step's worlds (a set's picture alone is some 20 MB on
 // the graphics card, and as much again in memory).
 
+import type { Object3D } from "three";
 import type { ArenaKind, ArenaSet } from "./arena-view";
 
 /** Where the host hovers, by what the stage is doing (three.js coordinates). During a guest round he is off the
  *  stage: its cards fill the upper part of the picture and the players the lower, and he would only peek out
  *  from behind a card. */
 export const HOST_POS: Record<ArenaKind, readonly [number, number, number] | null> = {
-  pick: [10.5, 3.6, -2.8],
-  resolve: [-10.5, 3.6, -2.8],
+  pick: [5.6, 1.2, 1.0], // at the doors he stands in the row with the players, small as they are
+  resolve: [-5.6, 1.2, 1.0],
   question: [0, 3.6, -2.3],
   reveal: [0, 3.6, -2.3],
   climb: [9.5, 9, 1], // right of the hill: its puzzle card stands on the left
   fact: [5.4, 3.6, -0.9],
   guest: null,
 };
+/** While a question's answers lie on the studio floor the camera stands high, and from there his usual place
+ *  is behind the question card: he floats right of the players instead, where he can be seen talking. */
+const HOST_BY_FIELDS: readonly [number, number, number] = [6.9, 1.0, 0.6];
+
+/** Puts the host where this moment of the show has him, `bob` above or below it; hides him where he has no place.
+ *  `byFields` is the high view over the answers on the floor: there he is smaller and turns to the players. */
+export function placeHost(host: Object3D, kind: ArenaKind, byFields: boolean, bob: number) {
+  const at = byFields ? HOST_BY_FIELDS : HOST_POS[kind];
+  host.visible = at !== null;
+  if (at) host.position.set(at[0], at[1] + bob, at[2]);
+  host.rotation.y = byFields ? -0.5 : 0;
+  host.scale.setScalar(byFields ? 0.72 : kind === "pick" || kind === "resolve" ? 0.55 : 1);
+}
 /** The stage groups a world may carry are named for what the stage is doing: `Resolve_Stage`. */
 export const PRETTY: Record<ArenaKind, string> = {
   pick: "Pick", resolve: "Resolve", question: "Question", reveal: "Reveal", climb: "Climb", fact: "Fact", guest: "Guest",

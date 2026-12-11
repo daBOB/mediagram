@@ -8,7 +8,7 @@ import type { KopfnussScene } from "../../protocol/KopfnussScene";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
 import { effectsGain, getSettings } from "../settings/tv-settings";
 import { pickLine, remember, type HostLine, type Said } from "./host-lines";
-import { clockRuns, hostMoment, introLength, type HostMoment } from "./host-moments";
+import { hostMoment, introLength, keepsQuiet, type HostMoment } from "./host-moments";
 
 const STORE = "kopfnuss.host.said";
 /** A line ends this long before the show moves on, so its last word is not cut. */
@@ -97,9 +97,11 @@ export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: 
     const was = before.current;
     before.current = scene;
     if (was === scene) return;
-    intro.current = introLength(scene, conn.serverNow()) ?? intro.current;
-    // an answer clock has just started: he stops, the room is thinking
-    if (clockRuns(scene) && !(was && clockRuns(was))) {
+    // read once, as the question comes up: later updates of the same question would measure what is left of it
+    const lead = introLength(scene, conn.serverNow());
+    if (lead !== null && (!was || introLength(was, 0) === null)) intro.current = lead;
+    // an answer clock or a film has just started: he stops
+    if (keepsQuiet(scene) && !(was && keepsQuiet(was))) {
       waiting.current = null;
       if (playing.current && !playing.current.ended) hush(playing.current);
       playing.current = null;

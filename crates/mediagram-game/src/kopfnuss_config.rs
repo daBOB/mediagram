@@ -54,7 +54,8 @@ pub struct KopfnussConfig {
 
 impl Default for KopfnussConfig {
     fn default() -> Self {
-        let quiz = QuizConfig { intro_ms: 3000.0, reveal_ms: 4000.0, ..QuizConfig::default() };
+        // the answer stays up as long as in any quiz: the host's word on it needs that long
+        let quiz = QuizConfig { intro_ms: 3000.0, ..QuizConfig::default() };
         Self {
             offered: 4,
             insider_offered: 4,

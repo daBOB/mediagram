@@ -11,10 +11,9 @@ export type Said = Record<string, string>;
 /** A line rests for this many game nights after the one it was said on. */
 const REST_NIGHTS = 3;
 
-/** Whether a line labelled `label` fits what the moment asks for: unlabelled lines fit any, a labelled one only
- *  its own (a pack names its categories with the pack's name in brackets). */
-const fits = (label: string, wanted: string | undefined) =>
-  wanted === undefined || label === "" || label === wanted || label === `${wanted} (Outquizzed)`;
+/** Whether a line labelled `label` fits the moment: an unlabelled line fits any moment, a labelled one only a
+ *  moment that names its label (a pack names its categories with the pack's name in brackets). */
+const fits = (label: string, wanted: string[]) => label === "" || wanted.some((w) => label === w || label === `${w} (Outquizzed)`);
 
 /**
  * The line for `moment` on the night `night`, or null when he keeps quiet: no line of its groups is free,
@@ -28,7 +27,7 @@ export function pickLine(lines: HostLine[], moment: HostMoment, said: Said, nigh
     return last === undefined || nights.filter((other) => other > last).length >= REST_NIGHTS;
   };
   // a door's joke needs a line of its own: an unlabelled one would be about nothing
-  const wanted = (line: HostLine) => (moment.oncePerNight ? line.label !== "" : true) && fits(line.label, moment.label);
+  const wanted = (line: HostLine) => (moment.oncePerNight ? line.label !== "" : true) && fits(line.label, moment.labels ?? []);
   if (moment.oncePerNight && lines.some((line) => wanted(line) && said[line.id] === night)) return null;
   for (const group of moment.groups) {
     const ready = lines.filter((line) => line.moment === group && wanted(line) && free(line) && (roomMs === null || line.seconds * 1000 <= roomMs));

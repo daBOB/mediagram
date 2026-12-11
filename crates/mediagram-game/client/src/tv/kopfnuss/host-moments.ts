@@ -4,6 +4,7 @@
 
 import type { KopfnussScene } from "../../protocol/KopfnussScene";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
+import type { PowerHit } from "../../protocol/PowerHit";
 import type { PowerPlay } from "../../protocol/PowerPlay";
 import type { QuizStage } from "../../protocol/QuizStage";
 import type { TvScene } from "../../protocol/TvScene";
@@ -11,8 +12,9 @@ import type { TvScene } from "../../protocol/TvScene";
 export type HostMoment = {
   /** Groups of lines that fit, best first: the first group with a line left is used. */
   groups: string[];
-  /** Only a line with this label fits (a door's category, a power play's name); any line when absent. */
-  label?: string;
+  /** What is true of this moment, in the words the lines' list labels its lines with (a door's category, a
+   *  power play's name, "all right"): a labelled line is only said in a moment that names its label. */
+  labels?: string[];
   /** His line has to be over by then, in server time: the next answer clock, or a film he keeps quiet in. */
   until?: number;
   /** Tells this moment from the last one of its kind, so a scene sent twice is one moment. */
@@ -39,9 +41,9 @@ const CLOSE = 500;
 
 type QuizReveal = Extract<QuizStage, { stage: "reveal" }>;
 
-/** After a question's answer: a word on how the room did. `intro` is how long the next question shows before
- *  its clock starts, which he may talk into. */
-function revealMoment(quiz: QuizReveal, intro: number): HostMoment {
+/** After a question's answer: a word on how the room did. `room` is how long after the answer he may still talk:
+ *  the time the next question shows before its clock starts, or none when a vote or a film comes next. */
+function revealMoment(quiz: QuizReveal, room: number): HostMoment {
   const right = quiz.results.filter((r) => r.choice === quiz.correct).length;
   const answered = quiz.results.filter((r) => r.choice !== null).length;
   const outcome =
@@ -49,9 +51,12 @@ function revealMoment(quiz: QuizReveal, intro: number): HostMoment {
     : right === 1 ? ["Only one right, more", "Only one right"]
     : right * 2 >= Math.max(answered, 2) ? ["Several or all right"]
     : ["Wrong answers, more", "Wrong answers"];
-  const own = { until: quiz.ends_at + intro, key: `reveal ${quiz.ends_at}` };
+  const own = { until: quiz.ends_at + room, key: `reveal ${quiz.ends_at}` };
+  const labels = [answered === 0 ? "nobody answered" : "", right > 0 && right === quiz.results.length ? "all right" : ""].filter(Boolean);
   // a football question gets the football joke once, whatever its door said
-  return /fu(ß|ss)ball/i.test(quiz.question.text) ? { ...own, groups: [DOORS, ...outcome], label: "Sport, football" } : { ...own, groups: outcome };
+  return /fu(ß|ss)ball/i.test(quiz.question.text)
+    ? { ...own, groups: [DOORS, ...outcome], labels: [...labels, "Sport, football"] }
+    : { ...own, groups: outcome, labels };
 }
 
 /**
@@ -68,21 +73,22 @@ export function hostMoment(before: KopfnussScene | null, scene: KopfnussScene, p
       if (!entered) return null;
       const own = { until: st.ends_at + intro, key: `vote ${st.ends_at}` };
       // nothing thrown: the door that opens gets a joke about its category
-      if (st.hits.length === 0) return { ...own, groups: [DOORS], label: st.categories[st.chosen], oncePerNight: true };
-      // one line a vote, about its best throw: several at one player, or one at whoever leads
-      const at = new Map<number, number>();
-      for (const hit of st.hits) at.set(hit.to, (at.get(hit.to) ?? 0) + 1);
-      const leader = [...players].sort((a, b) => b.score - a.score)[0]?.id;
-      const best = [...at.values()].some((n) => n > 1) || st.hits.some((hit) => hit.to === leader);
+      if (st.hits.length === 0) return { ...own, groups: [DOORS], labels: [st.categories[st.chosen]], oncePerNight: true };
+      // one line a vote. Several throws, or one at whoever leads, are worth a word about the throwing itself
+      const count = (of: (hit: PowerHit) => unknown) => Math.max(...st.hits.map((a) => st.hits.filter((b) => of(a) === of(b)).length));
+      const ahead = [...players].sort((a, b) => b.score - a.score);
+      const leads = ahead.length > 1 && ahead[0].score > ahead[1].score ? ahead[0].id : null;
+      const atLeader = st.hits.some((hit) => hit.to === leads);
       const play = st.hits[0].play;
-      return best
-        ? { ...own, groups: ["Power plays, the best throw of a vote", ...PLAY_GROUP[play]] }
-        : { ...own, groups: PLAY_GROUP[play], label: PLAY_LABEL[play] };
+      const labels = [PLAY_LABEL[play], count((hit) => hit.to) > 1 ? "several at one" : "", atLeader ? "at the leader" : "", count((hit) => hit.play) > 1 ? "same twice" : ""].filter(Boolean);
+      const best = st.hits.length > 1 || atLeader;
+      return { ...own, labels, groups: best ? ["Power plays, the best throw of a vote", ...PLAY_GROUP[play]] : PLAY_GROUP[play] };
     }
     case "question": {
       const quiz = st.quiz.stage;
       const wasReveal = was?.stage === "question" && was.quiz.stage.stage === "reveal";
-      return quiz.stage === "reveal" && !wasReveal ? revealMoment(quiz, intro) : null;
+      // the show's own question is followed by the next vote or by a round's film, not by another question
+      return quiz.stage === "reveal" && !wasReveal ? revealMoment(quiz, 0) : null;
     }
     case "guest":
       return guestMoment(was?.stage === "guest" ? was.scene : null, st.scene, scene.part, intro);
@@ -107,7 +113,8 @@ export function hostMoment(before: KopfnussScene | null, scene: KopfnussScene, p
       }
       // after a climb comes the next window for throws, which leaves him the time to finish
       if (m.moment === "moved" && m.climbs.length > 0) {
-        return { groups: ["Gipfelsturm, a climb", "The leader, the Gipfelsturm"], key: `hill moved ${m.ends_at}`, everyOther: true };
+        const labels = m.climbs.some((c) => c.steps === 2) ? ["two steps"] : [];
+        return { groups: ["Gipfelsturm, a climb", "The leader, the Gipfelsturm"], labels, key: `hill moved ${m.ends_at}`, everyOther: true };
       }
       return null;
     }
@@ -156,12 +163,13 @@ export function introLength(scene: KopfnussScene, now: number): number | null {
   return quiz?.stage === "intro" ? Math.max(0, quiz.opens_at - now) : null;
 }
 
-/** Whether the room is being asked something on a clock: a vote, open answers, the hill's puzzles and guesses.
- *  He keeps quiet then. A guest round's own clocks other than a quiz's are not read here: his lines there end
- *  before they start. */
-export function clockRuns(scene: KopfnussScene): boolean {
+/** Whether he has to keep quiet: the room is being asked a question on a clock (open answers, the hill's puzzles
+ *  and guesses), or a round's film plays. A vote for the next door is no such clock: a line that is a moment late
+ *  may end under it. A guest round's own clocks other than a quiz's are not read here: his lines there end before
+ *  they start. */
+export function keepsQuiet(scene: KopfnussScene): boolean {
   const st = scene.stage;
-  if (st.stage === "pick") return true;
+  if (st.stage === "bumper") return true;
   if (st.stage === "hill") return st.moment.moment === "puzzle" || st.moment.moment === "guess";
   return quizStage(scene)?.stage === "open";
 }
