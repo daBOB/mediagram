@@ -559,3 +559,29 @@
   padding: 0;
   list-style: none;
 }
+
+/* A question in the quiz studio: its answers lie on the floor, so the answer cards, which would cover the
+   players, are not drawn, and the question's card keeps to the top of the picture. */
+.kn-arena-canvas[data-set="Quiz"]:is([data-kind="question"], [data-kind="reveal"]) ~ .kn-show-content .tv-quiz .tv-answers {
+  display: none;
+}
+
+.kn-arena-canvas[data-set="Quiz"]:is([data-kind="question"], [data-kind="reveal"]) ~ .kn-show-content .tv-quiz {
+  grid-template-rows: auto auto auto 1fr;
+  gap: 1.4vh;
+}
+
+.kn-arena-canvas[data-set="Quiz"]:is([data-kind="question"], [data-kind="reveal"]) ~ .kn-show-content .tv-quiz .qcard {
+  padding: 2vh 2vw 1.2vh;
+}
+
+.kn-arena-canvas[data-set="Quiz"]:is([data-kind="question"], [data-kind="reveal"]) ~ .kn-show-content .tv-quiz .qtext {
+  max-width: none;
+  font-size: clamp(1.4rem, 2.7vw, 3.4rem);
+}
+
+.kn-arena-canvas[data-set="Quiz"]:is([data-kind="question"], [data-kind="reveal"]) ~ .kn-show-content .tv-quiz .tv-table {
+  align-self: start;
+  padding-top: 0;
+  border-top: 0;
+}

@@ -1,6 +1,8 @@
 import type { KopfnussScene } from "../../protocol/KopfnussScene";
 import type { KopfnussStage } from "../../protocol/KopfnussStage";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
+import type { PowerHit } from "../../protocol/PowerHit";
+import type { PowerPlay } from "../../protocol/PowerPlay";
 import { beatOf } from "./arena-beat";
 
 /** What the stage is doing: Kopfnuss's own steps, or a guest round playing as cards over its world. */
@@ -22,6 +24,12 @@ export type ArenaView = {
   hold: ArenaSet[];
   players: ArenaPlayer[];
   winner: number | null;
+  /** A question's answers for the studio floor; once it is resolved, the right one and what each player chose. */
+  answers: { labels: string[]; correct: number | null; choices: Map<number, number | null> } | null;
+  /** The power plays a vote sent on their way; `key` tells one vote's result from the next. */
+  throws: { key: number; hits: PowerHit[] } | null;
+  /** Who answers the running question under which power plays. */
+  under: Map<number, PowerPlay[]>;
 };
 
 /** The guest rounds' worlds, by the name of the show's step. */
@@ -108,6 +116,9 @@ export function arenaView(scene: KopfnussScene, players: PlayerInfo[]): ArenaVie
             ? "resolve"
             : set === "Doors" || set === "Evening" ? "pick" : "guest";
   const steps = new Map<number, number>(stage.stage === "hill" ? stage.climbers.map((c) => [c.player, c.step]) : []);
+  const quiz = stage.stage === "question" ? stage.quiz.stage : null;
+  const revealed = quiz?.stage === "reveal" ? quiz : null;
+  const asked = quiz && quiz.stage !== "final" ? quiz.question : null;
   return {
     kind,
     set,
@@ -115,6 +126,12 @@ export function arenaView(scene: KopfnussScene, players: PlayerInfo[]): ArenaVie
     beat: beatOf(scene),
     hold,
     winner: stage.stage === "fact" ? stage.winner : null,
+    answers: asked
+      ? { labels: asked.options, correct: revealed?.correct ?? null, choices: new Map(revealed?.results.map((r) => [r.player, r.choice])) }
+      : null,
+    throws: stage.stage === "resolve" ? { key: stage.ends_at, hits: stage.hits } : null,
+    // the power plays work while the answers are open; at the reveal the phones are free again
+    under: new Map(stage.stage === "question" && !revealed ? stage.thrown.map((t) => [t.player, t.plays]) : []),
     players: players.map((p) => ({ id: p.id, avatar: p.avatar, color: p.color, step: steps.get(p.id) ?? 1 })),
   };
 }

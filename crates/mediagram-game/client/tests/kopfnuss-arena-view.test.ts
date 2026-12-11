@@ -51,7 +51,8 @@ test("Stammpublikum votes in the evening hall and answers in the quiz studio", (
   const vote = arenaView(scene({ stage: "pick", categories: [], done: [], closes_at: 0 }, "Stammpublikum"), players);
   expect([vote.kind, vote.set, vote.camera]).toEqual(["pick", "Evening", "Camera_Evening"]);
   expect(vote.hold).toEqual(["Evening", "Quiz"]); // the step goes back and forth between its two worlds: both stay
-  const asked = arenaView(scene({ stage: "question", quiz: { stage: { stage: "question" } } }, "Stammpublikum"), players);
+  const open = { stage: "open", question: { category: "Sport", text: "?", options: [], image: null }, opens_at: 0, closes_at: 9, answered: [] };
+  const asked = arenaView(scene({ stage: "question", quiz: { stage: open }, thrown: [] }, "Stammpublikum"), players);
   expect([asked.kind, asked.set, asked.camera]).toEqual(["question", "Quiz", "Camera_Question"]);
 });
 
