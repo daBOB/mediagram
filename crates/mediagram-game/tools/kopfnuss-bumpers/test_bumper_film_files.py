@@ -88,5 +88,6 @@ with tempfile.TemporaryDirectory() as tmp:
     assert staged.returncode == 0, staged.stderr
     assert sorted(os.listdir(at("app"))) == ["climb.mp4", "questions.mp4"], "a film taken back for rework must not ship from an older copy"
     missing = [line for line in staged.stderr.splitlines() if "is missing" in line]
-    assert len(missing) == 11 and any("spruchreif" in line for line in missing), staged.stderr
+    total = int(staged.stdout.split(" of ")[1].split()[0])  # the script's own film count, so a new round does not break this
+    assert len(missing) == total - 2 and any("spruchreif" in line for line in missing), staged.stderr
 print("ok")
