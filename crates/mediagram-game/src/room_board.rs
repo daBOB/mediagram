@@ -33,12 +33,13 @@ impl Room {
         c.role = Some(Role::Board);
         c.drawn = None;
         c.last_view = None;
+        let clock = self.clock(now);
         if let Some(g) = self.game.as_mut() {
             // Taking the seat from a connection the box still held: the board was away without the box hearing it.
             if old.is_some() {
-                g.on_board_presence(now, false);
+                g.on_board_presence(clock, false);
             }
-            g.on_board_presence(now, true);
+            g.on_board_presence(clock, true);
         }
         ServerMsg::Welcome { player: None, token: Some(token), now }
     }
@@ -49,10 +50,11 @@ impl Room {
         if self.board.as_ref().is_none_or(|b| b.conn != Some(conn)) {
             return;
         }
+        let clock = self.clock(now);
         match self.game.as_mut() {
             Some(g) => {
                 self.board.as_mut().expect("checked above").conn = None;
-                g.on_board_presence(now, false);
+                g.on_board_presence(clock, false);
             }
             None => self.board = None,
         }

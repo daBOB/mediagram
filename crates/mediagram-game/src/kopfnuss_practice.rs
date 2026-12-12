@@ -22,14 +22,17 @@ impl KopfnussGame {
     /// The show's start: the practice round the first time tonight, else straight to step 0.
     pub(crate) fn open_show(&mut self, players: &mut [Player], now: ServerTime) {
         let first_tonight = self.cfg.practice_ms > 0.0 && self.night.shown.lock().expect("night lock").insert(MARK.into());
-        if first_tonight {
+        if first_tonight && self.cfg.announce_ms > 0.0 {
+            // what a power play is, read and "Verstanden", before every phone tries each one
+            self.announce(true, now);
+        } else if first_tonight {
             self.start_practice(0, now);
         } else {
             self.begin_step(players, now);
         }
     }
 
-    fn start_practice(&mut self, index: u8, now: ServerTime) {
+    pub(crate) fn start_practice(&mut self, index: u8, now: ServerTime) {
         self.practiced.clear();
         self.stage = Stage::Practice { index, ends_at: now + self.cfg.practice_ms };
     }

@@ -5,6 +5,7 @@ import { ChoiceScreen } from "./ChoiceScreen";
 import { OutcomeScreen } from "./OutcomeScreen";
 import { PhoneEstimate } from "./PhoneEstimate";
 import { PhoneFluechtig } from "./PhoneFluechtig";
+import { PhoneHowTo } from "./PhoneHowTo";
 import { PhoneLetztesWort } from "./PhoneLetztesWort";
 import { PhoneLobby } from "./PhoneLobby";
 import { PhoneNachtwache } from "./PhoneNachtwache";
@@ -23,6 +24,8 @@ export function Screen({ view, conn, onBecomeBoard }: { view: PhoneView; conn: C
       return <PhoneLobby me={me} screen={screen} conn={conn} onBecomeBoard={onBecomeBoard} adminChoice={view.admin_choice} />;
     case "wait":
       return <Centered title={screen.title} text={screen.text} />;
+    case "how_to":
+      return <PhoneHowTo screen={screen} conn={conn} />;
     case "choice":
       return <ChoiceScreen key={`${screen.opens_at}:${conn.opens}`} screen={screen} conn={conn} />;
     case "cards":

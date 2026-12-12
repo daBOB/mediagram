@@ -21,6 +21,10 @@ export class Connection {
   private ws: WebSocket | null = null;
   private samples: Sample[] = [];
   private offset = 0;
+  /** How far the running game's clock is behind the host's, and where it stands during a pause: every time a
+   *  view carries is on that clock. */
+  private shift = 0;
+  private standing: number | null = null;
   private retryMs = 500;
   private timers: number[] = [];
   private closedByUs = false;
@@ -71,6 +75,10 @@ export class Connection {
       }
       if (msg.t === "pong") this.addSample(msg.t0, msg.now);
       else if (msg.t === "welcome") this.seed(msg.now);
+      else if (msg.t === "tv" || msg.t === "phone") {
+        this.shift = msg.view.clock_shift ?? 0;
+        this.standing = msg.view.pause?.clock_at ?? null;
+      }
       this.onMessage(msg);
     };
     ws.onclose = () => {
@@ -102,7 +110,13 @@ export class Connection {
     if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(msg));
   }
 
+  /** The game's clock, which every time in a view is on: the host's time less the pauses, standing during one. */
   serverNow(): number {
+    return this.standing ?? this.hostNow() - this.shift;
+  }
+
+  /** The host's own time, which runs through a pause: what a pause's countdown counts with. */
+  hostNow(): number {
     return performance.now() + this.offset;
   }
 
@@ -160,17 +174,18 @@ export function useConnection(hello: () => ClientMsg | null, onMessage: (msg: Se
   return { conn, status };
 }
 
-/** Server time, refreshed every animation frame while mounted. */
-export function useServerNow(conn: Connection): number {
-  const [now, setNow] = useState(() => conn.serverNow());
+/** Server time, refreshed every animation frame while mounted: the game's clock, or the host's with `host`. */
+export function useServerNow(conn: Connection, host = false): number {
+  const read = () => (host ? conn.hostNow() : conn.serverNow());
+  const [now, setNow] = useState(read);
   useEffect(() => {
     let raf = 0;
     const loop = () => {
-      setNow(conn.serverNow());
+      setNow(read());
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [conn]);
+  }, [conn, host]);
   return now;
 }

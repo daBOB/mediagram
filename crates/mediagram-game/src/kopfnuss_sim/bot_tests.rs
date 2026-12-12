@@ -5,8 +5,8 @@ use crate::protocol::{Action, AnswerColor, ChoiceOption, PhoneScreen, PhoneView,
 use crate::sim_answer::SimAnswer;
 
 fn view(screen: PhoneScreen) -> PhoneView {
-    let me = PlayerInfo { id: 1, name: "Ana".into(), color: "#fff".into(), avatar: None, score: 0, connected: true, leader: false };
-    PhoneView { me, screen, buzz: None, bag: vec![], hide_points: false, points: None, admin: None, admin_choice: None }
+    let me = PlayerInfo { id: 1, name: "Ana".into(), color: "#fff".into(), avatar: None, score: 0, connected: true, leader: false, ready: false };
+    PhoneView { me, screen, buzz: None, bag: vec![], hide_points: false, points: None, admin: None, admin_choice: None, pause: None, clock_shift: 0.0 }
 }
 
 fn choice(prompt: &str, labels: &[&str], opens_at: f64) -> PhoneScreen {

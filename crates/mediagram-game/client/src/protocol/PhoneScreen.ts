@@ -7,6 +7,7 @@ import type { ChoiceStatus } from "./ChoiceStatus";
 import type { EstimateKeypad } from "./EstimateKeypad";
 import type { FluechtigPhone } from "./FluechtigPhone";
 import type { GameEntry } from "./GameEntry";
+import type { GameKind } from "./GameKind";
 import type { HotelCard } from "./HotelCard";
 import type { LetztesWortPhone } from "./LetztesWortPhone";
 import type { LobbySettings } from "./LobbySettings";
@@ -35,7 +36,11 @@ games: Array<GameEntry>,
 /**
  * The game was started and begins at this time: the lobby counts down to it.
  */
-starts_at: number | null, } | { "kind": "pad", pad: PadKind, calibrate: boolean, title: string, } | { "kind": "wait", title: string, text: string | null, } | { "kind": "choice", prompt: string | null, 
+starts_at: number | null, 
+/**
+ * Who the start still waits for: every connected player but the leader who has not tapped "Bereit".
+ */
+unready: Array<string>, } | { "kind": "pad", pad: PadKind, calibrate: boolean, title: string, } | { "kind": "wait", title: string, text: string | null, } | { "kind": "choice", prompt: string | null, 
 /**
  * The question itself, shown large on the phone; None where the prompt is all there is to read.
  */
@@ -67,7 +72,7 @@ keys: Array<OutcomeKey>,
 /**
  * The running score under the result; off where a game scores only at the end.
  */
-show_score: boolean, } | { "kind": "cards", desk: CardDesk, } | { "kind": "fluechtig", phone: FluechtigPhone, } | { "kind": "price", keypad: PriceKeypad, } | { "kind": "estimate", keypad: EstimateKeypad, } | { "kind": "letztes_wort", phone: LetztesWortPhone, } | { "kind": "tap_set", phone: TapSetPhone, } | { "kind": "nachtwache", phone: NachtwachePhone, } | { "kind": "final", rank: number, of: number, score: number, can_restart: boolean, 
+show_score: boolean, } | { "kind": "cards", desk: CardDesk, } | { "kind": "fluechtig", phone: FluechtigPhone, } | { "kind": "price", keypad: PriceKeypad, } | { "kind": "estimate", keypad: EstimateKeypad, } | { "kind": "letztes_wort", phone: LetztesWortPhone, } | { "kind": "how_to", title: string, game: GameKind | null, understood: boolean, } | { "kind": "tap_set", phone: TapSetPhone, } | { "kind": "nachtwache", phone: NachtwachePhone, } | { "kind": "final", rank: number, of: number, score: number, can_restart: boolean, 
 /**
  * A side won together: rank 1 won, any other lost, and there are no points to show.
  */

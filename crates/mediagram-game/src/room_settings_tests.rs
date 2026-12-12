@@ -73,6 +73,7 @@ fn each_game_starts_within_its_seat_range() {
         for n in 1..=8u8 {
             hello(&mut r, n.into(), &format!("P{n}"), None);
             configure(&mut r, 1, game, QuizMode::Mixed, false);
+            crate::room::tests::all_ready(&mut r);
             let want = if n < min { Some(too_few) } else if n > max { too_many } else { None };
             let PhoneScreen::Lobby { can_start, blocked, .. } = lobby_of(&mut r, 1) else { panic!() };
             assert_eq!(blocked.as_deref(), want, "{game:?} with {n}");
@@ -260,6 +261,7 @@ fn dreifelder_needs_two_players_and_no_kids_mode() {
     configure(&mut r, 1, GameKind::Dreifelder, QuizMode::Mixed, false);
     assert!(matches!(lobby_of(&mut r, 1), PhoneScreen::Lobby { can_start: false, blocked: Some(b), .. } if b == "Dreifelder braucht mindestens 2 Spieler."));
     hello(&mut r, 2, "Ben", None);
+    crate::room::tests::all_ready(&mut r);
     assert!(matches!(lobby_of(&mut r, 1), PhoneScreen::Lobby { can_start: true, blocked: None, .. }));
     configure(&mut r, 1, GameKind::Dreifelder, QuizMode::Mixed, true);
     assert!(matches!(lobby_of(&mut r, 1), PhoneScreen::Lobby { can_start: false, blocked: Some(b), .. } if b == "Dreifelder gibt es nicht im Kindermodus."));

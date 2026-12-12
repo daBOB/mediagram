@@ -41,6 +41,28 @@ pub(crate) async fn get(port: u16, path: &str) -> (String, String) {
     (head.into(), body.into())
 }
 
+/// A phone that walks off the Wi-Fi sends nothing, not even the pong a browser returns by itself: the host
+/// lets its socket go after `SILENT_AFTER`, so the room sees the player leave and can pause the game.
+#[tokio::test]
+async fn a_socket_that_falls_silent_is_closed() {
+    let host = start(0).await;
+    let mut s = TcpStream::connect(("127.0.0.1", host.port())).await.unwrap();
+    let upgrade = "GET /ws HTTP/1.1\r\nhost: x\r\nupgrade: websocket\r\nconnection: Upgrade\r\n\
+                   sec-websocket-key: dGhlIHNhbXBsZSBub25jZQ==\r\nsec-websocket-version: 13\r\n\r\n";
+    s.write_all(upgrade.as_bytes()).await.unwrap();
+    let since = std::time::Instant::now();
+    let limit = crate::server::SILENT_AFTER + std::time::Duration::from_secs(3);
+    let mut buf = [0u8; 4096];
+    let n = s.read(&mut buf).await.unwrap();
+    assert!(buf[..n].starts_with(b"HTTP/1.1 101"), "{}", String::from_utf8_lossy(&buf[..n]));
+    let drained = tokio::time::timeout(limit, async {
+        while s.read(&mut buf).await.is_ok_and(|n| n > 0) {}
+    });
+    assert!(drained.await.is_ok(), "the host kept a silent socket open");
+    assert!(since.elapsed() >= crate::server::SILENT_AFTER - std::time::Duration::from_millis(500));
+    host.stop().await;
+}
+
 #[tokio::test]
 async fn qr_svg_is_served() {
     let host = start(0).await;

@@ -21,7 +21,10 @@ fn after_its_film_the_hot_seat_opens_with_the_bets_on_the_first_seat() {
     (players[0].score, players[1].score, players[2].score) = (900, 300, 600);
     let mut g = show_at(step(), &mut players, 9, 6200.0);
     tick(&mut g, &mut players, 6200.0);
-    // no announcement: the betting is the round's opening
+    // the announcement first, as for every step: the host's word and how the Hot Seat goes
+    let Stage::Announce { at_least, .. } = g.stage else { panic!("{:?}", g.stage) };
+    (0..3).for_each(|p| tap(&mut g, &mut players, 6250.0, p, 0).unwrap());
+    tick(&mut g, &mut players, at_least);
     assert_eq!(g.stage, Stage::HotSeat);
     let s = scene(&g, &players);
     let KopfnussStage::HotSeat { scene: hot } = s.stage else { panic!("{:?}", s.stage) };
@@ -30,7 +33,7 @@ fn after_its_film_the_hot_seat_opens_with_the_bets_on_the_first_seat() {
     assert!(matches!(hot.moment, HotSeatMoment::Bets { .. }));
     assert!(matches!(phone(&g, &players, 1), PhoneScreen::Wait { ref title, .. } if title == "Du sitzt auf dem Hot Seat"));
     assert!(matches!(phone(&g, &players, 0), PhoneScreen::Choice { .. }));
-    assert_eq!(tap(&mut g, &mut players, 6300.0, 0, 3), Ok(()));
+    assert_eq!(tap(&mut g, &mut players, at_least + 100.0, 0, 3), Ok(()));
 }
 
 #[test]

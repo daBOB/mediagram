@@ -9,6 +9,8 @@ import { LobbyProfile } from "./LobbyProfile";
 import { LENGTHS, QUIZ_MODES, SPEEDS } from "../ui/lobby";
 import { StartCountdown } from "../ui/StartCountdown";
 import { Token } from "../ui/Token";
+import { HOW_TO } from "../ui/how-to";
+import { andList } from "../ui/fluechtig-naming";
 
 type Lobby = Extract<PhoneScreen, { kind: "lobby" }>;
 
@@ -36,6 +38,20 @@ function Choice<T extends string>({ label, options, value, pick }: ChoiceProps<T
         ))}
       </div>
     </div>
+  );
+}
+
+/** The chosen game's rules, step by step, read while everyone gets ready. */
+function HowTo({ game }: { game: LobbySettings["game"] }) {
+  return (
+    <details className="lobby-how" open>
+      <summary className="kicker">So geht's</summary>
+      <ol>
+        {HOW_TO[game].map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+    </details>
   );
 }
 
@@ -81,13 +97,23 @@ export function PhoneLobby({ me, screen, conn, onBecomeBoard, adminChoice }: Pro
   );
 
   if (!screen.is_leader) {
+    const name = screen.games.find((g) => g.kind === settings.game)?.name ?? "";
+    const setReady = (ready: boolean) => conn.send({ t: "action", action: { t: "set_ready", ready } });
     return (
       <section className="screen lobby" style={style}>
         <Token player={me} size="lg" />
         <h1 className="screen-title">{me.name}</h1>
         <p className="screen-text">
-          {screen.leader_name ? `${screen.leader_name} startet das Spiel …` : "Das Spiel wird gewählt …"}
+          {me.ready
+            ? screen.leader_name
+              ? `Bereit für ${name}. ${screen.leader_name} startet …`
+              : `Bereit für ${name}.`
+            : `Als Nächstes: ${name}. Lies kurz, wie es geht, und tipp „Bereit“.`}
         </p>
+        <button className={`cta lobby-ready${me.ready ? " is-ready" : ""}`} aria-pressed={me.ready} onClick={() => setReady(!me.ready)}>
+          {me.ready ? "Bereit ✓" : "Bereit"}
+        </button>
+        <HowTo game={settings.game} />
         <p className="hint">
           {screen.players === 1 ? "Du bist allein am Tisch." : `Ihr seid zu ${screen.players}.`}
         </p>
@@ -185,7 +211,12 @@ export function PhoneLobby({ me, screen, conn, onBecomeBoard, adminChoice }: Pro
 
       {picker}
 
+      <HowTo game={settings.game} />
+
       {screen.blocked && <p className="lobby-blocked">{screen.blocked}</p>}
+      {!screen.blocked && screen.unready.length > 0 && (
+        <p className="lobby-blocked">Noch nicht bereit: {andList(screen.unready)}</p>
+      )}
       <button
         className="cta"
         disabled={!screen.can_start}
@@ -193,6 +224,11 @@ export function PhoneLobby({ me, screen, conn, onBecomeBoard, adminChoice }: Pro
       >
         Los geht's
       </button>
+      {!screen.blocked && screen.unready.length > 0 && (
+        <button className="cta lobby-anyway" onClick={() => conn.send({ t: "action", action: { t: "start_anyway" } })}>
+          Ohne {andList(screen.unready)} starten
+        </button>
+      )}
     </section>
   );
 }

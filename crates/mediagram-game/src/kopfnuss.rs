@@ -64,6 +64,8 @@ pub struct KopfnussGame {
     pub(crate) bag: BTreeMap<PlayerId, Vec<PowerPlay>>,
     /// Who has answered the current practice item.
     pub(crate) practiced: BTreeSet<PlayerId>,
+    /// Who has tapped "Verstanden" on the current announcement.
+    pub(crate) understood: BTreeSet<PlayerId>,
     /// Closings of the admin's points book: a paid-out guest round, the hill's head start.
     pub(crate) booked: Vec<crate::points_book::Booked>,
 }
@@ -91,6 +93,7 @@ impl Game for KopfnussGame {
             Stage::Hill => self.hill.as_mut().map_or(Err(ActionError::Ignored), |h| h.tap(player, index, ctx.now)),
             Stage::HotSeat => self.hot_seat_tap(player, index, ctx.now),
             Stage::Practice { ends_at, .. } => self.practice_tap(player, ctx.now, ends_at),
+            Stage::Announce { .. } => self.understood_by(player),
             _ => Err(ActionError::Ignored),
         }
     }
@@ -99,7 +102,7 @@ impl Game for KopfnussGame {
         let now = ctx.now;
         match self.stage {
             Stage::Bumper { ends_at, .. } if now >= ends_at => self.leave_bumper(ctx.players, now),
-            Stage::Announce { ends_at } if now >= ends_at => self.enter_step(ctx.players, now),
+            Stage::Announce { at_least, ends_at, practice } => self.announce_tick(ctx.players, now, at_least, ends_at, practice),
             Stage::Pick { closes_at } => {
                 let all_done = ctx.players.iter().filter(|p| p.connected()).all(|p| self.sheets.get(&p.id).is_none_or(|s| s.step() == Step::Done));
                 if now >= closes_at || all_done {

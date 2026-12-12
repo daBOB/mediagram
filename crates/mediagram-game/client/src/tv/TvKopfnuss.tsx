@@ -1,4 +1,5 @@
 import { useServerNow, type Connection } from "../net";
+import type { Pause } from "../protocol/Pause";
 import type { FixNote } from "../protocol/FixNote";
 import type { KopfnussScene } from "../protocol/KopfnussScene";
 import type { KopfnussStage } from "../protocol/KopfnussStage";
@@ -23,13 +24,13 @@ import "./kopfnuss/kopfnuss-guest-boards.css";
 import "./kopfnuss/kopfnuss-guest-seats.css";
 import "./kopfnuss/kopfnuss-evening-vote.css";
 
-type Props = { scene: KopfnussScene; players: PlayerInfo[]; conn: Connection; note: FixNote | null };
+type Props = { scene: KopfnussScene; players: PlayerInfo[]; conn: Connection; note: FixNote | null; pause: Pause | null };
 
 /** Kopfnuss on the TV: the show's films, the votes and tricks, the questions, the standings, Gipfelsturm.
  *  A guest round's own screen is drawn by TvApp over the arena. */
-export function TvKopfnuss({ scene, players, conn, note }: Props) {
+export function TvKopfnuss({ scene, players, conn, note, pause }: Props) {
   useKopfnussSound(scene, conn, soundsDue);
-  useHostVoice(scene, players, conn, note);
+  useHostVoice(scene, players, conn, note, pause);
   const { stage } = scene;
   const round = (
     <>

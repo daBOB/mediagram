@@ -9,8 +9,9 @@ use crate::kopfnuss_supply::QuestionSupply;
 use crate::protocol::{KopfnussStage, PhoneScreen, PowerPlay};
 use crate::room_seats::Player;
 
+/// The show without its announcements: these tests are about the practice round itself.
 fn show(players: &mut [Player], night: &Night, practice_ms: f64) -> KopfnussGame {
-    let cfg = KopfnussConfig { seed: Some(3), bumper_ms: 6200.0, practice_ms, ..KopfnussConfig::default() };
+    let cfg = KopfnussConfig { seed: Some(3), bumper_ms: 6200.0, practice_ms, announce_ms: 0.0, ..KopfnussConfig::default() };
     let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0).split_insider(INSIDER.clone());
     KopfnussGame::new(cfg, supply, night.clone(), settings(), players, 0.0)
 }
@@ -28,6 +29,22 @@ fn the_show_opens_with_the_practice_round_once_a_night() {
     assert_eq!(practising(&show(&mut players, &tonight, 10_000.0)), Some(0));
     let again = show(&mut players, &tonight, 10_000.0);
     assert!(matches!(again.stage, Stage::Bumper { step: 0, .. }), "{:?}", again.stage);
+}
+
+#[test]
+fn the_power_plays_are_explained_before_the_practice_round() {
+    let mut players = trio();
+    let cfg = KopfnussConfig { seed: Some(3), practice_ms: 10_000.0, ..KopfnussConfig::default() };
+    let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0).split_insider(INSIDER.clone());
+    let mut g = KopfnussGame::new(cfg, supply, night(), settings(), &mut players, 0.0);
+    let Stage::Announce { at_least, practice: true, .. } = g.stage else { panic!("{:?}", g.stage) };
+    assert_eq!(phone(&g, &players, 0), PhoneScreen::HowTo { title: "Power-Plays".into(), game: None, understood: false });
+    let s = scene(&g, &players);
+    assert!(matches!(s.stage, KopfnussStage::Announce { ref title, game: None, again: false, .. } if title == "Power-Plays"));
+    assert_eq!(s.part, "Übungsrunde");
+    (0..3).for_each(|p| tap(&mut g, &mut players, 100.0, p, 0).unwrap());
+    tick(&mut g, &mut players, at_least);
+    assert_eq!(practising(&g), Some(0));
 }
 
 #[test]

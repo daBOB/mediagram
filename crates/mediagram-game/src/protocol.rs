@@ -20,9 +20,9 @@ pub use crate::protocol_cards::{
 };
 pub use crate::protocol_client::{Action, ClientMsg, Role};
 pub use crate::protocol_kritzelei::{KritzeleiScene, KritzeleiStage};
-pub use crate::protocol_hill::{EstimateKeypad, HillClimb, HillClock, HillGuess, HillMoment, HillPlay, HillQuiz, HillSolution, HillThrow};
+pub use crate::protocol_hill::{Climber, EstimateKeypad, HillClimb, HillClock, HillGuess, HillMoment, HillPlay, HillQuiz, HillSolution, HillThrow};
 pub use crate::protocol_hot_seat::{HotSeatAnswer, HotSeatBet, HotSeatMoment, HotSeatScene};
-pub use crate::protocol_kopfnuss::{Climber, KopfnussScene, KopfnussStage, PowerHit, PowerLoad, PowerPlay, SeatPlays, ShowRow};
+pub use crate::protocol_kopfnuss::{KopfnussScene, KopfnussStage, PowerHit, PowerLoad, PowerPlay, SeatPlays, ShowRow};
 pub use crate::protocol_fluechtig::{
     FluechtigBoard, FluechtigHunter, FluechtigIntro, FluechtigLink, FluechtigLogEntry, FluechtigScene, FluechtigSide, FluechtigSpot, FluechtigTicket,
     FluechtigTickets, FluechtigTurn,
@@ -84,6 +84,21 @@ pub enum ErrorCode {
     BadMessage,
 }
 
+/// A game that stopped because a player's phone went away: its clock stands until everyone is back, or the
+/// leader goes on without them.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Pause {
+    /// Who the game waits for.
+    pub missing: Vec<String>,
+    /// The game's clock while it stands: the screens count with it in place of the running one.
+    pub clock_at: ServerTime,
+    /// Everyone is back or let go: the game goes on at this server time (not the game's clock).
+    pub resumes_at: Option<ServerTime>,
+    /// Who may go on without them; nobody when every phone is gone.
+    pub leader: Option<String>,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct PlayerInfo {
@@ -94,6 +109,9 @@ pub struct PlayerInfo {
     pub score: i32,
     pub connected: bool,
     pub leader: bool,
+    /// Tapped "Bereit" in the lobby. The leader never needs to: their start counts.
+    #[serde(default)]
+    pub ready: bool,
     /// Catalogue id, see `avatars::AVATARS`.
     pub avatar: Option<String>,
 }

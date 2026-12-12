@@ -26,6 +26,7 @@ import { TvSpielwiese } from "./TvSpielwiese";
 import { useKopfnussSound } from "./kopfnuss/kopfnuss-sound";
 import { quizSoundsDue } from "./minigame-sound-cues";
 import { PadState } from "./spielwiese/pad-state";
+import { GamePause } from "../ui/GamePause";
 
 type Kind = TvScene["kind"];
 type SceneOf<K extends Kind> = Extract<TvScene, { kind: K }>;
@@ -68,7 +69,7 @@ const SCREENS: { [K in Kind]: Draw<K> } = {
   // The arena stays mounted through the show; a guest round's own screen plays on top of it.
   kopfnuss: ending(({ scene }, view, conn, ink, pad) => (
     <>
-      <TvKopfnuss scene={scene} players={view.players} conn={conn} note={view.note} />
+      <TvKopfnuss scene={scene} players={view.players} conn={conn} note={view.note} pause={view.pause} />
       {scene.stage.stage === "guest" && (
         <div className="kn-guest">{(SCREENS[scene.stage.scene.kind] as Draw<Kind>)(scene.stage.scene, view, conn, ink, pad)}</div>
       )}
@@ -125,6 +126,7 @@ export function TvApp() {
           {view.note.text}
         </p>
       )}
+      {view?.pause && <GamePause pause={view.pause} canPlayOn conn={conn} tv />}
     </main>
   );
 }

@@ -104,13 +104,6 @@ pub struct SeatPlays {
     pub plays: Vec<PowerPlay>,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
-#[ts(export)]
-pub struct Climber {
-    pub player: PlayerId,
-    pub step: u8,
-}
-
 /// One player in the standings after a guest round of the show.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -146,10 +139,15 @@ pub enum KopfnussStage {
     },
     /// The Hot Seat: one player answers alone, the others have bet on them.
     HotSeat { scene: HotSeatScene },
-    /// After a guest round's film, before the round: its stage, its name, and the host's word on it.
+    /// After a step's film, before the step: its stage, its name, how it goes, and the host's word on it. `game`
+    /// is a guest round's; the show's own parts have none. `again`: the part was on earlier in this show (Qual der
+    /// Wahl's second round). Over once everyone is in `understood`, not before `at_least`; at `ends_at` anyway.
     Announce {
         title: String,
-        game: GameKind,
+        game: Option<GameKind>,
+        again: bool,
+        understood: Vec<PlayerId>,
+        at_least: ServerTime,
         ends_at: ServerTime,
     },
     /// Phones vote a category and send a trick; votes stay secret.
@@ -177,7 +175,7 @@ pub enum KopfnussStage {
     /// Gipfelsturm: the hill, round by round.
     Hill {
         steps: u8,
-        climbers: Vec<Climber>,
+        climbers: Vec<crate::protocol::Climber>,
         round: u8,
         quiz: HillQuiz,
         moment: HillMoment,

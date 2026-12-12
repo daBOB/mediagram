@@ -24,6 +24,7 @@ pub(super) fn screen_key(screen: &PhoneScreen) -> Option<String> {
         PhoneScreen::LetztesWort { phone: LetztesWortPhone::Host { question, floor: Some(floor), answers, .. } } => {
             Some(format!("host {question} {floor} {}", answers.iter().filter(|a| a.given_by.is_some()).count()))
         }
+        PhoneScreen::HowTo { title, understood: false, .. } => Some(format!("how {title}")),
         _ => None,
     }
 }
@@ -108,6 +109,8 @@ pub(super) fn read(bot: &mut Bot, view: &PhoneView, answer: Option<SimAnswer>, p
             };
             Some((0.0, choose(index as u8)))
         }
+        // read, and "Verstanden"
+        PhoneScreen::HowTo { understood: false, .. } => Some((0.0, choose(0))),
         _ => None,
     }
 }

@@ -62,6 +62,7 @@ export function TvLobby({ view, scene, conn }: { view: TvView; scene: Lobby; con
     heard,
     blocked: scene.blocked,
     leader: scene.leader_name,
+    unready: view.players.filter((p) => p.connected && !p.leader && !p.ready).map((p) => p.name),
     noBoard: game?.kind === "kopfnuss" && !scene.board,
   };
   const line = item.badge ? upcomingLine(item.badge) : shelfLine(facts);

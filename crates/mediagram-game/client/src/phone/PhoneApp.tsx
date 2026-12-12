@@ -16,6 +16,7 @@ import { NAME_KEY, NAME_MAX } from "./player-name";
 import { goFullscreen } from "./phone-fullscreen";
 import { padHold, useLandscape } from "./landscape";
 import { useBoardMode } from "./use-board-mode";
+import { GamePause } from "../ui/GamePause";
 
 const TOKEN_KEY = "spieltisch.token";
 
@@ -126,6 +127,7 @@ export function PhoneApp() {
       ) : (
         body
       )}
+      {seated?.pause && <GamePause pause={seated.pause} canPlayOn={seated.me.leader} conn={conn} />}
       {status !== "open" && (joined || mode.asBoard) && <p className="banner">Verbindung zum Fernseher wird wiederhergestellt …</p>}
       {toast && (
         <p className="toast" role="alert">

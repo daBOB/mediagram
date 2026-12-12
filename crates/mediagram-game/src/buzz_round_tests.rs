@@ -11,7 +11,7 @@ pub(crate) fn picture(key: &str, answer: &str) -> Picture {
     }
 }
 
-/// Three players at a table with two pictures.
+/// Three players at a table with two pictures; the first showed a beat ago, so its buzzers open at 0.
 pub(crate) struct Table {
     pub game: BuzzRoundGame,
     pub players: Vec<Player>,
@@ -22,7 +22,8 @@ impl Table {
     pub fn new() -> Self {
         let players: Vec<Player> = (1..=3).map(|id| Player::for_test(id, &format!("P{id}"), true)).collect();
         let pictures = vec![picture("a", "Mitgift"), picture("b", "Papier ist geduldig.")];
-        let game = BuzzRoundGame::new(BuzzRoundConfig::default(), "Eulenspiegel", pictures, &players, 0.0);
+        let beat = BuzzRoundConfig::default().gap_ms;
+        let game = BuzzRoundGame::new(BuzzRoundConfig::default(), "Eulenspiegel", pictures, &players, -beat);
         Self { game, players, now: 0.0 }
     }
 
@@ -84,8 +85,8 @@ fn wrong_is_out_and_the_buzzers_open_again_for_the_others() {
     t.at(3_000.0);
     t.tap(1, 1).unwrap();
     assert_eq!(t.game.out, BTreeSet::from([1]));
-    assert_eq!(t.game.stage, Stage::Open { opens_at: 3_400.0, closes_at: 33_400.0 });
-    t.at(3_400.0);
+    assert_eq!(t.game.stage, Stage::Open { opens_at: 4_000.0, closes_at: 34_000.0 });
+    t.at(4_000.0);
     assert_eq!(t.tap(1, 0), Err(ActionError::Ignored));
     assert_eq!(t.tap(2, 0), Ok(()));
     assert_eq!(t.score(1), 0);
@@ -133,11 +134,27 @@ fn after_the_last_picture_the_game_ranks_by_points() {
     t.after_solution();
     assert_eq!((t.game.index, t.game.out.len()), (1, 0));
     assert!(t.game.final_ranking(&t.players).is_none());
-    t.at(t.now + 30_000.0);
+    t.at(t.now + t.game.cfg.gap_ms + 30_000.0);
     t.after_solution();
     assert_eq!(t.game.stage, Stage::Final);
     let ranking = t.game.final_ranking(&t.players).unwrap();
     assert_eq!((ranking.places.len(), ranking.place_of(2)), (3, Some(1)));
+}
+
+#[test]
+fn a_finger_drumming_through_the_solution_meets_the_early_lock_on_the_next_picture() {
+    let mut t = Table::new();
+    t.tap(1, 0).unwrap();
+    t.at(3_000.0);
+    t.tap(1, 0).unwrap();
+    t.after_solution();
+    let Stage::Open { opens_at, .. } = t.game.stage else { panic!("{:?}", t.game.stage) };
+    assert_eq!(opens_at, t.now + 1_000.0, "the buzzers open a beat after the picture shows");
+    for drum in [300.0, 600.0, 900.0, 1_200.0] {
+        t.at(opens_at - 1_000.0 + drum);
+        assert_eq!(t.tap(2, 0), Err(ActionError::Ignored));
+    }
+    assert_eq!(t.tap(3, 0), Ok(()), "a clean press after the opening takes the floor");
 }
 
 #[test]

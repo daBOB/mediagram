@@ -14,6 +14,7 @@ fn make_players(n: usize) -> Vec<Player> {
             conn: Some(id as u64),
             token: format!("tok-{id}"),
             left_at: None,
+            ready: false,
         })
         .collect()
 }

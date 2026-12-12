@@ -2,6 +2,8 @@
 // changes into it, never while an answer clock runs. Each moment names the groups of his recorded lines that
 // fit it, by the names the lines' list gives them.
 
+import type { Pause } from "../../protocol/Pause";
+import { POWER_PLAYS } from "../../ui/show-how-to";
 import type { FixNote } from "../../protocol/FixNote";
 import type { KopfnussScene } from "../../protocol/KopfnussScene";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
@@ -25,7 +27,12 @@ export type HostMoment = {
   everyOther?: boolean;
   /** At most once a night with this label: a joke about a door's category. */
   oncePerNight?: boolean;
+  /** He waits this long first, in ms: the announcement's sting plays before his word. */
+  after?: number;
 };
+
+/** How long the announcement's sting runs before the host speaks (kopfnuss-sound's "sting" and a breath). */
+export const STING_MS = 1300;
 
 const PLAY_GROUP: Record<PowerPlay, string[]> = {
   eiszeit: ["Eiszeit, more", "Power plays landing"],
@@ -100,9 +107,15 @@ export function hostMoment(before: KopfnussScene | null, scene: KopfnussScene, p
     }
     case "hot_seat":
       return hotSeatMoment(was?.stage === "hot_seat" ? was.scene : null, st.scene);
-    case "announce":
-      // the beat after a guest round's film is his: he names what is coming
-      return entered ? { groups: [`Before ${scene.part}`], until: st.ends_at, key: `before ${scene.part}` } : null;
+    case "announce": {
+      // the beat after a step's film is his, after the sting: he names what is coming. A guest round's key is
+      // the one its start would use, so the round does not get his word twice
+      if (!entered) return null;
+      // before the practice round he opens the show; the practice's own "start" then finds it said
+      if (st.title === POWER_PLAYS) return { groups: ["Show start"], key: "start", after: STING_MS };
+      const groups = st.again ? [`Before ${scene.part}, again`, `Before ${scene.part}`] : [`Before ${scene.part}`];
+      return { groups, until: st.at_least, key: `before ${scene.part}${st.again ? " again" : ""}`, after: STING_MS };
+    }
     case "guest":
       return guestMoment(was?.stage === "guest" ? was.scene : null, st.scene, scene.drawn ?? scene.part, intro);
     case "standings": {
@@ -170,6 +183,14 @@ function guestMoment(was: TvScene | null, now: TvScene, part: string, intro: num
 /** The Schiedsrichter has just moved points: a word on it, once for each correction the TV shows. */
 export const fixMoment = (note: FixNote | null): HostMoment | null =>
   note ? { groups: ["The game admin moves points"], key: `fix ${note.until}` } : null;
+
+/** The show has stopped for a phone that went away, or everyone is back and it is about to go on. */
+export const pauseMoment = (pause: Pause | null): HostMoment | null =>
+  !pause
+    ? null
+    : pause.resumes_at === null
+      ? { groups: ["Technical difficulties"], key: `pause ${pause.clock_at}` }
+      : { groups: ["Back after the break"], key: `back ${pause.clock_at}` };
 
 /** The quiz stage showing, in one of the show's own quiz rounds or a guest's. */
 function quizStage(scene: KopfnussScene): QuizStage | null {

@@ -1,20 +1,37 @@
 import type { KopfnussStage } from "../../protocol/KopfnussStage";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
 import { gameInOneLine } from "../../ui/shelf-games";
+import { howToOf } from "../../ui/show-how-to";
 import { Token } from "../../ui/Token";
 
 type Between = Extract<KopfnussStage, { stage: "standings" } | { stage: "skipped" } | { stage: "announce" }>;
 
 /** Between two steps of the show: what the last round paid and everyone's total, why a step falls out, or the
- *  name of the guest round about to start. */
+ *  step about to start, how it goes and who has read it on their phone. */
 export function KopfnussStandings({ stage, players }: { stage: Between; players: PlayerInfo[] }) {
   if (stage.stage === "announce") {
+    const read = new Set(stage.understood);
     // at the top: the players and the host stand below it on the round's own stage, and he has the word
     return (
       <section className="kn-between is-top">
-        <article className="kn-between-card">
+        <article className="kn-between-card kn-announce">
           <h2>{stage.title}</h2>
-          <p className="kn-between-reason">{gameInOneLine(stage.game)}</p>
+          {stage.game && <p className="kn-between-reason">{gameInOneLine(stage.game)}</p>}
+          <ol className="kn-how">
+            {howToOf(stage.title, stage.game).map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <ul className="kn-read" aria-label="Verstanden">
+            {players
+              .filter((p) => p.connected)
+              .map((p) => (
+                <li key={p.id} className={read.has(p.id) ? "is-read" : undefined}>
+                  <Token player={p} />
+                  {read.has(p.id) ? "✓" : "…"}
+                </li>
+              ))}
+          </ul>
         </article>
       </section>
     );

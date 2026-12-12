@@ -4,6 +4,7 @@ import type { LetztesWortPhone } from "../protocol/LetztesWortPhone";
 import { Baton } from "../ui/Baton";
 import { playBuzzer } from "../ui/buzzer-sound";
 import { avatarHeadUrl } from "../ui/Token";
+import { EARLY_MS, useEarlyLock } from "./early-lock";
 import "./letztes-wort-phone.css";
 
 type Of<V extends LetztesWortPhone["view"]> = Extract<LetztesWortPhone, { view: V }>;
@@ -11,8 +12,6 @@ type Of<V extends LetztesWortPhone["view"]> = Extract<LetztesWortPhone, { view: 
 /** A press is not repeated for this long: the host's next screen answers it. Not locked for good,
  *  so a press the host never saw (a reconnect) can be made again. */
 const PRESS_LOCK_MS = 1200;
-/** Presses this early count, as on the host (clock-sync error). */
-const EARLY_MS = 150;
 
 const choose = (conn: Connection, index: number) =>
   conn.send({ t: "action", action: { t: "choose", index, at: conn.serverNow() } });
@@ -33,8 +32,16 @@ export function PhoneLetztesWort({ phone, conn }: { phone: LetztesWortPhone; con
 function Buzzer({ screen, conn }: { screen: Of<"buzzer">; conn: Connection }) {
   const now = useServerNow(conn);
   const [pressedAt, setPressedAt] = useState(-Infinity);
-  const live = screen.live && now >= screen.opens_at - EARLY_MS && now - pressedAt > PRESS_LOCK_MS;
+  const early = useEarlyLock(now);
+  // too early: before the opening, or still locked from a press before it
+  const tooEarly = screen.live && (now < screen.opens_at - EARLY_MS || early.locked);
+  const live = screen.live && !tooEarly && now - pressedAt > PRESS_LOCK_MS;
   const press = () => {
+    if (tooEarly) {
+      // sent all the same, so the host locks in step
+      early.refuse(now);
+      return choose(conn, 0);
+    }
     if (!live) return;
     setPressedAt(now);
     playBuzzer();
@@ -49,8 +56,14 @@ function Buzzer({ screen, conn }: { screen: Of<"buzzer">; conn: Connection }) {
       </p>
       <div className="lw-buzz-area">
         {/* pointerdown for speed; click for screen readers, switch and voice access (the lock stops a double count) */}
-        <button className={`lw-buzzer${live ? "" : " lw-locked"}`} onPointerDown={press} onClick={press} disabled={!live}>
-          {live ? "BUZZ!" : screen.live ? "Gleich …" : screen.button}
+        <button
+          className={`lw-buzzer${live ? "" : " lw-locked"}`}
+          onPointerDown={press}
+          onClick={press}
+          disabled={!live && !tooEarly}
+          aria-disabled={!live}
+        >
+          {early.locked ? "Zu früh!" : live ? "BUZZ!" : screen.live ? "Gleich …" : screen.button}
         </button>
       </div>
     </section>

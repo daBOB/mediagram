@@ -79,7 +79,15 @@ pub enum Action {
         show_hideouts: bool,
     },
     StartGame,
+    /// Leader only: start while some players have not tapped "Bereit", without waiting for them.
+    StartAnyway,
     BackToLobby,
+    /// Leader or TV, while a game waits for players whose phones went away: go on without them.
+    PlayOn,
+    /// Lobby only: this player is ready for the chosen game, or no longer.
+    SetReady {
+        ready: bool,
+    },
     /// Leader only, lobby only: who may correct points in the next game.
     SetAdmin {
         player: PlayerId,

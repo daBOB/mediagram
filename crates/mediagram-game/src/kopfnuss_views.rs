@@ -4,7 +4,7 @@ use crate::game::{ViewCtx, name, unasked};
 use crate::kopfnuss::{KopfnussGame, Stage};
 use crate::kopfnuss_picks::Step;
 use crate::kopfnuss_power::thrown;
-use crate::kopfnuss_show::{QUESTIONS, SHOW, StepKind, question_number};
+use crate::kopfnuss_show::{QUESTIONS, SHOW, question_number};
 use crate::protocol::{
     AnswerColor, ChoiceOption, KopfnussScene, KopfnussStage, PhoneScreen, PlayerId, TvScene,
 };
@@ -22,9 +22,11 @@ impl KopfnussGame {
             Stage::Bumper { step, .. } => {
                 PhoneScreen::Wait { title: SHOW[step].title.into(), text: Some("Schaut auf den Fernseher".into()) }
             }
-            Stage::Announce { .. } => {
-                PhoneScreen::Wait { title: self.step_title(), text: Some("Schaut auf den Fernseher".into()) }
-            }
+            Stage::Announce { practice, .. } => PhoneScreen::HowTo {
+                title: self.announced_title(practice),
+                game: self.step_game().filter(|_| !practice),
+                understood: self.understood.contains(&player),
+            },
             Stage::Pick { closes_at } => {
                 let Some(sheet) = self.sheets.get(&player) else {
                     return PhoneScreen::Wait { title: "Gleich geht's weiter".into(), text: None };
@@ -102,7 +104,7 @@ impl KopfnussGame {
         use crate::sim_answer::SimAnswer;
         match self.stage {
             // Every practice item's first answer is the right one, and any answer passes.
-            Stage::Practice { .. } => Some(SimAnswer::Key(0)),
+            Stage::Practice { .. } | Stage::Announce { .. } => Some(SimAnswer::Key(0)),
             Stage::Question => self.quiz.as_ref()?.sim_answer(view, player),
             Stage::Guest => self.guest.as_ref()?.game.sim_answer(view, player),
             Stage::Hill => {
@@ -138,10 +140,13 @@ impl KopfnussGame {
             Stage::Bumper { step, ends_at } => {
                 KopfnussStage::Bumper { film: SHOW[step].film.into(), title: SHOW[step].title.into(), ends_at }
             }
-            Stage::Announce { ends_at } => match SHOW[self.step].kind {
-                StepKind::Guest { game, .. } => KopfnussStage::Announce { title: self.step_title(), game, ends_at },
-                // only a guest round is announced; anything else here would be a fault, shown as its film's name
-                _ => KopfnussStage::Bumper { film: String::new(), title: self.step_title(), ends_at },
+            Stage::Announce { at_least, ends_at, practice } => KopfnussStage::Announce {
+                title: self.announced_title(practice),
+                game: self.step_game().filter(|_| !practice),
+                again: !practice && SHOW[..self.step].iter().any(|s| s.title == SHOW[self.step].title),
+                understood: view.players.iter().filter(|p| self.understood.contains(&p.id)).map(|p| p.id).collect(),
+                at_least,
+                ends_at,
             },
             Stage::Pick { closes_at } => KopfnussStage::Pick {
                 categories: self.categories.clone(),
@@ -187,7 +192,8 @@ impl KopfnussGame {
         };
         let show = (if in_rounds { question_number(self.step, self.asked).unwrap_or(0) } else { 0 }, QUESTIONS);
         let (round, rounds) = self.hill_question(&stage).unwrap_or(show);
-        let part = if matches!(self.stage, Stage::Practice { .. }) { "Übungsrunde" } else { SHOW.get(self.step).map_or("", |s| s.title) };
+        let practising = matches!(self.stage, Stage::Practice { .. } | Stage::Announce { practice: true, .. });
+        let part = if practising { "Übungsrunde" } else { SHOW.get(self.step).map_or("", |s| s.title) };
         let scene = KopfnussScene { round, rounds, part: part.into(), drawn: self.hill_drawn(), double: self.insider(), stage };
         TvScene::Kopfnuss { scene }
     }

@@ -36,7 +36,7 @@ impl LetztesWortGame {
 
     pub(crate) fn buzz(&mut self, player: PlayerId, now: ServerTime) -> Result<(), ActionError> {
         let Stage::Open { opens_at } = self.stage else { return Err(ActionError::Ignored) };
-        if now < opens_at - self.cfg.early_tolerance_ms || now >= self.time_up_at || !self.may_buzz(player) {
+        if now >= self.time_up_at || !self.may_buzz(player) || !self.early.lets(player, now, opens_at, self.cfg.early_tolerance_ms) {
             return Err(ActionError::Ignored);
         }
         self.buzzes += 1;

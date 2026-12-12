@@ -47,6 +47,14 @@ const FILES: Partial<Record<SoundName, { urls: string[]; gain: number }>> = {
 type Note = { f: number; to?: number; t: number; d: number; type?: OscillatorType; g?: number };
 
 const VOICES: Partial<Record<SoundName, Note[]>> = {
+  // a step of the show is announced: a quick rising run onto a held chord, before the host speaks
+  sting: [
+    { f: 392, t: 0, d: 0.13, type: "triangle" },
+    { f: 523, t: 0.09, d: 0.13, type: "triangle" },
+    { f: 659, t: 0.18, d: 0.13, type: "triangle" },
+    { f: 784, t: 0.27, d: 0.75 },
+    { f: 1047, t: 0.27, d: 0.75, g: 0.14 },
+  ],
   // two rising notes: a new round
   round: [{ f: 659, t: 0, d: 0.18 }, { f: 880, t: 0.12, d: 0.32 }],
   // a soft click as a phone finishes its picks

@@ -329,6 +329,12 @@
   color: rgba(251, 248, 241, 0.92);
 }
 
+.table-seat-ready {
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--yellow);
+}
+
 /* A game not playable yet: being built (WIP) or planned (Coming soon). */
 .shelf-sub .badge-wip,
 .shelf-poster-badge.is-wip {

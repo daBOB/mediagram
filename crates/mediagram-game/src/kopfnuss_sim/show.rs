@@ -37,6 +37,8 @@ thread_local! {
 
 /// How often the watch looks at the whole table.
 const WATCH_MS: ServerTime = 1_000.0;
+/// How long the leader waits for a phone that went away before going on without it.
+const PLAY_ON_AFTER_MS: ServerTime = 30_000.0;
 
 pub fn play_show(setup: &ShowSetup) -> ShowRecord {
     catch_unwind(AssertUnwindSafe(|| run(setup))).unwrap_or_else(|panic| {
@@ -59,6 +61,8 @@ fn run(setup: &ShowSetup) -> ShowRecord {
     let mut board_act: Option<(ServerTime, BoardAct)> = None;
     let (mut watch, mut record, mut kept, mut next_watch) = (Watch::default(), ShowRecord::empty(setup.seed, setup.players, setup.mix), 0, 0.0);
     let mut counter = StepCounter::default();
+    // since when the show waits for a phone
+    let mut waiting: Option<ServerTime> = None;
     let end = loop {
         table.step(TICK_MS);
         let now = table.now;
@@ -73,6 +77,15 @@ fn run(setup: &ShowSetup) -> ShowRecord {
             }
         }
         let Some(tv) = table.tv() else { continue };
+        match &tv.pause {
+            Some(pause) if pause.resumes_at.is_none() => {
+                if now - *waiting.get_or_insert(now) >= PLAY_ON_AFTER_MS {
+                    table.play_on();
+                    waiting = None;
+                }
+            }
+            _ => waiting = None,
+        }
         let part = match &tv.scene {
             TvScene::Kopfnuss { scene } => scene.part.clone(),
             _ => String::new(),
@@ -148,13 +161,15 @@ fn play(p: &mut SimPlayer, table: &mut Table, public: &Public, mut log: Option<&
         }
         p.screen = key;
         p.screen_changed();
-        let taps = p.bot.decide(&view, table.answer(seat), public, now);
-        p.pending.extend(taps.into_iter().enumerate().map(|(i, (at, action))| Pending { at, action, sticky: i > 0 }));
+        // the bot thinks on the game's clock, which pauses have put behind the host's
+        let shift = view.clock_shift;
+        let taps = p.bot.decide(&view, table.answer(seat), public, now - shift);
+        p.pending.extend(taps.into_iter().enumerate().map(|(i, (at, action))| Pending { at: at + shift, action, sticky: i > 0 }));
     }
     for action in p.due(now) {
         // A phone stamps a tap with when it was made.
         let action = match action {
-            Action::Choose { index, .. } => Action::Choose { index, at: now },
+            Action::Choose { index, .. } => Action::Choose { index, at: now - view.clock_shift },
             other => other,
         };
         if let (Action::Choose { index, .. }, PhoneScreen::Choice { options, .. }) = (&action, &view.screen) {

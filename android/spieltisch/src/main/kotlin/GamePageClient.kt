@@ -32,6 +32,7 @@ private val FOLDERS =
         AssetFolder("/kopfnuss-bumpers/", "kopfnuss-bumpers", ".mp4", "video/mp4"),
         AssetFolder("/kopfnuss-host/", "kopfnuss-host", ".ogg", "audio/ogg"),
         AssetFolder("/kopfnuss-host/", "kopfnuss-host", ".json", "application/json"),
+        AssetFolder("/kopfnuss-host/", "kopfnuss-host", ".jpg", "image/jpeg"),
     )
 
 /** The host's address as the TV page reaches it. */

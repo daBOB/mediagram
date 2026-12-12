@@ -1,15 +1,13 @@
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::AtomicU64;
 
 use axum::Router;
-use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
 use axum::extract::{ConnectInfo, Path, State};
 use axum::http::{StatusCode, Uri, header};
 use axum::response::{Html, IntoResponse, Response};
 use axum::routing::get;
-use futures::{SinkExt, StreamExt};
 use qrcode::QrCode;
 use qrcode::render::svg;
 use rust_embed::RustEmbed;
@@ -21,7 +19,6 @@ use crate::poster_lookup::{PosterLookup, textless_file};
 use crate::room_loop::Event;
 use crate::titles::{ImageKind, TitlePool};
 
-const MAX_FRAME_BYTES: usize = 16 * 1024;
 
 #[derive(RustEmbed)]
 #[folder = "client/dist"]
@@ -51,57 +48,6 @@ pub(crate) fn router(state: AppState) -> Router {
         .merge(crate::controller_apk::routes())
         .fallback(static_handler)
         .with_state(state)
-}
-
-async fn ws_handler(
-    ws: WebSocketUpgrade,
-    ConnectInfo(peer): ConnectInfo<SocketAddr>,
-    State(state): State<AppState>,
-) -> Response {
-    let local = peer.ip().is_loopback();
-    ws.max_message_size(MAX_FRAME_BYTES)
-        .on_upgrade(move |socket| client(socket, state, local))
-}
-
-async fn client(socket: WebSocket, state: AppState, local: bool) {
-    let id = state.next_conn.fetch_add(1, Ordering::Relaxed);
-    let (tx, mut outbound) = mpsc::unbounded_channel::<String>();
-    if state.events.send(Event::Connect(id, local, tx)).is_err() {
-        return;
-    }
-    let (mut sink, mut stream) = socket.split();
-
-    let mut writer = tokio::spawn(async move {
-        while let Some(text) = outbound.recv().await {
-            if sink.send(Message::Text(text.into())).await.is_err() {
-                break;
-            }
-        }
-    });
-
-    let events = state.events.clone();
-    let reader = async move {
-        while let Some(Ok(msg)) = stream.next().await {
-            match msg {
-                Message::Text(text) => {
-                    if events.send(Event::Text(id, text.as_str().to_owned())).is_err() {
-                        break;
-                    }
-                }
-                Message::Close(_) => break,
-                _ => {}
-            }
-        }
-    };
-    // The writer ends when the room task does, which closes the socket.
-    tokio::select! {
-        _ = reader => {}
-        _ = &mut writer => {}
-    }
-
-    let _ = state.events.send(Event::Disconnect(id));
-    writer.abort();
-    tracing::debug!(conn = id, "disconnected");
 }
 
 async fn qr_svg(State(state): State<AppState>) -> Response {
@@ -191,6 +137,12 @@ async fn static_handler(uri: Uri) -> Response {
     }
     StatusCode::NOT_FOUND.into_response()
 }
+
+#[path = "server_socket.rs"]
+mod socket;
+use socket::ws_handler;
+#[cfg(test)]
+pub(crate) use socket::SILENT_AFTER;
 
 #[cfg(test)]
 #[path = "server_tests.rs"]
