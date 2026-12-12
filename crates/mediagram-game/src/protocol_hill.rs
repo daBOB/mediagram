@@ -174,3 +174,11 @@ pub struct EstimateKeypad {
     /// What the key that sends it says.
     pub send: String,
 }
+
+/// One player's step on the hill.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Climber {
+    pub player: PlayerId,
+    pub step: u8,
+}

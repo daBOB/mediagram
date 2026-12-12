@@ -104,13 +104,6 @@ pub struct SeatPlays {
     pub plays: Vec<PowerPlay>,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
-#[ts(export)]
-pub struct Climber {
-    pub player: PlayerId,
-    pub step: u8,
-}
-
 /// One player in the standings after a guest round of the show.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -182,7 +175,7 @@ pub enum KopfnussStage {
     /// Gipfelsturm: the hill, round by round.
     Hill {
         steps: u8,
-        climbers: Vec<Climber>,
+        climbers: Vec<crate::protocol::Climber>,
         round: u8,
         quiz: HillQuiz,
         moment: HillMoment,

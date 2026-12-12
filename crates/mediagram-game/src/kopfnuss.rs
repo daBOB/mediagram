@@ -93,10 +93,7 @@ impl Game for KopfnussGame {
             Stage::Hill => self.hill.as_mut().map_or(Err(ActionError::Ignored), |h| h.tap(player, index, ctx.now)),
             Stage::HotSeat => self.hot_seat_tap(player, index, ctx.now),
             Stage::Practice { ends_at, .. } => self.practice_tap(player, ctx.now, ends_at),
-            Stage::Announce { .. } => {
-                self.understood.insert(player);
-                Ok(())
-            }
+            Stage::Announce { .. } => self.understood_by(player),
             _ => Err(ActionError::Ignored),
         }
     }
@@ -105,14 +102,7 @@ impl Game for KopfnussGame {
         let now = ctx.now;
         match self.stage {
             Stage::Bumper { ends_at, .. } if now >= ends_at => self.leave_bumper(ctx.players, now),
-            Stage::Announce { at_least, ends_at, practice } => {
-                let all = ctx.players.iter().filter(|p| p.connected()).all(|p| self.understood.contains(&p.id));
-                if practice && (now >= ends_at || (now >= at_least && all)) {
-                    self.start_practice(0, now);
-                } else if now >= ends_at || (now >= at_least && all) {
-                    self.enter_step(ctx.players, now);
-                }
-            }
+            Stage::Announce { at_least, ends_at, practice } => self.announce_tick(ctx.players, now, at_least, ends_at, practice),
             Stage::Pick { closes_at } => {
                 let all_done = ctx.players.iter().filter(|p| p.connected()).all(|p| self.sheets.get(&p.id).is_none_or(|s| s.step() == Step::Done));
                 if now >= closes_at || all_done {

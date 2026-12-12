@@ -13,7 +13,8 @@ use crate::protocol::LobbySettings;
 use crate::kopfnuss::{KopfnussGame, Stage};
 use crate::kopfnuss_power::Landed;
 use crate::kopfnuss_show::{SHOW, StepKind};
-use crate::protocol::ServerTime;
+use crate::game::ActionError;
+use crate::protocol::{PlayerId, ServerTime};
 use crate::quiz::Quiz;
 use crate::quiz_config::QuizConfig;
 use crate::room_seats::Player;
@@ -103,6 +104,23 @@ impl KopfnussGame {
         self.understood.clear();
         let at_least = now + self.cfg.announce_ms;
         self.stage = Stage::Announce { at_least, ends_at: at_least.max(now + self.cfg.announce_max_ms), practice };
+    }
+
+    /// A player tapped "Verstanden" on the announcement.
+    pub(crate) fn understood_by(&mut self, player: PlayerId) -> Result<(), ActionError> {
+        self.understood.insert(player);
+        Ok(())
+    }
+
+    /// The announcement ends once everyone at the table has read it and the host has had his word, or at its limit.
+    pub(crate) fn announce_tick(&mut self, players: &mut [Player], now: ServerTime, at_least: ServerTime, ends_at: ServerTime, practice: bool) {
+        let all = players.iter().filter(|p| p.connected()).all(|p| self.understood.contains(&p.id));
+        let over = now >= ends_at || (now >= at_least && all);
+        if over && practice {
+            self.start_practice(0, now);
+        } else if over {
+            self.enter_step(players, now);
+        }
     }
 
     /// What follows the current step's bumper and announcement.
