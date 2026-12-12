@@ -9,8 +9,8 @@ export function PhoneHowTo({ screen, conn }: { screen: HowTo; conn: Connection }
   const understood = () => conn.send({ t: "action", action: { t: "choose", index: 0, at: conn.serverNow() } });
   return (
     <section className="screen lobby">
-      <p className="kicker">Gleich geht's los</p>
-      <h1 className="screen-title">{screen.title}</h1>
+      {/* the controller frame hides a lobby's title on a player's phone, so the round is named up here */}
+      <p className="kicker">Als Nächstes: {screen.title}</p>
       <details className="lobby-how" open>
         <summary className="kicker">So geht's</summary>
         <ol>

@@ -6,7 +6,7 @@
   display: grid;
   place-items: center;
   padding: 1.2rem;
-  background: rgb(6 36 27 / 92%);
+  background: rgb(6 36 27);
   font-size: calc(17 * var(--u, 1px));
 }
 
@@ -75,6 +75,11 @@
 .game-pause-tv .game-pause-card {
   max-width: none;
   padding: 0.8em 2em 1.4em;
+}
+
+.game-pause-tv .game-pause-play-on {
+  width: auto;
+  padding-inline: 3em;
 }
 
 /* a TV without the picture: the card alone, in the middle */

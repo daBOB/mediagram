@@ -329,20 +329,6 @@
   color: rgba(251, 248, 241, 0.92);
 }
 
-/* The focused game's rules, step by step, while everyone taps "Bereit". */
-.shelf-how {
-  max-width: 44vw;
-  margin: 1vh 0 0;
-  padding-left: 1.6em;
-  font-size: 1.2vw;
-  line-height: 1.35;
-  color: rgba(251, 248, 241, 0.88);
-}
-
-.shelf-how li + li {
-  margin-top: 0.4vh;
-}
-
 .table-seat-ready {
   margin-left: auto;
   font-weight: 800;

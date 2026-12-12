@@ -5,12 +5,12 @@ The user's list after playing Kopfnuss on 2026-12-11, and their answers on 2026-
 
 | # | Ask (user's words, shortened) | Status |
 |---|---|---|
-| 1 | Player drops out of Wi-Fi → pause the game, show the "technical difficulties" picture, host reacts | in progress |
-| 2 | Lobby where every player taps ready before a game can start | todo |
-| 3 | Prevent button smashing in buzzer quizzes | todo |
-| 4 | Better, detailed tutorial for each game and the power plays | todo |
-| 5 | "Are all controllers synced?" — a question, answered from the code | todo |
-| 6 | Not rushed: bumper, then intro sound and the host introducing the round | todo |
+| 1 | Player drops out of Wi-Fi → pause the game, show the "technical difficulties" picture, host reacts | done |
+| 2 | Lobby where every player taps ready before a game can start | done |
+| 3 | Prevent button smashing in buzzer quizzes | done |
+| 4 | Better, detailed tutorial for each game and the power plays | done |
+| 5 | "Are all controllers synced?" — a question, answered from the code | answered |
+| 6 | Not rushed: bumper, then intro sound and the host introducing the round | done |
 
 ## Decisions
 
@@ -24,12 +24,25 @@ The user's list after playing Kopfnuss on 2026-12-11, and their answers on 2026-
   like the host lines; without it the TV draws a plain card.
 - Mine: ready = every connected player taps "Bereit"; the leader's Start counts as their own; the leader
   still starts, so a half-chosen game never starts by itself. Readiness clears when a game starts.
-- Mine: smashing = a press before the buzzers open locks that player for 1 s past the press.
-- Mine: tutorials = a "So geht's" text per game (client/src/ui/how-to.ts) on the ready screen and in a
-  guest round's announcement; guest announcements wait for every phone's "Verstanden" or their clock.
+- Mine: smashing = a press before the buzzers open locks that player for 1 s past the press, and
+  every refused press starts the second again; a new picture's buzzers open 1 s after it shows.
+- Mine: tutorials = a "So geht's" text per game, show part and power play (client/src/ui/how-to.ts) on
+  every phone's ready screen and in each show step's announcement (TV and phones); an announcement waits for
+  every phone's "Verstanden", at least the host's line, at most 45 s. The power plays get one before the
+  practice round. Not on the TV lobby: it did not fit above the game row (seen at 1600×900).
 - Mine: every show step gets the announcement after its film (not only guest rounds), with a sting and a
   "Before <round>" line; 22 new lines recorded on ElevenLabs (not yet heard by the user).
 
 ## Review
 
-(filled in at the end)
+Committed on the branch as Spieltisch 0.244.0. `cargo test -p mediagram-game` (1191 unit tests and the
+integration tests), clippy with `-D warnings`, and `bun run typecheck` pass. Looked at on the dev host in
+headless Chromium: phone lobby with "Bereit", TV lobby with "Noch nicht bereit", and the pause.
+
+Answer to 5: every screen is pushed by the box, phones only send taps. Each phone syncs its clock with the
+box (best of several pings, again on reconnect and when the page is shown again); the controller apps are
+the box's own page in a WebView. Deadlines therefore end at the same moment on every phone, and the pause
+now stops everyone's clock together.
+
+Owed: the 22 new host lines (176–197) are unheard by the user (179 and 185 shortened, 187 to listen to);
+a real game night with phones on Wi-Fi; release to the channel and funstation.
