@@ -4,7 +4,7 @@
 
 import type { KopfnussScene } from "../../protocol/KopfnussScene";
 
-export type SoundName = "round" | "pickDone" | "chosen" | "zap" | "go" | "tick" | "reveal" | "buzz" | "step" | "summit";
+export type SoundName = "sting" | "round" | "pickDone" | "chosen" | "zap" | "go" | "tick" | "reveal" | "buzz" | "step" | "summit";
 
 export interface Cue {
   key: string;
@@ -46,7 +46,8 @@ function cues(scene: KopfnussScene, since: number): Cue[] {
     case "bumper":
       return []; // the film brings its own sound
     case "announce":
-      return []; // the host has the word
+      // a short sting, then the host has the word (his line waits for it: STING_MS)
+      return [{ key: `sting ${st.title} ${st.ends_at}`, sound: "sting", at: since }];
     case "hot_seat":
       return []; // the seat's run is silent: nobody may hear which answers were right
     case "practice":

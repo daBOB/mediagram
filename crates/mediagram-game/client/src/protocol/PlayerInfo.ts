@@ -6,6 +6,10 @@ export type PlayerInfo = { id: number, name: string,
  */
 color: string, score: number, connected: boolean, leader: boolean, 
 /**
+ * Tapped "Bereit" in the lobby. The leader never needs to: their start counts.
+ */
+ready: boolean, 
+/**
  * Catalogue id, see `avatars::AVATARS`.
  */
 avatar: string | null, };

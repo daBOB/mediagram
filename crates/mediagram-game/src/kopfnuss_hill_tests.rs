@@ -205,5 +205,8 @@ fn a_late_tap_from_the_window_cannot_buzz_the_first_puzzle() {
     h.tick(&players, 4_000.0);
     assert_eq!(h.moment, Moment::Puzzle { index: 0 });
     assert_eq!(h.tap(ANA, 0, 4_050.0), Err(ActionError::Ignored), "the buzzers open a moment after the window");
-    assert_eq!(h.tap(ANA, 0, 4_400.0), Ok(()));
+    // like any press before the opening it locks her a second, and a press while locked starts the second again;
+    // nobody buzzes the first clue that fast anyway
+    assert_eq!(h.tap(ANA, 0, 4_400.0), Err(ActionError::Ignored));
+    assert_eq!(h.tap(ANA, 0, 5_500.0), Ok(()));
 }

@@ -6,6 +6,7 @@
 mod article_photos;
 mod articles;
 mod ask;
+mod early_lock;
 pub mod avatars;
 #[cfg(test)]
 mod card_game_driver;

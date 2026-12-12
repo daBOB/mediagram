@@ -22,6 +22,11 @@ impl BoardBot {
             BoardScreen::Handover { turn, .. } => format!("handover {turn}"),
             BoardScreen::Drawing { turn, .. } => format!("drawing {turn}"),
             BoardScreen::Picking { turn, .. } => format!("picking {turn}"),
+            // a pause puts the board on hold: a tap sent into it was lost, so the drawer looks again after it
+            BoardScreen::Wait { .. } => {
+                self.last = None;
+                return None;
+            }
             _ => return None,
         };
         if self.last.as_deref() == Some(key.as_str()) {

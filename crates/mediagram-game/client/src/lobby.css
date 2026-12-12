@@ -104,6 +104,29 @@
   font-size: 0.95rem;
 }
 
+/* "Bereit": a player says they read how it goes; the leader's start waits for every one */
+.lobby-ready.is-ready {
+  background: var(--felt-deep);
+  color: var(--yellow);
+  box-shadow: inset 0 0 0 2px var(--yellow);
+}
+
+.lobby-how {
+  width: 100%;
+  text-align: left;
+}
+
+.lobby-how ol {
+  margin: 0.4rem 0 0;
+  padding-left: 1.3rem;
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+
+.lobby-how li + li {
+  margin-top: 0.35rem;
+}
+
 .badge {
   padding: 0.35rem 0.9rem;
   border-radius: 8px;

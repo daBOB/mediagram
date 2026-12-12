@@ -52,6 +52,16 @@ pub struct Clock {
     pub total_ms: f64,
 }
 
+impl BoardScreen {
+    /// The same screen with its clock moved by `shift`: from the game's clock onto the host's.
+    pub(crate) fn on_host_clock(mut self, shift: ServerTime) -> Self {
+        if let Self::Look { clock, .. } | Self::Drawing { clock, .. } | Self::Picking { clock, .. } = &mut self {
+            clock.ends_at = clock.ends_at.map(|t| t + shift);
+        }
+        self
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 #[ts(export)]

@@ -147,10 +147,18 @@ impl Table {
             show_hideouts: true,
         };
         self.act(seat, configure);
+        for other in 0..self.phones.len() {
+            self.act(other, Action::SetReady { ready: true });
+        }
         self.act(seat, Action::StartGame);
     }
 
-    /// The drawing board does `act`.
+    /// The TV goes on without the phones the game waits for.
+    pub(crate) fn play_on(&mut self) {
+        self.room.handle_msg(self.tv, ClientMsg::Action { action: Action::PlayOn }, self.now);
+    }
+
+        /// The drawing board does `act`.
     pub(crate) fn board_act(&mut self, act: BoardAct) {
         if let Some(board) = self.board {
             self.room.handle_msg(board, ClientMsg::Action { action: Action::Board { act } }, self.now);

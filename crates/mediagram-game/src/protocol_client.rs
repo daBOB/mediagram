@@ -80,6 +80,12 @@ pub enum Action {
     },
     StartGame,
     BackToLobby,
+    /// Leader or TV, while a game waits for players whose phones went away: go on without them.
+    PlayOn,
+    /// Lobby only: this player is ready for the chosen game, or no longer.
+    SetReady {
+        ready: bool,
+    },
     /// Leader only, lobby only: who may correct points in the next game.
     SetAdmin {
         player: PlayerId,

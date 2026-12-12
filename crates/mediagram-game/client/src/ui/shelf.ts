@@ -1,3 +1,4 @@
+import { andList } from "./fluechtig-naming";
 /**
  * Where the box's app answers a game's poster or backdrop from its own files, by the game's kind or,
  * for one not playable yet, its shelf key. A game without art, or a host without the app in front
@@ -22,6 +23,8 @@ export type ShelfFacts = {
   heard: boolean;
   blocked: string | null;
   leader: string | null;
+  /** Who has not tapped "Bereit" yet (the leader never needs to). */
+  unready: string[];
   /** Kopfnuss is picked and no drawing board is at the table, so its Kritzelei will fall out. */
   noBoard?: boolean;
 };
@@ -32,9 +35,11 @@ export function shelfLine(f: ShelfFacts): string {
   if (!f.heard) return "";
   if (f.blocked) return f.blocked;
   if (f.seated < f.minPlayers) return `Wartet auf ${f.minPlayers - f.seated} Spieler`;
+  if (f.unready.length > 0) return `Noch nicht bereit: ${andList(f.unready)} – am Handy „Bereit“ tippen`;
   const start = f.leader ? `OK startet ${f.name} · ${f.leader} kann auch am Handy starten` : `OK startet ${f.name}`;
   return f.noBoard ? `${start} · Ohne Zeichenbrett fällt die Kritzelei aus.` : start;
 }
 
 /** True when OK may start the focused game now; a pick the host has not heard yet is left for it to judge. */
-export const okStarts = (f: ShelfFacts) => f.seated >= Math.max(1, f.minPlayers) && (!f.heard || !f.blocked);
+export const okStarts = (f: ShelfFacts) =>
+  f.seated >= Math.max(1, f.minPlayers) && f.unready.length === 0 && (!f.heard || !f.blocked);

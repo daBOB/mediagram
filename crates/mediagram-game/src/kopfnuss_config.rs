@@ -51,9 +51,11 @@ pub struct KopfnussConfig {
     /// How long the TV has for a bumper film: the film's 5.8 s and a moment for the page to start it.
     /// Zero plays none.
     pub bumper_ms: ServerTime,
-    /// How long a guest round is announced after its film: room for the host's word on it, at any tempo.
-    /// Zero announces none.
+    /// How long a step is announced after its film at least: room for the sting and the host's word on it, at any
+    /// tempo. Zero announces none.
     pub announce_ms: ServerTime,
+    /// How long an announcement waits at most for everyone's "Verstanden": a phone left on the sofa holds nobody up.
+    pub announce_max_ms: ServerTime,
     pub seed: Option<u64>,
 }
 
@@ -80,6 +82,7 @@ impl Default for KopfnussConfig {
             summit_ms: 6_000.0,
             bumper_ms: 6200.0,
             announce_ms: 6500.0,
+            announce_max_ms: 45_000.0,
             seed: None,
         }
     }

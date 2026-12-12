@@ -18,7 +18,7 @@ FROM="${1:-assets/game-night/kopfnuss-host}"
 TO="${2:-android/spieltisch/src/main/assets/kopfnuss-host}"
 
 mkdir -p "$TO"
-rm -f "$TO"/*.ogg "$TO/manifest.json" # a line taken off the list must not ship from an older release's copy
+rm -f "$TO"/*.ogg "$TO"/*.jpg "$TO/manifest.json" # a line taken off the list must not ship from an older release's copy
 if [ ! -f "$FROM/manifest.json" ]; then
   echo "$FROM/manifest.json is missing: Kopfnuss's host says nothing in this release" >&2
   exit 0
@@ -31,4 +31,10 @@ for file in $files; do
   cp "$FROM/$file" "$TO/"
 done
 cp "$FROM/manifest.json" "$TO/"
+# The stand-by card every game shows while it waits for a phone (the user's own picture, not ours to publish).
+if [ -f "$FROM/stand-by.jpg" ]; then
+  cp "$FROM/stand-by.jpg" "$TO/"
+else
+  echo "$FROM/stand-by.jpg is missing: a paused game shows a plain card" >&2
+fi
 echo "staged $(wc -w <<<"$files") host lines in $TO"

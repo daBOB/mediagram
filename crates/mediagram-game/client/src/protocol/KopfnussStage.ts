@@ -15,7 +15,7 @@ export type KopfnussStage = { "stage": "practice", play: PowerPlay,
 /**
  * How to get through it, in one line.
  */
-how: string, index: number, of: number, done: Array<number>, ends_at: number, } | { "stage": "bumper", film: string, title: string, ends_at: number, } | { "stage": "hot_seat", scene: HotSeatScene, } | { "stage": "announce", title: string, game: GameKind, ends_at: number, } | { "stage": "pick", categories: Array<string>, done: Array<number>, closes_at: number, } | { "stage": "resolve", categories: Array<string>, 
+how: string, index: number, of: number, done: Array<number>, ends_at: number, } | { "stage": "bumper", film: string, title: string, ends_at: number, } | { "stage": "hot_seat", scene: HotSeatScene, } | { "stage": "announce", title: string, game: GameKind | null, again: boolean, understood: Array<number>, at_least: number, ends_at: number, } | { "stage": "pick", categories: Array<string>, done: Array<number>, closes_at: number, } | { "stage": "resolve", categories: Array<string>, 
 /**
  * Votes per offered category, same order.
  */

@@ -1,0 +1,89 @@
+/* A game waiting for a phone that went away: over every screen, on the TV and on each phone. */
+.game-pause {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  background: rgb(6 36 27 / 92%);
+  font-size: calc(17 * var(--u, 1px));
+}
+
+.game-pause-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.6em;
+  max-width: 34em;
+  text-align: center;
+}
+
+.game-pause-kicker {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.game-pause-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.8em;
+  line-height: 1.1;
+  color: var(--card);
+}
+
+.game-pause-text {
+  margin: 0;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.game-pause-number {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 5em;
+  line-height: 1;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+  animation: start-countdown-pop 0.9s ease-out both;
+}
+
+.game-pause-play-on {
+  margin-top: 0.4em;
+}
+
+/* the TV: the stand-by picture fills the screen above, the card runs along its foot */
+.game-pause-tv {
+  padding: 0;
+  font-size: 1.5vw;
+  background: #000;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: stretch;
+}
+
+.game-pause-picture {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.game-pause-tv .game-pause-card {
+  max-width: none;
+  padding: 0.8em 2em 1.4em;
+}
+
+/* a TV without the picture: the card alone, in the middle */
+.game-pause-tv .game-pause-card:only-child {
+  grid-row: 1 / -1;
+  align-self: center;
+}
+
+/* while the picture is there it says "technical difficulties" itself */
+.game-pause-picture ~ .game-pause-card .game-pause-kicker {
+  display: none;
+}

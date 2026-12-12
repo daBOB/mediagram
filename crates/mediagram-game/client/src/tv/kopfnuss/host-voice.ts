@@ -5,11 +5,12 @@
 import { useEffect, useRef } from "react";
 import type { Connection } from "../../net";
 import type { FixNote } from "../../protocol/FixNote";
+import type { Pause } from "../../protocol/Pause";
 import type { KopfnussScene } from "../../protocol/KopfnussScene";
 import type { PlayerInfo } from "../../protocol/PlayerInfo";
 import { effectsGain, getSettings } from "../settings/tv-settings";
 import { pickLine, remember, type HostLine, type Said } from "./host-lines";
-import { fixMoment, hostMoment, introLength, keepsQuiet, type HostMoment } from "./host-moments";
+import { fixMoment, hostMoment, introLength, keepsQuiet, pauseMoment, type HostMoment } from "./host-moments";
 
 const STORE = "kopfnuss.host.said";
 /** A line ends this long before the show moves on, so its last word is not cut. */
@@ -37,7 +38,7 @@ function hush(audio: HTMLAudioElement) {
 }
 
 /** Plays the host's lines for as long as Kopfnuss is on the TV. `note` is the Schiedsrichter's correction showing. */
-export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: Connection, note: FixNote | null) {
+export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: Connection, note: FixNote | null, pause: Pause | null) {
   const lines = useRef<HostLine[] | null>(null);
   const before = useRef<KopfnussScene | null>(null);
   const handled = useRef(new Set<string>());
@@ -48,6 +49,8 @@ export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: 
   const waiting = useRef<HostMoment | null>(null);
   const server = useRef(conn);
   server.current = conn;
+  // a line held back for the sting is not said once the show has left the TV
+  const mounted = useRef(true);
   // one show is one night, also when it runs past midnight
   const night = useRef(new Date().toLocaleDateString("sv"));
 
@@ -86,6 +89,11 @@ export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: 
       turns.current.set(kind, turn);
       if (turn % 2 === 0) return;
     }
+    if (moment.after) {
+      const later = { ...moment, after: undefined };
+      setTimeout(() => mounted.current && (lines.current ? say(later) : (waiting.current = later)), moment.after);
+      return;
+    }
     if (lines.current) say(moment);
     else waiting.current = moment;
   };
@@ -103,6 +111,7 @@ export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: 
       .catch(() => {});
     return () => {
       alive = false;
+      mounted.current = false;
       playing.current?.pause();
       hostSpeaking.until = 0;
     };
@@ -129,4 +138,15 @@ export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: 
   useEffect(() => {
     if (!keepsQuiet(scene)) offer(fixMoment(note));
   }, [note?.until]);
+
+  // the show stops for a phone that went away: he breaks off and speaks to it, clock or not, since it stands
+  const moment = pauseMoment(pause);
+  useEffect(() => {
+    if (!moment) return;
+    if (moment.key.startsWith("pause") && playing.current && !playing.current.ended) {
+      hush(playing.current);
+      playing.current = null;
+    }
+    offer(moment);
+  }, [moment?.key]);
 }

@@ -38,6 +38,8 @@ pub struct Player {
     pub(crate) token: String,
     pub(crate) conn: Option<ConnId>,
     pub(crate) left_at: Option<ServerTime>,
+    /// Tapped "Bereit" in the lobby; cleared when a game starts.
+    pub(crate) ready: bool,
 }
 
 impl Player {
@@ -57,6 +59,7 @@ impl Player {
             token: String::new(),
             conn: connected.then_some(u64::from(id)),
             left_at: None,
+            ready: false,
         }
     }
 }
@@ -117,6 +120,7 @@ impl Room {
                 token: new_token(),
                 conn: Some(conn),
                 left_at: None,
+                ready: false,
             });
             id
         };
@@ -131,12 +135,14 @@ impl Room {
     /// Frees the seat `conn` holds, if any; the player stays seated as absent,
     /// so a socket that says hello again never leaves a ghost behind.
     pub(crate) fn release(&mut self, conn: ConnId, now: ServerTime) {
+        // on the game's clock while one runs, which is what games count an absence with
+        let left = self.clock(now);
         let held = self.conns.get_mut(&conn).and_then(|c| c.player.take());
         if let Some(p) = held.and_then(|id| self.player_mut(id)) {
             // A reconnect may already have moved the player to a new socket.
             if p.conn == Some(conn) {
                 p.conn = None;
-                p.left_at = Some(now);
+                p.left_at = Some(left);
             }
         }
         self.release_board(conn, now);

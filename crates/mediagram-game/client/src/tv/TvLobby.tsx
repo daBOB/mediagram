@@ -6,6 +6,7 @@ import type { TvView } from "../protocol/TvView";
 import { gameLine, seatsLine } from "../ui/lobby";
 import { StartCountdown } from "../ui/StartCountdown";
 import { versionLabel } from "../version";
+import { HOW_TO } from "../ui/how-to";
 import { okStarts, shelfLine, stepIndex } from "../ui/shelf";
 import { BADGE_TEXT, GROUPS, shelfItems, upcomingLine, type ShelfGroup, type ShelfItem } from "../ui/shelf-games";
 import { ShelfBackdrop } from "./lobby/ShelfBackdrop";
@@ -62,6 +63,7 @@ export function TvLobby({ view, scene, conn }: { view: TvView; scene: Lobby; con
     heard,
     blocked: scene.blocked,
     leader: scene.leader_name,
+    unready: view.players.filter((p) => p.connected && !p.leader && !p.ready).map((p) => p.name),
     noBoard: game?.kind === "kopfnuss" && !scene.board,
   };
   const line = item.badge ? upcomingLine(item.badge) : shelfLine(facts);
@@ -122,6 +124,13 @@ export function TvLobby({ view, scene, conn }: { view: TvView; scene: Lobby; con
           {settings.kids_only && <span className="badge badge-on">Nur für Kinder</span>}
         </p>
         <p className="shelf-blurb">{item.blurb}</p>
+        {game && (
+          <ol className="shelf-how" aria-label="So geht's">
+            {HOW_TO[game.kind].map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        )}
         {line && <p className="shelf-line">{line}</p>}
       </header>
       <TablePanel

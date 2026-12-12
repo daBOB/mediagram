@@ -110,6 +110,9 @@ a.send({ t: "action", action: { t: "configure", game, quiz_mode: "general", kids
 await sleep(200);
 const settings = tv.last.view.scene.settings;
 console.log("tv badge:", settings.game, settings.quiz_mode, "kids_only:", settings.kids_only);
+// everyone but the leader taps "Bereit" before a start goes through
+for (const p of [b, ...extra]) p.send({ t: "action", action: { t: "set_ready", ready: true } });
+await sleep(200);
 a.send({ t: "action", action: { t: "start_game" } });
 
 // A Kopfnuss game (seven rounds and the climb) runs about five minutes, Dreifelder about two.

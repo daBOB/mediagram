@@ -30,6 +30,9 @@ impl Room {
             return Err(error(ErrorCode::NotAllowed, "Das Spiel startet schon.".into()));
         }
         self.may_start()?;
+        if let Some(first) = self.unready().first() {
+            return Err(error(ErrorCode::NotAllowed, format!("{} ist noch nicht bereit.", first.name)));
+        }
         if self.cfg.start_countdown_ms > 0.0 {
             self.starts_at = Some(now + self.cfg.start_countdown_ms);
         } else {
@@ -49,6 +52,13 @@ impl Room {
         }
     }
 
+    /// Who a start still waits for: everyone at the table who has not tapped "Bereit", but the leader, whose start
+    /// counts as theirs. The user: "before starting any game we need a lobby where the player clicked he is ready".
+    pub(crate) fn unready(&self) -> Vec<&crate::room_seats::Player> {
+        let leader = self.leader();
+        self.players.iter().filter(|p| p.connected() && !p.ready && Some(p.id) != leader).collect()
+    }
+
     #[allow(clippy::result_large_err)]
     fn may_start(&self) -> Result<(), ServerMsg> {
         if let Some(why) = self.blocked() {
@@ -63,8 +73,11 @@ impl Room {
     /// Seats only the connected players, zeroes scores and builds the chosen game.
     fn launch(&mut self, now: ServerTime) {
         self.players.retain(|p| p.connected());
+        self.reset_clock();
         for p in &mut self.players {
             p.score = 0;
+            // the next game asks again
+            p.ready = false;
         }
         let mut ctx = GameCtx { now, players: &mut self.players };
         self.game = Some((self.factory)(&mut ctx, &self.settings));

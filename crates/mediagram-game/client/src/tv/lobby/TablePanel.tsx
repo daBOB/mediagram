@@ -48,6 +48,11 @@ export function TablePanel({
                 {p.name}
                 {p.leader && " ★"}
               </span>
+              {p.ready && !p.leader && (
+                <span className="table-seat-ready" aria-label="bereit">
+                  ✓
+                </span>
+              )}
             </li>
           ))}
         </ul>

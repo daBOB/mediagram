@@ -28,7 +28,8 @@ impl Room {
 
     pub(crate) fn view_for(&self, conn: ConnId, now: ServerTime) -> Option<ServerMsg> {
         let c = self.conns.get(&conn)?;
-        let vctx = ViewCtx { now, players: &self.players, leader: self.leader() };
+        let vctx = ViewCtx { now: self.clock(now), players: &self.players, leader: self.leader() };
+        let (pause, clock_shift) = (self.pause_view(now), self.clock.shift);
         match c.role? {
             Role::Tv => Some(ServerMsg::Tv {
                 view: TvView {
@@ -47,12 +48,20 @@ impl Room {
                         },
                     },
                     ranking: self.ranking().map(Box::new),
-                    note: self.fix_note(now),
+                    note: self.fix_note(vctx.now),
+                    pause,
+                    clock_shift,
                 },
             }),
             Role::Board => Some(ServerMsg::Board {
                 screen: match &self.game {
-                    Some(g) => g.board_screen(&vctx),
+                    Some(_) if pause.is_some() => BoardScreen::Wait {
+                        title: "Pause".into(),
+                        text: Some("Ein Handy ist weg. Es geht weiter, sobald alle wieder da sind.".into()),
+                        can_leave: false,
+                    },
+                    // the board counts on the host's clock, not the game's
+                    Some(g) => g.board_screen(&vctx).on_host_clock(clock_shift),
                     None => BoardScreen::Wait {
                         title: "Zeichenbrett".into(),
                         text: Some("Dieses Tablet ist das Zeichenbrett. Es geht los, sobald die Spielleitung startet.".into()),
@@ -71,7 +80,7 @@ impl Room {
                         PhoneScreen::Lobby {
                             players,
                             min_players: self.cfg.min_players,
-                            can_start: is_leader && players >= self.cfg.min_players && blocked.is_none(),
+                            can_start: is_leader && players >= self.cfg.min_players && blocked.is_none() && self.unready().is_empty(),
                             is_leader,
                             leader_name: self.leader_name(),
                             settings: self.settings.clone(),
@@ -79,6 +88,7 @@ impl Room {
                             avatars: crate::avatars::slots_for(&self.players, p.id),
                             games: CATALOGUE.to_vec(),
                             starts_at: self.starts_at,
+                            unready: self.unready().iter().map(|p| p.name.clone()).collect(),
                         }
                     }
                 };
@@ -93,6 +103,8 @@ impl Room {
                         points: game.and_then(|g| g.grip_points(p.id)),
                         admin: self.admin_sheet(p.id),
                         admin_choice: self.admin_choice(p.id),
+                        pause,
+                        clock_shift,
                     },
                 })
             }
@@ -137,6 +149,7 @@ impl Room {
             connected: p.connected(),
             leader: self.leader() == Some(p.id),
             avatar: p.avatar.map(String::from),
+            ready: p.ready,
         }
     }
 }

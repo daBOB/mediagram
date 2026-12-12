@@ -6,7 +6,7 @@ use ts_rs::TS;
 
 use crate::protocol::{
     CardsScene, DreifelderScene, FixNote, FluechtigScene, GameEntry, GrandAlleeScene, KopfnussScene, KritzeleiScene,
-    LetztesWortScene, LobbySettings, NachtwacheScene, PlayerId, PlayerInfo, PosterScene, PreisfrageScene,
+    LetztesWortScene, LobbySettings, NachtwacheScene, Pause, PlayerId, PlayerInfo, PosterScene, PreisfrageScene,
     BuzzRoundScene, QuizScene, RaceScene, ServerTime, SpielwieseScene, TapSetScene, ZuendstoffScene,
 };
 
@@ -21,6 +21,12 @@ pub struct TvView {
     pub ranking: Option<Box<Ranking>>,
     /// The admin's last correction, shown until its `until`.
     pub note: Option<FixNote>,
+    /// Set while the game waits for a phone that went away.
+    #[serde(default)]
+    pub pause: Option<Pause>,
+    /// How far the game's clock is behind the host's: every time in the view is on the game's clock.
+    #[serde(default)]
+    pub clock_shift: ServerTime,
 }
 
 /// How a finished game placed its players, best first.

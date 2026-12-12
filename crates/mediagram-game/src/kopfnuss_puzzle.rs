@@ -38,6 +38,7 @@ pub(crate) struct PuzzleRound {
     /// Clock time spent before the current run.
     used: ServerTime,
     result: Option<(PlayerId, u8)>,
+    early: crate::early_lock::EarlyLock,
 }
 
 impl PuzzleRound {
@@ -50,6 +51,7 @@ impl PuzzleRound {
             out: BTreeSet::new(),
             used: 0.0,
             result: None,
+            early: Default::default(),
         }
     }
 
@@ -90,7 +92,10 @@ impl PuzzleRound {
     pub(crate) fn tap(&mut self, player: PlayerId, index: u8, now: ServerTime) -> Result<(), ActionError> {
         match self.stage {
             PuzzleStage::Open { since }
-                if index == BUZZ && self.may_buzz(player) && now >= since - self.cfg.early_ms && self.elapsed(now) < self.total_ms() =>
+                if index == BUZZ
+                    && self.may_buzz(player)
+                    && self.elapsed(now) < self.total_ms()
+                    && self.early.lets(player, now, since, self.cfg.early_ms) =>
             {
                 let stage = self.stage_at(now);
                 self.used = self.elapsed(now);

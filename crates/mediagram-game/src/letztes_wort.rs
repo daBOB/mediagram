@@ -51,6 +51,7 @@ pub struct LetztesWortGame {
     pub(crate) prompts: Vec<&'static Prompt>,
     pub(crate) rng: StdRng,
     pub(crate) booked: Vec<crate::points_book::Booked>,
+    pub(crate) early: crate::early_lock::EarlyLock,
 }
 
 impl LetztesWortGame {
@@ -77,6 +78,7 @@ impl LetztesWortGame {
             prompts,
             booked: Vec::new(),
             rng,
+            early: Default::default(),
         };
         game.start_round(game.host(), now);
         game

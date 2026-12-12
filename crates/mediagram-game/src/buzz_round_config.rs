@@ -14,7 +14,8 @@ pub struct BuzzRoundConfig {
     pub verdict_ms: ServerTime,
     /// The solution stays on the TV this long.
     pub solution_ms: ServerTime,
-    /// After a wrong answer the buzzers open again this much later, so a double tap buzzes nothing unseen.
+    /// The buzzers open this much after a picture shows or a wrong answer ends, so a double tap buzzes nothing
+    /// unseen and a drumming finger meets the early lock.
     pub gap_ms: ServerTime,
     /// Buzzes arriving this early are accepted, to absorb clock-sync error.
     pub early_ms: ServerTime,
@@ -30,7 +31,7 @@ impl Default for BuzzRoundConfig {
             reveal_ms: 3_000.0,
             verdict_ms: 15_000.0,
             solution_ms: 6_000.0,
-            gap_ms: 400.0,
+            gap_ms: 1000.0,
             early_ms: 150.0,
             points: 1000,
         }

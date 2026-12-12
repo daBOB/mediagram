@@ -48,6 +48,11 @@ pub(crate) fn room(max: u8) -> Room {
     room_with(cfg(max))
 }
 
+/// Everyone at the table taps "Bereit": a start in these tests is about what follows it.
+pub(crate) fn all_ready(room: &mut Room) {
+    room.players.iter_mut().for_each(|p| p.ready = true);
+}
+
 pub(crate) fn decode(json: &str) -> ServerMsg {
     serde_json::from_str(json).unwrap()
 }
@@ -64,6 +69,9 @@ pub(crate) fn hello_with_pad(room: &mut Room, conn: ConnId, name: &str, token: O
 }
 
 pub(crate) fn action(room: &mut Room, conn: ConnId, action: Action) -> Outbox {
+    if action == Action::StartGame {
+        all_ready(room);
+    }
     let msg = ClientMsg::Action { action };
     room.handle(conn, &serde_json::to_string(&msg).unwrap(), 0.0)
 }

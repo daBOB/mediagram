@@ -15,6 +15,7 @@ fn table() -> Room {
 }
 
 fn start(r: &mut Room, conn: ConnId, now: f64) -> bool {
+    crate::room::tests::all_ready(r);
     let msg = ClientMsg::Action { action: Action::StartGame };
     r.handle(conn, &serde_json::to_string(&msg).unwrap(), now).is_empty()
 }
@@ -85,4 +86,51 @@ fn without_a_countdown_a_game_starts_at_once() {
     hello(&mut r, 1, "Ana", None);
     assert!(start(&mut r, 1, 0.0));
     assert!(r.in_game());
+}
+
+fn raw(r: &mut Room, conn: ConnId, action: Action) -> bool {
+    let msg = ClientMsg::Action { action };
+    r.handle(conn, &serde_json::to_string(&msg).unwrap(), 0.0).is_empty()
+}
+
+fn unready(r: &Room, conn: ConnId) -> Vec<String> {
+    match r.view_for(conn, 0.0) {
+        Some(ServerMsg::Phone { view: crate::protocol::PhoneView { screen: PhoneScreen::Lobby { unready, can_start, .. }, .. } }) => {
+            assert_eq!(can_start, conn == 1 && unready.is_empty(), "only the leader starts, once everyone is ready");
+            unready
+        }
+        _ => panic!("no lobby"),
+    }
+}
+
+#[test]
+fn a_game_starts_only_once_everyone_but_the_leader_has_tapped_ready() {
+    let mut r = room_with(cfg(8));
+    hello(&mut r, 1, "Ana", None);
+    hello(&mut r, 2, "Ben", None);
+    hello(&mut r, 3, "Cem", None);
+    assert_eq!(unready(&r, 1), ["Ben", "Cem"], "the leader's own start counts as theirs");
+    assert!(!raw(&mut r, 1, Action::StartGame), "refused: Ben and Cem are not ready");
+    assert!(raw(&mut r, 2, Action::SetReady { ready: true }));
+    assert!(raw(&mut r, 3, Action::SetReady { ready: true }));
+    assert!(raw(&mut r, 3, Action::SetReady { ready: false }), "a tap takes it back");
+    assert_eq!(unready(&r, 2), ["Cem"]);
+    assert!(raw(&mut r, 3, Action::SetReady { ready: true }));
+    assert!(unready(&r, 1).is_empty());
+    assert!(raw(&mut r, 1, Action::StartGame));
+    assert!(r.in_game());
+    assert!(r.players().iter().all(|p| !p.ready), "the next game asks again");
+    assert!(!raw(&mut r, 2, Action::SetReady { ready: true }), "not during a game");
+}
+
+#[test]
+fn a_phone_that_sleeps_in_the_lobby_does_not_hold_the_start() {
+    let mut r = room_with(cfg(8));
+    hello(&mut r, 1, "Ana", None);
+    hello(&mut r, 2, "Ben", None);
+    hello(&mut r, 3, "Cem", None);
+    assert!(raw(&mut r, 2, Action::SetReady { ready: true }));
+    r.disconnect(3, 0.0);
+    assert!(unready(&r, 1).is_empty());
+    assert!(raw(&mut r, 1, Action::StartGame));
 }

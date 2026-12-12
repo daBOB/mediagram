@@ -5,6 +5,7 @@
 use std::collections::BTreeSet;
 
 pub use crate::buzz_round_config::BuzzRoundConfig;
+use crate::early_lock::EarlyLock;
 use crate::game::ActionError;
 use crate::protocol::{PlayerId, Ranking, ServerTime};
 use crate::room_seats::Player;
@@ -43,6 +44,7 @@ pub struct BuzzRoundGame {
     pub(crate) playing: BTreeSet<PlayerId>,
     pub(crate) out: BTreeSet<PlayerId>,
     pub(crate) passed: BTreeSet<PlayerId>,
+    pub(crate) early: EarlyLock,
 }
 
 /// The buzz key and "Passe" in the open picture; "Richtig" and "Falsch" on the answerer's phone.
@@ -64,6 +66,7 @@ impl BuzzRoundGame {
             playing: BTreeSet::new(),
             out: BTreeSet::new(),
             passed: BTreeSet::new(),
+            early: EarlyLock::default(),
         };
         if !game.pictures.is_empty() {
             game.open(players, now);
@@ -79,7 +82,9 @@ impl BuzzRoundGame {
         self.playing = players.iter().filter(|p| p.connected()).map(|p| p.id).collect();
         self.out.clear();
         self.passed.clear();
-        self.stage = Stage::Open { opens_at: now, closes_at: now + self.cfg.idle_ms };
+        // the buzzers open a beat after the picture shows: a finger drumming through the solution meets the early lock
+        let opens_at = now + self.cfg.gap_ms;
+        self.stage = Stage::Open { opens_at, closes_at: opens_at + self.cfg.idle_ms };
     }
 
     /// Whether `player` may still buzz on this picture.
@@ -98,7 +103,8 @@ impl BuzzRoundGame {
     /// One tap of `player`: buzz or pass while the picture is open, the verdict on the floor.
     pub(crate) fn tap(&mut self, players: &mut [Player], player: PlayerId, index: u8, now: ServerTime) -> Result<(), ActionError> {
         match self.stage {
-            Stage::Open { opens_at, .. } if self.may_buzz(player) && now >= opens_at - self.cfg.early_ms => match index {
+            Stage::Open { opens_at, .. } if self.may_buzz(player) => match index {
+                _ if !self.early.lets(player, now, opens_at, self.cfg.early_ms) => return Err(ActionError::Ignored),
                 BUZZ => self.stage = Stage::Floor { player, since: now },
                 PASS => {
                     self.passed.insert(player);

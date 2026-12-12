@@ -514,6 +514,46 @@
   font-size: 1.8rem;
 }
 
+/* the announcement: how the step goes, read from the sofa, and who has tapped "Verstanden" */
+.kn-announce {
+  max-width: min(64rem, 90vw);
+}
+
+.kn-how {
+  margin: 1rem 0 0;
+  padding-left: 1.8rem;
+  text-align: left;
+  font-size: 1.45rem;
+  line-height: 1.35;
+}
+
+.kn-how li + li {
+  margin-top: 0.4rem;
+}
+
+.kn-read {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.2rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.4rem;
+}
+
+.kn-read li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  opacity: 0.55;
+}
+
+.kn-read .is-read {
+  opacity: 1;
+  color: var(--yellow);
+}
+
 .kn-standings {
   display: grid;
   gap: 0.6rem;

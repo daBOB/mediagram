@@ -6,9 +6,25 @@ use crate::kopfnuss::{KopfnussGame, Stage};
 use crate::kopfnuss_show::SHOW;
 use crate::protocol::{KopfnussStage, PhoneScreen, PlayerId, TvScene};
 
+/// The announcement before the practice round, by the name the TV and phones look its steps up by.
+pub(crate) const POWER_PLAYS: &str = "Power-Plays";
+
 impl KopfnussGame {
     pub(crate) fn step_title(&self) -> String {
         SHOW.get(self.step).map_or("", |s| s.title).into()
+    }
+
+    /// What an announcement names: the step, or the power plays before the practice round.
+    pub(crate) fn announced_title(&self, practice: bool) -> String {
+        if practice { POWER_PLAYS.into() } else { self.step_title() }
+    }
+
+    /// The current step's guest game; none for the show's own parts.
+    pub(crate) fn step_game(&self) -> Option<crate::protocol::GameKind> {
+        match SHOW.get(self.step)?.kind {
+            crate::kopfnuss_show::StepKind::Guest { game, .. } => Some(game),
+            _ => None,
+        }
     }
 
     pub(crate) fn show_phone(&self, view: &ViewCtx, player: PlayerId) -> PhoneScreen {

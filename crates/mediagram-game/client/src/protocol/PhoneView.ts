@@ -2,6 +2,7 @@
 import type { AdminChoice } from "./AdminChoice";
 import type { AdminSheet } from "./AdminSheet";
 import type { Buzz } from "./Buzz";
+import type { Pause } from "./Pause";
 import type { PhoneScreen } from "./PhoneScreen";
 import type { PlayerInfo } from "./PlayerInfo";
 import type { PowerPlay } from "./PowerPlay";
@@ -31,4 +32,12 @@ admin: AdminSheet | null,
 /**
  * The leader's phone only, in the lobby: who corrects points in the next game.
  */
-admin_choice: AdminChoice | null, };
+admin_choice: AdminChoice | null, 
+/**
+ * Set while the game waits for a phone that went away.
+ */
+pause: Pause | null, 
+/**
+ * How far the game's clock is behind the host's: every time in the view is on the game's clock.
+ */
+clock_shift: number, };

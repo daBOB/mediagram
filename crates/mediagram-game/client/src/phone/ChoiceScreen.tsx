@@ -4,6 +4,7 @@ import type { PhoneScreen } from "../protocol/PhoneScreen";
 import { ANSWER_MARKS } from "../ui/answers";
 import { PowerChoice } from "./power/PowerChoice";
 import { isBuzz, keyGrid, keyText } from "./key-grid";
+import { EARLY_MS, useEarlyLock } from "./early-lock";
 import "./numbered-keys.css";
 import "./choice-screen.css";
 import "./choice-keys.css";
@@ -17,14 +18,23 @@ export function ChoiceScreen({ screen, conn }: { screen: Choice; conn: Connectio
   const now = useServerNow(conn);
   const [localPick, setLocalPick] = useState<number | null>(null);
   const picked = screen.picked ?? localPick;
-  const open = now >= screen.opens_at;
+  // a buzzer takes presses as early as the host does, and one before that locks it a second ("Zu früh!")
+  const buzz = isBuzz(screen.options);
+  const early = useEarlyLock(now);
+  const open = now >= screen.opens_at - (buzz ? EARLY_MS : 0);
   // Without a closing time the choice waits for the player: no clock, no meter.
   const timed = screen.closes_at !== null;
   const closes = screen.closes_at ?? Infinity;
   const closed = now >= closes;
-  const live = open && !closed && picked === null;
+  const tooEarly = buzz && !closed && picked === null && (!open || early.locked);
+  const live = open && !closed && picked === null && !tooEarly;
 
   const pick = (index: number) => {
+    if (tooEarly) {
+      // sent all the same, so the host locks in step
+      early.refuse(conn.serverNow());
+      return conn.send({ t: "action", action: { t: "choose", index, at: conn.serverNow() } });
+    }
     if (!live) return;
     const at = conn.serverNow();
     // An untimed choice never locks on the tap alone: a tap lost in a reconnect
@@ -57,7 +67,13 @@ export function ChoiceScreen({ screen, conn }: { screen: Choice; conn: Connectio
           {screen.question && <span>{screen.prompt}</span>}
           {timed && (
             <span className="choice-clock" aria-live="polite">
-              {!open ? `Gleich … ${Math.ceil((screen.opens_at - now) / 1000)}` : picked !== null ? "Eingeloggt" : `${Math.ceil(left / 1000)} s`}
+              {early.locked
+                ? "Zu früh!"
+                : !open
+                  ? `Gleich … ${Math.ceil((screen.opens_at - now) / 1000)}`
+                  : picked !== null
+                    ? "Eingeloggt"
+                    : `${Math.ceil(left / 1000)} s`}
             </span>
           )}
         </header>
@@ -78,7 +94,7 @@ export function ChoiceScreen({ screen, conn }: { screen: Choice; conn: Connectio
               key={i}
               className={`key key-${o.color} key-text-${keyText(o.label, screen.options.length)}${picked === i ? " key-picked" : ""}${picked !== null && picked !== i ? " key-dim" : ""}`}
               aria-disabled={!live}
-              aria-label={screen.numbered ? `${i + 1}: ${o.label}` : o.label}
+              aria-label={early.locked && i === 0 ? "Zu früh!" : screen.numbered ? `${i + 1}: ${o.label}` : o.label}
               onPointerDown={() => pick(i)}
               onKeyDown={(e) => onKey(e, i)}
             >
@@ -91,7 +107,7 @@ export function ChoiceScreen({ screen, conn }: { screen: Choice; conn: Connectio
                 {ANSWER_MARKS[o.color]}
               </span>
               <span className="key-label" aria-hidden="true">
-                {o.label}
+                {early.locked && i === 0 ? "Zu früh!" : o.label}
               </span>
             </button>
           ))}

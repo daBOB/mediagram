@@ -7,7 +7,7 @@ use ts_rs::TS;
 
 use crate::protocol::{
     AdminChoice, AdminSheet, AvatarSlot, BidRange, Buzz, CardDesk, ChoiceOption, ChoiceStatus, FluechtigPhone, GameEntry, HotelCard, LetztesWortPhone,
-    EstimateKeypad, LobbySettings, NachtwachePhone, OutcomeKey, PadKind, PlayerInfo, PriceKeypad, ServerTime, SheetLine, TapSetPhone, Tone, PowerLoad, PowerPlay,
+    EstimateKeypad, LobbySettings, NachtwachePhone, OutcomeKey, PadKind, Pause, PlayerInfo, PriceKeypad, ServerTime, SheetLine, TapSetPhone, Tone, PowerLoad, PowerPlay,
 };
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -34,6 +34,12 @@ pub struct PhoneView {
     /// The leader's phone only, in the lobby: who corrects points in the next game.
     #[serde(default)]
     pub admin_choice: Option<AdminChoice>,
+    /// Set while the game waits for a phone that went away.
+    #[serde(default)]
+    pub pause: Option<Pause>,
+    /// How far the game's clock is behind the host's: every time in the view is on the game's clock.
+    #[serde(default)]
+    pub clock_shift: ServerTime,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -55,6 +61,9 @@ pub enum PhoneScreen {
         games: Vec<GameEntry>,
         /// The game was started and begins at this time: the lobby counts down to it.
         starts_at: Option<ServerTime>,
+        /// Who the start still waits for: every connected player but the leader who has not tapped "Bereit".
+        #[serde(default)]
+        unready: Vec<String>,
     },
     /// A motion pad: the phone streams its sensors to the TV and shows only `title`;
     /// `calibrate` asks for a calibration before the first frame.
@@ -124,6 +133,13 @@ pub enum PhoneScreen {
     /// Letztes Wort: a player's buzzer, the stick, or the round host's desk.
     LetztesWort {
         phone: LetztesWortPhone,
+    },
+    /// Before a step of a show: how it goes, read on the phone, and "Verstanden" (`Choose` 0) once read. `game`
+    /// is a guest round's; a part of the show itself is named by `title` alone.
+    HowTo {
+        title: String,
+        game: Option<crate::protocol::GameKind>,
+        understood: bool,
     },
     /// Gleich und Gleich or Der Reihe nach: one name with a key per topic, or five items to tap in order.
     TapSet {
