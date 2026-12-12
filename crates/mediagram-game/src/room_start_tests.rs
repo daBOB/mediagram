@@ -124,6 +124,19 @@ fn a_game_starts_only_once_everyone_but_the_leader_has_tapped_ready() {
 }
 
 #[test]
+fn the_leader_can_start_without_a_player_who_is_not_looking() {
+    let mut r = room_with(cfg(8));
+    hello(&mut r, 1, "Ana", None);
+    hello(&mut r, 2, "Ben", None);
+    hello(&mut r, 3, "Cem", None);
+    assert!(raw(&mut r, 2, Action::SetReady { ready: true }));
+    assert!(!raw(&mut r, 2, Action::StartAnyway), "only the leader decides");
+    assert!(!raw(&mut r, 1, Action::StartGame), "Cem is not ready");
+    assert!(raw(&mut r, 1, Action::StartAnyway));
+    assert!(r.in_game());
+}
+
+#[test]
 fn a_phone_that_sleeps_in_the_lobby_does_not_hold_the_start() {
     let mut r = room_with(cfg(8));
     hello(&mut r, 1, "Ana", None);

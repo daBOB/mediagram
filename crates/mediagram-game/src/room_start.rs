@@ -23,14 +23,15 @@ pub struct RoomConfig {
 }
 
 impl Room {
-    /// Starts the chosen game: at once, or after the countdown the lobby shows on every screen.
+    /// Starts the chosen game: at once, or after the countdown the lobby shows on every screen. `anyway`: the leader
+    /// starts without the players who have not tapped "Bereit", as with a phone that went away during a game.
     #[allow(clippy::result_large_err)]
-    pub(crate) fn start_game(&mut self, now: ServerTime) -> Result<(), ServerMsg> {
+    pub(crate) fn start_game(&mut self, now: ServerTime, anyway: bool) -> Result<(), ServerMsg> {
         if self.starts_at.is_some() {
             return Err(error(ErrorCode::NotAllowed, "Das Spiel startet schon.".into()));
         }
         self.may_start()?;
-        if let Some(first) = self.unready().first() {
+        if let Some(first) = self.unready().first().filter(|_| !anyway) {
             return Err(error(ErrorCode::NotAllowed, format!("{} ist noch nicht bereit.", first.name)));
         }
         if self.cfg.start_countdown_ms > 0.0 {

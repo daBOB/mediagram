@@ -224,6 +224,11 @@ export function PhoneLobby({ me, screen, conn, onBecomeBoard, adminChoice }: Pro
       >
         Los geht's
       </button>
+      {!screen.blocked && screen.unready.length > 0 && (
+        <button className="cta lobby-anyway" onClick={() => conn.send({ t: "action", action: { t: "start_anyway" } })}>
+          Ohne {andList(screen.unready)} starten
+        </button>
+      )}
     </section>
   );
 }

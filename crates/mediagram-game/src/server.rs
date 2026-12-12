@@ -22,6 +22,11 @@ use crate::room_loop::Event;
 use crate::titles::{ImageKind, TitlePool};
 
 const MAX_FRAME_BYTES: usize = 16 * 1024;
+/// The host pings every socket this often. A browser answers by itself, even from a page in the background.
+const PING_EVERY: std::time::Duration = std::time::Duration::from_secs(2);
+/// A socket silent this long is gone. A phone that walks off the Wi-Fi never closes its socket, and the
+/// network stack would keep its player seated for a quarter of an hour, so the game could never pause.
+pub(crate) const SILENT_AFTER: std::time::Duration = std::time::Duration::from_secs(6);
 
 #[derive(RustEmbed)]
 #[folder = "client/dist"]
@@ -72,8 +77,16 @@ async fn client(socket: WebSocket, state: AppState, local: bool) {
     let (mut sink, mut stream) = socket.split();
 
     let mut writer = tokio::spawn(async move {
-        while let Some(text) = outbound.recv().await {
-            if sink.send(Message::Text(text.into())).await.is_err() {
+        let mut ping = tokio::time::interval(PING_EVERY);
+        loop {
+            let msg = tokio::select! {
+                text = outbound.recv() => match text {
+                    Some(text) => Message::Text(text.into()),
+                    None => break,
+                },
+                _ = ping.tick() => Message::Ping(Default::default()),
+            };
+            if sink.send(msg).await.is_err() {
                 break;
             }
         }
@@ -81,7 +94,8 @@ async fn client(socket: WebSocket, state: AppState, local: bool) {
 
     let events = state.events.clone();
     let reader = async move {
-        while let Some(Ok(msg)) = stream.next().await {
+        // any frame counts as a sign of life, the pong to the host's ping included
+        while let Ok(Some(Ok(msg))) = tokio::time::timeout(SILENT_AFTER, stream.next()).await {
             match msg {
                 Message::Text(text) => {
                     if events.send(Event::Text(id, text.as_str().to_owned())).is_err() {

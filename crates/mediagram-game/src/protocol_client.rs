@@ -79,6 +79,8 @@ pub enum Action {
         show_hideouts: bool,
     },
     StartGame,
+    /// Leader only: start while some players have not tapped "Bereit", without waiting for them.
+    StartAnyway,
     BackToLobby,
     /// Leader or TV, while a game waits for players whose phones went away: go on without them.
     PlayOn,

@@ -127,12 +127,13 @@ fn only_the_leader_goes_on_without_someone_who_does_not_come_back() {
 }
 
 #[test]
-fn a_tap_during_the_pause_does_not_reach_the_game() {
+fn a_tap_still_on_its_way_when_the_pause_begins_counts_when_the_game_stopped() {
     let (mut r, heard, _) = table();
     r.disconnect(2, 0.0);
     r.tick(PAUSE_AFTER_MS);
-    act(&mut r, 1, Action::Choose { index: 0, at: 4000.0 }, 4000.0);
-    assert!(heard.lock().unwrap().iter().all(|(what, _)| *what == "tick"));
+    assert!(r.paused());
+    act(&mut r, 1, Action::Choose { index: 0, at: PAUSE_AFTER_MS }, 4000.0);
+    assert!(heard.lock().unwrap().contains(&("tap", PAUSE_AFTER_MS)), "not lost, and no time won");
 }
 
 #[test]

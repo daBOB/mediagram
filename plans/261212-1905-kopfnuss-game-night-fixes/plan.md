@@ -44,5 +44,13 @@ box (best of several pings, again on reconnect and when the page is shown again)
 the box's own page in a WebView. Deadlines therefore end at the same moment on every phone, and the pause
 now stops everyone's clock together.
 
+An independent review then found that a phone walking off the Wi-Fi never closes its socket, so the pause
+would not have fired in the case the user saw: the host now pings every 2 s and drops a socket silent for
+6 s. Also from it: the leader can start without a player who is not looking ("Ohne Anna starten", the same
+call as the pause's "Ohne Anna weiter"); the host forgives the same 150 ms at the end of a buzzer lock as at
+its opening, so a phone never shows a press taken that the host refused; a tap on its way when a pause
+begins counts at the moment the game stopped. Left as is: an announcement cannot be skipped by the leader
+(at most 45 s, my number), and pauses after a player left lengthen their lobby grace by as much.
+
 Owed: the 22 new host lines (176–197) are unheard by the user (179 and 185 shortened, 187 to listen to);
 a real game night with phones on Wi-Fi; release to the channel and funstation.

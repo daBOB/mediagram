@@ -105,7 +105,8 @@
 }
 
 /* "Bereit": a player says they read how it goes; the leader's start waits for every one */
-.lobby-ready.is-ready {
+.lobby-ready.is-ready,
+.lobby-anyway {
   background: var(--felt-deep);
   color: var(--yellow);
   box-shadow: inset 0 0 0 2px var(--yellow);

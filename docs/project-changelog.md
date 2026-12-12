@@ -9,11 +9,12 @@ to `main`. Full phase-by-phase detail lives in
 
 ### Added
 - A phone gone for 3 s pauses whatever game runs. The TV shows the stand-by picture (the household's own file, staged like the host lines and kept out of git) and the walnut speaks to it; every phone shows who is missing. The game goes on 3 s after everyone is back, or when the leader or the TV taps "Ohne … weiter". The room runs games on its own clock and stops it while paused, so no answer time is lost.
-- Before any game every player taps "Bereit" beside the game's steps on their phone; the TV names who is not ready yet and marks the ready ones with ✓. The leader's start counts as their own.
+- Before any game every player taps "Bereit" beside the game's steps on their phone; the TV names who is not ready yet and marks the ready ones with ✓. The leader's start counts as their own, and the leader can start without someone who is not looking ("Ohne Anna starten").
 - Every part of the Kopfnuss show is announced after its film: a short sting, the host's line, and its steps on the TV and every phone. It goes on once everyone has tapped "Verstanden" (at least the host's line, at most 45 s). The power plays get the same before the practice round, and the practice round says what each one does and how to get free of it.
 - 22 new host lines: before each round, a second time for Qual der Wahl, during a pause and when everyone is back.
 
 ### Changed
+- The host pings every phone every 2 s and lets a socket go after 6 s of silence. A phone that walks off the Wi-Fi never closes its socket, so before this its player stayed seated for about a quarter of an hour and the pause could not happen.
 - A buzzer pressed before it opens locks that player for a second, and every further press starts the second again: the picture rounds, Letztes Wort and the Gipfelsturm puzzles. A new picture's buzzers open a second after it shows.
 - Scripts and bots that start a game must send `set_ready` from every phone but the leader's first.
 

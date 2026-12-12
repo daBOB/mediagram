@@ -145,7 +145,9 @@ impl Room {
                 ok.then_some(()).ok_or_else(not_allowed)
             }
             Action::StartGame if !(is_tv || is_leader) || self.game.is_some() => Err(not_allowed()),
-            Action::StartGame => self.start_game(now),
+            Action::StartGame => self.start_game(now, false),
+            Action::StartAnyway if !is_leader || self.game.is_some() => Err(not_allowed()),
+            Action::StartAnyway => self.start_game(now, true),
             Action::SetReady { ready } => {
                 let p = player.filter(|_| self.game.is_none() && self.starts_at.is_none()).and_then(|id| self.player_mut(id));
                 p.map(|p| p.ready = ready).ok_or_else(not_allowed)
@@ -173,8 +175,8 @@ impl Room {
                 let game = self.game.as_mut().filter(|_| is_tv).ok_or_else(not_allowed)?;
                 action_reply(game.on_tv(&mut GameCtx { now, players: &mut self.players }, &action))
             }
-            // a tap that left before the pause is late: the game does not hear it until it goes on
-            _ if self.paused() => Ok(()),
+            // during a pause the screens hide the game, so a tap that still arrives was made before it: the game
+            // hears it at the moment it stopped
             other => {
                 let now = self.clock(now);
                 let (Some(player), Some(game)) = (player, self.game.as_mut()) else {

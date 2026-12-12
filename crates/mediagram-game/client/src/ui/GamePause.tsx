@@ -62,6 +62,16 @@ function useHoldFilms(on: boolean) {
     if (!on) return;
     const held = [...document.querySelectorAll("video")].filter((v) => !v.paused);
     held.forEach((v) => v.pause());
-    return () => held.forEach((v) => void v.play().catch(() => {}));
+    // a film that was still loading starts during the pause: hold it too ("play" does not bubble, so capture it)
+    const hold = (e: Event) => {
+      if (!(e.target instanceof HTMLVideoElement)) return;
+      e.target.pause();
+      if (!held.includes(e.target)) held.push(e.target);
+    };
+    document.addEventListener("play", hold, true);
+    return () => {
+      document.removeEventListener("play", hold, true);
+      held.forEach((v) => void v.play().catch(() => {}));
+    };
   }, [on]);
 }

@@ -96,6 +96,8 @@ impl Room {
 
     /// A game ends or begins: its clock goes, and the absent players' leaving times go back on the host's clock,
     /// which the lobby's grace counts with.
+    /// shortcut: the whole game's pauses are added, so pauses after someone left lengthen their lobby grace by as
+    /// much (seconds, on a night with pauses); keep each player's shift at leaving if a ghost seat ever matters.
     pub(crate) fn reset_clock(&mut self) {
         let shift = self.clock.shift;
         for p in self.players.iter_mut().filter(|p| !p.connected()) {

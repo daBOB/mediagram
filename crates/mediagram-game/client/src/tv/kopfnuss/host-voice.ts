@@ -100,6 +100,7 @@ export function useHostVoice(scene: KopfnussScene, players: PlayerInfo[], conn: 
 
   useEffect(() => {
     let alive = true;
+    mounted.current = true; // React's development mode runs this effect twice, cleanup between
     fetch("/kopfnuss-host/manifest.json")
       .then((r) => (r.ok ? r.json() : null))
       .then((list) => {
