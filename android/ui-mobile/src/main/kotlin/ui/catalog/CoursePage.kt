@@ -12,7 +12,9 @@ import catalog.Entry
 import catalog.courseExtentOf
 import catalog.rowsOf
 import designsystem.Spacing
+import model.MediaSet
 import model.WatchSnapshot
+import ui.common.catalog.TitlePreloadUi
 import ui.common.catalog.togetherJoinIn
 
 /**
@@ -25,6 +27,7 @@ import ui.common.catalog.togetherJoinIn
  * page has none, and a course carries no provider entry to draw them from.
  * It has no Play of its own either, so while a watch-together session plays
  * one of its lessons Join stands under the head, as on the web.
+ * [preloadOf] gives each lesson the Preload control a show's episode row has.
  */
 @Composable
 internal fun CoursePage(
@@ -33,6 +36,7 @@ internal fun CoursePage(
     heldIds: Set<String>,
     onPlay: (setId: String) -> Unit,
     state: LazyListState,
+    preloadOf: (@Composable (MediaSet) -> TitlePreloadUi?)? = null,
 ) {
     // Flattened once per collection, not on every recomposition: the depth
     // becomes an indent here because a lazy list cannot nest, and a viewer
@@ -50,6 +54,6 @@ internal fun CoursePage(
     ) {
         item(key = "head") { ShelfHead(sub = extent) }
         join?.let { item(key = "join") { PlayPill("Join", it.join) } }
-        items(rows, positions, watchedIds, heldIds, onPlay)
+        items(rows, positions, watchedIds, heldIds, onPlay, preloadOf = preloadOf)
     }
 }

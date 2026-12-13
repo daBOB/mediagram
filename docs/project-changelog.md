@@ -5,6 +5,13 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.213.0 — download audiobooks and course lessons on the tablet and TV
+
+### Added
+- A course's lesson rows carry the Preload control a show's episode rows have, on the tablet and the TV; a handout, which never plays, does not. A lesson is queued as "Course · Lesson" (`CoursePage.kt`, `TvCollection.kt`, `preloadName`).
+- Every book in "All audiobooks" has its Preload control under its cover, since a book has no page of its own and a tap on the cover still plays it; on the TV it is one Down below the plate. Each surface's library root provides it (`LocalCardPreload`), so the department pages stay free of Hilt. The tablet's wall now also shows the downloaded mark on a book held in full.
+- A screen reader hears "this lesson" or "this audiobook" rather than "this episode" (`preloadNoun`).
+
 ## 0.212.3 — audiobooks in the sidebar's tally
 
 ### Fixed

@@ -27,7 +27,8 @@ import ui.common.catalog.rowShareLabel
 import ui.settings.QuietPill
 
 /**
- * An episode row's own trailing Preload control — a film page's [PreloadPill]
+ * An episode row's own trailing Preload control — also a lesson row's and an
+ * audiobook cover's, [noun] saying which to a screen reader — a film page's [PreloadPill]
  * and words, in the small single-line pill and capped in width, so a list
  * that can run to hundreds of rows keeps every title readable on a phone.
  *
@@ -40,7 +41,7 @@ import ui.settings.QuietPill
  * no ⋯ of its own, so the "Preloaded ✓" pill opens that same item.
  */
 @Composable
-internal fun EpisodePreload(ui: TitlePreloadUi, totalBytes: Long, modifier: Modifier = Modifier) {
+internal fun EpisodePreload(ui: TitlePreloadUi, totalBytes: Long, modifier: Modifier = Modifier, noun: String = "episode") {
     Row(
         modifier = modifier.widthIn(max = MaxWidth),
         horizontalArrangement = Arrangement.spacedBy(Spacing.small),
@@ -63,7 +64,7 @@ internal fun EpisodePreload(ui: TitlePreloadUi, totalBytes: Long, modifier: Modi
                 }
             }
         } else {
-            PreloadPill(ui.rowControlState(), ui.onToggle, queuedAheadLabel = ui.queuedAheadLabel, needsSpaceBudgetBytes = ui.needsSpaceBudgetBytes, small = true, noun = "episode")
+            PreloadPill(ui.rowControlState(), ui.onToggle, queuedAheadLabel = ui.queuedAheadLabel, needsSpaceBudgetBytes = ui.needsSpaceBudgetBytes, small = true, noun = noun)
         }
     }
 }

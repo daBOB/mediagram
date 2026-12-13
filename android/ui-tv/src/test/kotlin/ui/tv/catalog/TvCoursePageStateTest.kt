@@ -22,6 +22,8 @@ import model.Kind
 import model.TitleCredits
 import model.WatchSnapshot
 import org.junit.Test
+import playback.FilmPreloadState
+import ui.common.catalog.TitlePreloadUi
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -135,6 +137,15 @@ class TvCoursePageStateTest : TvScreenStateTest() {
     private fun press(key: Key) {
         compose.onNode(isFocused()).performKeyInput { pressKey(key) }
         compose.waitForIdle()
+    }
+
+    /** A lesson row carries the Preload control an episode row has; a handout, which never plays, does not. */
+    @Test
+    fun aLessonRowOffersPreloadAndAHandoutDoesNot() {
+        val idle = TitlePreloadUi(FilmPreloadState.Idle(0L, 10L), serverLine = null, onToggle = {}, onRemove = {}, onOpenStorage = {}, heldBytes = 0L)
+        show { TvCollection(collection = course, info = null, watch = WatchSnapshot.Empty, onPlay = {}, episodePreload = { idle }) }
+
+        assertEquals(2, compose.onAllNodes(hasText("Preload ·", substring = true)).fetchSemanticsNodes().size)
     }
 
     private fun lesson(

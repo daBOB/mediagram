@@ -26,8 +26,8 @@ import uniffi.mediagram_core.TitleInfo
  * `course-view.js`). Everything past [heldIds] but [resume] and [onResume]
  * is a show's alone.
  *
- * [episodePreload] gives a show's episode rows their own Preload control;
- * a course's lessons have none, as on the phone.
+ * [episodePreload] gives a show's episode rows and a course's lesson rows
+ * their own Preload control, as on the phone.
  *
  * [season]/[onSelectSeason] are the caller's own state, so a show opened
  * again from a title it led to still shows the season that was picked —
@@ -72,7 +72,7 @@ fun TvCollection(
         )
         return
     }
-    TvCoursePage(collection, watch, onPlay, restoreKey, heldIds, resume, onResume)
+    TvCoursePage(collection, watch, onPlay, restoreKey, heldIds, resume, onResume, episodePreload)
 }
 
 /**
@@ -97,6 +97,7 @@ private fun TvCoursePage(
     heldIds: Set<String>,
     resume: SeriesResumePick?,
     onResume: (setId: String) -> Unit,
+    preloadOf: (@Composable (MediaSet) -> TitlePreloadUi?)?,
 ) {
     val rows = remember(collection) { rowsOf(collection.divisions) }
     val extent = remember(collection) { courseExtentOf(collection.divisions) }
@@ -116,6 +117,7 @@ private fun TvCoursePage(
                 }
             },
             heldIds = heldIds,
+            preloadOf = preloadOf,
         )
     }
 }

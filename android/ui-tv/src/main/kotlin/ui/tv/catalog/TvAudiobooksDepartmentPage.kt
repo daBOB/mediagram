@@ -33,8 +33,10 @@ import catalog.Department
 import catalog.Entry
 import catalog.audiobooksLineOf
 import catalog.keyOf
+import designsystem.Spacing
 import kotlinx.coroutines.flow.first as firstOf
 import model.WatchSnapshot
+import ui.common.catalog.LocalCardPreload
 import ui.tv.catalog.home.TvBandHeading
 import ui.tv.chrome.LocalTvPagePadding
 import ui.tv.rememberStableRequester
@@ -50,7 +52,9 @@ private const val AllSection = "all"
  * television twin: [TvDepartmentHero] with no lead (a book has no backdrop),
  * Continue listening, one row per genre, Recently added, then every book by
  * title as a grid of [Columns] a line, the web's wrapping grid. Every plate
- * plays on OK, as the web wires each to `cx.play`.
+ * plays on OK, as the web wires each to `cx.play`; a book has no page of its
+ * own, so its Preload control ([LocalCardPreload]) stands under its plate in
+ * the grid, one Down away, as the phone's stands under its cover.
  */
 @Composable
 internal fun TvAudiobooksDepartmentPage(
@@ -78,6 +82,7 @@ internal fun TvAudiobooksDepartmentPage(
     val included = remember(sections) { sections.filter { it.stops.isNotEmpty() }.map { it.id } }
     val lines = remember(dept) { dept.books.chunked(Columns) }
     val takesFocus = LocalTakesArrivalFocus.current
+    val preloadOf = LocalCardPreload.current
     var sectionInView by remember { mutableStateOf(false) }
     LaunchedEffect(target, takesFocus) {
         sectionInView = false
@@ -144,15 +149,18 @@ internal fun TvAudiobooksDepartmentPage(
                     ) {
                         line.forEachIndexed { i, book ->
                             val stop = lineIndex * Columns + i
-                            TvEntryPlate(
-                                Entry.Film(book), positions, watchedIds,
-                                onOpen = { onPlay(book.setId) },
-                                modifier =
-                                    Modifier
-                                        .weight(1f)
-                                        .focusRequester(rememberStableRequester(focus.takeIf { target.section == AllSection && target.stop == stop })),
-                                heldIds = heldIds,
-                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                TvEntryPlate(
+                                    Entry.Film(book), positions, watchedIds,
+                                    onOpen = { onPlay(book.setId) },
+                                    modifier =
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .focusRequester(rememberStableRequester(focus.takeIf { target.section == AllSection && target.stop == stop })),
+                                    heldIds = heldIds,
+                                )
+                                preloadOf?.invoke(book)?.let { TvEpisodePreload(it, book.totalBytes, Modifier.padding(top = Spacing.small)) }
+                            }
                         }
                         // A short last line keeps its plates the width of the ones above.
                         repeat(Columns - line.size) { Spacer(Modifier.weight(1f)) }

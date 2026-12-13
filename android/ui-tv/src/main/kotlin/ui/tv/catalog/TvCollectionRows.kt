@@ -14,7 +14,9 @@ import androidx.compose.ui.focus.FocusRequester
 import catalog.CollectionRow
 import kotlinx.coroutines.flow.first
 import model.Kind
+import model.MediaSet
 import model.WatchSnapshot
+import ui.common.catalog.TitlePreloadUi
 import ui.tv.chrome.LocalTvPagePadding
 import ui.tv.chrome.asPaddingValues
 
@@ -38,6 +40,7 @@ internal fun TvCollectionRows(
     restoreKey: String?,
     header: (@Composable () -> Unit)?,
     heldIds: Set<String> = emptySet(),
+    preloadOf: (@Composable (MediaSet) -> TitlePreloadUi?)? = null,
 ) {
     val marks = rememberWatchMarks(watch)
     val listState = rememberLazyListState()
@@ -80,7 +83,7 @@ internal fun TvCollectionRows(
     ) {
         if (header != null) item(key = "header") { header() }
         itemsIndexed(rows, key = { index, row -> rowKeyOf(row, index) }) { index, row ->
-            TvCollectionRow(row, marks, heldIds, onPlay, focus.takeIf { index == focusIndex }, Modifier.padding(top = rowTopOf(row, index)))
+            TvCollectionRow(row, marks, heldIds, onPlay, focus.takeIf { index == focusIndex }, Modifier.padding(top = rowTopOf(row, index)), preloadOf)
         }
     }
 }

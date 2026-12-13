@@ -28,6 +28,7 @@ import model.MediaSet
 import model.Progress
 import ui.common.catalog.TitlePreloadUi
 import ui.common.catalog.heldInFull
+import ui.common.catalog.preloadNoun
 
 /**
  * The flat, indented row rendering a course's page and a show's Episodes
@@ -125,7 +126,7 @@ private fun ItemRow(
                     )
                     .padding(top = Spacing.small, bottom = if (document) 0.dp else Spacing.small),
             )
-            if (preload != null) EpisodePreload(preload, row.set.totalBytes, Modifier.padding(start = Spacing.small))
+            if (preload != null) EpisodePreload(preload, row.set.totalBytes, Modifier.padding(start = Spacing.small), noun = preloadNoun(row.set.kind))
         }
         if (document) {
             Text(

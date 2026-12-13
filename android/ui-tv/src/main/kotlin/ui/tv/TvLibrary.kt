@@ -41,7 +41,9 @@ import player.TitlePreloadViewModel
 import system.FetchViewModel
 import ui.common.FrameKind
 import ui.common.LibraryPositions
+import ui.common.catalog.LocalCardPreload
 import ui.common.catalog.LocalTogetherOffers
+import ui.common.catalog.rememberEpisodePreloadUi
 import ui.common.catalog.rememberTogetherOffers
 import ui.common.rememberLibraryPositions
 import ui.common.resolve
@@ -255,6 +257,7 @@ internal fun TvLibrary(
             LocalTvMenu provides menuSlot,
             LocalAmbientTint provides ambientTint,
             LocalWatchedAt provides watchedAt,
+            LocalCardPreload provides { set -> rememberEpisodePreloadUi(set, catalogState) },
         ) {
             when {
                 top == FrameKind.PLAYER -> key(casts) { TvPlayerBranch(at, catalogViewModel, leave, onCastOver = home) }

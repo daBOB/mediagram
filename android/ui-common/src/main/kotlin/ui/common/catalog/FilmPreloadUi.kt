@@ -1,6 +1,7 @@
 package ui.common.catalog
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -75,8 +76,33 @@ fun rememberFilmPreloadUi(set: MediaSet, catalogState: CatalogUiState, onOpenSto
 fun rememberEpisodePreloadUi(set: MediaSet, catalogState: CatalogUiState): TitlePreloadUi? =
     rememberPreloadUi(set, preloadName(set), catalogState, onOpenStorage = {}, row = true)
 
-/** The name a preload goes by in the queue and under "On this device": an episode's "Show · S1E4", anything else its title. */
-fun preloadName(set: MediaSet): String = locationOf(set).takeIf { set.kind == Kind.EPISODE } ?: set.title
+/**
+ * A card's own Preload control, for a page of cards rather than rows: an
+ * audiobook has no page of its own, so its control stands under its cover.
+ * Each surface's library root, which holds the catalog, provides
+ * [rememberEpisodePreloadUi] here, so the department pages between it and
+ * the card stay free of Hilt. Nothing provided — a page test — draws no control.
+ */
+val LocalCardPreload = compositionLocalOf<(@Composable (MediaSet) -> TitlePreloadUi?)?> { null }
+
+/**
+ * The name a preload goes by in the queue and under "On this device": an
+ * episode's "Show · S1E4", a lesson's "Course · Lesson", anything else its title.
+ */
+fun preloadName(set: MediaSet): String = when (set.kind) {
+    Kind.EPISODE -> locationOf(set)
+    Kind.TUTORIAL -> set.show?.let { "$it · ${set.title}" }
+    else -> null
+} ?: set.title
+
+/** What a Preload control's screen-reader hint calls the title: "Tap to preload this lesson to your device." */
+fun preloadNoun(kind: Kind): String = when (kind) {
+    Kind.EPISODE -> "episode"
+    Kind.TUTORIAL -> "lesson"
+    Kind.AUDIOBOOK -> "audiobook"
+    Kind.DOCUMENTARY -> "documentary"
+    else -> "film"
+}
 
 @Composable
 private fun rememberPreloadUi(

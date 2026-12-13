@@ -24,8 +24,8 @@ import uniffi.mediagram_core.TitleInfo
  * the page with only what it checks; `LibraryTitleBranches` wires every
  * one — the same rule as [TitleDetailScreen]'s on the film side.
  * [state] is the page's list, hoisted as a department page's is.
- * [episodePreload] gives a show's episode rows their Preload control; a
- * course's lessons have none.
+ * [episodePreload] gives a show's episode rows and a course's lesson rows
+ * their Preload control.
  */
 @Composable
 fun CollectionScreen(
@@ -59,5 +59,5 @@ fun CollectionScreen(
         )
         return
     }
-    CoursePage(collection, watch, heldIds, onPlay, state)
+    CoursePage(collection, watch, heldIds, onPlay, state, episodePreload)
 }

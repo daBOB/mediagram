@@ -5,6 +5,8 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
@@ -27,6 +29,9 @@ import catalog.shelvesOf
 import catalog.showsDepartmentOf
 import model.Kind
 import model.MediaSet
+import playback.FilmPreloadState
+import ui.common.catalog.LocalCardPreload
+import ui.common.catalog.TitlePreloadUi
 import model.Progress
 import model.WatchSnapshot
 import org.junit.Test
@@ -247,6 +252,26 @@ class TvDepartmentPagesStateTest : TvScreenStateTest() {
         show { TvAudiobooksDepartmentPage(dept, WatchSnapshot.Empty, onPlay = {}, restoreKey = "b0") }
 
         compose.onNodeWithText("Book 00").assertIsFocused()
+    }
+
+    /** A book has no page of its own, so its Preload control stands under its plate in "All audiobooks". */
+    @Test
+    fun everyBookInTheWallOffersPreloadUnderItsPlate() {
+        val books = (0 until 3).map { i -> set("b$i", Kind.AUDIOBOOK, "Book %02d".format(i), addedAt = i.toLong()) }
+        val dept = audiobooksDepartmentOf(books, books.associateBy(MediaSet::setId), WatchSnapshot.Empty)!!
+        val idle = TitlePreloadUi(FilmPreloadState.Idle(0L, 10L), serverLine = null, onToggle = {}, onRemove = {}, onOpenStorage = {}, heldBytes = 0L)
+
+        show {
+            CompositionLocalProvider(LocalCardPreload provides { idle }) {
+                TvAudiobooksDepartmentPage(dept, WatchSnapshot.Empty, onPlay = {}, restoreKey = "b0")
+            }
+        }
+
+        compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Preload ·", substring = true))
+        assert(compose.onAllNodes(hasText("Preload ·", substring = true)).fetchSemanticsNodes().isNotEmpty()) { "no Preload under the plates" }
+        val plate = compose.onAllNodesWithText("Book 00").onFirst().getUnclippedBoundsInRoot()
+        val pill = compose.onAllNodes(hasText("Preload ·", substring = true)).onFirst().getUnclippedBoundsInRoot()
+        assert(pill.top >= plate.top) { "the control should sit under its plate" }
     }
 
     private fun press(key: Key) {

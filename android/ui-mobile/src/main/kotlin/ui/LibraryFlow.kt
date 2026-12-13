@@ -41,7 +41,9 @@ import ui.chrome.railWidthShown
 import ui.common.FrameKind
 import ui.common.LibraryPositions
 import ui.common.MenuActions
+import ui.common.catalog.LocalCardPreload
 import ui.common.catalog.LocalTogetherOffers
+import ui.common.catalog.rememberEpisodePreloadUi
 import ui.common.catalog.rememberTogetherOffers
 import ui.common.rememberLibraryPositions
 import ui.player.TogetherNoticePill
@@ -125,7 +127,7 @@ private fun Library(profileBar: ProfileBarState, onStartOver: () -> Unit, onSign
             // The bar pads the navigation bar itself, so the page above leaves that inset to it.
             val inset = if (bar != null) Modifier.consumeWindowInsets(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)) else Modifier
             Box(Modifier.weight(1f).then(inset)) {
-                CompositionLocalProvider(LocalTogetherOffers provides togetherOffers) {
+                CompositionLocalProvider(LocalTogetherOffers provides togetherOffers, LocalCardPreload provides { set -> rememberEpisodePreloadUi(set, catalogState) }) {
                     // Ambient's glow lies under every page here, pushed frames included; the player paints its own.
                     AmbientLibrary(drawn = barCanShow) {
                         LibraryBranches(at, catalogState, catalogViewModel, updateState, fetchState, fetchViewModel, menuActions, profileBar, newAchievement)
