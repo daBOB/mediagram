@@ -16,6 +16,7 @@ const facts = (f: Partial<ShelfFacts> = {}): ShelfFacts => ({
   heard: true,
   blocked: null,
   leader: "Ana",
+  unready: [],
   ...f,
 });
 
@@ -50,6 +51,7 @@ test("the status line says what OK does, or why it cannot", () => {
   expect(shelfLine(facts({ leader: null }))).toBe("OK startet Preisfrage");
   expect(shelfLine(facts({ blocked: "Preisfrage gibt es nicht im Kindermodus." }))).toBe("Preisfrage gibt es nicht im Kindermodus.");
   expect(shelfLine(facts({ seated: 1, minPlayers: 2 }))).toBe("Wartet auf 1 Spieler");
+  expect(shelfLine(facts({ unready: ["Bo", "Cem"] }))).toBe("Noch nicht bereit: Bo und Cem – am Handy „Bereit“ tippen");
   // a pick on its way: the host's reason is still about the game before it
   expect(shelfLine(facts({ heard: false, blocked: "Heimlauf geht mit höchstens 4 Spielern." }))).toBe("");
 });
@@ -64,6 +66,7 @@ test("OK starts with someone at the table, unless the host has said why not", ()
   expect(okStarts(facts())).toBe(true);
   expect(okStarts(facts({ seated: 0 }))).toBe(false);
   expect(okStarts(facts({ blocked: "nein" }))).toBe(false);
+  expect(okStarts(facts({ unready: ["Bo"] }))).toBe(false);
   // not heard yet: the host judges the pick it receives with the start
   expect(okStarts(facts({ heard: false, blocked: "about the old pick" }))).toBe(true);
 });

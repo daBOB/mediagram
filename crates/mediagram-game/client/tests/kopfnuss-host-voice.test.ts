@@ -1,7 +1,7 @@
 // Run with `bun test kopfnuss-host-voice` in crates/mediagram-game/client.
 import { expect, test } from "bun:test";
 import { pickLine, remember, type HostLine, type Said } from "../src/tv/kopfnuss/host-lines";
-import { fixMoment, keepsQuiet, hostMoment, introLength } from "../src/tv/kopfnuss/host-moments";
+import { STING_MS, fixMoment, keepsQuiet, hostMoment, introLength } from "../src/tv/kopfnuss/host-moments";
 import type { KopfnussScene } from "../src/protocol/KopfnussScene";
 import type { PlayerInfo } from "../src/protocol/PlayerInfo";
 
@@ -87,8 +87,9 @@ test("standings and guest rounds have their own words", () => {
   expect(groups(guest, card("Im Bilde", [5000, 2000]))).toEqual(["After Im Bilde"]);
   expect(groups(film, guest)).toEqual(["Before Spruchreif"]);
   // with the beat after the film he has all of it, and the round's start after it is the same moment, not a second
-  const beat = show({ stage: "announce", title: "Spruchreif", game: "spruchreif", ends_at: 12_700 }, "Spruchreif");
-  expect(hostMoment(film, beat, players)).toMatchObject({ groups: ["Before Spruchreif"], until: 12_700, key: "before Spruchreif" });
+  const beat = show({ stage: "announce", title: "Spruchreif", game: "spruchreif", again: false, understood: [], at_least: 12_700, ends_at: 45_000 }, "Spruchreif");
+  // he speaks after the sting, and has until the earliest the round can go on
+  expect(hostMoment(film, beat, players)).toMatchObject({ groups: ["Before Spruchreif"], until: 12_700, key: "before Spruchreif", after: STING_MS });
   expect(hostMoment(beat, guest, players)?.key).toBe("before Spruchreif");
   expect(keepsQuiet(beat)).toBe(false);
   expect(groups(guest, guest)).toBeNull();
