@@ -5,6 +5,55 @@ to `main`. Full phase-by-phase detail lives in
 `plans/260914-1954-telegram-linux-uploader-mlib-spec-v2/plan.md`'s
 "Implementation log" sections.
 
+## 0.212.3 — audiobooks in the sidebar's tally
+
+### Fixed
+- The library tally under the sidebar — the web rail, the tablet's library rail and Settings index, and the TV — counted films, shows and courses but not audiobooks; it now ends with them ("345 audiobooks"), and a household that hides Audiobooks does not see the line on the web (`app.js`, `LibraryTally.kt`).
+
+## 0.212.2 — cache budgets a video library can use
+
+### Changed
+- The cache budget offers the most this device can spare, as "All (183 GB)", and up to four halvings below it: 16, 32, 64 and 128 GB on the tablet, which was offered 512 MB to 128 GB — six sizes too small to hold a season, and nothing near the 183 GB it has. The TV's stepper steps through the same sizes (`CacheBudgetViewModel.kt`, `CacheBudgetBlock.kt`).
+
+### Fixed
+- A saved budget above what the device can spare is cut to what it can spare, not to the power of two below it: a 128 GB budget with 127.9 GB of room became 64 GB at the next start and lost half the cache (`CacheOpen.kt`).
+
+## 0.212.1 — Settings after a design pass: a home cache that says when it is off, and pages that start sooner
+
+### Fixed
+- Settings › Storage said "Connected to …" in the good-news green, and the index said "home cache connected", while the "Use the home cache server" switch was off and nothing was read from the server. The status now reads "Off · found at …" (or "Off") until the switch is on, and the index adds "home cache" and its dot only then — on the tablet and the TV, which share the sentences (`LanCacheStatusLine.kt`).
+
+### Changed
+- Beside the settings index on a tablet, a page's head steps down from 112sp to 56sp, with less room above and below it: the first setting starts about a seventh of the screen higher, and Storage fits on one screen. Phones keep the full head, where it is the page's only name (`SettingsPage.kt`).
+- The cache budget choices read "1 GB … 8 GB" beside "16 GB" instead of "1.0 GB", and a line under them says a smaller budget removes what no longer fits right away (`CacheBudgetBlock.kt`).
+- "Takes effect the next time the app starts…" shows only when there is more than one place to keep the cache, not under the lone internal storage row (`CacheVolumeBlock.kt`).
+
+## 0.212.0 — a downloaded mark on the poster instead of "offline", audiobooks on the tablet's Latest, and less heading above the tablet's pages
+
+### Changed
+- A title held in full on this device wears a downloaded mark, an arrow down onto a line, on its poster's top-left corner (the watched tick keeps the right), on the tablet, the TV and the web. It replaces the word "offline", which read as "can't play now". Rows with no poster (search, lists, a season's episodes, a film's versions) carry the same mark inline. A screen reader hears "Downloaded" (`CardMarks.kt`, `TvPlateMarks.kt`, `set-badge.js`, `catalog.css`).
+- The tablet's Latest, Genres, genre, person, list and course pages no longer repeat their name in display type under the bar that already names them. The count line sits where it stood, and Latest's jump pills share that line, so the first posters start about a tenth of the screen higher (218 of the tablet's 2136 px). The bar's title is now the page's heading for a screen reader. The web keeps its title, since it has no such bar (`ShelfHead.kt`, `AppChrome.kt`).
+
+### Added
+- The tablet's and the TV's Latest page end with the newest audiobooks, as the web's does, with an Audiobooks jump pill; a book plays from its cover (`HomeShelves.kt`, `LatestScreen.kt`, `TvLatestPage.kt`).
+
+## 0.211.3 — the web player after a design review: a synopsis that opens, a picker that holds the keyboard, and counts that add up
+
+### Fixed
+- "Who's watching?" makes the page under it inert while it is open, so Tab and a screen reader stay on the picker instead of walking the hidden library chrome first (`profile-picker.js`).
+- A title page's synopsis, cut to four lines, gets a Read more button when the cut hides some of it; until now the rest could not be read anywhere (`title-spread.js`).
+- The footer counts audiobooks and documentaries on their own, and films as the Movies shelf does, a film held in several versions once. It said "2007 films" while every shelf said 1482; it now says 1558 films, the 76 anime films included (`colophon.js`).
+- A feature title with a word too long for its card is set smaller instead of broken mid-word ("WEIHNACHT/EN", "INTERSTELLA/R").
+- A documentary in parts shows "Part N" in its caption: Home's row lists every documentary, and four parts with one poster and a cut-off title could not be told apart.
+- On a phone the rail's icons wrap under the name instead of scrolling out of sight; at 375 px System sat off screen with nothing showing there was more.
+- The counts beside departments and rail items are at 62% ink instead of 40%, 4.5:1 rather than 3.5:1.
+- A greyed Play on TV says why under the pills ("Play on TV: Telegram isn't reachable"); the reason was only a tooltip, which a disabled button and a touch screen never show.
+- "Could not load the catalog" has a Try again button.
+- The total beside a Home row moved into its link ("See all 1482"): beside "Recently Added" it read as 1482 new arrivals.
+- Poster rows leave room for the focus ring, which they clipped at the top and bottom; the cover's Details link and the pull-quote's credit are at least 24 px tall.
+- The shelf badge for a title the server converts says "converted to play here" instead of "needs transcode".
+- On the tablet, Continue's grid lines up its "Mark finished" links: each line of plates is as tall as its tallest, and the link sits at the foot of every plate instead of right under captions of two or three lines (`KeptWall.kt`).
+
 ## 0.244.0 (Spieltisch) — after a game night: a pause for a lost phone, a ready check, a buzzer lock, and rounds that are explained
 
 ### Added

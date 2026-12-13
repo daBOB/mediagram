@@ -51,11 +51,10 @@ function container(mode, strip = false) {
  * order a viewer reads them in: what it is, then how long it is.
  */
 function filmMeta(set, mode) {
-  const hdr = hdrLabel(set);
-  const facts =
-    mode === GRID
-      ? [set.year, set.quality, humanDuration(set.duration)]
-      : [set.year, set.quality, hdr, humanDuration(set.duration), humanSize(set.total)];
+  // A documentary's parts share a poster and most of a title, and the clamped name can cut the number off.
+  const part = set.kind === "docu" && set.episode ? `Part ${set.episode}` : null;
+  const facts = mode === GRID ? [part, set.year, set.quality, humanDuration(set.duration)]
+    : [part, set.year, set.quality, hdrLabel(set), humanDuration(set.duration), humanSize(set.total)];
   return facts.filter(Boolean).join(" · ");
 }
 

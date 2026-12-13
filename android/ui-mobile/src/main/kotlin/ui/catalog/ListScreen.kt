@@ -63,7 +63,7 @@ internal fun ListScreen(
             // The web's `heading()` over a list (`renderList`), counting what
             // the list names — the number its Collections card shows too —
             // rather than only the titles this library could still resolve.
-            ShelfHead(title = list.name, sub = spelledCountOf(list.items.size, "title"))
+            ShelfHead(sub = spelledCountOf(list.items.size, "title"))
         }
         item(key = "controls") {
             Row(
@@ -117,7 +117,7 @@ private fun ListedRow(set: MediaSet, held: Boolean, onPlay: () -> Unit, onRemove
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(set.title, style = MaterialTheme.typography.bodyLarge)
-            if (held) OfflineBadge(modifier = Modifier.padding(top = Spacing.extraSmall))
+            if (held) HeldMark(modifier = Modifier.padding(top = Spacing.extraSmall))
         }
         CatalogueTextButton(onClick = onRemove) { Text("Remove") }
     }

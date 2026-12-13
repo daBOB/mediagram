@@ -46,7 +46,7 @@ internal fun VersionRows(
                     for (line in listOfNotNull(row.technical.ifEmpty { null }, row.state)) {
                         Text(line, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    if (row.held) OfflineBadge(modifier = Modifier.padding(top = Spacing.extraSmall))
+                    if (row.held) HeldMark(modifier = Modifier.padding(top = Spacing.extraSmall))
                 }
                 PagePill(
                     text = "▶ ${row.action}",

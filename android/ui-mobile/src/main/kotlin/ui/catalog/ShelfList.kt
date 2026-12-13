@@ -34,7 +34,7 @@ import ui.common.catalog.cardProgressOf
  * A shelf as rows — the web's list mode, and the only way a shelf of
  * courses is shown. A row carries what the plate's caption would: a film's
  * year and runtime, a show's or a course's extent, with the same watched
- * tick, progress rule and "offline" badge a card has.
+ * tick, progress rule and downloaded mark a card has.
  */
 @Composable
 internal fun ShelfList(
@@ -102,7 +102,7 @@ internal fun ShelfRow(
             Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         versions?.let { CardBadge(it, modifier = Modifier.padding(top = Spacing.extraSmall)) }
-        if (held) OfflineBadge(modifier = Modifier.padding(top = Spacing.extraSmall))
+        if (held) HeldMark(modifier = Modifier.padding(top = Spacing.extraSmall))
         progress?.let { fraction ->
             LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth().padding(top = Spacing.small))
         }

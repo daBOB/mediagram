@@ -24,7 +24,7 @@ import model.Progress
  * works them out: the rule from its position, the tick from whether it was
  * finished. A show or a course carries neither, same as the web's
  * `collectionGrid` — it is not one title to finish. [heldIds] adds the
- * offline badge to a film, on the walls the phone's `EntryCard` carries it
+ * downloaded mark to a film, on the walls the phone's `EntryCard` carries it
  * on; Home's Latest rows pass none, as the phone's do.
  */
 @Composable

@@ -3,9 +3,7 @@ package ui.catalog
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,9 +42,9 @@ import ui.ambient.readingLineCard
  * (`shelf-view.js`'s `card()` keeps the same two lines in the same order).
  * [progress] and [watched] draw the rule and the tick a collection card
  * never carries — only a film or a set on Continue or Next up does.
- * [held] draws the same "offline" badge `set-badge.js` draws — a title
- * this device holds in full. [versions] is a film's "2 versions" tag, as
- * `set-badge.js`'s `versionsBadge` draws it, ahead of that one. [whole]
+ * [held] puts [HeldMark] on the art — a title this device holds in full.
+ * [versions] is a film's "2 versions" tag, as `set-badge.js`'s
+ * `versionsBadge` draws it. [whole]
  * draws a book's square cover uncropped ([PosterArt]).
  */
 @Composable
@@ -79,6 +77,7 @@ internal fun PosterCard(
             progress = progress,
             watched = watched,
             whole = whole,
+            held = held,
         )
         HoverTitle(
             text = title,
@@ -104,11 +103,6 @@ internal fun PosterCard(
                 modifier = Modifier.padding(top = 2.dp),
             )
         }
-        if (versions != null || held) {
-            Row(modifier = Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(Spacing.extraSmall)) {
-                if (versions != null) CardBadge(versions)
-                if (held) OfflineBadge()
-            }
-        }
+        if (versions != null) CardBadge(versions, modifier = Modifier.padding(top = 2.dp))
     }
 }

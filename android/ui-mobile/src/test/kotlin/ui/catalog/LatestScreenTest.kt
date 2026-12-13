@@ -10,11 +10,13 @@ import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import catalog.CollectionKind
 import catalog.Department
 import catalog.Entry
 import catalog.Shelf
 import catalog.libraryPagesOf
+import model.Kind
 import model.WatchSnapshot
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,7 +41,8 @@ class LatestScreenTest : BrowsePageTest() {
 
     @Test fun eachPartIsHeadedByItsDepartmentsName() {
         render()
-        compose.onNodeWithText("Latest").assertExists()
+        // The bar above names the page; its head says only how it is ordered.
+        compose.onNodeWithText("Latest").assertDoesNotExist()
         compose.onNodeWithText("NEWEST ARRIVALS FIRST").assertExists()
         // The headings, not the jump line's buttons, which name the same parts.
         listOf("Movies", "Series", "Tutorials").forEach { compose.onNode(hasText(it) and isHeading()).assertExists() }
@@ -76,5 +79,21 @@ class LatestScreenTest : BrowsePageTest() {
         listOf("Movies", "Series", "Documentaries", "Tutorials").forEach { compose.onNode(hasText(it) and hasClickAction()).assertExists() }
         compose.onNode(hasText("Film doc") and hasClickAction()).performClick()
         assertEquals("doc", played)
+    }
+
+    /** The newest books come last, as the web's `renderLatest` ends with them: a jump pill, a heading, and a cover that plays. */
+    @Test fun audiobooksComeLastAndPlayFromTheirCovers() {
+        var played: String? = null
+        val withBooks = shelves + Shelf(Department.AUDIOBOOKS, listOf(Entry.Film(film("book", addedAt = 4).copy(kind = Kind.AUDIOBOOK))))
+        show {
+            LatestScreen(
+                libraryPagesOf(withBooks, WatchSnapshot.Empty, emptySet(), now = 0).latest, WatchSnapshot.Empty, emptySet(), columns = 3,
+                onOpenTitle = {}, onOpenCollection = {}, onPlay = { played = it },
+            )
+        }
+        compose.onNode(hasText("Audiobooks") and hasClickAction()).assertExists()
+        compose.onNode(hasText("Audiobooks") and isHeading()).assertExists()
+        compose.onNode(hasText("Film book") and hasClickAction()).performScrollTo().performClick()
+        assertEquals("book", played)
     }
 }

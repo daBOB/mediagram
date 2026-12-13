@@ -1,7 +1,6 @@
 package ui.catalog
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,15 +27,15 @@ import model.WatchSnapshot
 import ui.catalog.home.CourseList
 
 /**
- * Films, shows, documentaries and courses, newest arrival first — a Compose
+ * Films, shows, documentaries, courses and audiobooks, newest arrival first — a Compose
  * port of `utility-pages.js#renderLatest`, each under its department's own
  * label — the web heads them `SECTIONS.*.label` ("Movies", "Series",
  * "Documentaries", "Tutorials"), not Home's "Latest films" wording — with a
  * line of those labels under the heading that jumps to each, as the web's
  * `jumpNav` does. Courses are a list, not plates, as the web asks
  * `collectionGrid` for `{mode: LIST}`: a course carries no artwork to fill a
- * plate with. A documentary plays from its plate ([onPlay]), as on the
- * Documentaries page: it has no page of its own.
+ * plate with. A documentary or a book plays from its plate ([onPlay]), as
+ * on its own department's page: neither has a page of its own.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -63,6 +62,7 @@ internal fun LatestScreen(
                 Department.SERIES.label to latest.series.size,
                 Department.DOCUMENTARIES.label to latest.documentaries.size,
                 Department.TUTORIALS.label to if (latest.courses.isEmpty()) 0 else 1,
+                Department.AUDIOBOOKS.label to latest.audiobooks.size,
             ).filter { it.second > 0 }.map { (label, size) -> (label to index).also { index += 1 + size } }
         }
 
@@ -75,8 +75,7 @@ internal fun LatestScreen(
         verticalArrangement = Arrangement.spacedBy(Spacing.medium),
     ) {
         item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
-            Column {
-                ShelfHead(title = "Latest", sub = "Newest arrivals first")
+            ShelfHead(sub = "Newest arrivals first") {
                 if (parts.size > 1) {
                     FlowRow(
                         modifier = Modifier.semantics { contentDescription = "Jump to" },
@@ -98,7 +97,7 @@ internal fun LatestScreen(
         if (latest.documentaries.isNotEmpty()) {
             shelfSub(Department.DOCUMENTARIES.label)
             items(items = latest.documentaries, key = { "${Department.DOCUMENTARIES.label}/${it.setId}" }) { set ->
-                DocumentaryPlate(set, set.setId in watchedIds, onPlay)
+                PlayingPlate(set, set.setId in watchedIds, onPlay)
             }
         }
         if (latest.courses.isNotEmpty()) {
@@ -110,16 +109,23 @@ internal fun LatestScreen(
                 CourseList(latest.courses, onOpenCollection)
             }
         }
+        if (latest.audiobooks.isNotEmpty()) {
+            shelfSub(Department.AUDIOBOOKS.label)
+            items(items = latest.audiobooks, key = { "${Department.AUDIOBOOKS.label}/${it.setId}" }) { book ->
+                PlayingPlate(book, book.setId in watchedIds, onPlay, whole = true)
+            }
+        }
     }
 }
 
 @Composable
-private fun DocumentaryPlate(set: MediaSet, watched: Boolean, onPlay: (setId: String) -> Unit) {
+private fun PlayingPlate(set: MediaSet, watched: Boolean, onPlay: (setId: String) -> Unit, whole: Boolean = false) {
     PosterCard(
         posterPath = set.posterPath,
         title = set.title,
         caption = factsLine(set.year, set.durationSecs),
         watched = watched,
+        whole = whole,
         modifier = Modifier,
         onClick = { onPlay(set.setId) },
     )

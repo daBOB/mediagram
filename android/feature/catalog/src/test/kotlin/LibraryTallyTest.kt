@@ -38,6 +38,13 @@ class LibraryTallyTest {
         assertEquals(listOf("one show"), libraryTallyLines(listOf(shelf(Department.SERIES, 1))))
     }
 
+    @Test fun audiobooksAreTalliedLastAsTheWebRailTalliesThem() {
+        assertEquals(
+            listOf("911 films", "119 audiobooks"),
+            libraryTallyLines(listOf(shelf(Department.MOVIES, 911), shelf(Department.AUDIOBOOKS, 119))),
+        )
+    }
+
     @Test fun animeAndDocumentariesAreLeftOutAsTheWebRailLeavesThem() {
         assertEquals(emptyList(), libraryTallyLines(listOf(shelf(Department.ANIME, 3), shelf(Department.DOCUMENTARIES, 5))))
     }

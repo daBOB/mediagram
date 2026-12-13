@@ -1,17 +1,17 @@
 package ui.catalog
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -99,16 +99,13 @@ internal fun KeptWall(
             }
             return@Column
         }
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(columns),
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(Spacing.medium),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
-            verticalArrangement = Arrangement.spacedBy(Spacing.medium),
-        ) {
-            items(items = cards, key = { it.set.setId }) { card ->
-                Column {
+        // Lines of plates rather than a lazy grid, each line as tall as its tallest plate, so every
+        // "Mark finished" along a line sits at one height however long the captions above it run.
+        LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(Spacing.medium)) {
+            tileLines(kind.name, cards, columns, id = { it.set.setId }, modifier = Modifier.height(IntrinsicSize.Max)) { card, modifier ->
+                Column(modifier = modifier.fillMaxHeight()) {
                     SetPlate(card = card, onClick = { onOpenTitle(card.set.setId) })
+                    Spacer(Modifier.weight(1f))
                     MarkFinished(onFinish?.let { { it(card.set.setId) } })
                 }
             }

@@ -102,7 +102,14 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
 }
+.spread-overview.open { display: block; }
+/* Under the clamped overview, its text in line with the paragraph's. */
+.spread-copy .spread-more { margin: -24px 0 16px -12px; }
 .spread-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+/* Why Play on TV is greyed, on a line of its own under the pills. */
+.cast-offer { display: contents; }
+.cast-why { flex-basis: 100%; order: 1; color: var(--ink-3); font-size: 0.8125rem; }
+.cast-why:empty { display: none; }
 .spread-quote {
   position: absolute;
   right: var(--gutter);

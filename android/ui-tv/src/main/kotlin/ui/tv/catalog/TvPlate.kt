@@ -61,7 +61,7 @@ import ui.tv.TvFocus
  * — a finished title has its position cleared rather than parked at a
  * whole, so without the tick a plate watched to the end would look
  * untouched. A caller computes both exactly as the phone's callers do.
- * [held] puts [TvOfflineBadge] on the art's top corner, across from the tick.
+ * [held] puts [TvHeldMark] on the art's top corner, across from the tick.
  *
  * Every plate stands as tall as its neighbours, wherever it sits: the name
  * keeps room for two lines and the caption's line is kept when there is no
@@ -205,7 +205,7 @@ internal fun TvPlateArt(
             TvWatchedTick(modifier = Modifier.align(Alignment.TopEnd))
         }
         if (held) {
-            TvOfflineBadge(modifier = Modifier.align(Alignment.TopStart).padding(Spacing.small))
+            TvHeldMark(modifier = Modifier.align(Alignment.TopStart).padding(Spacing.small))
         }
     }
 }

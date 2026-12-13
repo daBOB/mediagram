@@ -19,17 +19,27 @@ import playback.CacheOccupancy
 import playback.CacheProvider
 import playback.CacheVolume
 import playback.CacheVolumeSettings
+import playback.MIN_CACHE_BYTES
 import playback.PlainCacheVolumeSettings
 import playback.budgetLadder
 import playback.cacheVolumes
 import javax.inject.Inject
 
 /**
- * The sizes offered for the cache, smallest first: the floor, doubling up
- * to [cap]. A picker rather than a free number, because the useful sizes
- * are few and a typed one would need its own validation for no gain.
+ * The sizes offered for the cache, smallest first: the most [cap] allows,
+ * in whole GiB, and up to four doubling steps below it. A video cache is
+ * counted in films of a few GB each, so the steps run down from the top
+ * rather than up from the 512 MB floor — a 180 GB tablet was offered
+ * 512 MB to 16 GB and nothing above 128 GB. A step within a quarter of the
+ * top adds nothing beside it and is left out. A picker rather than a free
+ * number, because the useful sizes are few.
  */
-fun cacheBudgetChoices(cap: Long): List<Long> = budgetLadder(cap)
+fun cacheBudgetChoices(cap: Long): List<Long> {
+    val top = if (cap >= GIB) cap / GIB * GIB else maxOf(cap, MIN_CACHE_BYTES)
+    return budgetLadder(cap).filter { it < top * 3 / 4 }.takeLast(4) + top
+}
+
+private const val GIB = 1L shl 30
 
 /**
  * The cache half of Settings: how much is held against how much is allowed

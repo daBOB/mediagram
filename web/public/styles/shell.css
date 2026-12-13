@@ -56,8 +56,8 @@
 .rail-nav a.apart { margin-top: 12px; }
 /* Line icons, drawn in the text colour at a hairline weight. */
 .icon { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
-/* Counts sit back from their labels: smaller, and at 40% ink. */
-.n { color: color-mix(in srgb, var(--ink) 40%, transparent); font-size: 0.625rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+/* Counts sit back from their labels: smaller, and at 62% ink, the least that still reads at 4.5:1. */
+.n { color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 0.625rem; font-weight: 400; font-variant-numeric: tabular-nums; }
 .rail-masthead {
   margin: 28px 10px 0;
   padding: 24px 6px 0;
@@ -187,18 +187,18 @@ main.turning { animation: page-in 420ms var(--ease) backwards; }
   .library-rail {
     position: static;
     width: 100%;
-    flex-direction: row;
+    flex-flow: row wrap;
     align-items: center;
-    gap: 16px;
+    gap: 6px 16px;
     padding: 14px 16px;
     border-right: 0;
     border-bottom: 1px solid var(--rule-soft);
     overflow: visible;
   }
   .brand { margin: 0; padding: 0; font-size: 1.45rem; }
-  .rail-nav { flex-direction: row; gap: 0; min-width: 0; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .rail-nav { flex: 1 0 auto; flex-direction: row; justify-content: flex-end; gap: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .rail-masthead { display: none; }
-  /* Icons only on a phone; the label stays in the link for its name. */
+  /* Icons only on a phone; the label stays in the link for its name. Too wide to sit beside the name, the row wraps under it rather than scroll out of sight. */
   .rail-nav a { padding: 10px; font-size: 0.8125rem; }
   .rail-nav .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rail-nav a.apart { margin-top: 0; }
@@ -240,7 +240,7 @@ main.turning { animation: page-in 420ms var(--ease) backwards; }
       animation-range: 40vh 75vh;
     }
     [data-cover] .departments a, [data-cover] .search-field { color: var(--bar-ink); }
-    [data-cover] .departments .n { color: color-mix(in srgb, var(--bar-ink) 40%, transparent); }
+    [data-cover] .departments .n { color: color-mix(in srgb, var(--bar-ink) 62%, transparent); }
     [data-cover] .search:focus, [data-cover] .search:not(:placeholder-shown) {
       border-color: color-mix(in srgb, var(--bar-ink) 30%, transparent);
       background: color-mix(in srgb, var(--bar-bg) 60%, transparent);

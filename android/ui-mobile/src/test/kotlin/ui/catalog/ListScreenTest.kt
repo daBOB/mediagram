@@ -36,9 +36,9 @@ class ListScreenTest : BrowsePageTest() {
 
     @Test fun theHeadNamesTheListAndCountsWhatItNames() {
         render()
-        compose.onNode(hasHeading("Sunday")).assertExists()
         compose.onNodeWithText("TWO TITLES").assertExists()
-        assertTrue(boundsOf("Sunday").height >= 34.dp, "expected the web's 2.2rem floor, got ${boundsOf("Sunday").height}")
+        // The bar above names the list.
+        compose.onNodeWithText("Sunday").assertDoesNotExist()
     }
 
     @Test fun theHeadComesBeforeTheControlsAndTheTitles() {
@@ -49,7 +49,7 @@ class ListScreenTest : BrowsePageTest() {
 
     @Test fun anEmptyListStillOpensWithItsHead() {
         render(sets = emptyList())
-        compose.onNode(hasHeading("Sunday")).assertExists()
+        compose.onNodeWithText(" TITLES", substring = true).assertExists()
         compose.onAllNodesWithText("Nothing on this list yet", substring = true).assertCountEquals(1)
     }
 

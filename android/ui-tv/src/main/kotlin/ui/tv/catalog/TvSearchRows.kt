@@ -62,7 +62,7 @@ import ui.tv.rememberStableRequester
  * is set apart by italics rather than the phone's accent colour: on a
  * television that red means only where the remote is.
  *
- * A title this device holds carries the phone's "offline" badge, from the
+ * A title this device holds carries the phone's downloaded mark, from the
  * same [SearchRow.held] the phone reads.
  */
 @Composable

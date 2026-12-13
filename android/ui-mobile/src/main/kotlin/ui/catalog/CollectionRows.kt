@@ -87,7 +87,7 @@ internal fun LazyListScope.items(
  * `lessonRow`: a tick before the title rather than after it, so a column of
  * them down a season reads at a glance, and a progress rule along the foot
  * of the row, the same rule a plate draws along its own. [held] adds the
- * "offline" badge under the title, as `lessonRow` does: an episode or a
+ * downloaded mark ([HeldMark]) under the title, as `lessonRow` does: an episode or a
  * lesson is the thing most likely to be held in full, and a season list is
  * where a viewer looks for what the preload already took.
  */
@@ -136,7 +136,7 @@ private fun ItemRow(
             )
         }
         // The row's held figure at 100%.
-        if (heldInFull(held, preload, row.set.totalBytes)) OfflineBadge(modifier = Modifier.padding(bottom = Spacing.small))
+        if (heldInFull(held, preload, row.set.totalBytes)) HeldMark(modifier = Modifier.padding(bottom = Spacing.small))
         watchedFractionOf(progress)?.let { fraction ->
             LinearProgressIndicator(
                 progress = { fraction },

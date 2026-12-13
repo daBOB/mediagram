@@ -94,7 +94,7 @@ class CacheVolumeBlockTest {
         compose.waitForIdle()
     }
 
-    @Test fun theRecordedVolumeIsSelectedAndTheRestartSentenceIsShown() {
+    @Test fun aLoneVolumeIsShownWithoutTheRestartSentenceItHasNoChoiceFor() {
         // Robolectric reports no removable storage, so "Internal storage" is
         // the only row — the same shape as the Redmi in the field.
         open()
@@ -102,7 +102,7 @@ class CacheVolumeBlockTest {
         compose.onNodeWithText("Where").assertIsDisplayed()
         compose.onNodeWithText("Internal storage", substring = true).assertIsDisplayed()
         compose.onNodeWithText("Takes effect the next time the app starts. Titles already held will be fetched again.")
-            .assertIsDisplayed()
+            .assertDoesNotExist()
     }
 
     @Test fun aChosenVolumeThatIsAbsentSelectsTheVolumeActuallyInUseInstead() {

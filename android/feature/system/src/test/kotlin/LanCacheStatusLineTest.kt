@@ -10,8 +10,9 @@ private fun state(
     heldBytes: Long? = null,
     budgetBytes: Long? = null,
     chunks: Long? = null,
+    enabled: Boolean = true,
 ) = LanCacheUiState(
-    enabled = true,
+    enabled = enabled,
     hasToken = false,
     manualAddress = "",
     connection = connection,
@@ -63,8 +64,16 @@ class LanCacheStatusLineTest {
     @Test
     fun theIndexRowStripsTheRepeatedUnitAndAddsTheHomeServerWhenConnected() {
         val (text, held) = storageStatus(occupancy(11_811_160_064, 34_359_738_368), state(LanCacheConnection.CONNECTED))
-        assertEquals("11 of 32 GB · home cache connected", text)
+        assertEquals("11 of 32 GB · home cache", text)
         assertEquals(true, held)
+    }
+
+    @Test
+    fun aServerFoundWhileTheSwitchIsOffIsNeitherConnectedNorMarked() {
+        val off = state(LanCacheConnection.CONNECTED, connectedHost = "10.0.0.5:7788", enabled = false)
+        assertEquals("Off · found at 10.0.0.5:7788", lanCacheRows(off)[0].second)
+        assertEquals("11 of 32 GB" to false, storageStatus(occupancy(11_811_160_064, 34_359_738_368), off))
+        assertEquals("Off", lanCacheRows(state(LanCacheConnection.SEARCHING, enabled = false))[0].second)
     }
 
     @Test

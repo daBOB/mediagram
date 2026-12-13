@@ -19,6 +19,8 @@ data class SetCard(val set: MediaSet, val caption: String, val progress: Float?,
  * what "See all" would open, which a cut row cannot say on its own.
  * [documentaries] are titles, not folders: a documentary plays as itself,
  * on its own or in a folder, as the Documentaries page's "Recently added" has it.
+ * [audiobooks] are the newest books, which only the Latest page draws, as the
+ * web's `renderLatest` does after its courses.
  */
 data class Latest(
     val movies: List<Entry.Film>,
@@ -29,6 +31,7 @@ data class Latest(
     val coursesTotal: Int,
     val documentaries: List<MediaSet> = emptyList(),
     val documentariesTotal: Int = 0,
+    val audiobooks: List<MediaSet> = emptyList(),
 )
 
 /**
@@ -60,6 +63,7 @@ fun latestOf(
         coursesTotal = courses.size,
         documentaries = documentaries.sortedByDescending(MediaSet::addedAt).take(posterLimit),
         documentariesTotal = documentaries.size,
+        audiobooks = entriesOf(Department.AUDIOBOOKS).filterIsInstance<Entry.Film>().map { it.set }.sortedByDescending(MediaSet::addedAt).take(posterLimit),
     )
 }
 

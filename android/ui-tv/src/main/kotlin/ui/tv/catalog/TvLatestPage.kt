@@ -38,11 +38,13 @@ import model.WatchSnapshot
  * which are a window onto a shelf this page already shows in full.
  *
  * [restoreKey] finds its plate across the whole wall, not row by row, the
- * same as every other [TvWall] page; [heldIds] carries the offline badge the
+ * same as every other [TvWall] page; [heldIds] carries the downloaded mark the
  * same as any other wall of entries.
  *
  * Documentaries come third, plates that play ([onPlay]) as on the
- * Documentaries page, since a documentary has no page of its own. Under the
+ * Documentaries page, since a documentary has no page of its own; the
+ * newest audiobooks come last and play the same way, as the web's
+ * `renderLatest` puts them after its courses. Under the
  * heading, a pill per part — the web's `jumpNav` — scrolls the wall to that
  * part's heading and hands the remote to its first plate, so a long wall of
  * films is one press from the documentaries below it.
@@ -65,10 +67,12 @@ internal fun TvLatestPage(
                 Department.SERIES to latest.series,
                 Department.DOCUMENTARIES to latest.documentaries.map(Entry::Film),
                 Department.TUTORIALS to latest.courses,
+                Department.AUDIOBOOKS to latest.audiobooks.map(Entry::Film),
             )
         }
     val entries = remember(sections) { sections.flatMap { it.second } }
-    val documentaries = remember(latest) { latest.documentaries.mapTo(HashSet()) { it.setId } }
+    // Documentaries and books play from their plates: neither has a page of its own.
+    val plays = remember(latest) { (latest.documentaries + latest.audiobooks).mapTo(HashSet()) { it.setId } }
     val headings =
         remember(sections) {
             var offset = 0
@@ -101,7 +105,7 @@ internal fun TvLatestPage(
             key = ::keyOf,
             restoreKey = restoreKey,
             onOpen = { entry ->
-                if (entry is Entry.Film && entry.set.setId in documentaries) onPlay(entry.set.setId) else openEntry(entry, onOpenTitle, onOpenCollection)
+                if (entry is Entry.Film && entry.set.setId in plays) onPlay(entry.set.setId) else openEntry(entry, onOpenTitle, onOpenCollection)
             },
             header = {
                 Column {

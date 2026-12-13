@@ -34,6 +34,9 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(8.5rem, calc((100% - 7 * 14px) / 8));
   gap: 14px;
+  /* Room inside the scroller for the 2px focus ring at its 4px offset, which the scroller would clip; the margin keeps the row where it was. */
+  margin: -6px;
+  padding: 6px;
   overflow-x: auto;
   scrollbar-width: thin;
 }
@@ -89,7 +92,12 @@
 .row.folder .chevron { color: var(--ink-3); }
 .badge, .has-summary, .is-document { display: inline-block; align-self: center; max-width: 100%; color: var(--ink-3); font-size: 0.75rem; line-height: 1.5; }
 .badge.warn { color: var(--warn); }
-.badge.held { color: var(--held); }
+/* The downloaded mark, the plate tick's twin: inline in a row, on the poster's top-left corner on a plate (the tick has the right). */
+.badge.held { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--radius); background: var(--stage); color: var(--stage-ink); }
+.badge.held svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.grid.plates .card { position: relative; }
+.grid.plates .card .badge.held { position: absolute; top: 8px; left: 8px; margin: 0; transition: transform 700ms var(--ease); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .grid.plates .card:hover .badge.held { transform: translateY(-6px); } }
 .tick { color: var(--held); margin-right: 8px; }
 .empty { padding: 48px 0; color: var(--ink-2); max-width: 65ch; overflow-wrap: anywhere; }
 .empty code { font-family: ui-monospace, monospace; font-size: 0.8125rem; padding: 4px 8px; border-radius: 4px; background: var(--paper-sunk); } /* deslop-ignore 34: code only */

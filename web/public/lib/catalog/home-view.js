@@ -32,18 +32,18 @@ import { togetherNotice } from "./together-join.js";
  * An `h2` and not the `h1` a shelf page uses. Five page titles down one page
  * is five pages, to a reader and to anything reading the outline aloud.
  * `total` is left off when the row holds more kinds than one shelf counts, and
- * `hash` when there is no whole shelf to go to.
+ * `hash` when there is no whole shelf to go to. The total sits in the link it
+ * counts: beside "Recently Added" it read as that many new arrivals.
  */
 function rowHead(title, total, hash, id) {
   const head = el("header", "row-head");
   const h2 = el("h2", null, title);
   h2.id = id;
-  if (total !== null) h2.append(el("span", "count", ` ${total}`));
   head.append(h2);
   if (hash) {
-    const link = el("a", "see-all", "See all");
+    const link = el("a", "see-all", total === null ? "See all" : `See all ${total}`);
     link.href = hash;
-    link.setAttribute("aria-label", `See all: ${title}`);
+    link.setAttribute("aria-label", `${link.textContent}: ${title}`);
     head.append(link);
   }
   return head;

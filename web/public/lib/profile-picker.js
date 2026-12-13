@@ -51,11 +51,14 @@ export function chooseProfile(root, { canCancel = false, discoveryFailed = false
     let notice = null;
     const selection = new AbortController();
     const back = canCancel ? el("button", "quiet", "Stay as I am") : null;
+    /** The page under the picker, inert while it is open so Tab and a screen reader stay on the picker. */
+    const under = [...root.children].filter((node) => !node.inert);
 
     function close(id) {
       closed = true;
       document.removeEventListener("keydown", onKey);
       screen.remove();
+      for (const node of under) node.inert = false;
       resolve(id);
     }
 
@@ -183,6 +186,7 @@ export function chooseProfile(root, { canCancel = false, discoveryFailed = false
     }
 
     screen.append(card);
+    for (const node of under) node.inert = true;
     root.append(screen);
   });
 }

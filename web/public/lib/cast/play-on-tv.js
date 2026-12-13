@@ -42,16 +42,22 @@ let stopFollowing = null;
 /**
  * @param {string} setId the title to cast
  * @param {number} pos the second to start from
- * @returns {HTMLElement}
+ * @returns {HTMLElement} the pill, with its reason beside it while greyed
  */
 export function castPill(setId, pos) {
   const button = el("button", "pill pill-line", CAST_WORDS.playOnTv);
   button.type = "button";
+  // The reason is also said beside the pill: a disabled button takes no focus and touch has no hover.
+  const why = el("span", "cast-why");
+  const draw = () => { grey(button); why.textContent = button.getAttribute("aria-label") ?? ""; };
   stopFollowing?.();
-  stopFollowing = greyWhileUnavailable(button);
+  draw();
+  stopFollowing = onTogether(draw);
   button.addEventListener("click", async () => {
     const live = await askTv({ set: setId, playing: true, pos, rate: 1 }, profileId());
     if (live) openRemote(live);
   });
-  return button;
+  const offer = el("span", "cast-offer");
+  offer.append(button, why);
+  return offer;
 }

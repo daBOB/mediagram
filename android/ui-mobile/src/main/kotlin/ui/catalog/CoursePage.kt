@@ -48,7 +48,7 @@ internal fun CoursePage(
         contentPadding = PaddingValues(Spacing.large),
         verticalArrangement = Arrangement.spacedBy(Spacing.small),
     ) {
-        item(key = "head") { ShelfHead(title = collection.name, sub = extent) }
+        item(key = "head") { ShelfHead(sub = extent) }
         join?.let { item(key = "join") { PlayPill("Join", it.join) } }
         items(rows, positions, watchedIds, heldIds, onPlay)
     }

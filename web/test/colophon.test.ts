@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { catalogueAge, colophonLine } from "../public/lib/colophon.js";
 
+let nextId = 0;
 const film = (over: Record<string, unknown> = {}) => ({
+  setId: `set-${++nextId}`,
   kind: "movie",
   duration: 7200,
   total: 10_000_000_000,
@@ -15,6 +17,18 @@ describe("the colophon", () => {
     expect(line).toContain("two films");
     expect(line).toContain("one episode");
     expect(line).toContain("one lesson");
+  });
+
+  test("counts audiobooks and documentaries apart from the films", () => {
+    const line = colophonLine([film(), film({ kind: "book" }), film({ kind: "docu" }), film({ kind: "docu" })], null);
+    expect(line).toContain("one film");
+    expect(line).toContain("one audiobook");
+    expect(line).toContain("two documentaries");
+  });
+
+  test("counts a film held in several versions once, as the Movies shelf does", () => {
+    const dune = { showKey: "tmdb-movie-438631" };
+    expect(colophonLine([film(dune), film(dune), film()], null)).toContain("two films");
   });
 
   test("shelves an unrecognised kind with the films, as groupLibrary does", () => {

@@ -186,6 +186,7 @@ describe("the page, for a profile with a section hidden", () => {
     expect(link("movies").hidden).toBe(false);
     expect(env.node("n-movies").textContent).toBe("1");
     expect(env.node("rail-masthead").textContent).toContain("film");
+    expect(env.node("rail-masthead").textContent).toContain("audiobooks");
   });
 
   test("a section switched off in Settings for whoever is watching leaves the page at once, and Manage stays open", async () => {

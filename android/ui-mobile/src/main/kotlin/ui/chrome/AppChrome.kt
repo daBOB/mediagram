@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowWidthSizeClass
@@ -107,7 +108,8 @@ fun LibraryScaffold(
             Scaffold(
                 topBar = {
                     TopAppBar(
-                        title = { Text(barTitleFor(destination)) },
+                        // The page's own name, so the bar's title is its heading: the pages under it no longer repeat it.
+                        title = { Text(barTitleFor(destination), modifier = Modifier.semantics { heading() }) },
                         // The masthead band is the ground; the page is what the
                         // plates are tipped onto, below it. A bar lighter than the
                         // sheet it sits over inverts the one relation the palette

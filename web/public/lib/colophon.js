@@ -12,6 +12,7 @@
 
 import { countOf, humanSize } from "./format.js";
 import { isDocument } from "./library.js";
+import { groupFilms } from "./film-versions.js";
 
 /** A day, in milliseconds. */
 const DAY = 86_400_000;
@@ -73,16 +74,22 @@ export function colophonLine(sets, catalog, now = new Date()) {
   //
   // An unrecognised kind still counts as a film, which is the shelf it lands
   // on, so nothing silently vanishes from a total the viewer might check
-  // against what they uploaded.
+  // against what they uploaded. Films are counted as the Movies shelf counts
+  // them, a film held in several versions once.
+  const OTHER_KINDS = new Set(["ep", "tut", "book", "docu"]);
   const episodes = sets.filter((set) => set.kind === "ep").length;
   const lessons = sets.filter((set) => set.kind === "tut").length;
+  const audiobooks = sets.filter((set) => set.kind === "book").length;
+  const documentaries = sets.filter((set) => set.kind === "docu").length;
   const documents = sets.filter(isDocument).length;
-  const films = sets.length - episodes - lessons - documents;
+  const films = groupFilms(sets.filter((set) => !OTHER_KINDS.has(set.kind) && !isDocument(set))).length;
 
   const parts = [
     films > 0 ? countOf(films, "film") : "",
     episodes > 0 ? countOf(episodes, "episode") : "",
     lessons > 0 ? countOf(lessons, "lesson") : "",
+    documentaries > 0 ? countOf(documentaries, "documentary") : "",
+    audiobooks > 0 ? countOf(audiobooks, "audiobook") : "",
     documents > 0 ? countOf(documents, "document") : "",
     runtimeLabel(sets),
     bytesLabel(sets),

@@ -31,6 +31,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import playback.FilmPreloadState
 import ui.catalog.CollectionScreen
+import ui.catalog.HELD_LABEL
 import ui.common.catalog.TitlePreloadUi
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -131,7 +132,7 @@ class EpisodePreloadTest {
     fun aFullyHeldEpisodeShowsTheHeldBadge() {
         render(ui(FilmPreloadState.Done, held = TOTAL))
 
-        compose.onNodeWithText("offline").assertExists()
+        compose.onNodeWithContentDescription(HELD_LABEL, useUnmergedTree = true).assertExists()
         compose.onNodeWithText("Preloaded ✓").assertExists()
         assertTrue(!anyPercentShown(), "no percentage beside a held badge")
     }
@@ -141,7 +142,7 @@ class EpisodePreloadTest {
     fun anEpisodeFilledByWatchingShowsTheHeldBadge() {
         render(ui(FilmPreloadState.Idle(TOTAL, TOTAL), held = TOTAL))
 
-        compose.onNodeWithText("offline").assertExists()
+        compose.onNodeWithContentDescription(HELD_LABEL, useUnmergedTree = true).assertExists()
         assertTrue(!anyPercentShown(), "no percentage beside a held badge")
     }
 
@@ -161,7 +162,7 @@ class EpisodePreloadTest {
         render(ui(FilmPreloadState.Idle(0L, TOTAL)))
 
         assertTrue(!anyPercentShown(), "no percentage at 0%")
-        compose.onNodeWithText("offline").assertDoesNotExist()
+        compose.onNodeWithContentDescription(HELD_LABEL, useUnmergedTree = true).assertDoesNotExist()
     }
 
     /**

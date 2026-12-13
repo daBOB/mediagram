@@ -38,6 +38,7 @@ import designsystem.Spacing
 import system.LanCacheConnection
 import system.LanCacheUiState
 import system.LanCacheViewModel
+import system.inUse
 import system.lanCacheRows
 import ui.components.Block
 import ui.components.LedgerEntry
@@ -96,7 +97,7 @@ internal fun LanCacheBlockContent(
             heading = "Home cache server",
             rows =
                 lanCacheRows(state).map { (label, value) ->
-                    LedgerEntry(label, value, held = label == "Status" && state.connection == LanCacheConnection.CONNECTED)
+                    LedgerEntry(label, value, held = label == "Status" && state.inUse())
                 },
         )
         if (state.connection == LanCacheConnection.NEEDS_PERMISSION) {

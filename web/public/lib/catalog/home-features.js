@@ -20,6 +20,9 @@ const FEATURE_LABELS = {
   new: "New in the library",
 };
 
+/** Letters in the longest word that still fits a feature card at full size. */
+const LONG_WORD = 9;
+
 /** Where a featured title opens: a film's page, or its show's. */
 function featureHref(set) {
   return set.kind === "ep" && set.show
@@ -54,7 +57,9 @@ function featureCard({ kind, set }) {
 
   const copy = el("span", "feature-copy");
   copy.append(el("span", "eyebrow feature-eyebrow", FEATURE_LABELS[kind])); // deslop-ignore 10: names the fact that chose the title
-  copy.append(el("span", "feature-title", title));
+  // A word longer than the card is wide at full size is set smaller rather than broken mid-word.
+  const longWord = Math.max(...String(title).split(/\s+/).map((word) => word.length)) > LONG_WORD;
+  copy.append(el("span", longWord ? "feature-title long" : "feature-title", title));
   copy.append(el("span", "feature-rule"));
   const deck = set.tagline ?? genresOf(set).slice(0, 3).join(", ");
   if (deck) copy.append(el("span", "feature-deck", deck));

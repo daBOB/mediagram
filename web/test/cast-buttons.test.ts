@@ -17,6 +17,8 @@ const live = { id: 7, session: { session: "s-1", set: "film-1", playing: true, p
 const posts = () => env.requests.filter((r) => r.options?.method === "POST").map((r) => JSON.parse(String(r.options!.body)));
 const tick = async () => { for (let i = 0; i < 30; i++) await Promise.resolve(); };
 const node = (id: string) => env.document.getElementById(id) as unknown as Node;
+/** The pill's button, out of the offer that also holds its reason. */
+const pillButton = (offer: unknown) => descendants(offer as Node).find((child) => child.tagName === "BUTTON") as Node & { disabled: boolean; title: string };
 
 beforeEach(async () => {
   env = browserEnvironment();
@@ -43,7 +45,7 @@ function player() {
 }
 
 test("the pill asks with the resume point", async () => {
-  const pill = castPill("film-1", 90) as unknown as Node;
+  const pill = pillButton(castPill("film-1", 90));
   expect(pill.textContent).toBe(CAST_WORDS.playOnTv);
   pill.fire("click");
   await tick();
@@ -53,15 +55,18 @@ test("the pill asks with the resume point", async () => {
 test("the pill is greyed with the reason while Telegram is unreachable", async () => {
   available = false;
   await refreshTogether();
-  const pill = castPill("film-1", 0) as unknown as Node & { disabled: boolean; title: string };
+  const offer = castPill("film-1", 0);
+  const pill = pillButton(offer);
   expect(pill.disabled).toBe(true);
   expect(pill.title).toBe(UNREACHABLE);
+  // Said as text too, for a viewer who cannot hover over a disabled button.
+  expect(descendants(offer as unknown as Node).some((child) => child.textContent === `${CAST_WORDS.playOnTv}: ${UNREACHABLE}`)).toBe(true);
 });
 
 test("a device that has joined no household offers no TV: the pill is greyed with the reason", () => {
   // Two households and nothing chosen or stored: this device has not joined one yet.
   here([], [{ id: "h2", name: "Upstairs", adminId: null }] as never, null, true);
-  const pill = castPill("film-1", 0) as unknown as Node & { disabled: boolean; title: string };
+  const pill = pillButton(castPill("film-1", 0));
   expect(pill.disabled).toBe(true);
   expect(pill.title).toBe(CAST_WORDS.joinFirst);
 });

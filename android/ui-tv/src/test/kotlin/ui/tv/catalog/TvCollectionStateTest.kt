@@ -14,6 +14,7 @@ import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -157,8 +158,8 @@ class TvCollectionStateTest : TvScreenStateTest() {
     fun anEpisodeThisDeviceHoldsSaysOffline() {
         showCollection(show(division("Season 2", 2, episode("e3", "Late"), episode("e4", "Later"))), heldIds = setOf("e4"))
 
-        compose.onAllNodesWithTag(TvOfflineBadgeTag).assertCountEquals(1)
-        compose.onNodeWithText("offline").assertExists()
+        compose.onAllNodesWithTag(TvHeldMarkTag).assertCountEquals(1)
+        compose.onNodeWithContentDescription("Downloaded", useUnmergedTree = true).assertExists()
     }
 
     /**

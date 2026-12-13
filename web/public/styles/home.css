@@ -68,7 +68,7 @@
   font-variant-numeric: tabular-nums;
 }
 .cover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; }
-.cover-details { margin-left: 16px; }
+.cover-details { margin-left: 16px; padding-block: 6px; }
 /* Pills over artwork keep the artwork's colours in both themes. */
 .cover-actions .pill-solid { background: var(--on-image); color: #0a0a0b; }
 .cover-actions .pill-solid:hover { background: #fff; }
@@ -178,6 +178,7 @@
 .feature-deck { max-width: 24rem; font: 400 1rem/1.4 var(--serif); color: var(--on-image-2); }
 /* The middle feature is set in upper and lower case, for rhythm across the three. */
 .feature:nth-child(2) .feature-title { text-transform: none; font-size: clamp(2rem, 3vw, 3.1rem); }
+.feature .feature-title.long { font-size: clamp(1.4rem, 2vw, 2.1rem); }
 .feature:focus-visible { outline-offset: -4px; }
 
 /* ── Bands: two columns that share a baseline ────────────────────────── */
@@ -193,7 +194,6 @@
 .home-band .home-section { margin-top: 0; }
 .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
 .row-head h2 { margin: 0; font: 600 1.3rem/1.2 var(--text); letter-spacing: -0.01em; }
-.row-head .count { margin-left: 10px; color: var(--ink-3); font: 400 0.8125rem var(--text); font-variant-numeric: tabular-nums; }
 .see-all {
   display: inline-flex;
   align-items: center;
@@ -301,7 +301,7 @@
   text-transform: uppercase;
 }
 .pull-quote figcaption::before { content: ""; width: 32px; height: 1px; margin: 4px 0 18px; background: currentColor; }
-.pull-quote figcaption a { color: var(--ink-2); text-decoration: none; transition: color var(--hover); }
+.pull-quote figcaption a { margin-block: -4px; padding-block: 4px; color: var(--ink-2); text-decoration: none; transition: color var(--hover); }
 .pull-quote figcaption a:hover { color: var(--accent); }
 
 /* This month: the contents page, numbered, in a ruled column. */

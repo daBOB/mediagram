@@ -4,9 +4,14 @@ import model.heldOfBudget
 import model.humanSize
 import playback.CacheOccupancy
 
-/** The Status row's own wording, in the words both Android surfaces show: "Searching" / "Connected to host" / "Not found" / "Needs local network permission". */
+/**
+ * The Status row's own wording, in the words both Android surfaces show: "Searching" / "Connected to host" / "Not found" / "Needs local network permission".
+ * The switch comes first: the locator keeps finding the server while it is off, but nothing is read from it then, so "Connected" would not be true.
+ */
 private fun connectionLine(state: LanCacheUiState): String =
-    when (state.connection) {
+    if (!state.enabled) {
+        state.connectedHost?.let { "Off · found at $it" } ?: "Off"
+    } else when (state.connection) {
         LanCacheConnection.NEEDS_PERMISSION -> "Needs local network permission"
         LanCacheConnection.NOT_FOUND -> "Not found"
         LanCacheConnection.SEARCHING -> "Searching"
@@ -34,17 +39,18 @@ private fun heldAgainstServerBudget(
 ): String = if (budget != null && budget > 0) heldOfBudget(held, budget) else humanSize(held)
 
 /**
- * Settings index's Storage row: held against the budget, and — only when it
- * means something — that the home cache server is connected, with the held
- * dot [ui.common.settings.IndexStatus] draws for it.
+ * Settings index's Storage row: held against the budget, and — only when the
+ * switch is on and the server answers — "home cache", with the held dot
+ * [ui.common.settings.IndexStatus] draws for it. Short enough for the
+ * tablet's 280dp index, where "home cache connected" was cut off.
  */
 fun storageStatus(
     occupancy: CacheOccupancy?,
     lan: LanCacheUiState?,
 ): Pair<String, Boolean> {
     val held = occupancy?.let { shortHeldOfBudget(it.heldBytes, it.budgetBytes) } ?: "Reading…"
-    val connected = lan?.connection == LanCacheConnection.CONNECTED
-    return (if (connected) "$held · home cache connected" else held) to connected
+    val connected = lan.inUse()
+    return (if (connected) "$held · home cache" else held) to connected
 }
 
 /** [model.heldOfBudget] without the repeated unit or the percent — the index row has one line, not a ledger's own room. */
@@ -57,3 +63,6 @@ private fun shortHeldOfBudget(
     val heldText = humanSize(held).removeSuffix(" $unit")
     return "$heldText of $budgetText"
 }
+
+/** The server is found and the switch lets the app read from it: the only state worth the sage dot. */
+fun LanCacheUiState?.inUse(): Boolean = this != null && enabled && connection == LanCacheConnection.CONNECTED

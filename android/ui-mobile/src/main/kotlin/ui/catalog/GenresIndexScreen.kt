@@ -44,7 +44,7 @@ internal fun GenresIndexScreen(
         verticalArrangement = Arrangement.spacedBy(GENRE_TILE_GAP),
     ) {
         item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
-            ShelfHead(title = "Genres", sub = spelledCountOf(genres.size, "genre"))
+            ShelfHead(sub = spelledCountOf(genres.size, "genre"))
         }
         items(items = genres, key = GenreIndexEntry::name) { entry ->
             ArtTile(

@@ -33,7 +33,7 @@ internal const val TvVersionRowTag = "tv-version-row"
 /**
  * A film held more than once, one row per copy in version order — the web's
  * `versionRows`: its label, its technical line, where this viewer is in it,
- * the offline badge when held, and its own Play, which plays that copy
+ * the downloaded mark when held, and its own Play, which plays that copy
  * without asking. [first] goes on the first row's Play, where the remote
  * lands.
  */
@@ -61,7 +61,7 @@ internal fun TvVersionRows(
                     Text(row.label, style = TvType.bodyLarge)
                     if (row.technical.isNotEmpty()) TvQuietLine(row.technical)
                     row.state?.let { TvQuietLine(it) }
-                    if (row.held) TvOfflineBadge(modifier = Modifier.padding(top = Spacing.extraSmall))
+                    if (row.held) TvHeldMark(modifier = Modifier.padding(top = Spacing.extraSmall))
                 }
             }
         }

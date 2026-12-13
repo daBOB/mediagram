@@ -123,6 +123,17 @@ class HomeShelvesTest {
         assertEquals(listOf("Alien"), latest.movies.map { it.set.title })
         assertEquals(1, latest.moviesTotal)
     }
+
+    /** The web's `renderLatest` ends with the newest books, cut to its limit like every other part. */
+    @Test
+    fun theNewestAudiobooksComeNewestFirstAndOffTheFilmRow() {
+        val books = listOf(set(Kind.AUDIOBOOK, "Old", addedAt = 1), set(Kind.AUDIOBOOK, "New", addedAt = 9), set(Kind.AUDIOBOOK, "Mid", addedAt = 5))
+
+        val latest = latestOf(shelvesOf(books + film("Alien", at = 3)), posterLimit = 2)
+
+        assertEquals(listOf("New", "Mid"), latest.audiobooks.map { it.title })
+        assertEquals(listOf("Alien"), latest.movies.map { it.set.title })
+    }
 }
 
 private fun film(

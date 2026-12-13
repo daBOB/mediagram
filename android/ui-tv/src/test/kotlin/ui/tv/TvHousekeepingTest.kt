@@ -5,6 +5,7 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -66,8 +67,8 @@ class TvHousekeepingTest {
         launch(watch = started("film-0"), heldIds = setOf("film-0"), films = 2)
 
         // Home: once on Continue's card, never on the Latest row beside it.
-        compose.onAllNodes(hasText("Film 0") and hasText("offline")).assertCountEquals(1)
-        compose.onAllNodes(hasText("Film 1") and hasText("offline")).assertCountEquals(0)
+        compose.onAllNodes(hasText("Film 0") and hasContentDescription("Downloaded")).assertCountEquals(1)
+        compose.onAllNodes(hasText("Film 1") and hasContentDescription("Downloaded")).assertCountEquals(0)
 
         press(compose.onNodeWithText("Movies"))
         // The Movies department front page can carry the same film under more
@@ -75,8 +76,8 @@ class TvHousekeepingTest {
         // films in the shelf) — the web's own `renderMoviesDept` draws the
         // same way, so this checks the badge is offered at all rather than
         // exactly once.
-        compose.onAllNodes(hasText("Film 0") and hasText("offline")).fetchSemanticsNodes().let { assert(it.isNotEmpty()) { "Film 0 never says offline" } }
-        compose.onAllNodes(hasText("Film 1") and hasText("offline")).assertCountEquals(0)
+        compose.onAllNodes(hasText("Film 0") and hasContentDescription("Downloaded")).fetchSemanticsNodes().let { assert(it.isNotEmpty()) { "Film 0 never shows its downloaded mark" } }
+        compose.onAllNodes(hasText("Film 1") and hasContentDescription("Downloaded")).assertCountEquals(0)
     }
 
     @Test

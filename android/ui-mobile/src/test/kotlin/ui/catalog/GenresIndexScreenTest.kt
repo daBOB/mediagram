@@ -28,8 +28,9 @@ class GenresIndexScreenTest : BrowsePageTest() {
 
     @Test fun theHeadSpellsHowManyGenresThereAre() {
         render()
-        compose.onNodeWithText("Genres").assertExists()
         compose.onNodeWithText("TWO GENRES").assertExists()
+        // The bar above names the page.
+        compose.onNodeWithText("Genres").assertDoesNotExist()
     }
 
     @Test fun aTileIsSixteenByNineWithItsNameAndSpelledCountInside() {

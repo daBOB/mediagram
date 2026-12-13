@@ -81,7 +81,7 @@ internal fun TvCollectionRow(
  * starting further left as lying to the left, and Left from an episode then
  * went to the season picker above instead of the rail — the tick before the
  * title so a column of them reads at a glance, and a progress rule along
- * its foot, and the offline badge under that for an episode or lesson this
+ * its foot, and the downloaded mark under that for an episode or lesson this
  * device holds.
  *
  * A document is shown and not opened — nothing here can display a handout,

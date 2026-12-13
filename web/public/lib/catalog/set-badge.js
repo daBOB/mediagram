@@ -60,10 +60,29 @@ export function watchedTick(set) {
  * Shown alongside the transcode badge rather than instead of it. The two are
  * not alternatives: a held Matroska still has to be converted, and the
  * conversion reads from the same cache, so it plays offline too.
+ *
+ * A mark, not a word: an arrow down onto a line, the sign for a finished
+ * download, which a plate wears on its poster's corner (`catalog.css`). The
+ * word "offline" read as "can't play now" (user, 2026-12-13). The tablet and
+ * the television draw the same strokes (`core_designsystem_ic_held.xml`).
  */
 export function offlineBadge(set) {
-  return set.offline === true ? el("span", "badge held", "offline") : null;
+  if (set.offline !== true) return null;
+  const mark = el("span", "badge held");
+  mark.setAttribute("title", HELD_LABEL);
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const strokes = document.createElementNS(SVG, "path");
+  strokes.setAttribute("d", "M12 4.5v10M7.5 10l4.5 4.5 4.5-4.5M5.5 19.5h13");
+  svg.append(strokes);
+  mark.append(svg, el("span", "sr-only", HELD_LABEL));
+  return mark;
 }
+
+/** What the downloaded mark says to a screen reader and on hover. */
+export const HELD_LABEL = "Downloaded";
+const SVG = "http://www.w3.org/2000/svg";
 
 /**
  * How many copies a film held more than once offers; its page and the
@@ -85,7 +104,7 @@ export function transcodeBadge(set) {
 
   // `warn` because a shelf tag and a search tag share the badge shape, and
   // only this one is telling the viewer something might go wrong.
-  const badge = el("span", "badge warn", "needs transcode");
+  const badge = el("span", "badge warn", "converted to play here");
   // The reason as a tooltip rather than as more text: a shelf of forty cards
   // each carrying "Matroska container, HEVC video" is a wall, and the reason
   // is a question a viewer asks about one card at a time. The player states

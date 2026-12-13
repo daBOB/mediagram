@@ -128,6 +128,6 @@ class TvPersonPageStateTest : TvScreenStateTest() {
             )
         }
 
-        compose.onNodeWithTag(TvOfflineBadgeTag, useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag(TvHeldMarkTag, useUnmergedTree = true).assertExists()
     }
 }

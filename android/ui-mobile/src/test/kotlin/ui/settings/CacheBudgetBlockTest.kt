@@ -119,7 +119,7 @@ class CacheBudgetBlockTest {
         coEvery { CacheProvider.occupancy(any(), any()) } returns prior
         coEvery { CacheProvider.setBudget(any(), any()) } throws IOException("private-keystore-path")
         open()
-        compose.onNodeWithText("2.0 GB").performClick()
+        compose.onNodeWithText("2 GB").performClick()
         compose.onNodeWithText("Could not confirm the cache allowance. Try again.").assertIsDisplayed()
         compose.onNodeWithText("Held").assertIsDisplayed()
         assertEquals(prior, model.state.value)
@@ -138,11 +138,11 @@ class CacheBudgetBlockTest {
         coEvery { CacheProvider.setBudget(any(), any()) } returns Unit
         open()
         coEvery { CacheProvider.occupancy(any(), any()) } throws IOException("private-cache-path")
-        compose.onNodeWithText("2.0 GB").performClick()
+        compose.onNodeWithText("2 GB").performClick()
         compose.onNodeWithText("Could not confirm the cache allowance. Try again.").assertIsDisplayed()
         assertEquals(prior, model.state.value)
         coEvery { CacheProvider.occupancy(any(), any()) } returns occupancy(256, 4L shl 30)
-        compose.onNodeWithText("4.0 GB").performClick()
+        compose.onNodeWithText("4 GB").performClick()
         compose.onNodeWithText("Could not confirm the cache allowance. Try again.").assertDoesNotExist()
         assertEquals(occupancy(256, 4L shl 30), model.state.value)
     }
@@ -152,19 +152,19 @@ class CacheBudgetBlockTest {
         coEvery { CacheProvider.occupancy(any(), any()) } returns prior
         coEvery { CacheProvider.setBudget(any(), any()) } throws CancellationException("leaving")
         open()
-        compose.onNodeWithText("2.0 GB").performClick()
+        compose.onNodeWithText("2 GB").performClick()
         compose.onNodeWithText("Could not confirm the cache allowance. Try again.").assertDoesNotExist()
         assertEquals(prior, model.state.value)
         coEvery { CacheProvider.setBudget(any(), any()) } returns Unit
         coEvery { CacheProvider.occupancy(any(), any()) } returns occupancy(256, 2L shl 30)
-        compose.onNodeWithText("2.0 GB").performClick()
+        compose.onNodeWithText("2 GB").performClick()
         assertEquals(occupancy(256, 2L shl 30), model.state.value)
     }
 
     /**
      * Held and budget are what these tests vary; the cap is fixed at 8 GiB
      * so the ladder always offers the same choices these tests click on
-     * ("2.0 GB", "4.0 GB") regardless of the current budget.
+     * ("2 GB", "4 GB") regardless of the current budget.
      */
     private fun occupancy(held: Long, budget: Long, fellBack: Boolean = false) =
         CacheOccupancy(heldBytes = held, budgetBytes = budget, volumeLabel = "Internal storage", fellBack = fellBack, capBytes = 8L shl 30)

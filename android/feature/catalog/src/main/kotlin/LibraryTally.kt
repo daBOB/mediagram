@@ -2,7 +2,7 @@ package catalog
 
 /*
  * The Settings index's tablet-only tally, under the four rows — the web
- * rail masthead's own three lines (`app.js:121-123`), spelled the way
+ * rail masthead's own lines (`app.js`, `rail-masthead`), spelled the way
  * `format.js`'s `spellCount`/`countOf` do: a count small enough to read
  * faster as a word than as a figure is one, everything past twenty is
  * figures. `ui.common.catalog.countOf` (ui-common) is figures-only on purpose —
@@ -38,12 +38,12 @@ fun spelledCountOf(
 }
 
 /** The departments the web rail's masthead tallies (`app.js`) — Anime and Documentaries are not among them. */
-private val TALLIED = setOf(Department.MOVIES, Department.SERIES, Department.TUTORIALS)
+private val TALLIED = setOf(Department.MOVIES, Department.SERIES, Department.TUTORIALS, Department.AUDIOBOOKS)
 
 /**
  * Settings index's tablet-only tally lines: the library's own shelves,
  * spelled the way the web rail's masthead is — "911 films" / "43 shows" /
- * "four courses" (`round2/b-telegram.html`'s `.masthead`).
+ * "four courses" / "119 audiobooks" (`round2/b-telegram.html`'s `.masthead`).
  */
 fun libraryTallyLines(shelves: List<Shelf>): List<String> =
     shelves.filter { it.department in TALLIED }.map { spelledCountOf(it.entries.size, it.department.extent) }

@@ -61,9 +61,9 @@ internal fun PersonScreen(
         item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
             // In figures, not spelled: the web's own line here is a template
             // string rather than `countOf` (`cast.js`), and says no noun.
-            ShelfHead(title = page.person.name, sub = "$total in your library") {
+            ShelfHead(sub = "$total in your library", leading = {
                 PersonFace(name = page.person.name, portraitPath = portraitPath, size = FACE_SIZE)
-            }
+            })
         }
         if (page.films.isNotEmpty()) {
             shelfSub("Films")

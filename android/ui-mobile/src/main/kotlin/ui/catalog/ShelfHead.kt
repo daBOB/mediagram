@@ -16,37 +16,38 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import ui.catalog.home.fluid
 
 /**
  * A reference page's own head — the web's `heading()` (`shelf-view.js`) as
- * `.shelf-head` sets it (`catalog.css`): the title in the display face, how
- * much is there in small tracked capitals flush right (or on its own line
- * once the title takes the width), and a rule under both. Latest, Genres, a
- * genre and a person open with this.
+ * `.shelf-head` sets it (`catalog.css`), less its title: how much is there in
+ * small tracked capitals flush right, and a rule under it. Latest, Genres, a
+ * genre, a person, a list and a course open with this.
+ *
+ * The title is left out on purpose. Every page drawing this sits under the
+ * pushed bar, which already names it ([ui.chrome.LibraryScaffold]), and the
+ * same name again in display type took a tablet's first fifth before any
+ * plate; the web has no such bar, so it keeps its title. [start] sits where
+ * the title stood — Latest's jump pills — and [leading] goes above the line,
+ * a person's portrait, which the web prepends to the same header.
  *
  * Not [designsystem.PageHead]: that is a department's opener, a name in
- * huge capitals; the web gives these plainer pages this smaller head.
- * [leading] goes above the title — a person's portrait, which the web
- * prepends to the same header.
+ * huge capitals.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ShelfHead(
-    title: String,
     sub: String?,
     modifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
+    start: (@Composable () -> Unit)? = null,
 ) {
-    val width = LocalConfiguration.current.screenWidthDp.toFloat()
-    Column(modifier = modifier.fillMaxWidth().padding(top = 8.dp, bottom = 20.dp)) {
+    Column(modifier = modifier.fillMaxWidth().padding(bottom = 16.dp)) {
         leading?.let {
             it()
             Spacer(Modifier.height(16.dp))
@@ -54,32 +55,19 @@ internal fun ShelfHead(
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = title,
-                style =
-                    MaterialTheme.typography.headlineSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = fluid(35.2f, 0.044f, 57.6f, width).sp,
-                        lineHeight = 1.em,
-                        letterSpacing = (-0.03).em,
-                    ),
-                // The web's 24px column gap, kept as the title's own end
-                // margin so a sub that wraps onto its own line still starts
-                // flush left, as `space-between` leaves a lone item.
-                modifier = Modifier.padding(end = 24.dp).semantics { heading() },
-            )
+            start?.invoke()
             sub?.let {
                 Text(
                     text = it.uppercase(),
                     style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.24.em),
                     color = MaterialTheme.colorScheme.outline,
-                    modifier = Modifier.align(Alignment.Bottom),
+                    modifier = Modifier.align(Alignment.CenterVertically),
                 )
             }
         }
-        HorizontalDivider(modifier = Modifier.padding(top = 20.dp), thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(modifier = Modifier.padding(top = 16.dp), thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
     }
 }
 

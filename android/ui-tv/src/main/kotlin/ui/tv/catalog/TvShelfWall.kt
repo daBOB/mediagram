@@ -14,7 +14,7 @@ import model.WatchSnapshot
  * A film opens its title page and a show or a course opens what is inside
  * it, through [openEntry]. Coming back lands on the plate [restoreKey]
  * names, the one that was opened. A film this device holds carries the
- * offline badge, as on the phone's shelf walls.
+ * downloaded mark, as on the phone's shelf walls.
  */
 @Composable
 internal fun TvShelfWall(

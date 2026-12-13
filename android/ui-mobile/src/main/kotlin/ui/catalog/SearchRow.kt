@@ -69,7 +69,7 @@ internal fun SearchResultRow(row: SearchRow, progress: Progress?, watched: Boole
         searchMetaLineOf(set).takeIf(String::isNotEmpty)?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (row.held) OfflineBadge(modifier = Modifier.padding(top = Spacing.extraSmall))
+        if (row.held) HeldMark(modifier = Modifier.padding(top = Spacing.extraSmall))
         watchedFractionOf(progress)?.let { fraction ->
             LinearProgressIndicator(
                 progress = { fraction },

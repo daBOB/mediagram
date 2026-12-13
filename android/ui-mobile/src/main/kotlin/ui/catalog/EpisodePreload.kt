@@ -34,7 +34,7 @@ import ui.settings.QuietPill
  * Its own held share sits beside it as "42%" in every state — queued,
  * failed or waiting for space included, none of which carries a figure of
  * its own — said in full ("2.1 of 5.8 GB · 42%") to a screen reader. A row
- * held in full shows its "offline" badge instead; nothing at all at 0%.
+ * held in full shows its downloaded mark ([HeldMark]) instead; nothing at all at 0%.
  *
  * A film page offers "Remove preload" from its ⋯ menu once Done; a row has
  * no ⋯ of its own, so the "Preloaded ✓" pill opens that same item.

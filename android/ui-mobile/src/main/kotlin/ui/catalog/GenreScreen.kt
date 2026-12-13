@@ -52,7 +52,7 @@ fun GenreScreen(
         verticalArrangement = Arrangement.spacedBy(Spacing.medium),
     ) {
         item(key = "title", span = { GridItemSpan(maxLineSpan) }) {
-            ShelfHead(title = name, sub = spelledCountOf(total, "title"))
+            ShelfHead(sub = spelledCountOf(total, "title"))
         }
         if (shelf.films.isNotEmpty()) {
             if (both) shelfSub("Movies")

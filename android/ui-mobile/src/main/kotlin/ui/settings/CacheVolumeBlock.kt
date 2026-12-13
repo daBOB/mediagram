@@ -23,7 +23,8 @@ import ui.components.LedgerEntry
 /**
  * Settings' "Where" row: every volume the cache could live on, with its
  * free space, and the choice a viewer makes — which does not move the live
- * cache, only what the next open uses, hence the sentence under the list.
+ * cache, only what the next open uses, hence the sentence under a list of
+ * more than one.
  *
  * A single volume (internal storage, the common case) draws as one more
  * ledger row, matching the approved mockup exactly. More than one draws as
@@ -71,10 +72,11 @@ internal fun CacheVolumeBlock() {
                     SettingsChip(text = volume.label, selected = volume.id == selectedId, onClick = { viewModel.chooseVolume(volume.id) })
                 }
             }
+            // Only beside a real choice: under the lone internal row it warned about a change no one can make.
+            Text(
+                "Takes effect the next time the app starts. Titles already held will be fetched again.",
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
-        Text(
-            "Takes effect the next time the app starts. Titles already held will be fetched again.",
-            style = MaterialTheme.typography.bodySmall,
-        )
     }
 }

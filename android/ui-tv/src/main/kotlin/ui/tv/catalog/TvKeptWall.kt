@@ -35,7 +35,7 @@ import ui.tv.chrome.LocalTvPagePadding
  * plate is a [TvSetPlate], the plate Continue and Next up already use on
  * Home, captioned with [resumeLine] as the phone and `setGrid` caption
  * theirs: most Watchlist plates have no position to report and say nothing
- * under the name. A title this device holds carries the offline badge.
+ * under the name. A title this device holds carries the downloaded mark.
  *
  * [onFinish] puts "Mark finished" beneath each plate — Continue's, for a
  * film finished on another device or given up on, which would otherwise

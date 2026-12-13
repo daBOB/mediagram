@@ -116,7 +116,7 @@ librarySession.onData((change) => {
   // A section this profile is not shown loses its link; Anime's own rule agrees, as a hidden Anime counts none.
   for (const link of document.querySelectorAll(".departments a")) link.hidden = hidden.includes(link.dataset.section);
   document.getElementById("nav-anime").hidden = animeCount === 0;
-  document.getElementById("rail-masthead").textContent = ["movies", "series", "tutorials"]
+  document.getElementById("rail-masthead").textContent = ["movies", "series", "tutorials", "audiobooks"]
     .filter((section) => !hidden.includes(section))
     .map((section) => countOf(library[section].length, SECTIONS[section].extent))
     .join("\n");
@@ -689,6 +689,6 @@ try {
   mountCastBar();
   route();
 } catch (error) {
-  main.textContent = "";
-  main.append(el("p", "error", `Could not load the catalog: ${error.message}`));
+  const retry = Object.assign(el("button", "quiet", "Try again"), { onclick: () => location.reload() }); // the catalog loads with the page
+  main.replaceChildren(el("p", "error", `Could not load the catalog: ${error.message}`), retry);
 }

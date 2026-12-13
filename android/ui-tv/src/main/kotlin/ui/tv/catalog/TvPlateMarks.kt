@@ -8,17 +8,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.mediagram.android.core.designsystem.R
 import designsystem.Spacing
 import designsystem.TvType
-import designsystem.tvSp
 
 /** The progress rule's own tag, so a test can tell it apart from the tick. */
 internal const val TvPlateProgressTag = "tv-plate-progress"
@@ -29,8 +30,8 @@ internal const val TvPlateProgressFillTag = "tv-plate-progress-fill"
 /** The watched tick's own tag, for the same reason [TvPlateProgressTag] carries one. */
 internal const val TvPlateWatchedTickTag = "tv-plate-watched-tick"
 
-/** The offline badge's own tag, so a test can find it without leaning on its wording alone. */
-internal const val TvOfflineBadgeTag = "tv-offline-badge"
+/** The downloaded mark's own tag, so a test can find it without leaning on its description alone. */
+internal const val TvHeldMarkTag = "tv-held-mark"
 
 /**
  * The progress rule along the foot of a plate, and under the line a fetch
@@ -85,27 +86,33 @@ private val TickSize = 28.dp
 private val ProgressHeight = 4.dp
 
 /**
- * "offline" — the phone's `OfflineBadge` and the web's `offlineBadge` in
- * `set-badge.js`, in their word: a title this device holds in full, which
- * plays with Telegram out of reach. The television plays through the same
- * cache the phone does, so a film watched through here is held here too.
- * Callers place it only when their own `held` is true, as the phone's do.
+ * The phone's [ui.catalog.HeldMark] at television size: a title this device
+ * holds in full, which plays with Telegram out of reach, marked by an arrow
+ * down onto a line in a small disc, as the web marks it too. It replaced the
+ * word "offline", which read as "can't play now" (user, 2026-12-13). The
+ * television plays through the same cache the phone does, so a film watched
+ * through here is held here too. Callers place it only when their own `held`
+ * is true, as the phone's do. A screen reader hears "Downloaded".
  */
 @Composable
-internal fun TvOfflineBadge(modifier: Modifier = Modifier) {
-    Text(
-        text = "offline",
-        style = TvType.labelSmall.copy(fontSize = 12.tvSp),
-        color = MaterialTheme.colorScheme.onSecondaryContainer,
+internal fun TvHeldMark(modifier: Modifier = Modifier) {
+    Box(
         modifier =
             modifier
-                .testTag(TvOfflineBadgeTag)
-                .background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(BadgeRadius))
-                .padding(horizontal = Spacing.small, vertical = Spacing.extraSmall),
-    )
+                .testTag(TvHeldMarkTag)
+                .size(TickSize)
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.8f), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.core_designsystem_ic_held),
+            contentDescription = "Downloaded",
+            tint = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(18.dp),
+        )
+    }
 }
 
-private val BadgeRadius = 4.dp
 
 /**
  * The foot of a row that stands for one title — a search hit, a lesson or
@@ -119,5 +126,5 @@ internal fun TvItemMarks(
     held: Boolean,
 ) {
     progress?.let { TvProgressRule(fraction = it, modifier = Modifier.padding(top = Spacing.small)) }
-    if (held) TvOfflineBadge(modifier = Modifier.padding(top = Spacing.small))
+    if (held) TvHeldMark(modifier = Modifier.padding(top = Spacing.small))
 }

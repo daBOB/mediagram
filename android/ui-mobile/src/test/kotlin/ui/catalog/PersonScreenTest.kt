@@ -39,9 +39,10 @@ class PersonScreenTest : BrowsePageTest() {
         compose.onAllNodesWithText("titles in your library", substring = true, ignoreCase = true).assertCountEquals(0)
     }
 
-    @Test fun theNameIsSetAtThePageHeadsDisplaySizeNotTheOldHeadline() {
+    /** The bar above names the person; the head under it is the portrait and the count. */
+    @Test fun theNameIsLeftToTheBarAbove() {
         render()
-        assertTrue(boundsOf("Ada Lovelace").height >= 34.dp, "expected the web's 2.2rem floor, got ${boundsOf("Ada Lovelace").height}")
+        compose.onAllNodes(hasText("Ada Lovelace")).assertCountEquals(0)
     }
 
     @Test fun filmsAndSeriesEachHaveTheirOwnPartAndOpenWhatTheyName() {

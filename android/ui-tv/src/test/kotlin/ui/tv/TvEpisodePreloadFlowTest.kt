@@ -30,7 +30,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import playback.FilmPreloadState
-import ui.tv.catalog.TvOfflineBadgeTag
+import ui.tv.catalog.TvHeldMarkTag
 import ui.tv.catalog.set
 import ui.tv.player.TvPlayerScreenTag
 
@@ -109,7 +109,7 @@ class TvEpisodePreloadFlowTest {
         // In full: the held badge, not a figure.
         state(FilmPreloadState.Done)
         compose.onAllNodesWithText("%", substring = true).assertCountEquals(0)
-        compose.onNodeWithTag(TvOfflineBadgeTag).assertExists()
+        compose.onNodeWithTag(TvHeldMarkTag).assertExists()
         compose.onNodeWithText("Preloaded ✓").assertExists()
     }
 

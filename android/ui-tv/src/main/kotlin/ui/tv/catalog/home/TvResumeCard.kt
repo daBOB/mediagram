@@ -45,7 +45,7 @@ import model.Kind
 import model.episodeLabel
 import ui.tv.TvFocus
 import ui.tv.catalog.DisplaySemiBold
-import ui.tv.catalog.TvOfflineBadge
+import ui.tv.catalog.TvHeldMark
 import ui.tv.rememberStableRequester
 import ui.common.catalog.artScale
 
@@ -127,7 +127,7 @@ internal fun TvResumeCard(
  * `.resume-text` (`home.css:260-273`): the caption over the picture's foot,
  * on a scrim of its own height only. The episode line is capped at 42% of
  * the caption and the progress bar sits at the far end of that same line,
- * 52% of the card wide, so the two never meet; the offline badge takes a
+ * 52% of the card wide, so the two never meet; the downloaded mark takes a
  * line of its own below, never the bar's.
  */
 @Composable
@@ -160,7 +160,7 @@ private fun TvResumeCaption(
         // replaced Home's own plain row, and pulling it here would
         // have been a silent loss of something a viewer relied on
         // to know before pressing Watch now.
-        if (held) TvOfflineBadge()
+        if (held) TvHeldMark()
     }
 }
 

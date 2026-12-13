@@ -40,12 +40,31 @@ export function titleSpread({ back, title, facts, art, actions }) {
 export function describeHero(hero, meta) {
   if (!meta) return;
   const overview = hero.querySelector(".spread-overview");
-  if (overview && meta.overview && !overview.textContent) overview.textContent = meta.overview;
+  if (overview && meta.overview && !overview.textContent) {
+    overview.textContent = meta.overview;
+    // Set to four lines; where that cuts it short, More opens the rest. Measured after layout.
+    globalThis.requestAnimationFrame?.(() => {
+      if (overview.scrollHeight > overview.clientHeight + 1) overview.after(moreToggle(overview));
+    });
+  }
   if (meta.tagline && !hero.querySelector(".spread-quote")) {
     const quote = el("blockquote", "spread-quote");
     quote.append(el("p", null, `“${meta.tagline}”`));
     hero.append(quote);
   }
+}
+
+/** Opens and closes a clamped overview. */
+function moreToggle(overview) {
+  const button = el("button", "quiet spread-more", "Read more");
+  button.type = "button";
+  button.setAttribute("aria-expanded", "false");
+  button.addEventListener("click", () => {
+    const open = overview.classList.toggle("open");
+    button.textContent = open ? "Read less" : "Read more";
+    button.setAttribute("aria-expanded", String(open));
+  });
+  return button;
 }
 
 /** The pill that starts a title: solid, with a play mark. */

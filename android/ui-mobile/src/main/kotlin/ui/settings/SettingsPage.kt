@@ -29,9 +29,15 @@ import ui.system.SystemScreen
 
 // Margins sized to the screen a tablet actually has (≈1160dp), not the
 // mockups' 1600dp canvas: the page head and the columns under it get the width.
-private val ExpandedPagePadding = PaddingValues(start = 48.dp, top = 64.dp, end = 40.dp, bottom = 32.dp)
+private val ExpandedPagePadding = PaddingValues(start = 48.dp, top = 40.dp, end = 40.dp, bottom = 32.dp)
 private val CompactPagePadding = PaddingValues(24.dp)
 private val HeadGap = 56.dp
+private val ExpandedHeadGap = 40.dp
+
+// Beside the index the page is already named by its highlighted row, so the
+// head steps down from the mockup's 112sp: at that size head and gaps took
+// about 40% of a tablet's height before the first setting.
+private val ExpandedTitleSize = 56.sp
 
 /**
  * A settings page: [designsystem.PageHead] then the one section — the
@@ -73,9 +79,9 @@ internal fun SettingsPage(
             eyebrow = section.pageEyebrow.uppercase(),
             titleColor = MaterialTheme.colorScheme.onBackground,
             eyebrowColor = tones.quiet,
-            maxTitleSize = if (expanded) 112.sp else 72.sp,
+            maxTitleSize = if (expanded) ExpandedTitleSize else 72.sp,
         )
-        Spacer(Modifier.height(HeadGap))
+        Spacer(Modifier.height(if (expanded) ExpandedHeadGap else HeadGap))
         when (section) {
             SettingsSection.TELEGRAM ->
                 TelegramSection(

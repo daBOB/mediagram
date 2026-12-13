@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import designsystem.LocalCatalogueTones
 import designsystem.Spacing
 import model.heldOfBudget
 import model.humanSize
@@ -25,8 +26,9 @@ import ui.components.LedgerEntry
 /**
  * The cache block of Settings: what is held against the allowance, as a
  * ledger row with its own thin accent meter, then the allowance as a row of
- * choices. Choosing a smaller one frees the difference at once, and the
- * Held row says so on the next read.
+ * choices. Choosing a smaller one frees the difference at once — the line
+ * under the choices says so before anyone taps — and the Held row shows it
+ * on the next read.
  */
 @Composable
 internal fun CacheBudgetBlock() {
@@ -64,10 +66,21 @@ internal fun CacheBudgetBlock() {
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                for (bytes in cacheBudgetChoices(current.capBytes)) {
-                    SettingsChip(text = humanSize(bytes), selected = bytes == current.budgetBytes, onClick = { viewModel.choose(bytes) })
+                val choices = cacheBudgetChoices(current.capBytes)
+                for (bytes in choices) {
+                    // Whole sizes: "1 GB" beside "16 GB", not "1.0 GB".
+                    val size = humanSize(bytes).replace(".0 ", " ")
+                    // The top is all this volume can spare, free space and what is already held together, so it
+                    // says so; a bare "184 GB" read oddly above "65 GB free".
+                    val label = if (bytes == choices.last()) "All ($size)" else size
+                    SettingsChip(text = label, selected = bytes == current.budgetBytes, onClick = { viewModel.choose(bytes) })
                 }
             }
+            Text(
+                "A smaller budget removes what no longer fits, right away.",
+                style = MaterialTheme.typography.bodySmall,
+                color = LocalCatalogueTones.current.quiet,
+            )
         }
     }
 }

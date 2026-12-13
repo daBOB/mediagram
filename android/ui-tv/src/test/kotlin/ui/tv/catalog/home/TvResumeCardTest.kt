@@ -14,7 +14,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import ui.tv.catalog.TvOfflineBadgeTag
+import ui.tv.catalog.TvHeldMarkTag
 import ui.tv.catalog.TvScreenStateTest
 import ui.tv.catalog.set
 import ui.tv.fontSizeOf
@@ -45,12 +45,12 @@ class TvResumeCardTest : TvScreenStateTest() {
     }
 
     @Test
-    fun theOfflineBadgeTakesALineOfItsOwnBelowTheBar() {
+    fun theHeldMarkTakesALineOfItsOwnBelowTheBar() {
         show { TvResumeCard(card = card(held = true), onOpen = {}) }
 
         val sub = subBounds()
         val bar = compose.onNodeWithTag(TvResumeProgressTag, useUnmergedTree = true).getUnclippedBoundsInRoot()
-        val badge = compose.onNodeWithTag(TvOfflineBadgeTag, useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val badge = compose.onNodeWithTag(TvHeldMarkTag, useUnmergedTree = true).getUnclippedBoundsInRoot()
 
         assertTrue(bar.top >= sub.top && bar.bottom <= sub.bottom, "the badge does not push the bar off the episode line: $bar against $sub")
         assertTrue(badge.top >= bar.bottom, "the badge is below the bar, not beside it: $badge, $bar")
@@ -62,10 +62,9 @@ class TvResumeCardTest : TvScreenStateTest() {
 
         assertEquals(14 * TvScale, compose.fontSizeOf("Tatort").value, "`.resume-name`, 0.875rem")
         assertEquals(12 * TvScale, compose.fontSizeOf(SUB).value, "`.resume-sub`, 0.75rem")
-        assertEquals(12 * TvScale, compose.fontSizeOf("offline").value, "`.badge`, 0.75rem")
         val card = compose.onNodeWithTag(TvResumeCardTag).getUnclippedBoundsInRoot()
         val name = compose.onNodeWithText("Tatort", useUnmergedTree = true).getUnclippedBoundsInRoot()
-        val badge = compose.onNodeWithTag(TvOfflineBadgeTag, useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val badge = compose.onNodeWithTag(TvHeldMarkTag, useUnmergedTree = true).getUnclippedBoundsInRoot()
         assertEquals(12 * TvScale, (name.left - card.left).value, 0.5f, "`.resume-text` 12 in")
         assertEquals(10 * TvScale, (card.bottom - badge.bottom).value, 0.5f, "and 10 from the foot")
     }

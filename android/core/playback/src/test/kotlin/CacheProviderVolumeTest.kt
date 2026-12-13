@@ -148,11 +148,11 @@ class CacheProviderVolumeTest {
         }
 
     @Test
-    fun aStoredBudgetAboveTheCapIsClampedToTheLargestLadderStepAndPrefsKeepTheOriginal() =
+    fun aStoredBudgetAboveTheCapIsClampedToTheCapAndPrefsKeepTheOriginal() =
         runTest {
             val context = ApplicationProvider.getApplicationContext<Context>()
             val dispatcher = probeExecutor.asCoroutineDispatcher()
-            // Nothing free: the cap floors at MIN_CACHE_BYTES, so the ladder is just that one step.
+            // Nothing free: the cap floors at MIN_CACHE_BYTES, so that is what applies.
             CacheProvider.volumesFor = { listOf(internalVolume(context, freeBytes = 0)) }
             PlainCacheBudgetSettings(context).write(CACHE_MAX_BYTES)
 

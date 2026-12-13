@@ -1,5 +1,6 @@
 package ui.catalog
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.onNodeWithText
@@ -55,11 +56,11 @@ class CoursePageTest : BrowsePageTest() {
         )
     }
 
-    @Test fun theHeadNamesTheCourseAndCountsItsLessonsAndDocuments() {
+    /** The bar above names the course; the page's head only counts what it holds. */
+    @Test fun theHeadCountsTheLessonsAndDocumentsAndLeavesTheNameToTheBar() {
         render()
-        compose.onNode(hasText("A Course") and isHeading()).assertExists()
         compose.onNodeWithText("TWO LESSONS · ONE DOCUMENT").assertExists()
-        assertTrue(boundsOf("A Course").height >= 34.dp, "expected the web's 2.2rem floor, got ${boundsOf("A Course").height}")
+        compose.onAllNodes(hasText("A Course")).assertCountEquals(0)
     }
 
     @Test fun theLessonsStartUnderTheHead() {
@@ -73,8 +74,8 @@ class CoursePageTest : BrowsePageTest() {
     @Test fun noArtFactsOrOverviewSitAboveTheLessons() {
         render(info = TitleInfo(overview = "All about it.", tagline = "Learn it", genres = null, rating = 7.5, network = null, status = null))
         listOf("All about it.", "“Learn it”", "★ 7.5", "Education").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
-        // The name once, in the head — not again over a poster.
-        assertEquals(1, compose.onAllNodes(hasText("A Course")).fetchSemanticsNodes().size)
+        // Not over a poster either: the bar above names the course.
+        assertEquals(0, compose.onAllNodes(hasText("A Course")).fetchSemanticsNodes().size)
     }
 
     @Test fun aLessonStillPlaysStraightAway() {

@@ -102,7 +102,8 @@ class TogetherJoinRowTest : BrowsePageTest() {
         offering(film("b")) {
             CollectionScreen(collection = course, info = null, watch = WatchSnapshot.Empty, heldIds = emptySet(), onOpenTitle = {}, onOpenGenre = {})
         }
-        compose.onNode(hasText("A Course") and isHeading()).assertExists()
+        // The page is drawn — its lesson is there — and offers no Join.
+        compose.onNodeWithText("Part one", substring = true).assertExists()
         compose.onNodeWithText("▶ Join").assertDoesNotExist()
     }
 }

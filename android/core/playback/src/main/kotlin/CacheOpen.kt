@@ -77,7 +77,8 @@ internal fun openCache(
         }
     }
     val capBytes = budgetCap(volume, cache.cacheSpace)
-    val appliedBudget = if (storedBudgetBytes > capBytes) budgetLadder(capBytes).last() else storedBudgetBytes
+    // Down to what fits, not the ladder step below it: 128 GB with 127.9 GB of room would otherwise become 64 GB.
+    val appliedBudget = minOf(storedBudgetBytes, capBytes)
     cacheEvictor.setBudget(appliedBudget, cache)
     return OpenedCache(cache, cacheEvictor, volume, chosenVolume, fellBack, capBytes, initialised)
 }

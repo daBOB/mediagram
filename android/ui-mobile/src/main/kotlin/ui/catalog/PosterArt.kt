@@ -80,6 +80,7 @@ internal fun PosterArt(
     progress: Float? = null,
     watched: Boolean = false,
     whole: Boolean = false,
+    held: Boolean = false,
 ) {
     // Square, as the web's plate is; in Ambient the cards are rounded (the viewer's choice), as television's are.
     val shape = if (LocalBackdrop.current == Backdrop.AMBIENT) RoundedCornerShape(Radius.card) else RectangleShape
@@ -123,6 +124,7 @@ internal fun PosterArt(
                 modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
             )
         }
+        if (held) HeldMark(modifier = Modifier.align(Alignment.TopStart).padding(Spacing.small))
         if (watched) {
             Box(
                 modifier = Modifier
