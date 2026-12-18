@@ -43,6 +43,7 @@ import kn_set_darkroom
 import kn_set_depot
 import kn_set_desk
 import kn_set_doors
+import kn_set_entrance
 import kn_set_evening
 import kn_set_mirrors
 import kn_set_orchard
@@ -55,7 +56,8 @@ import kn_studio
 SETS = {"Doors": kn_set_doors, "Quiz": kn_set_quiz, "Pyramid": kn_set_pyramid, "Winner": kn_set_winner,
         "Evening": kn_set_evening, "Desk": kn_set_desk, "Chamber": kn_set_chamber, "Orchard": kn_set_orchard,
         "Billboard": kn_set_billboard, "Border": kn_set_border, "Council": kn_set_council, "Depot": kn_set_depot,
-        "Mirrors": kn_set_mirrors, "Darkroom": kn_set_darkroom, "HotSeat": kn_set_hotseat}
+        "Mirrors": kn_set_mirrors, "Darkroom": kn_set_darkroom, "HotSeat": kn_set_hotseat,
+        "Entrance": kn_set_entrance}
 # stage -> (its set, camera position, camera target, lens). The HTML layout is tuned to these framings.
 STAGES = {
     "Pick": ("Doors", (.35, -18.5, 5.2), (0, 1.3, 2.9), 48),
@@ -76,6 +78,8 @@ STAGES = {
     "Mirrors": ("Mirrors", (0, -21, 6.5), (0, 1.5, 3.2), 40),
     "Darkroom": ("Darkroom", (0, -21, 6.5), (0, 1.5, 3.2), 40),
     "HotSeat": ("HotSeat", (0, -21, 6.5), (0, 1.5, 3.2), 40),
+    # the show staircase the intro film ends on: the portal at the top, the players' rings at the foot
+    "Entrance": ("Entrance", (0, -18, 5), (0, 5, 2), 32),
 }
 
 

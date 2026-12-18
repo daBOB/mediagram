@@ -212,7 +212,8 @@ export function introLength(scene: KopfnussScene, now: number): number | null {
  *  they start. */
 export function keepsQuiet(scene: KopfnussScene): boolean {
   const st = scene.stage;
-  if (st.stage === "bumper" || (st.stage === "hot_seat" && hotSeatBusy(st.scene))) return true;
+  // under the intro the announcer has the word, and the band
+  if (st.stage === "intro" || st.stage === "bumper" || (st.stage === "hot_seat" && hotSeatBusy(st.scene))) return true;
   if (st.stage === "hill") return st.moment.moment === "puzzle" || st.moment.moment === "guess";
   return quizStage(scene)?.stage === "open";
 }

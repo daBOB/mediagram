@@ -9,11 +9,11 @@ export const LATE_MS = 500;
 
 export const bumperUrl = (film: string) => `/kopfnuss-bumpers/${film}.mp4`;
 
-/** How long a film still has to start; one that starts later would run into the round. */
-const startBy = (endsAt: number, now: number) => endsAt - now - (FILM_MS - LATE_MS);
+/** How long a film of `length` ms still has to start; one that starts later would run into what follows it. */
+const startBy = (endsAt: number, now: number, length: number) => endsAt - now - (length - LATE_MS);
 
-export function bumperFace(endsAt: number, now: number, failed: boolean): "film" | "card" {
-  return failed || startBy(endsAt, now) < 0 ? "card" : "film";
+export function bumperFace(endsAt: number, now: number, failed: boolean, length = FILM_MS): "film" | "card" {
+  return failed || startBy(endsAt, now, length) < 0 ? "card" : "film";
 }
 
 /** As loud as the TV's effects. The effects' gain passes 1 at the top levels; a film's volume may not. */
@@ -30,8 +30,8 @@ type Counted = {
 
 /** A film that hangs while loading shows nothing and reports nothing: when its time to start is up and it is
  * still at its first moment, `giveUp` puts the round's name there instead. Returns the cancel. */
-export function watchStart(film: Started, endsAt: number, now: number, giveUp: () => void): () => void {
-  const timer = setTimeout(() => film.currentTime === 0 && giveUp(), startBy(endsAt, now));
+export function watchStart(film: Started, endsAt: number, now: number, giveUp: () => void, length = FILM_MS): () => void {
+  const timer = setTimeout(() => film.currentTime === 0 && giveUp(), startBy(endsAt, now, length));
   return () => clearTimeout(timer);
 }
 

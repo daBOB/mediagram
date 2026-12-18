@@ -144,3 +144,13 @@ test("a game drawn on the Gipfelsturm plays in its own world, and the pyramid st
   const asked = arenaView(drawn({ stage: "question", quiz: { stage: { stage: "reveal" } } }, "Qual der Wahl"), players);
   expect([asked.kind, asked.set]).toEqual(["reveal", "Quiz"]);
 });
+
+test("the intro walks tonight's players in on the staircase, and the first round's world loads under it", () => {
+  const intro = { stage: "intro", film: "intro", order: [3], walk_from: 31_000, walk_ms: 4500, ends_at: 38_000 };
+  const view = arenaView(scene(intro, "Kopfnuss"), players, () => 32_000);
+  expect([view.kind, view.set, view.camera]).toEqual(["entrance", "Entrance", "Camera_Entrance"]);
+  expect(view.players.map((p) => p.id)).toEqual([3]); // who joined during the film comes on with the rounds
+  expect(view.hold).toContain("Doors");
+  expect(view.entrance?.now()).toBe(32_000);
+  expect(arenaView(scene({ stage: "bumper" }), players).entrance).toBeNull();
+});

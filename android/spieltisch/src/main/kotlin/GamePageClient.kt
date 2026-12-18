@@ -22,7 +22,8 @@ private class AssetFolder(
  * --out=android/spieltisch/src/main/assets/game-avatars`), the shelf's posters and backdrops, and the
  * bumper films Kopfnuss plays before a round (rendered and gitignored; `scripts/stage-kopfnuss-bumpers.sh`
  * copies them in), and the lines its host says with their list (recorded and gitignored;
- * `scripts/stage-kopfnuss-host-lines.sh`). A file that isn't there is a plain 404: the page draws a game
+ * `scripts/stage-kopfnuss-host-lines.sh`), and the show's intro film with the sounds of the players walking in
+ * (`scripts/stage-kopfnuss-intro.sh`). A file that isn't there is a plain 404: the page draws a game
  * without art on the felt, names a round on a card instead of playing its film, and has a silent host.
  */
 private val FOLDERS =
@@ -33,6 +34,8 @@ private val FOLDERS =
         AssetFolder("/kopfnuss-host/", "kopfnuss-host", ".ogg", "audio/ogg"),
         AssetFolder("/kopfnuss-host/", "kopfnuss-host", ".json", "application/json"),
         AssetFolder("/kopfnuss-host/", "kopfnuss-host", ".jpg", "image/jpeg"),
+        AssetFolder("/kopfnuss-intro/", "kopfnuss-intro", ".mp4", "video/mp4"),
+        AssetFolder("/kopfnuss-intro/", "kopfnuss-intro", ".ogg", "audio/ogg"),
     )
 
 /** The host's address as the TV page reaches it. */

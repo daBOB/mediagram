@@ -17,7 +17,7 @@ pub(crate) fn settings() -> LobbySettings {
 
 /// The show from step `step`, with bumpers of `bumper_ms`.
 pub(crate) fn show_at(step: usize, players: &mut [Player], seed: u64, bumper_ms: f64) -> KopfnussGame {
-    let cfg = KopfnussConfig { seed: Some(seed), bumper_ms, practice_ms: 0.0, ..KopfnussConfig::default() };
+    let cfg = KopfnussConfig { seed: Some(seed), intro_ms: 0.0, bumper_ms, practice_ms: 0.0, ..KopfnussConfig::default() };
     let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0).split_insider(INSIDER.clone());
     KopfnussGame::new(cfg, supply, night(), settings(), players, 0.0).starting_at(step, players, 0.0)
 }
@@ -210,7 +210,7 @@ fn every_vote_of_qual_der_wahl_offers_four_categories() {
 #[test]
 fn a_quiz_round_that_falls_out_deals_no_power_play() {
     let mut players = trio();
-    let cfg = KopfnussConfig { seed: Some(9), bumper_ms: 0.0, practice_ms: 0.0, ..KopfnussConfig::default() };
+    let cfg = KopfnussConfig { seed: Some(9), intro_ms: 0.0, bumper_ms: 0.0, practice_ms: 0.0, ..KopfnussConfig::default() };
     // nobody's own films are known, so Stammpublikum has nothing to ask
     let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0).split_insider(Arc::default());
     let g = KopfnussGame::new(cfg, supply, night(), settings(), &mut players, 0.0).starting_at(5, &mut players, 0.0);

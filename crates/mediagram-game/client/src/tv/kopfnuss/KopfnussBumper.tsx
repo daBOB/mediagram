@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { Connection } from "../../net";
-import type { KopfnussStage } from "../../protocol/KopfnussStage";
 import { getSettings, subscribeSettings } from "../settings/tv-settings";
-import { bumperFace, bumperUrl, bumperVolume, watchStart, watchStats } from "./kopfnuss-bumper";
+import { FILM_MS, bumperFace, bumperVolume, watchStart, watchStats } from "./kopfnuss-bumper";
 
-type BumperStage = Extract<KopfnussStage, { stage: "bumper" }>;
+/** A film of `length` ms at `src` that has to be over by `endsAt`; `title` stands in where it cannot play. */
+type Film = { src: string; title: string; endsAt: number; length?: number };
 
 /** Leaves playback numbers on the page for good: they are read off a TV that has no debugging port. */
 function showStats(line: string) {
@@ -16,11 +16,13 @@ function showStats(line: string) {
   box.textContent += `${line}\n`;
 }
 
-/** The film that names the coming round, full screen over the arena; where it cannot play, the name alone. */
-export function KopfnussBumper({ stage, conn }: { stage: BumperStage; conn: Connection }) {
+/** A film full screen over the arena: the one that names the coming round, or the show's intro. Where it cannot
+ *  play, its title alone. */
+export function KopfnussBumper({ film, conn }: { film: Film; conn: Connection }) {
+  const { src, title, endsAt, length = FILM_MS } = film;
   const video = useRef<HTMLVideoElement>(null);
   // Decided once, on arrival: a page that comes late keeps the name for the rest of the stage.
-  const [late] = useState(() => bumperFace(stage.ends_at, conn.serverNow(), false) === "card");
+  const [late] = useState(() => bumperFace(endsAt, conn.serverNow(), false, length) === "card");
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -33,8 +35,8 @@ export function KopfnussBumper({ stage, conn }: { stage: BumperStage; conn: Conn
       v.muted = muted || silenced;
     };
     level();
-    const stops = [subscribeSettings(level), watchStart(v, stage.ends_at, conn.serverNow(), () => setFailed(true))];
-    if (import.meta.env.VITE_BUMPER_STATS) stops.push(watchStats(v, stage.film, showStats));
+    const stops = [subscribeSettings(level), watchStart(v, endsAt, conn.serverNow(), () => setFailed(true), length)];
+    if (import.meta.env.VITE_BUMPER_STATS) stops.push(watchStats(v, title, showStats));
     // A browser that lets nothing sound unasked still shows the film; one that lets nothing play shows the name.
     v.play()
       .catch((why: unknown) => {
@@ -47,14 +49,14 @@ export function KopfnussBumper({ stage, conn }: { stage: BumperStage; conn: Conn
       })
       .catch(() => setFailed(true));
     return () => stops.forEach((stop) => stop());
-  }, [stage.film]);
+  }, [src]);
 
   if (late || failed) {
     return (
       <div className="kn-bumper-card">
-        <p>{stage.title}</p>
+        <p>{title}</p>
       </div>
     );
   }
-  return <video ref={video} className="kn-bumper" src={bumperUrl(stage.film)} playsInline preload="auto" onError={() => setFailed(true)} />;
+  return <video ref={video} className="kn-bumper" src={src} playsInline preload="auto" onError={() => setFailed(true)} />;
 }

@@ -130,6 +130,9 @@ pub enum KopfnussStage {
         done: Vec<PlayerId>,
         ends_at: ServerTime,
     },
+    /// The show's opening: the intro film `film` until `walk_from`, then the players of `order` walk in one after
+    /// another, `walk_ms` each: the first from `walk_from`, the next `walk_ms` later. All stand until `ends_at`.
+    Intro { film: String, order: Vec<PlayerId>, walk_from: ServerTime, walk_ms: ServerTime, ends_at: ServerTime },
     /// The film that names the part of the show coming next. `film` is its file name without the
     /// ending; `title` is what a TV that cannot play it shows instead.
     Bumper {

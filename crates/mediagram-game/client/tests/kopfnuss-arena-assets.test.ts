@@ -31,6 +31,8 @@ const WORLDS: Record<string, { cameras: string[]; spots: string[]; groups?: stri
   Pyramid: { cameras: ["Camera_Climb"], spots: range(20).map((i) => `ClimbSpot_${i + 1}`), beat: true },
   Winner: { cameras: ["Camera_Fact"], spots: ["WinnerSpot"] },
   Evening: { cameras: ["Camera_Evening"], spots: eight("Evening"), groups: ["EveningResolve_Stage"] },
+  // the show staircase: the players walk in from the portal over the top step and the foot to their rings
+  Entrance: { cameras: ["Camera_Entrance"], spots: [...eight("Entrance"), "EntrancePortal", "EntranceTop", "EntranceFoot"] },
   ...Object.fromEntries(GUEST.map((set) => [set, { cameras: [`Camera_${set}`], spots: eight(set), beat: true }])),
 };
 const file = (set: string) => `world-${set.toLowerCase()}`;

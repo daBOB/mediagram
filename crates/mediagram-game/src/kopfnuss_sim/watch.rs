@@ -13,6 +13,8 @@ const STILL_MS: ServerTime = 10.0 * 60_000.0;
 const LONGEST_MS: ServerTime = 6.0 * 3_600_000.0;
 /// The practice round before the show's first step is no step of the show.
 const PRACTICE: &str = "Übungsrunde";
+/// The intro film and the walk-in: the show's opening, not one of its steps.
+const OPENING: &str = "Kopfnuss";
 
 #[derive(Default)]
 pub(super) struct Watch {
@@ -45,7 +47,7 @@ impl Watch {
 
     /// Closes the step that ran until `now`.
     fn close_step(&mut self, tv: &TvView, now: ServerTime) {
-        if let Some(title) = self.part.take().filter(|t| t != PRACTICE) {
+        if let Some(title) = self.part.take().filter(|t| t != PRACTICE && t != OPENING) {
             let minutes = (now - self.part_since) / 60_000.0;
             self.steps.push(StepRecord { title, minutes, fell_out: self.fallen.take(), points: total(tv) - self.part_points });
         }

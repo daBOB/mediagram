@@ -10,6 +10,8 @@ import { POWER_NAMES } from "../ui/power-plays";
 import { KopfnussFact, KopfnussHill } from "./kopfnuss/KopfnussHill";
 import { KopfnussArena } from "./kopfnuss/KopfnussArena";
 import { KopfnussBumper } from "./kopfnuss/KopfnussBumper";
+import { bumperUrl } from "./kopfnuss/kopfnuss-bumper";
+import { KopfnussIntro } from "./kopfnuss/KopfnussIntro";
 import { KopfnussHotSeat } from "./kopfnuss/KopfnussHotSeat";
 import { useHostVoice } from "./kopfnuss/host-voice";
 import { KopfnussStandings } from "./kopfnuss/KopfnussStandings";
@@ -38,11 +40,19 @@ export function TvKopfnuss({ scene, players, conn, note, pause }: Props) {
       {scene.double && <span className="kn-double">Doppelte Punkte</span>}
     </>
   );
-  const show = (content: ReactNode) => <KopfnussArena scene={scene} players={players}>{content}</KopfnussArena>;
+  const show = (content: ReactNode) => (
+    <KopfnussArena scene={scene} players={players} serverNow={() => conn.serverNow()}>
+      {content}
+    </KopfnussArena>
+  );
   switch (stage.stage) {
-    case "bumper":
+    case "intro":
+      return show(<KopfnussIntro stage={stage} players={players} conn={conn} />);
+    case "bumper": {
       // keyed by its end: each bumper of a show starts its own film
-      return show(<KopfnussBumper key={stage.ends_at} stage={stage} conn={conn} />);
+      const film = { src: bumperUrl(stage.film), title: stage.title, endsAt: stage.ends_at };
+      return show(<KopfnussBumper key={stage.ends_at} film={film} conn={conn} />);
+    }
     case "pick":
     case "resolve":
       return show(<Vote stage={stage} round={round} players={players} conn={conn} />);

@@ -7,6 +7,7 @@ import { Performer, flatFigure, loadAvatar, loadFigure } from "../ceremony/cerem
 import type { StudioLook } from "../ceremony/ceremony-studio-look";
 import { ktx2Loader } from "../ktx2-loader";
 import { standOf } from "./arena-answers";
+import { beatOf, walkAt, type Vec3 } from "./arena-entrance";
 import { blobShadow, shadowTexture } from "./arena-fx";
 import { dropLook, liveLook, lookOf } from "./arena-looks";
 import { throwsLayer } from "./arena-throws";
@@ -51,6 +52,7 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
   let castKey = "";
   let alive = true;
   const rows = new WeakMap<THREE.Object3D, THREE.Vector3[]>();
+  const ways = new WeakMap<THREE.Object3D, Vec3[]>();
   const throws = throwsLayer(scene);
 
   /** A world's row of places, in seat order, read from it once: they never move. */
@@ -62,6 +64,17 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
       rows.set(stage, row);
     }
     return row;
+  };
+
+  /** The staircase's way in, read from it once: out of the portal, to the top step, down to the foot. */
+  const wayOf = (stage: THREE.Object3D): Vec3[] => {
+    let way = ways.get(stage);
+    if (!way) {
+      const at = (name: string) => stage.getObjectByName(name)?.getWorldPosition(new THREE.Vector3()).toArray() as Vec3 | undefined;
+      way = ["EntrancePortal", "EntranceTop", "EntranceFoot"].map(at).filter((p): p is Vec3 => p !== undefined);
+      ways.set(stage, way);
+    }
+    return way;
   };
 
   const drop = (member: CastMember) => {
@@ -142,6 +155,23 @@ export function arenaCast(scene: THREE.Scene, renderer: THREE.WebGLRenderer, dre
       // in the quiz studio a resolved question calls everyone onto the field of their answer
       const field = set === "Quiz" ? standOf(view, id) : null;
       if (field) pos.set(field[0], pos.y, field[1]);
+      // after the intro film each walks in on their beat: nowhere before it, then out of the portal to their ring
+      const way = view.entrance && set === "Entrance" ? wayOf(stage) : [];
+      if (view.entrance && way.length === 3) {
+        const walk = walkAt([...way, pos.toArray() as Vec3], beatOf(view.entrance, id, view.entrance.now()) ?? -1);
+        member.holder.visible = walk !== null;
+        if (!walk) continue;
+        member.holder.position.set(...walk.at);
+        member.stage = stage;
+        const facing = Math.atan2(camera.position.x - walk.at[0], camera.position.z - walk.at[2]);
+        member.holder.rotation.y = walk.phase === "run" ? walk.heading : facing;
+        if (walk.phase === "run") member.performer?.perform("Run_03", true);
+        if (walk.phase === "ring") member.performer?.perform("Cheer_With_One_Hand_Up", false);
+        member.performer?.update(dt, seconds);
+        continue;
+      }
+      member.holder.visible = true;
+      member.performer?.rest();
       const here = member.holder.position;
       if (member.stage !== stage || dt === 0) {
         here.copy(pos); // a new world, or a viewer who asked for stillness: no travelling

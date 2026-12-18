@@ -25,6 +25,8 @@ android/spieltisch/src/main/assets/kopfnuss-bumpers/
 crates/mediagram-game/client/public/kopfnuss-bumpers/
 android/spieltisch/src/main/assets/kopfnuss-host/
 crates/mediagram-game/client/public/kopfnuss-host/
+android/spieltisch/src/main/assets/kopfnuss-intro/
+crates/mediagram-game/client/public/kopfnuss-intro/
 *.apk
 *.aab
 *.jks
@@ -64,6 +66,7 @@ web/graft/
 /assets/**/_backup-*/
 /assets/game-night/kopfnuss-bumpers/
 /assets/game-night/kopfnuss-host/
+/assets/game-night/kopfnuss-intro/
 /assets/game-night/kopfnuss-sounds/
 
 # Eulenspiegel's pictures come from a third-party site and stay out of this public repo until the user decides.

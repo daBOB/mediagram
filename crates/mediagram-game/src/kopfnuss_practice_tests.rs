@@ -11,7 +11,7 @@ use crate::room_seats::Player;
 
 /// The show without its announcements: these tests are about the practice round itself.
 fn show(players: &mut [Player], night: &Night, practice_ms: f64) -> KopfnussGame {
-    let cfg = KopfnussConfig { seed: Some(3), bumper_ms: 6200.0, practice_ms, announce_ms: 0.0, ..KopfnussConfig::default() };
+    let cfg = KopfnussConfig { seed: Some(3), intro_ms: 0.0, bumper_ms: 6200.0, practice_ms, announce_ms: 0.0, ..KopfnussConfig::default() };
     let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0).split_insider(INSIDER.clone());
     KopfnussGame::new(cfg, supply, night.clone(), settings(), players, 0.0)
 }
@@ -34,7 +34,7 @@ fn the_show_opens_with_the_practice_round_once_a_night() {
 #[test]
 fn the_power_plays_are_explained_before_the_practice_round() {
     let mut players = trio();
-    let cfg = KopfnussConfig { seed: Some(3), practice_ms: 10_000.0, ..KopfnussConfig::default() };
+    let cfg = KopfnussConfig { seed: Some(3), intro_ms: 0.0, practice_ms: 10_000.0, ..KopfnussConfig::default() };
     let supply = QuestionSupply::new(Arc::new(general_pack()), vec![], Arc::default(), 0).split_insider(INSIDER.clone());
     let mut g = KopfnussGame::new(cfg, supply, night(), settings(), &mut players, 0.0);
     let Stage::Announce { at_least, practice: true, .. } = g.stage else { panic!("{:?}", g.stage) };

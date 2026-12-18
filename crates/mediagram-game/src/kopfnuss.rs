@@ -16,10 +16,8 @@ use crate::kopfnuss_guest::Guest;
 use crate::kopfnuss_picks::{Sheet, Step};
 use crate::kopfnuss_power::Landed;
 use crate::kopfnuss_supply::QuestionSupply;
-use crate::protocol::{
-    Action, BoardAct, BoardScreen, Buzz, DrawOp, LobbySettings, PhoneScreen, PlayerId, PowerPlay, Ranking, PowerHit, ServerTime, ShowRow,
-    TvScene,
-};
+use crate::protocol::{Action, BoardAct, BoardScreen, Buzz, DrawOp, LobbySettings, PhoneScreen, PlayerId, PowerPlay, Ranking, PowerHit};
+use crate::protocol::{ServerTime, ShowRow, TvScene};
 use crate::quiz::Quiz;
 use crate::room_seats::Player;
 
@@ -66,6 +64,8 @@ pub struct KopfnussGame {
     pub(crate) practiced: BTreeSet<PlayerId>,
     /// Who has tapped "Verstanden" on the current announcement.
     pub(crate) understood: BTreeSet<PlayerId>,
+    /// Who walks in after the intro film, in that order: the players at the table when the show began.
+    pub(crate) entrants: Vec<PlayerId>,
     /// Closings of the admin's points book: a paid-out guest round, the hill's head start.
     pub(crate) booked: Vec<crate::points_book::Booked>,
 }
@@ -101,6 +101,7 @@ impl Game for KopfnussGame {
     fn on_tick(&mut self, ctx: &mut GameCtx) {
         let now = ctx.now;
         match self.stage {
+            Stage::Intro { ends_at, .. } if now >= ends_at => self.open_rounds(ctx.players, now),
             Stage::Bumper { ends_at, .. } if now >= ends_at => self.leave_bumper(ctx.players, now),
             Stage::Announce { at_least, ends_at, practice } => self.announce_tick(ctx.players, now, at_least, ends_at, practice),
             Stage::Pick { closes_at } => {

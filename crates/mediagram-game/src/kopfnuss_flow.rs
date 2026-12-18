@@ -56,6 +56,7 @@ impl KopfnussGame {
             practiced: BTreeSet::new(),
             understood: BTreeSet::new(),
             booked: Vec::new(),
+            entrants: Vec::new(),
             bag: BTreeMap::new(),
         };
         game.open_show(players, now);

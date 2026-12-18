@@ -48,6 +48,8 @@ fi
 scripts/stage-kopfnuss-bumpers.sh
 # The lines Kopfnuss's host says are recorded and gitignored too; without them he hosts the whole show in silence.
 scripts/stage-kopfnuss-host-lines.sh
+# The show's intro film and the walk-in sounds after it: rendered, recorded and gitignored as well.
+scripts/stage-kopfnuss-intro.sh
 
 # The Android controller app rides along, so a phone that joined in the browser can install it from the box.
 scripts/stage-controller-apk.sh

@@ -21,9 +21,11 @@ const ArenaCanvas = lazy(async () => {
   };
 });
 
-export function KopfnussArena({ scene, players, children }: { scene: KopfnussScene; players: PlayerInfo[]; children: ReactNode }) {
+type Props = { scene: KopfnussScene; players: PlayerInfo[]; serverNow?: () => number; children: ReactNode };
+
+export function KopfnussArena({ scene, players, serverNow, children }: Props) {
   const [ready, setReady] = useState(false);
-  const view = arenaView(scene, players);
+  const view = arenaView(scene, players, serverNow);
   const category = view.kind === "pick" || view.kind === "resolve";
   return (
     <main className={`tv kn-show${category ? " kn-category-show" : ""}${ready ? " is-3d" : ""}`} data-3d={ready ? "ready" : "fallback"} data-set={view.set}>

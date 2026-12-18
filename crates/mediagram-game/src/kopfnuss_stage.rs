@@ -4,6 +4,9 @@ use crate::protocol::ServerTime;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) enum Stage {
+    /// The show's opening: the intro film until `walk_from`, then the players walk in one after another
+    /// (`KopfnussGame::entrants`), until `ends_at`.
+    Intro { walk_from: ServerTime, ends_at: ServerTime },
     /// Practice item `index` of the round that teaches the power plays before question 1.
     Practice { index: u8, ends_at: ServerTime },
     /// The TV plays the film that names step `step`; the phones wait.

@@ -19,8 +19,10 @@ export class Performer {
   private readonly jump: THREE.AnimationAction | null;
   private current: THREE.AnimationAction | null = null;
   private nextJump = 0;
+  /** The clip `perform` last asked for, so asking again every frame does not start it over. */
+  private asked: string | null = null;
 
-  constructor(root: THREE.Object3D, clips: THREE.AnimationClip[], place: number, t: number) {
+  constructor(root: THREE.Object3D, private readonly clips: THREE.AnimationClip[], place: number, t: number) {
     this.mixer = new THREE.AnimationMixer(root);
     const action = (name: string) => {
       const clip = THREE.AnimationClip.findByName(clips, name);
@@ -44,6 +46,24 @@ export class Performer {
     if (this.current && this.current !== next) next.crossFadeFrom(this.current, FADE, false);
     next.play();
     this.current = next;
+  }
+
+  /** Plays the clip `name`, looped or once (then the idle), at `speed`; a clip the avatar lacks changes nothing. */
+  perform(name: string, loop: boolean, speed = 1) {
+    if (this.asked === name) return;
+    this.asked = name;
+    const clip = THREE.AnimationClip.findByName(this.clips, name);
+    if (!clip) return;
+    const action = this.mixer.clipAction(clip);
+    action.timeScale = speed;
+    this.switchTo(action, !loop);
+  }
+
+  /** Back to the idle, from whatever `perform` started. */
+  rest() {
+    if (this.asked === null) return;
+    this.asked = null;
+    this.switchTo(this.idle, false);
   }
 
   update(dt: number, t: number) {

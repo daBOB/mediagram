@@ -5,6 +5,7 @@ import { renderScale } from "../render-scale";
 import { answerFields, fieldCamera } from "./arena-answers";
 import { BeatPlayer } from "./arena-beat";
 import { arenaCast, disposeTree } from "./arena-cast";
+import { portalGlow } from "./arena-entrance";
 import { clock, confetti, pixelRatio, skyTexture } from "./arena-fx";
 import { loadWorld, playBeat, releaseWorld, type World } from "./arena-stage";
 import type { ArenaSet, ArenaView } from "./arena-view";
@@ -53,6 +54,7 @@ export function startKopfnussArena(
   const beats = new BeatPlayer();
   const cast = arenaCast(scene, renderer, look.dress);
   const fields = answerFields(scene);
+  const portal = portalGlow(scene);
   const overFields = fieldCamera();
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const targetPos = camera.position.clone();
@@ -154,6 +156,8 @@ export function startKopfnussArena(
       canvas.dataset.answers = asking ? "floor" : ""; // the page drops its answer cards only once the fields lie there
       if (asking) targetFov = overFields.aim(targetPos, targetQuat);
       cast.place(set, view, stage, camera, reduced.matches ? 0 : dt, now / 1000);
+      const threshold = set === "Entrance" ? (stage.getObjectByName("EntrancePortal") ?? null) : null;
+      portal.update(threshold, view.entrance, new Map(view.players.map((p) => [p.id, p.color])));
     }
     const side = stage && view.kind === "guest" ? cast.beside(stage.userData.set ?? view.set, stage, view.players.length) : null;
     if (host) placeHost(host, view.kind, asking, reduced.matches ? 0 : Math.sin(now * 0.0014) * 0.12, side);
@@ -187,6 +191,7 @@ export function startKopfnussArena(
     // everything this game put on the GPU goes with it: a world's picture alone is some 20 MB there
     cast.dispose();
     fields.dispose();
+    portal.dispose();
     worlds.dispose();
     if (host) disposeTree(host);
     flakes.geometry.dispose();

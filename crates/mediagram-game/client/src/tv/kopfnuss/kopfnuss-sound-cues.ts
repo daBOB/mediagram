@@ -43,8 +43,9 @@ function cues(scene: KopfnussScene, since: number): Cue[] {
   const st = scene.stage;
   const r = scene.round;
   switch (st.stage) {
+    case "intro":
     case "bumper":
-      return []; // the film brings its own sound
+      return []; // the film brings its own sound, and the walk-in its calls
     case "announce":
       // a short sting, then the host has the word (his line waits for it: STING_MS)
       return [{ key: `sting ${st.title} ${st.ends_at}`, sound: "sting", at: since }];

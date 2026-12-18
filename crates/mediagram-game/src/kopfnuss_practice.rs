@@ -19,8 +19,8 @@ pub(crate) const PRACTICE: [(PowerPlay, &str, [&str; 4]); 5] = [
 const MARK: &str = "kopfnuss:practice";
 
 impl KopfnussGame {
-    /// The show's start: the practice round the first time tonight, else straight to step 0.
-    pub(crate) fn open_show(&mut self, players: &mut [Player], now: ServerTime) {
+    /// After the intro: the practice round the first time tonight, else straight to step 0.
+    pub(crate) fn open_rounds(&mut self, players: &mut [Player], now: ServerTime) {
         let first_tonight = self.cfg.practice_ms > 0.0 && self.night.shown.lock().expect("night lock").insert(MARK.into());
         if first_tonight && self.cfg.announce_ms > 0.0 {
             // what a power play is, read and "Verstanden", before every phone tries each one
@@ -97,6 +97,10 @@ impl KopfnussGame {
         }
     }
 }
+
+// The opening before the practice round: the intro film and the walk-in.
+#[path = "kopfnuss_intro.rs"]
+mod intro;
 
 #[cfg(test)]
 #[path = "kopfnuss_practice_tests.rs"]

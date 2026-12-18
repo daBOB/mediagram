@@ -4,14 +4,15 @@ import type { PlayerInfo } from "../../protocol/PlayerInfo";
 import type { PowerHit } from "../../protocol/PowerHit";
 import type { PowerPlay } from "../../protocol/PowerPlay";
 import { beatOf } from "./arena-beat";
+import type { Entrance } from "./arena-entrance";
 
 /** What the stage is doing: Kopfnuss's own steps, or a guest round playing as cards over its world. */
-export type ArenaKind = "pick" | "resolve" | "question" | "reveal" | "climb" | "fact" | "guest";
+export type ArenaKind = "pick" | "resolve" | "question" | "reveal" | "climb" | "fact" | "guest" | "entrance";
 export type ArenaPlayer = { id: number; avatar: string | null; color: string; step: number };
 /** The worlds the show plays in, one baked set each. */
 export type ArenaSet =
   | "Doors" | "Quiz" | "Pyramid" | "Winner" | "Evening" | "Desk" | "Chamber" | "Orchard" | "Billboard" | "Border"
-  | "Council" | "Depot" | "Mirrors" | "Darkroom" | "HotSeat";
+  | "Council" | "Depot" | "Mirrors" | "Darkroom" | "HotSeat" | "Entrance";
 export type ArenaView = {
   kind: ArenaKind;
   /** The world this moment plays in. Under a bumper film it is already the coming step's. */
@@ -32,6 +33,8 @@ export type ArenaView = {
   throws: { key: number; hits: PowerHit[] } | null;
   /** Who answers the running question under which power plays. */
   under: Map<number, PowerPlay[]>;
+  /** The walk-in after the intro film, while it runs. */
+  entrance: Entrance | null;
 };
 
 /** The guest rounds' worlds, by the name of the show's step. */
@@ -62,6 +65,7 @@ function worldsOfPart(part: string): ArenaSet[] {
  *  a bumper it is null: the film covers the screen. */
 export function worldOfPart(part: string, stage: KopfnussStage["stage"]): ArenaSet | null {
   if (stage === "bumper") return null;
+  if (stage === "intro") return "Entrance";
   if (stage === "fact" || stage === "final") return "Winner";
   const [first, second] = worldsOfPart(part);
   return stage === "question" && second === "Quiz" ? second : first;
@@ -73,7 +77,7 @@ function cameraOf(set: ArenaSet, kind: ArenaKind): string {
   if (set === "Quiz") return kind === "reveal" ? "Camera_Reveal" : "Camera_Question";
   if (set === "Pyramid") return "Camera_Climb";
   if (set === "Winner") return "Camera_Fact";
-  return `Camera_${set}`;
+  return `Camera_${set}`; // the guest rounds' worlds, the Hot Seat's and the staircase
 }
 
 /** The name of the place in `set` where the player with this seat index, on this step of the hill, stands. */
@@ -107,25 +111,30 @@ export function hillPlace(peer: number, step: number): number {
   return Math.min(reach, (peer + 1) >> 1) * (peer % 2 ? 1 : -1) || 0;
 }
 
-export function arenaView(scene: KopfnussScene, players: PlayerInfo[]): ArenaView {
+/** `serverNow` is the host's clock, which the walk-in after the intro film is timed on. */
+export function arenaView(scene: KopfnussScene, players: PlayerInfo[], serverNow: () => number = () => 0): ArenaView {
   const stage = scene.stage;
   // under a bumper the arena already stands where the coming step begins, so the film's last frame cuts into it
   // a game drawn on the Gipfelsturm plays in its own world, and the pyramid comes back for the climb
   const part = stage.stage === "bumper" ? stage.title : (scene.drawn ?? scene.part);
   const own = worldsOfPart(part);
   const set = worldOfPart(part, stage.stage) ?? own[0];
-  // while a drawn game plays, its one world and the pyramid's stay loaded: the round returns there for the climb
-  const hold = [...new Set(scene.drawn ? [set, ...worldsOfPart(scene.part)] : [set, ...own])];
+  const intro = stage.stage === "intro" ? stage : null;
+  // while a drawn game plays, its one world and the pyramid's stay loaded: the round returns there for the climb.
+  // Under the intro the show's first world loads too, so the cut to it finds it ready.
+  const hold = [...new Set(scene.drawn ? [set, ...worldsOfPart(scene.part)] : intro ? [set, ...worldsOfPart("Qual der Wahl")] : [set, ...own])];
   const kind: ArenaKind =
-    set === "Winner"
-      ? "fact"
-      : set === "Pyramid"
-        ? "climb"
-        : set === "Quiz"
-          ? stage.stage === "question" && stage.quiz.stage.stage === "reveal" ? "reveal" : "question"
-          : stage.stage === "resolve"
-            ? "resolve"
-            : set === "Doors" || set === "Evening" ? "pick" : "guest";
+    set === "Entrance"
+      ? "entrance"
+      : set === "Winner"
+        ? "fact"
+        : set === "Pyramid"
+          ? "climb"
+          : set === "Quiz"
+            ? stage.stage === "question" && stage.quiz.stage.stage === "reveal" ? "reveal" : "question"
+            : stage.stage === "resolve"
+              ? "resolve"
+              : set === "Doors" || set === "Evening" ? "pick" : "guest";
   const steps = new Map<number, number>(stage.stage === "hill" ? stage.climbers.map((c) => [c.player, c.step]) : []);
   const quiz = stage.stage === "question" ? stage.quiz.stage : null;
   const revealed = quiz?.stage === "reveal" ? quiz : null;
@@ -144,6 +153,10 @@ export function arenaView(scene: KopfnussScene, players: PlayerInfo[]): ArenaVie
     throws: stage.stage === "resolve" ? { key: stage.ends_at, hits: stage.hits } : null,
     // the power plays work while the answers are open; at the reveal the phones are free again
     under: new Map(stage.stage === "question" && !revealed ? stage.thrown.map((t) => [t.player, t.plays]) : []),
-    players: players.map((p) => ({ id: p.id, avatar: p.avatar, color: p.color, step: steps.get(p.id) ?? 1 })),
+    // on the staircase only who walks in tonight, in their order: who joins during the intro comes on with the rounds
+    players: players
+      .filter((p) => !intro || intro.order.includes(p.id))
+      .map((p) => ({ id: p.id, avatar: p.avatar, color: p.color, step: steps.get(p.id) ?? 1 })),
+    entrance: intro && { order: intro.order, walkFrom: intro.walk_from, walkMs: intro.walk_ms, now: serverNow },
   };
 }

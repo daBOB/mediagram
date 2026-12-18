@@ -48,6 +48,13 @@ pub struct KopfnussConfig {
     pub hot_seat: HotSeatConfig,
     /// How long the winner stands on the summit before the ceremony.
     pub summit_ms: ServerTime,
+    /// How long the TV has for the intro film: its 30 s and a moment for the page to start it. Zero opens the
+    /// show without the intro and the walk-in.
+    pub intro_ms: ServerTime,
+    /// How long each player's walk-in takes: the announcer calls them, they come down the stairs to their ring.
+    pub walk_ms: ServerTime,
+    /// How long everyone stands together on their rings after the last walk-in.
+    pub walk_hold_ms: ServerTime,
     /// How long the TV has for a bumper film: the film's 5.8 s and a moment for the page to start it.
     /// Zero plays none.
     pub bumper_ms: ServerTime,
@@ -80,6 +87,9 @@ impl Default for KopfnussConfig {
             hill: HillConfig::default(),
             hot_seat: HotSeatConfig::default(),
             summit_ms: 6_000.0,
+            intro_ms: 30_400.0,
+            walk_ms: 4500.0,
+            walk_hold_ms: 2500.0,
             bumper_ms: 6200.0,
             announce_ms: 6500.0,
             announce_max_ms: 45_000.0,

@@ -15,6 +15,7 @@ export const HOST_POS: Record<ArenaKind, readonly [number, number, number] | nul
   climb: [9.5, 9, 1], // right of the hill: its puzzle card stands on the left
   fact: [5.4, 3.6, -0.9],
   guest: null,
+  entrance: [-5.6, 2.6, -3.2], // beside the foot of the staircase, above the heads on the rings
 };
 /** While a question's answers lie on the studio floor the camera stands high, and from there his usual place
  *  is behind the question card: he floats right of the players instead, where he can be seen talking. */
@@ -30,12 +31,13 @@ export function placeHost(host: Object3D, kind: ArenaKind, byFields: boolean, bo
   const at = byFields ? HOST_BY_FIELDS : side ? ([side.x, side.y + HOST_OVER_FLOOR, side.z] as const) : HOST_POS[kind];
   host.visible = at !== null;
   if (at) host.position.set(at[0], at[1] + bob, at[2]);
-  host.rotation.y = byFields || side ? -0.5 : 0;
-  host.scale.setScalar(byFields ? 0.72 : side || kind === "pick" || kind === "resolve" ? 0.55 : 1);
+  host.rotation.y = byFields || side ? -0.5 : kind === "entrance" ? 0.45 : 0; // on the stairs he turns to who comes down
+  host.scale.setScalar(byFields ? 0.72 : side || kind === "pick" || kind === "resolve" ? 0.55 : kind === "entrance" ? 0.8 : 1);
 }
 /** The stage groups a world may carry are named for what the stage is doing: `Resolve_Stage`. */
 export const PRETTY: Record<ArenaKind, string> = {
   pick: "Pick", resolve: "Resolve", question: "Question", reveal: "Reveal", climb: "Climb", fact: "Fact", guest: "Guest",
+  entrance: "Entrance",
 };
 
 type Mood = { sky: string[]; fill: number; rim: number };
@@ -49,6 +51,7 @@ export const MOOD: Record<ArenaSet, Mood> = {
   Winner: { sky: ["#1c0508"], fill: 1.1, rim: 20 },
   Evening: { sky: ["#0c0818"], fill: 1.3, rim: 16 },
   Chamber: { sky: ["#061a1f"], fill: 1.6, rim: 14 },
+  Entrance: { sky: ["#05040f"], fill: 1.3, rim: 24 },
   Desk: STUDIO, Orchard: STUDIO, Billboard: STUDIO, Border: STUDIO, Council: STUDIO, Depot: STUDIO, Mirrors: STUDIO, Darkroom: STUDIO, HotSeat: STUDIO,
 };
 
