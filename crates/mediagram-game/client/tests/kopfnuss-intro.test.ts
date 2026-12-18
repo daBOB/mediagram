@@ -1,6 +1,7 @@
 // Run with `bun test kopfnuss-intro` in crates/mediagram-game/client.
 import { expect, test } from "bun:test";
-import { PORTAL_S, RING_S, beatOf, walkAt, type Vec3 } from "../src/tv/kopfnuss/arena-entrance";
+import * as THREE from "three";
+import { PORTAL_S, RING_S, beatOf, walkAt, walkIn, type Vec3 } from "../src/tv/kopfnuss/arena-entrance";
 import { entranceUrl, introUrl, walkerAt, type IntroStage } from "../src/tv/kopfnuss/kopfnuss-intro";
 
 const stage: IntroStage = { stage: "intro", film: "intro", order: [7, 3], walk_from: 30_000, walk_ms: 4500, ends_at: 41_500 };
@@ -42,4 +43,17 @@ test("the run keeps one speed from the portal to the ring", () => {
   const at = (t: number) => walkAt(path, t)!.at;
   const step = (t: number) => Math.hypot(...([0, 1, 2] as const).map((i) => at(t + 0.1)[i] - at(t)[i]));
   expect(step(1)).toBeCloseTo(step(2.5), 5);
+});
+
+test("a walker is hidden before their beat, and a viewer who asked for stillness sees them arrive, not slide", () => {
+  const holder = new THREE.Object3D();
+  const camera = new THREE.PerspectiveCamera();
+  camera.position.set(0, 5, 18);
+  walkIn(holder, null, path, -0.5, camera, false);
+  expect(holder.visible).toBe(false);
+  walkIn(holder, null, path, 1.5, camera, false);
+  expect(holder.visible).toBe(true);
+  expect(holder.position.y).toBeGreaterThan(0); // on the stairs
+  walkIn(holder, null, path, 0.2, camera, true);
+  expect(holder.position.toArray()).toEqual([...path[3]]);
 });

@@ -18,7 +18,7 @@ function showStats(line: string) {
 
 /** A film full screen over the arena: the one that names the coming round, or the show's intro. Where it cannot
  *  play, its title alone. */
-export function KopfnussBumper({ film, conn }: { film: Film; conn: Connection }) {
+export function KopfnussBumper({ film, conn, paused = false }: { film: Film; conn: Connection; paused?: boolean }) {
   const { src, title, endsAt, length = FILM_MS } = film;
   const video = useRef<HTMLVideoElement>(null);
   // Decided once, on arrival: a page that comes late keeps the name for the rest of the stage.
@@ -50,6 +50,14 @@ export function KopfnussBumper({ film, conn }: { film: Film; conn: Connection })
       .catch(() => setFailed(true));
     return () => stops.forEach((stop) => stop());
   }, [src]);
+
+  // A paused show holds its film too, so the film and the game's clock go on together.
+  useEffect(() => {
+    const v = video.current;
+    if (!v || v.ended || v.currentTime === 0) return;
+    if (paused) v.pause();
+    else v.play().catch(() => {});
+  }, [paused]);
 
   if (late || failed) {
     return (

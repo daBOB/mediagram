@@ -5,7 +5,7 @@ import type { KopfnussStage } from "../../protocol/KopfnussStage";
 
 export type IntroStage = Extract<KopfnussStage, { stage: "intro" }>;
 
-/** The intro film's length: it has to start at once to be over by the walk-in (the host allows 30.4 s). */
+/** The intro film's length: it has to start within about 2 s to be over by the walk-in (the host allows 31.5 s). */
 export const INTRO_FILM_MS = 30_040;
 export const introUrl = (film: string) => `/kopfnuss-intro/${film}.mp4`;
 /** The announcer's call, with the sting and the cheer, for a player with this avatar. */

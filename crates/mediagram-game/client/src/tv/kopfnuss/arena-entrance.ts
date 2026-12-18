@@ -3,6 +3,7 @@
 // The host times the beats (KopfnussStage "intro"); this only says where a player is at a given moment.
 
 import * as THREE from "three";
+import type { Performer } from "../ceremony/ceremony-avatar";
 
 export type Vec3 = readonly [number, number, number];
 /** A player's walk-in, on the host's clock: the first of `order` comes at `walkFrom`, each next `walkMs` later. */
@@ -38,6 +39,35 @@ export function walkAt(path: readonly Vec3[], t: number): Walking | null {
     left -= legs[i];
   }
   return { at: path[path.length - 1], phase: "ring", heading: 0 };
+}
+
+const ways = new WeakMap<THREE.Object3D, Vec3[]>();
+
+/** The staircase's way in, read from its places once: out of the portal, to the top step, down to the foot. */
+export function wayIn(stage: THREE.Object3D): Vec3[] {
+  let way = ways.get(stage);
+  if (!way) {
+    const at = (name: string) => stage.getObjectByName(name)?.getWorldPosition(new THREE.Vector3()).toArray() as Vec3 | undefined;
+    way = ["EntrancePortal", "EntranceTop", "EntranceFoot"].map(at).filter((p): p is Vec3 => p !== undefined);
+    ways.set(stage, way);
+  }
+  return way;
+}
+
+/** What a walker does where they are: the idle in the portal (not the pose a performer greets with when first
+ *  shown), the run down, one cheer on the ring and then the idle. */
+const CLIPS = { portal: ["Idle_15", true], run: ["Run_03", true], ring: ["Cheer_With_One_Hand_Up", false] } as const;
+
+/** Stands a walker where `t` seconds into their beat has them on `path`, facing the way they run or, standing, the
+ *  camera; hidden before their beat. `still`: a viewer who asked for stillness sees them arrive, not slide. */
+export function walkIn(holder: THREE.Object3D, performer: Performer | null, path: Vec3[], t: number, camera: THREE.Camera, still: boolean) {
+  const walk = walkAt(path, still && t >= 0 ? Math.max(t, RING_S) : t);
+  holder.visible = walk !== null;
+  if (!walk) return;
+  holder.position.set(...walk.at);
+  holder.rotation.y = walk.phase === "run" ? walk.heading : Math.atan2(camera.position.x - walk.at[0], camera.position.z - walk.at[2]);
+  const [clip, loop] = CLIPS[walk.phase];
+  performer?.perform(clip, loop);
 }
 
 /** The portal's light turning the colour of whoever is stepping out of it; out of sight elsewhere. The portal is

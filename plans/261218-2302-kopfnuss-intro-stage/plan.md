@@ -51,7 +51,7 @@ No walk clip for the avatars (`Run_03` slowed is the jog); no skip button; no ne
 ## Results (2026-12-18)
 
 - Walk beat 4.5 s (`walk_ms`), the sound's length: hit at 0, Sven from 0.25 s, the cheer from 2.6 s, faded by 4.5 s.
-  Six players: 30.4 s film + 27 s walk-in + 2.5 s hold.
+  Six players: 31.5 s for the film (30 s, and time for a TV still loading the worlds to start it) + 27 s walk-in + 2.5 s hold.
 - Look page (no host, frozen clock `?t=<ms after the film>`): `~/.cache/kopfnuss-arena/walk-in-2026-12-18/look/`
   (`bun serve.mjs`, `shoot.sh <out> <t>...`). Shots in the session scratchpad, `walk2/`.
 - Not yet seen: the real TV box (frame rate of the staircase with six runners), the sound on the TV, a real game

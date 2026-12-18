@@ -47,11 +47,11 @@ export function TvKopfnuss({ scene, players, conn, note, pause }: Props) {
   );
   switch (stage.stage) {
     case "intro":
-      return show(<KopfnussIntro stage={stage} players={players} conn={conn} />);
+      return show(<KopfnussIntro stage={stage} players={players} conn={conn} paused={pause !== null} />);
     case "bumper": {
       // keyed by its end: each bumper of a show starts its own film
       const film = { src: bumperUrl(stage.film), title: stage.title, endsAt: stage.ends_at };
-      return show(<KopfnussBumper key={stage.ends_at} film={film} conn={conn} />);
+      return show(<KopfnussBumper key={stage.ends_at} film={film} conn={conn} paused={pause !== null} />);
     }
     case "pick":
     case "resolve":
