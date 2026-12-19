@@ -11,8 +11,11 @@
 # sides by hand. MEDIAGRAM_ASSETS_REMOTE overrides where the server copy is.
 set -euo pipefail
 
-# HomePi is the ssh alias for andre@192.168.0.240; it takes a password, so open `ssh -fN HomePi` first.
-remote="${MEDIAGRAM_ASSETS_REMOTE:-HomePi:mediagram-assets}"
+# HomeStorage is the home box's share (//192.168.0.240/HomeStorage) mounted at /media/HomeStorage; a machine
+# without that mount mounts it there, or names another copy (an rsync path, host:dir over ssh) instead.
+remote="${MEDIAGRAM_ASSETS_REMOTE:-/media/HomeStorage/mediagram-assets}"
+# a local copy must already exist: an unmounted share leaves an empty folder that would take a push onto this disk
+[[ $remote == *:* || -d $remote ]] || { echo "$remote not found: is HomeStorage mounted?" >&2; exit 1; }
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 case "${1:-}" in
