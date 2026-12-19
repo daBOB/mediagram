@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 #
-# Copies the game-night assets (avatars under assets/, game_poster/) between a checkout and the
-# home server, where they live instead of git: several GB of binaries, paid for in Meshy credits,
-# would multiply the size of a public repository that funstation clones.
+# Copies the game-night assets (avatars under assets/, game_poster/) and the Kopfnuss masters (the
+# film sources, renders and recordings in ~/.cache/kopfnuss-arena, where the Kopfnuss tools write
+# them) between a checkout and the home server, where they live instead of git: many GB of binaries,
+# paid for in Meshy and Krea credits, would multiply the size of a public repository that funstation
+# clones. Each folder is kept under its own name in the server copy.
 #
 #   scripts/sync-game-assets.sh pull   # server -> this checkout (a fresh clone or release worktree)
 #   scripts/sync-game-assets.sh push   # this checkout -> server, after making or changing assets
@@ -18,8 +20,9 @@ remote="${MEDIAGRAM_ASSETS_REMOTE:-/media/HomeStorage/mediagram-assets}"
 [[ $remote == *:* || -d $remote ]] || { echo "$remote not found: is HomeStorage mounted?" >&2; exit 1; }
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
+folders=(assets game_poster "$HOME/.cache/kopfnuss-arena")
 case "${1:-}" in
-  pull) for d in assets game_poster; do rsync -au --info=stats1 "$remote/$d/" "$d/"; done ;;
-  push) for d in assets game_poster; do rsync -au --mkpath --info=stats1 "$d/" "$remote/$d/"; done ;;
+  pull) for d in "${folders[@]}"; do rsync -au --info=stats1 "$remote/${d##*/}/" "$d/"; done ;;
+  push) for d in "${folders[@]}"; do rsync -au --mkpath --info=stats1 "$d/" "$remote/${d##*/}/"; done ;;
   *) echo "usage: $0 pull|push" >&2; exit 2 ;;
 esac
